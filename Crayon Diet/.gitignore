@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Generated/rendered output
+rendered_audio/
+rendered_video/
+shorts/
+thumbnails/
+tts_temp/
+
+# Voice references (large audio files)
+voice_refs/
+
+# Credentials
+.env
+client_secret_*.json
+*.credentials.json
+
+# State tracking
+.episode_counter
+.used_articles.json
+.resume_state.json
+short_queue.json
+.schedule_jobs.json
+.pipeline.lock
+
+# Test/output media
+waveform_test_*.mp4
+waveform_subs_test.mp4
+test_1440p.py
+test_1440p_duck.mp4
+tts_failures.log
+bot_images/upscaled/
+
+# Backup files
+*.bak
+batch_temp/

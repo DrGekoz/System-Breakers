@@ -1,0 +1,56 @@
+__pycache__/
+*.pyc
+*.pyo
+.env
+client_secret_*.json
+*.credentials.json
+
+# Generated episodes and local state
+episodes/
+*/episodes/
+.episode_counter
+*/.episode_counter
+.resume_state*.json
+*.log
+control_notifications.jsonl
+control_workflows.json
+scheduled_jobs.json
+oauth_url.txt
+youtube_auth_status.json
+narration_plan.json
+trend_scan_cache*.json
+trend_llm_cache.json
+*.json.bak
+
+# Local media and generated outputs
+rendered_video/
+rendered_audio/
+shorts/
+*/rendered_video/
+*/rendered_audio/
+*/shorts/
+node_modules/
+.cache/
+voice_refs/_clone_src/
+voice_refs/raw/
+*/voice_refs/_clone_src/
+*.mp4
+*.mp3
+*.wav
+song_*.wav
+
+# Cast references and generated image assets
+cast_refs/
+*/cast_refs/
+image-assets/
+*/image-assets/
+
+# Local helper artifacts
+system_breakers_dir
+ui_check.js
+_music_pipeline_test.py
+__pycache__/
+
+.rejected_articles.json
+.used_articles.json
+*/.shotlist_incomplete.*
