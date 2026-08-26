@@ -740,14 +740,14 @@ class ScheduleManager:
                 is_short=job.get("is_short", False)
             )
             if vid:
-                self.mark_upload_result(jid, True, vid, "Uploaded successfully")
                 ep_num = job.get("episode_num", 0)
                 print(f"  [UPLOAD] {job['title']} -> https://youtu.be/{vid}")
-
-                # Upload thumbnail if provided
                 thumb_path = job.get("thumbnail_path", "")
-                if thumb_path and os.path.isfile(thumb_path):
-                    _upload_thumbnail(token, vid, thumb_path)
+                if not thumb_path or not os.path.isfile(thumb_path) or not _upload_thumbnail(token, vid, thumb_path):
+                    self.mark_upload_result(jid, False, vid, "Video uploaded but custom thumbnail attachment failed")
+                    print("  [FAIL] Custom thumbnail attachment failed")
+                    continue
+                self.mark_upload_result(jid, True, vid, "Uploaded successfully with custom thumbnail")
 
                 # Add to shorts playlist
                 if job.get("is_short", False):
@@ -949,10 +949,10 @@ class ScheduleHTTPHandler(BaseHTTPRequestHandler):
                 if vid:
                     ep_num = body.get("episode_num", 0)
 
-                    # Upload thumbnail if provided
                     thumb_path = body.get("thumbnail_path", "")
-                    if thumb_path and os.path.isfile(thumb_path):
-                        _upload_thumbnail(token, vid, thumb_path)
+                    if not thumb_path or not os.path.isfile(thumb_path) or not _upload_thumbnail(token, vid, thumb_path):
+                        print("  [FAIL] Video uploaded but custom thumbnail attachment failed")
+                        return
 
                     # Add to shorts playlist
                     if body.get("is_short", False):

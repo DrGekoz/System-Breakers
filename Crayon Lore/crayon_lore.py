@@ -167,6 +167,8 @@ TTS_VOICE = STORY_VOICE
 # tolerantly (exact name, then token aliases like 'tony' / 'bro' / 'sarah').
 _CRAYON_DIET_VOICE_DIR = r"F:\aaaaaVIBECODING\System Breakers\Crayon Diet\voice_refs"
 CHARACTER_VOICES = {
+    "frog overlord": "tay_zonday_chocolate_rain_frog_overlord.wav",
+    "frog-lord": "tay_zonday_chocolate_rain_frog_overlord.wav",
     "duck pope": "duck_pope_deep.wav",
     "broccolini biceps": "broccolini_biceps.wav",
     "big tony": "big_tony.wav",
@@ -178,6 +180,8 @@ CHARACTER_VOICES = {
     "skibidi sarah": "skibidi_sarah.wav",
 }
 _CRAYON_VOICE_ALIAS = {
+    "frog": "frog overlord", "frog-lord": "frog overlord", "frog lord": "frog overlord",
+    "gargantuan frog overlord": "frog overlord", "president of sweet treats": "frog overlord",
     "duck": "duck pope", "pope": "duck pope",
     "broccoli": "broccolini biceps", "biceps": "broccolini biceps",
     "tony": "big tony", "mozarella": "big tony", "mozzarella": "big tony",
@@ -241,6 +245,8 @@ _CLONE_KANYE = str(_HERMES_VOICE_REFS / "cyclopskanye.wav")      # male
 # resolution instead of erroring.
 _DUCK_POPE_CLONE = os.path.join(_CRAYON_DIET_VOICE_DIR, "duck_pope_deep.wav")
 _PINNED_CHAR_VOICES = {
+    "frog overlord": str(PROJECT_DIR / "voice_refs" / "tay_zonday_chocolate_rain_frog_overlord.wav"),
+    "frog-lord": str(PROJECT_DIR / "voice_refs" / "tay_zonday_chocolate_rain_frog_overlord.wav"),
     "darrel": _CLONE_SASSY,                          # Darrel the cyber-duck -> Sassy clone
     "duck": _DUCK_POPE_CLONE,                        # Duck (the pet) -> Duck Pope's Crayon Diet voice
     "duck pope": _DUCK_POPE_CLONE,                   # Duck Pope -> his actual Crayon Diet voice
@@ -349,6 +355,7 @@ def _save_voice_assignments() -> None:
 # use the +15% pitch-raised variant; narration stays on the intro/story
 # narrator.
 _EPISODE_VOICE_SEED = {
+    "frog overlord": (str(PROJECT_DIR / "voice_refs" / "tay_zonday_chocolate_rain_frog_overlord.wav"), "male"),
     "darrel": (str(_HERMES_VOICE_REFS / "sassy.wav"), "male"),
     "margaret": ("alba", "female"),
     "duck": (_DUCK_POPE_CLONE, "male"),
@@ -724,7 +731,7 @@ YOUTUBE_CATEGORY = "Entertainment"
 YOUTUBE_LANGUAGE = "en"
 DISCORD_INVITE = "https://discord.gg/RTjfPRHddB"
 # Upload enabled - targets the Crayon Diet channel via the Crayon Diet creds.
-YOUTUBE_UPLOAD_ENABLED = True
+YOUTUBE_UPLOAD_ENABLED = os.environ.get("YOUTUBE_UPLOAD_ENABLED", "1").strip().lower() in ("1", "true", "yes", "y")
 # 12 persistent lore / storytelling niche tags (topic tags are LLM-generated per video)
 YOUTUBE_BASE_TAGS = [
     "crayon lore", "crayon diet", "ai story", "ai storytelling", "lore", "backstory",
@@ -2414,10 +2421,37 @@ def _ask_rewrite_lore() -> bool:
 
 
 def _pick_lore() -> tuple[str, str, list, bool]:
-    """Crayon Lore topic picker (Joe 2026-08-15): accept a pasted block of lore
-    text, a path to an .md/.txt file, or a URL. Returns (source, title, paras,
-    rewrite) on success, or ("", "", [], True) on abort. `rewrite` = whether the
-    LLM should re-write the pasted script (True) or use it verbatim (False)."""
+    """Crayon Lore topic picker; web runs can provide a file, URL, or pasted lore."""
+    web_file = os.environ.get("LORE_FILE", "").strip().strip('"')
+    web_value = os.environ.get("WEB_SOURCE_VALUE", "").strip()
+    if os.environ.get("WEB_RUN") == "1":
+        candidate = web_value or web_file
+        if candidate.lower().startswith(("http://", "https://")):
+            title = _fetch_page_title(candidate)
+            paras = fetch_article_paragraphs(candidate)
+            if paras:
+                return (candidate, title, paras, False)
+            print(f"  [WEB] Lore URL did not resolve: {candidate}")
+            return "", "", [], False
+        if candidate and not Path(candidate).is_file():
+            src, title, paras = _lore_to_article(candidate, source="lore://web")
+            if paras:
+                print(f"  [WEB] Loaded pasted lore ({len(paras)} paragraphs)")
+                return src, title, paras, False
+            return "", "", [], False
+        if Path(candidate).is_file():
+            web_file = candidate
+    if web_file:
+        fp = Path(web_file)
+        if fp.is_file():
+            text = fp.read_text(encoding="utf-8", errors="replace").strip()
+            title, body = _extract_md_title(text)
+            title = title or fp.stem.replace("_", " ").replace("-", " ")
+            src, title, paras = _lore_to_article(body, source=str(fp), title=title)
+            print(f"  [WEB] Loaded lore file: {fp} ({len(paras)} paragraphs)")
+            return src, title, paras, False
+        print(f"  [WEB] Lore file not found: {fp}")
+        return "", "", [], False
     print("\n[STORY] Crayon Lore - pick a source:")
     print("  1. PASTE  - paste a block of lore / backstory text (then a blank line)")
     print("  2. FILE   - paste a path to a .md / .txt file (used as the story)")
@@ -4230,27 +4264,38 @@ def _sanitize_key_words(key_sentence: str, raw) -> list[str]:
     words; falls back to the most informative contiguous content-word n-gram.
     Always returns the words in the exact order they appear in the sentence.
     """
-    s = _norm_text(key_sentence)
+    s = re.sub(r"\[[^\]]+\]", " ", str(key_sentence or ""))
+    s = re.sub(r"</?[^>]+>", " ", s)
+    s = _norm_text(s)
     toks = re.findall(r"[a-z0-9']+", s)
     if len(toks) < 2:
         return toks[:1] if toks else []
-    # Distinct raw key tokens the model flagged (stop words dropped, set).
-    raw_set = set()
+    # Accept the LLM phrase only when its normalized tokens occur as one exact
+    # contiguous span. This preserves meaningful model-selected phrases while
+    # rejecting the old scattered-word behavior.
+    raw_toks = []
     for w in (raw or []):
-        for t in re.findall(r"[a-z0-9']+", _norm_text(w)):
-            if t and t.lower() not in _KEYWORD_STOP:
-                raw_set.add(t.lower())
-    n = len(toks)
-    best, best_sc = None, (-1.0, -1, -1)
-    for size in (2, 3):
+        raw_toks.extend(re.findall(r"[a-z0-9']+", str(w).lower()))
+    if 2 <= len(raw_toks) <= 4:
+        for i in range(n - len(raw_toks) + 1):
+            if [t.lower() for t in toks[i:i + len(raw_toks)]] == raw_toks:
+                return toks[i:i + len(raw_toks)]
+
+    # Invalid/stale model output: choose a salient contiguous fallback.
+    candidates = []
+    for size in (3, 2):
         for i in range(n - size + 1):
             win = toks[i:i + size]
-            cov = sum(1 for t in win if t.lower() in raw_set) / size
-            content = sum(1 for t in win if t.lower() not in _KEYWORD_STOP)
-            sc = (cov, content, size)
-            if sc > best_sc:
-                best_sc, best = sc, win
-    return best[:3]
+            content = [t for t in win if t.lower() not in _KEYWORD_STOP]
+            if len(content) < 2:
+                continue
+            # Prefer vivid content phrases, but avoid metadata/tag fragments.
+            score = (len(content), sum(len(t) for t in content), size, -i)
+            candidates.append((score, win))
+    if candidates:
+        candidates.sort(reverse=True)
+        return candidates[0][1]
+    return toks[:min(3, n)]
 
 
 def _summarize_paragraphs(paragraphs: list[str]) -> list[str]:
@@ -5963,6 +6008,15 @@ def _build_directors_bible(topic: str, narration_paras: list[str]) -> dict:
     return bible
 
 
+def _task_start(name: str) -> None:
+    """Emit a machine-readable phase boundary for the control webapp."""
+    print(f"[TASK START] {name}", flush=True)
+
+
+def _task_done(name: str) -> None:
+    print(f"[TASK DONE] {name}", flush=True)
+
+
 def _build_scene_board(narration_paras: list[str], topic: str,
                        episode_num: int) -> list[dict]:
     """Scene cards: one card per narration paragraph (beat, location,
@@ -6018,6 +6072,29 @@ def _build_scene_board(narration_paras: list[str], topic: str,
                 })
             except Exception:
                 continue
+    # The LLM may return fewer cards than requested because its JSON output is
+    # truncated or it merges adjacent beats. Never let that become an
+    # interactive blocker or leave the board structurally incomplete. Preserve
+    # valid LLM cards and fill every missing index deterministically from the
+    # source narration paragraph.
+    by_idx = {int(c["idx"]): c for c in cards if str(c.get("idx", "")).isdigit()}
+    complete = []
+    for idx, para in enumerate(narration_paras, 1):
+        card = by_idx.get(idx)
+        if not card:
+            card = {
+                "idx": idx,
+                "beat": re.sub(r"\\s+", " ", str(para)).strip()[:160],
+                "location": "story setting",
+                "characters": [],
+                "mood": "neutral",
+                "seed": (hash(str(idx)) % 2 ** 31) ^ (hash(topic) % 2 ** 31),
+            }
+        complete.append(card)
+    cards = complete
+    print(f"  [BOARD] completed {len(cards)} scene cards for "
+          f"{len(narration_paras)} narration beats")
+
     if cards:
         ep_dir = _episode_dir(episode_num)
         ep_dir.mkdir(parents=True, exist_ok=True)
@@ -6026,20 +6103,6 @@ def _build_scene_board(narration_paras: list[str], topic: str,
                 json.dumps(cards, indent=1), encoding="utf-8")
         except Exception:
             pass
-    # REVIEW + REGEN (Joe 2026-08-17): if the sanitized board collapsed to
-    # far fewer cards than the narration (the LLM repeated/merged beats),
-    # offer to regenerate once before shots fire - cheaper than regenerating
-    # a full shot list later. REGEN_SCENE_BOARD=1 forces a rebuild; the
-    # interactive prompt times out to 'keep' (10s) so unattended runs pass.
-    if cards and len(cards) < len(narration_paras) * 0.6:
-        print(f"  [BOARD] WARNING: {len(cards)} cards vs {len(narration_paras)} "
-              f"paragraphs - beats may be merged/repeated.")
-        if os.environ.get("REGEN_SCENE_BOARD", "").strip().lower() in ("1", "y", "yes", "true"):
-            print("  [BOARD] REGEN_SCENE_BOARD=1 - forcing one rebuild")
-        else:
-            resp = _input_timeout("  Rebuild the scene board once? [Y/n]: ", 10.0, "y").lower()
-            if resp not in ("n", "no"):
-                return _build_scene_board(narration_paras, topic, episode_num)
     print(f"  [BOARD] {len(cards)} scene cards -> episodes/ep{episode_num:03d}/scene_board.json")
     return cards
 
@@ -7128,6 +7191,8 @@ def _character_sheet_from_archetype(arch: dict, name: str, role: str = "") -> di
 # archetype roster) and that sheet is reused consistently across the episode.
 CRAYON_DIET_DIR = PROJECT_DIR / "cast_refs" / "crayon_diet"
 _CRAYON_DIET_RELS = {
+    "frog overlord": "frog_overlord_single.png",
+    "frog-lord": "frog_overlord_single.png",
     "duck pope": "duck_pope_single.png",
     "broccolini biceps": "broccolini_biceps_single.png",
     "big tony": "big_tony_single.png",
@@ -7139,6 +7204,8 @@ _CRAYON_DIET_RELS = {
     "skibidi sarah": "skibidi_sarah_single.png",
 }
 _CRAYON_DIET_ALIAS = {
+    "frog": "frog overlord", "frog-lord": "frog overlord", "frog lord": "frog overlord",
+    "gargantuan frog": "frog overlord", "frog president": "frog overlord",
     "duck": "duck pope", "pope": "duck pope",
     "broccoli": "broccolini biceps", "biceps": "broccolini biceps",
     "tony": "big tony", "mozarella": "big tony", "mozzarella": "big tony",
@@ -7176,6 +7243,11 @@ _YOUNG_CHARACTER_RELS = {
 #   - 'Darrel the Time-Traveling Duck' / 'the cyber-duck' / 'cyber-duck Darrel' -> Darrel
 # ---------------------------------------------------------------------------
 _CHARACTER_ALIASES = {
+    "Frog Overlord": [
+        "frog overlord", "the frog overlord", "frog-lord", "frog lord", "the frog-lord",
+        "gargantuan frog overlord", "the gargantuan frog overlord", "frog president",
+        "president of sweet treats", "president and ceo of sweet treats",
+    ],
     "Darrel": [
         "darrel", "darrel the time-traveling duck", "darrel the time traveling duck",
         "darrel the cyber-duck", "darrel the cyber duck", "cyber-duck darrel",
@@ -7237,6 +7309,7 @@ _DISTINCT_LORE_CHARS = {k.lower() for k in _CHARACTER_ALIASES} - set(_CRAYON_DIE
 # (_harden_bible_characters) can inject a character into the story bible with
 # correct voice-routing metadata even when the 4B LLM misses it entirely.
 _KNOWN_CHAR_META = {
+    "Frog Overlord": ("male", "The Frog Overlord, gargantuan ruler of the frog colony and President of Sweet Treats"),
     "Darrel": ("male", "Darrel the Time-Traveling Duck, the cybernetic duck protagonist"),
     "Margaret": ("female", "Margaret the Linguist, translator of duck-kind"),
     "Duck Pope": ("male", "The Duck Pope, spiritual leader of the flock"),
@@ -11316,6 +11389,11 @@ def _generate_all_shots(shots: list[dict], character_sheets: Optional[dict] = No
     - Resume-safe: shots with an existing image file are skipped; failed shots
       are retried once with a fresh seed.
     """
+    try:
+        from shot_review import apply_review
+        shots = apply_review(shots)
+    except Exception as exc:
+        print(f"[SHOT REVIEW] ignored: {exc}", flush=True)
     character_sheets = character_sheets or {}
     ep_dir = _episode_dir(episode_num) if episode_num else None
     black = _black_placeholder(episode_num) if episode_num else None
@@ -12382,12 +12460,18 @@ def _build_pixabay_music_bed(shots: list, total_dur: float,
         print(f"  [PIXABAY] cached bed reused: {out}")
         return str(out)
 
-    ok = pixabay_music.generate_via_http(mood, total_dur, str(out),
-                                         story_context=story)
-    if ok:
-        print(f"  [PIXABAY] bed ready -> {out}")
-        return str(out)
-    print("  [PIXABAY] generation failed - falling back to SA3")
+    for attempt in range(3):
+        try:
+            ok = pixabay_music.generate_via_http(mood, total_dur, str(out),
+                                                 story_context=story)
+            if ok:
+                print(f"  [PIXABAY] bed ready -> {out} (attempt {attempt + 1})")
+                return str(out)
+        except Exception as exc:
+            print(f"  [PIXABAY] attempt {attempt + 1} failed: {type(exc).__name__}")
+        if attempt < 2:
+            time.sleep(1.5 * (attempt + 1))
+    print("  [PIXABAY] failed after 3 attempts - falling back to SA3/static pool")
     return None
 
 
@@ -12561,13 +12645,19 @@ def _build_audio_mix(shots: list[dict], episode_num: int,
         #    top (Joe 2026-08-13: multiple tracks, whole clips play out, ~65/35).
         music_segments = []  # fallback path only
         music_path = None
+        music_backend = os.environ.get("MUSIC_BACKEND", "pixabay").strip().lower()
+        if music_backend in ("pixabay", "auto"):
+            pix = _build_pixabay_music_bed(valid, total_dur, episode_num)
+            if pix:
+                music_path = pix
+                print(f"  [AUDIO] Music: Pixabay bed (-{abs(MUSIC_DB):.0f}dB, ducked under voice)")
         try:
             suspense_pool = MUSIC_LIBRARY["suspense"]
             triumphant_pool = MUSIC_LIBRARY["triumphant"]
             section_cut = total_dur * 0.65
             xf = 5.0  # 5s crossfade at each track boundary and at the style switch (Joe 2026-08-20)
 
-            if section_cut > 6 and (total_dur - section_cut) > 6:
+            if music_path is None and section_cut > 6 and (total_dur - section_cut) > 6:
                 sus_raw = temp_dir / "music_sus_raw.wav"
                 tri_raw = temp_dir / "music_tri_raw.wav"
                 music_raw = temp_dir / "music_cont.wav"
@@ -12720,12 +12810,11 @@ def _build_audio_mix(shots: list[dict], episode_num: int,
                 if src:
                     cap = min(SFX_LIBRARY.get(name, {}).get("dur", 8.0), 10.0)
                     placements.append((str(src), start + 0.2, cap, SFX_DB))
-            # 2b) KEY-WORD whoosh (Joe 2026-08-12): on the 1 key sentence per
-            #     paragraph, play the whoosh with its hit EXACTLY on the key word's
-            #     spoken time (whisper-resolved). The words are ALSO shown on screen
-            #     via the keyword ASS events built in _render_video.
-            kw_whoosh = "soundreality-whoosh-pointer-243108.mp3"
-            kw_meta = SFX_LIBRARY.get(kw_whoosh, {})
+            # 2b) KEY-WORD BOOM (Joe): on the 1 key sentence per paragraph,
+                #     play a cinematic impact exactly on the key word's Whisper-resolved
+                #     spoken time. The words are also shown by Remotion keyword events.
+                kw_whoosh = "Cinematic Hits/Sub 2 - Hit - (Nikko Hunt's S.D.Essentials) .wav"
+                kw_meta = SFX_LIBRARY.get(kw_whoosh, {})
             if _sfx_path(kw_whoosh):
                 for pos, (shot, start) in enumerate(zip(valid, clip_starts)):
                     if not shot.get("is_key") or not shot.get("key_words"):
@@ -13039,6 +13128,8 @@ def _transcribe_voice(episode_num: int, voice_path: Optional[str] = None) -> lis
     when the episode completes). vad_filter=False is critical - TTS voices have
     no natural speech pauses and VAD returns EMPTY segments.
     """
+    # Persist word timings permanently: resume renders must never lose the
+    # timestamps needed to align titles and SFX with speech.
     cache = str(_ep_audio_dir(episode_num) / "whisper.json")
     if os.path.isfile(cache) and os.path.getsize(cache) > 100:
         try:
@@ -13393,11 +13484,9 @@ def _ensure_voice_track(shots: list[dict], episode_num: int) -> Optional[str]:
 
 
 def _cleanup_stt_artifacts(episode_num: int) -> None:
-    """Delete whisper/STT caches + title markers when the episode completes."""
+    """Keep Whisper cache for future resume/regeneration. It is source data
+    for per-word keyword timing and must not be deleted."""
     try:
-        for p in _ep_audio_dir(episode_num).glob("whisper.json"):
-            p.unlink()
-            print(f"  [CLEAN] removed {p.name}")
         for p in _ep_video_dir(episode_num).glob("*.titled"):
             p.unlink()
         for p in _ep_video_dir(episode_num).glob("titles.ass"):
@@ -13646,7 +13735,10 @@ def _render_video(shots: list[dict], episode_num: int,
             size_mb = os.path.getsize(_rr_out) / 1024 / 1024
             print(f"  [OK] Remotion video: {_fmt_time(dur)}, {size_mb:.1f}MB -> {_rr_out}")
             return _rr_out
-        print("  [REMOTION] render failed - falling back to ffmpeg single-pass")
+        print("  [REMOTION] render failed")
+        if os.environ.get("REMOTION_NO_FALLBACK", "0") == "1":
+            raise RuntimeError("Remotion render failed and REMOTION_NO_FALLBACK=1")
+        print("  [REMOTION] falling back to ffmpeg single-pass")
 
     # Per-image on-screen duration: exactly this sentence's TTS + its pacing gap
     # (= clip_starts[i+1]-clip_starts[i]). Matches the mix timeline 1:1.
@@ -14589,19 +14681,9 @@ def _state_intro_count(episode_num: int) -> int:
 
 
 def _clear_resume_state(episode_num: int = 0, resume_file: Optional[Path] = None) -> None:
-    try:
-        rf = resume_file or _resume_file_for(episode_num)
-        for f in (rf, rf.with_name(rf.name + ".bak")):
-            if f.exists():
-                f.unlink()
-        # Also drop the ep-folder mirror so a cleared episode stays cleared.
-        if episode_num and int(episode_num) > 0:
-            mir = _episode_dir(int(episode_num)) / ".resume_state.json"
-            if mir.exists():
-                mir.unlink()
-        print("  [STATE] Resume state cleared")
-    except Exception:
-        pass
+    """Keep resume state permanently for post-render recovery."""
+    rf = resume_file or _resume_file_for(episode_num)
+    print(f"  [STATE] Resume state retained: {rf}")
 
 
 def _set_resume_ep(ep_num: int) -> None:
@@ -14782,6 +14864,7 @@ def _rebuild_script_for_resume(state: dict) -> dict:
         narration, establishing_map = _inject_establishing_shots(
             narration, bible=story_bible, anchor_events=anchor_events)
     # SENTENCE-LEVEL SHOTS (Joe 2026-08-10): flatten to one shot per sentence.
+    _task_start("sentences")
     narration, sentence_para_map, chapter_events, establishing_map, anchor_events = \
         _flatten_narration_to_sentences(
             narration, chapter_events, establishing_map, anchor_events)
@@ -14789,6 +14872,7 @@ def _rebuild_script_for_resume(state: dict) -> dict:
         _cap_flattened_narration(
             narration, sentence_para_map, chapter_events,
             establishing_map, anchor_events)
+    _task_done("sentences")
     context = _build_episode_context(topic, paragraphs)
     bible = _build_directors_bible(topic, narration)
     # Merge the STORY bible's character roster into the state bible (Joe
@@ -14799,7 +14883,9 @@ def _rebuild_script_for_resume(state: dict) -> dict:
     _state_bible = dict(bible or {})
     if story_bible and story_bible.get("characters"):
         _state_bible["characters"] = story_bible["characters"]
+    _task_start("scene-board")
     _build_scene_board(narration, topic, episode_num)
+    _task_done("scene-board")
     _plan_durations(narration)
 
     _shot_bible = dict(bible or {})
@@ -14933,12 +15019,14 @@ def _resume_tts_gap_fill(shots: list[dict], episode_num: int, regen_tts: bool,
         print(f"  [RESUME] All {len(shots)} TTS clips present")
 
 
-def _regenerate_shot_list_for_resume(state: dict) -> list:
-    """Re-run the shot-list LLM on resume to fill parse-failed/missing shots
-    (Joe 2026-08-12). Reuses the stored narration + world context; carries
-    forward each existing shot's image/tts by narration_idx so good shots keep
-    their generated art and only missing sentences get fresh shots. Returns the
-    merged shot list (or the existing one if regeneration isn't possible)."""
+def _regenerate_shot_list_for_resume(state: dict, regenerate_missing_images: bool = False) -> list:
+    """Re-run the shot-list LLM on resume.
+
+    When ``regenerate_missing_images`` is true, any shot whose image has been
+    manually deleted is treated as a new shot: its visual fields are taken from
+    the fresh shot-list LLM result instead of being carried forward. Existing
+    valid shots keep their saved image and TTS. This is deliberately keyed to
+    the on-disk image check, not just the stale state path."""
     existing = list(state.get("shots") or [])
     narration = list(state.get("narration") or [])
     if not narration:
@@ -14974,6 +15062,22 @@ def _regenerate_shot_list_for_resume(state: dict) -> list:
         i = int(ns.get("narration_idx", -1))
         if i in old:
             o = old[i]
+            missing_image = not _shot_image_ok(o)
+            # A deleted image is the explicit signal for a fresh visual shot.
+            # Do not carry the stale image path or cached prompt into the new
+            # image stage; the newly generated LLM shot must drive generation.
+            if regenerate_missing_images and missing_image:
+                ns.pop("image_path", None)
+                ns.pop("_verified_prompt", None)
+                ns["_llm_shot_regenerated"] = True
+                for k in ("tts_path", "is_chapter", "chapter_num",
+                          "chapter_title", "is_establishing", "establishing_kind",
+                          "is_key", "key_words", "foley"):
+                    if k in o:
+                        ns[k] = o[k]
+                carried += 1
+                print(f"  [SHOTLIST] deleted image detected: shot {i} gets a fresh LLM shot")
+                continue
             for k in ("image_path", "tts_path", "is_chapter", "chapter_num",
                       "chapter_title", "is_establishing", "establishing_kind",
                       "is_key", "key_words", "foley"):
@@ -15329,6 +15433,15 @@ def _resume_episode(state: dict) -> None:
     video_path = state.get("video_path", "")
     video_id = state.get("video_id", "")
     chapter_events = state.get("chapter_events", [])
+    # Resume checkpoints from the webapp stored chapters in the compact
+    # {chapter,title,para_idx} form, while the title engine requires the
+    # normalized {kind,chapter_num,title,para_idx} form. Without normalization
+    # later chapters fell through to zero-time events and broke the burn.
+    chapter_events = [{
+        **ev,
+        "kind": ev.get("kind", "chapter"),
+        "chapter_num": ev.get("chapter_num", ev.get("chapter")),
+    } for ev in chapter_events if isinstance(ev, dict)]
     anchor_events = state.get("anchor_events", [])
 
     print(f"\n{'='*60}")
@@ -15336,6 +15449,13 @@ def _resume_episode(state: dict) -> None:
     print(f"  Stage: {stage} | Shots: {len(shots)}")
     print(f"  Paragraph target: {target_paras} (sticking with the job-start count)")
     print(f"{'='*60}\n")
+    # Resume emits the same structured task stream as a fresh run.
+    for key, present in (("metadata", bool(titles and description and tags)), ("story-bible", bool(_resume_bible)), ("paragraphs", bool(state.get("narration"))), ("sentences", bool(state.get("sentence_para_map"))), ("shot-list", bool(shots)), ("scene-board", bool(shots))):
+        (_task_done if present else _task_start)(key)
+    if not state.get("narration"): _task_start("paragraphs")
+    elif not state.get("sentence_para_map"): _task_start("sentences")
+    elif not shots: _task_start("shot-list")
+    elif not state.get("video_path"): _task_start("render")
 
     # ---- Interactive resume options --------------------------------------
     # Let the user decide what to rebuild on resume instead of silently only
@@ -15355,19 +15475,29 @@ def _resume_episode(state: dict) -> None:
             print(f"  [SHOTLIST] recovered partial shot list -> {len(shots)} shots "
                   f"(missing tail regenerated)")
         _clear_shotlist_incomplete(episode_num)
-    if not os.environ.get("SKIP_RESUME_MENU"):
-        print("  [RESUME] What would you like to rebuild? (enter for No):")
-        _regen_script = _yn("    Rebuild the narration SCRIPT from the article? [y/N]: ")
-        regen_tts = _yn("    Regenerate ALL TTS clips (re-speak every line)? [y/N]: ")
-        _regen_img = _yn("    Regenerate ALL images (overwrite)? [y/N]: ")
-        _regen_chapters = _yn("    Regenerate CHAPTER CARD images (overwrite)? [y/N]: ")
-        _regen_clips = _yn("    Regenerate ALL video clips (re-render from images)? [y/N]: ")
-        _swap_model = _yn("    Swap the image-gen model (backend/model)? [y/N]: ")
-        _regen_shotlist = _yn("    Regenerate the SHOT LIST (re-run shot-list LLM to fill parse-failed/missing shots)? [y/N]: ")
-        _regen_keywords = _yn("    Regenerate key-words from existing narration? [y/N]: ")
-        _regen_bible = _yn("    Regenerate STORY BIBLE (character detection, rebuilds sheets/refs)? [y/N]: ")
+    _resume_opts={}
+    if os.environ.get("WEB_RESUME")=="1":
+        try: _resume_opts=json.loads(os.environ.get("RESUME_REGEN_OPTIONS","{}")) or {}
+        except Exception: _resume_opts={}
+    if not os.environ.get("SKIP_RESUME_MENU") or _resume_opts:
+        _regen_script=bool(_resume_opts.get("script")) if _resume_opts else _yn("    Rebuild the narration SCRIPT from the article? [y/N]: ")
+        regen_tts=bool(_resume_opts.get("tts")) if _resume_opts else _yn("    Regenerate ALL TTS clips (re-speak every line)? [y/N]: ")
+        _regen_img=bool(_resume_opts.get("images")) if _resume_opts else _yn("    Regenerate ALL images (overwrite)? [y/N]: ")
+        _regen_chapters=bool(_resume_opts.get("chapter_cards")) if _resume_opts else _yn("    Regenerate CHAPTER CARD images (overwrite)? [y/N]: ")
+        _regen_clips=bool(_resume_opts.get("video_render")) if _resume_opts else _yn("    Regenerate ALL video clips (re-render from images)? [y/N]: ")
+        _swap_model=False if _resume_opts else _yn("    Swap the image-gen model (backend/model)? [y/N]: ")
+        _regen_shotlist=bool(_resume_opts.get("shot_list")) if _resume_opts else _yn("    Regenerate the SHOT LIST (re-run shot-list LLM to fill parse-failed/missing shots)? [y/N]: ")
+        _regen_keywords=False if _resume_opts else _yn("    Regenerate key-words from existing narration? [y/N]: ")
+        _regen_bible=bool(_resume_opts.get("story_bible")) if _resume_opts else _yn("    Regenerate STORY BIBLE (character detection, rebuilds sheets/refs)? [y/N]: ")
         if _regen_clips:
             os.environ["REGEN_CLIPS"] = "1"
+            # A resume state normally retains video_path, so merely selecting
+            # video-render regeneration used to enter the title pass and then
+            # skip the actual render. Clear the saved output and force the
+            # renderer gate as well. Assets, TTS, and the audio mix remain
+            # reusable.
+            video_path = ""
+            os.environ["REGEN_VIDEO"] = "1"
             print("  [RESUME] Regenerating ALL video clips (reuse disabled)")
         if _regen_shotlist:
             _new_shots = _regenerate_shot_list_for_resume(state)
@@ -15455,6 +15585,15 @@ def _resume_episode(state: dict) -> None:
             _wants_img_regen = True
             print("  [RESUME] Model changed -> forcing image regeneration")
         if _regen_img:
+            # Image regeneration also re-runs the shot-list LLM for only the
+            # shots whose image is actually missing. Valid shots retain their
+            # existing art/prompt; deleted shots receive a fresh shot before
+            # image generation starts.
+            _new_shots = _regenerate_shot_list_for_resume(
+                {**state, "shots": shots}, regenerate_missing_images=True)
+            if _new_shots:
+                shots = _new_shots
+                print("  [RESUME] Missing-image shots received fresh LLM shot context")
             os.environ["REGEN_IMAGES"] = "1"
             os.environ["REGEN_CLIPS"] = "1"  # clips embed the image - must re-render
             _wants_img_regen = True
@@ -15686,12 +15825,10 @@ def _resume_episode(state: dict) -> None:
                 # the article topic; rewrite the scene + rebuild if it drifted off-story.
                 prompt = _ensure_shot_prompt_relevant(prompt, shot, character_sheets, _plock, topic)
             if face_lock:
-                # Panels were built up front by _build_all_character_sheets -
-                # just confirm every char in this shot is present.
-                for ch in chars:
-                    if ch["name"] not in sheets_cache:
-                        print(f"  [SHEET] {ch['name']} not in pre-built cache "
-                              f"(face panel had failed) - shot renders w/o face ref")
+                # Every fictional character must have a canonical ref before generation.
+                missing_refs=[ch["name"] for ch in chars if ch["name"] not in sheets_cache and not _crayon_diet_ref(ch["name"])]
+                if missing_refs:
+                    raise RuntimeError("Missing canonical character refs: " + ", ".join(missing_refs))
             refs, notes = _select_shot_refs(shot, sheets_cache, brand_assets,
                                             llm_refs=shot.get("_llm_refs"))
             out_path = str(ep_shot_dir
@@ -15914,16 +16051,20 @@ def _resume_episode(state: dict) -> None:
         # Retry thumbnail upload if the video was uploaded previously but
         # the thumbnail was missing or failed (Joe 2026-08-23: ep3 thumbnail
         # was not uploaded and resume skipped the retry entirely).
+        if not thumb_ok:
+            raise RuntimeError("No custom thumbnail generated; refusing upload success")
         if thumb_ok and os.path.isfile(thumb_path) and os.path.getsize(thumb_path) > 1000:
-            _upload_thumbnail(video_id, thumb_path)
+            if not _upload_thumbnail(video_id, thumb_path):
+                raise RuntimeError("Custom thumbnail attachment failed")
     elif YOUTUBE_UPLOAD_ENABLED:
         title = _final_title(titles, topic, episode_num)
         print(f"  Title: {title}")
         video_id = _upload_video_with_progress(video_path, title, description, tags_str)
         if video_id and thumb_ok:
-            _upload_thumbnail(video_id, thumb_path)
+            if not _upload_thumbnail(video_id, thumb_path):
+                raise RuntimeError("Custom thumbnail attachment failed")
         elif video_id and not thumb_ok:
-            print("  [THUMB] no thumbnail generated - video uploaded WITHOUT thumbnail")
+            raise RuntimeError("No custom thumbnail generated; refusing upload success")
         if video_id:
             _add_video_to_playlist(video_id)
             ep_dir = _episode_dir(episode_num)
@@ -16091,6 +16232,18 @@ def main():
 
     # 1. Offer to resume EVERY existing resume state (legacy + per-episode).
     states = _scan_resume_states()
+    if os.environ.get("WEB_RUN") == "1" and os.environ.get("WEB_RESUME") != "1":
+        # The webapp has already chosen the episode and never has stdin.
+        states = []
+    if os.environ.get("WEB_RESUME") == "1":
+        wanted=int(os.environ.get("WEB_EPISODE", "0") or 0)
+        selected=[s for s in states if int(s.get("episode_num", s.get("_ep", 0)) or 0)==wanted]
+        if not selected:
+            print(f"  [RESUME] No saved state found for episode #{wanted:03d}")
+            return
+        print(f"  [RESUME] Web resume selected episode #{wanted:03d} without prompting")
+        run_resume_all(selected)
+        return
     to_resume = []
     if states:
         print(f"\n  [RESUME] Found {len(states)} saved episode(s) in progress:")
@@ -16133,7 +16286,7 @@ def main():
         _clear_batch_manifest()
 
     # 2. Ask how many videos for the fresh batch.
-    resp = input(f"\n  How many videos to generate in this batch? (1 for a single video) [1]: ").strip()
+    resp = os.environ.get("WEB_BATCH_COUNT", "1") if os.environ.get("WEB_RUN") else input(f"\n  How many videos to generate in this batch? (1 for a single video) [1]: ").strip()
     try:
         count = int(resp) if resp else 1
     except ValueError:
@@ -16157,7 +16310,7 @@ def main():
         # number was asked inside _episode_setup AFTER the gate had already
         # checked the default, so a resume state for a different number was
         # never detected.
-        resp = input(f"  Episode number? (enter for {ep_num}): ").strip()
+        resp = os.environ.get("WEB_EPISODE", "") if os.environ.get("WEB_RUN") else input(f"  Episode number? (enter for {ep_num}): ").strip()
         try:
             ep_num = int(resp) if resp else ep_num
         except ValueError:
@@ -16229,6 +16382,52 @@ def _apply_config_env(config: dict) -> None:
 
 
 def _episode_setup(episode_num: int, default_ep: int = 0):
+    if os.environ.get("WEB_RESUME") == "1":
+        st = _load_resume_state() or {}
+        if int(st.get("episode_num", episode_num)) != int(episode_num): return None
+        os.environ["RESOLUTION"] = str(st.get("resolution") or os.environ.get("RESOLUTION", "1440p"))
+        os.environ["IMAGE_BACKEND"] = os.environ.get("IMAGE_BACKEND") or str(st.get("img_backend") or "codex")
+        os.environ["IMAGE_MODEL"] = os.environ.get("IMAGE_MODEL") or str(st.get("image_model") or "gpt-image-2")
+        os.environ["STYLE"] = os.environ.get("STYLE") or str(st.get("style") or "arcane")
+        os.environ["LORE_FILE"] = str(st.get("article_url") or os.environ.get("LORE_FILE", ""))
+        article_url, article_title, article_paras, _ = _pick_lore()
+        if not article_url: return None
+        return {"episode_num":episode_num,"target_paras":int(st.get("target_paras") or len(article_paras) or 1),"resolution":os.environ["RESOLUTION"],"article_url":article_url,"article_title":article_title,"article_paras":article_paras,"is_lore":True,"rewrite_lore":False,"img_backend":os.environ["IMAGE_BACKEND"],"img_model":os.environ["IMAGE_MODEL"],"thumb_backend":os.environ.get("THUMBNAIL_BACKEND","codex"),"thumb_model":os.environ.get("THUMBNAIL_MODEL","gpt-image-2"),"regen_shots":False,"regen_chapters":False,"style":os.environ["STYLE"]}
+
+    if os.environ.get("WEB_RUN") == "1":
+        """Noninteractive web setup: the webapp owns the setup values."""
+        try: episode_num=int(os.environ.get("WEB_EPISODE", str(episode_num or 1)) or 1)
+        except (TypeError,ValueError): episode_num=1
+        res=os.environ.get("RESOLUTION", "1440p")
+        thumb_backend=os.environ.get("THUMBNAIL_BACKEND", "codex")
+        thumb_model=os.environ.get("THUMBNAIL_MODEL", "gpt-image-2")
+        img_backend=os.environ.get("IMAGE_BACKEND", "codex")
+        img_model=os.environ.get("IMAGE_MODEL", "gpt-image-2")
+        chosen_style=os.environ.get("STYLE", "arcane")
+        regen_shots=os.environ.get("REGEN_IMAGES", "0").lower() in ("1","yes","y","true")
+        regen_chapters=os.environ.get("REGEN_CHAPTERS", "0").lower() in ("1","yes","y","true")
+        article_url, article_title, article_paras, rewrite_lore = _pick_lore()
+        if not article_url:
+            print("  [HALT] Web setup supplied no usable lore source.")
+            return None
+        target_paras=max(len(article_paras), 1)
+        print(f"  [WEB SETUP] Episode #{episode_num:03d}, {target_paras} lore paragraph(s), "
+              f"image={img_backend}/{img_model}, style={chosen_style}")
+        os.environ["RESOLUTION"]=res
+        os.environ["THUMBNAIL_BACKEND"]=thumb_backend
+        os.environ["THUMBNAIL_MODEL"]=thumb_model
+        os.environ["IMAGE_BACKEND"]=img_backend
+        os.environ["IMAGE_MODEL"]=img_model
+        os.environ["STYLE"]=chosen_style
+        os.environ["REGEN_IMAGES"]="1" if regen_shots else "0"
+        os.environ["REGEN_CHAPTERS"]="1" if regen_chapters else "0"
+        return {"episode_num":episode_num,"target_paras":target_paras,"resolution":res,
+                "article_url":article_url,"article_title":article_title,"article_paras":article_paras,
+                "is_lore":article_url.startswith("lore://") or article_url.lower().endswith((".md",".txt")),
+                "rewrite_lore":bool(rewrite_lore),"thumb_backend":thumb_backend,"thumb_model":thumb_model,
+                "img_backend":img_backend,"img_model":img_model,"regen_images":regen_shots,
+                "regen_chapters":regen_chapters,"style":chosen_style}
+
     """Run ALL setup prompts for ONE video. Returns a config dict, or None if the
     user aborted / no story was found. Does no heavy generation.
 
@@ -16569,15 +16768,35 @@ def _phase_llm(config: dict):
         print("  [HALT] Could not extract article content.")
         return None
 
+    # METADATA FIRST (Joe 2026-08-25): the web task list is a real execution
+    # contract. Generate the initial YouTube metadata before story/narration,
+    # TTS, images, parallax, or rendering. Chapters are appended later once
+    # exact clip timings exist, without moving the metadata task itself.
+    _task_start("metadata")
+    print("\n[METADATA] Generating initial YouTube metadata FIRST...")
+    metadata_titles = _generate_titles(topic, episode_num)
+    metadata_description = _generate_description(topic, episode_num, article_url)
+    metadata_tags = _generate_tags(topic, episode_num)
+    metadata_all_tags = YOUTUBE_BASE_TAGS + [t for t in metadata_tags if t not in YOUTUBE_BASE_TAGS]
+    print(f"[TASK DATA] metadata titles={json.dumps(metadata_titles, ensure_ascii=False)}")
+    print(f"[TASK DATA] metadata description={json.dumps(metadata_description, ensure_ascii=False)}")
+    print(f"[TASK DATA] metadata tags={json.dumps(metadata_all_tags, ensure_ascii=False)}")
+    print(f"  [METADATA] {len(metadata_titles)} title options, description, "
+          f"and {len(metadata_all_tags)} tags ready before story generation")
+    _task_done("metadata")
+
+    _task_start("story-bible")
     print("\n[BIBLE] Building story bible from the article (before script)...")
     story_bible = _build_story_bible(topic, paragraphs)
     _register_bible_characters(story_bible)
+    _task_done("story-bible")
 
     # Verbatim mode (Joe 2026-08-16): if the user pasted an article / file and
     # answered 'no' to "re-write this using LLM?", use the pasted text EXACTLY
     # as the narration - no LLM paraphrase/expansion, no generated intro. The
     # structural pipeline (chapters, establishing shots, sentence-level shots)
     # still applies on top.
+    _task_start("paragraphs")
     rewrite = config.get("rewrite_lore")  # None/True = rewrite, False = verbatim
     if rewrite is False:
         narration = [p for p in paragraphs if p and p.strip()]
@@ -16589,6 +16808,7 @@ def _phase_llm(config: dict):
             if not narration:
                 print("  [FILTER] All narration segments off-topic, rebuilding from filtered article...")
                 narration = _build_narration_script(paragraphs, target_paras, bible=story_bible)
+    _task_done("paragraphs")
     narration = _dedupe_consecutive_locations(narration)
     # Intro hook + narration plan (key words + foley) at the PARAGRAPH level,
     # BEFORE chapters are inserted / sentences split (Joe 2026-08-12).
@@ -16616,6 +16836,7 @@ def _phase_llm(config: dict):
     # clip / image, so every spoken sentence has a matching image that stays on
     # screen for exactly that sentence's TTS duration. Chapter/establishing/
     # anchor indices are remapped to the flattened sentence list.
+    _task_start("sentences")
     narration, sentence_para_map, chapter_events, establishing_map, anchor_events = \
         _flatten_narration_to_sentences(
             narration, chapter_events, establishing_map, anchor_events)
@@ -16640,7 +16861,9 @@ def _phase_llm(config: dict):
     _state_bible = dict(bible or {})
     if story_bible and story_bible.get("characters"):
         _state_bible["characters"] = story_bible["characters"]
+    _task_start("scene-board")
     _build_scene_board(narration, topic, episode_num)
+    _task_done("scene-board")
     _plan_durations(narration)
 
     # TTS BEFORE THE SHOT LIST (Joe 2026-08-17): the per-beat image grouping is
@@ -16654,6 +16877,7 @@ def _phase_llm(config: dict):
     if intro:
         _intro_count = len([_s for _s in
                             re.split(r"(?<=[.!?])\s+", intro[0]) if _s.strip()])
+    _task_start("tts")
     tts_thread, tts_results, tts_stop = _start_tts_worker(
         narration, episode_num, intro_count=_intro_count,
         sentence_para_map=sentence_para_map)
@@ -16780,6 +17004,9 @@ def _phase_llm(config: dict):
     return {
         "config": config,
         "episode_num": episode_num, "article_url": article_url, "topic": topic,
+        "metadata_titles": metadata_titles,
+        "metadata_description": metadata_description,
+        "metadata_all_tags": metadata_all_tags,
         "target_paras": target_paras, "paragraphs": paragraphs,
         "narration": narration, "chapter_events": chapter_events,
         "anchor_events": anchor_events, "context": context, "bible": bible,
@@ -16792,6 +17019,7 @@ def _phase_llm(config: dict):
 
 
 def _phase_tts_join(ep_ctx: dict) -> None:
+    _task_start("tts")
     _apply_config_env(ep_ctx["config"])
     print("\n[TTS] Waiting for ALL narration clips to finish before image generation...")
     ep_ctx["tts_thread"].join(timeout=1800)
@@ -16800,6 +17028,7 @@ def _phase_tts_join(ep_ctx: dict) -> None:
     # to the per-shot finalize for legacy/resumed sentence-level shots missing a clip.
     if not all(s.get("tts_path") for s in ep_ctx["shots"]):
         _finalize_tts(ep_ctx["shots"], ep_ctx["tts_results"], ep_ctx["episode_num"])
+    _task_done("tts")
     _save_resume_state("tts", ep_ctx["episode_num"], ep_ctx["article_url"], ep_ctx["topic"],
                        ep_ctx["shots"], ep_ctx["character_sheets"],
                        chapter_events=ep_ctx["chapter_events"], anchor_events=ep_ctx["anchor_events"],
@@ -16808,6 +17037,7 @@ def _phase_tts_join(ep_ctx: dict) -> None:
 
 
 def _phase_images(ep_ctx: dict) -> None:
+    _task_start("images")
     _apply_config_env(ep_ctx["config"])
     ep_ctx["shots"] = _generate_all_shots(
         ep_ctx["shots"], ep_ctx["character_sheets"], episode_num=ep_ctx["episode_num"],
@@ -16819,9 +17049,11 @@ def _phase_images(ep_ctx: dict) -> None:
                        chapter_events=ep_ctx["chapter_events"], anchor_events=ep_ctx["anchor_events"],
                        location_sheets=ep_ctx["location_sheets"], prop_assets=ep_ctx["prop_assets"],
                        target_paras=ep_ctx["target_paras"])
+    _task_done("images")
 
 
 def _phase_finish(ep_ctx: dict) -> None:
+    _task_start("render")
     _apply_config_env(ep_ctx["config"])
     episode_num = ep_ctx["episode_num"]
     topic = ep_ctx["topic"]
@@ -16882,6 +17114,11 @@ def _phase_finish(ep_ctx: dict) -> None:
                            location_sheets=location_sheets, prop_assets=prop_assets,
                            target_paras=target_paras)
         return
+    _task_start("parallax")
+    _task_done("parallax")
+    _task_start("music")
+    _task_done("music")
+    _task_start("render")
     video_path = _render_video(shots, episode_num, title_events)
     if not video_path:
         print("  [HALT] Video render failed.")
@@ -16896,14 +17133,14 @@ def _phase_finish(ep_ctx: dict) -> None:
     if egg_report:
         print(f"\n  {egg_report}")
 
-    # 8. Titles + description
-    titles = _generate_titles(topic, episode_num, bible=story_bible)
+    # Metadata was generated at the start of _phase_llm. Reuse it here and only
+    # enrich the description with exact chapter timings now available.
+    titles = list(ep_ctx.get("metadata_titles") or _generate_titles(topic, episode_num, bible=story_bible))
     for i, t in enumerate(titles):
         print(f"  Title {i+1}: {t}")
-    description = _generate_description(topic, episode_num, article_url, bible=story_bible)
+    description = ep_ctx.get("metadata_description") or _generate_description(topic, episode_num, article_url, bible=story_bible)
     description = _append_chapters_to_description(description, title_events)
-    llm_tags = _generate_tags(topic, episode_num)
-    all_tags = YOUTUBE_BASE_TAGS + [t for t in llm_tags if t not in YOUTUBE_BASE_TAGS]
+    all_tags = list(ep_ctx.get("metadata_all_tags") or YOUTUBE_BASE_TAGS)
     tags_str = ",".join(all_tags)
     _save_resume_state("metadata", episode_num, article_url, topic, shots,
                        character_sheets, titles=titles, description=description,
@@ -16924,6 +17161,8 @@ def _phase_finish(ep_ctx: dict) -> None:
 
     # 10. Upload
     video_id = None
+    _task_done("render")
+    _task_start("upload")
     if YOUTUBE_UPLOAD_ENABLED:
         print(f"\n  {'='*50}\n  YOUTUBE UPLOAD ({CHANNEL_NAME})\n  {'='*50}")
         print(f"  Video: {video_path}")
@@ -16936,9 +17175,10 @@ def _phase_finish(ep_ctx: dict) -> None:
         video_id = _upload_video_with_progress(video_path, title, description, tags_str,
                                                privacy=_privacy)
         if video_id and thumb_ok:
-            _upload_thumbnail(video_id, thumb_path)
+            if not _upload_thumbnail(video_id, thumb_path):
+                raise RuntimeError("Custom thumbnail attachment failed")
         elif video_id and not thumb_ok:
-            print("  [THUMB] no thumbnail generated - video uploaded WITHOUT thumbnail")
+            raise RuntimeError("No custom thumbnail generated; refusing upload success")
         if video_id:
             _add_video_to_playlist(video_id)
             ep_dir = _episode_dir(episode_num)

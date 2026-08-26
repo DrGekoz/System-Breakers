@@ -41,8 +41,14 @@ def _cached_match(query, threshold=0.90):
             best = (score, p)
     return best
 
+FORBIDDEN_VOCAL_RE = re.compile(r"\b(vocal|vocals|voice|lyrics|singer|singing|choir|rap|spoken|words)\b", re.I)
+
+def _instrumental_ok(track):
+    text=" ".join(str(track.get(k,"")) for k in ("title","tags","description","query"))
+    return not FORBIDDEN_VOCAL_RE.search(text)
+
 def search_tracks(query, limit=8):
-    q = _slug(query)
+    q = _slug(query + " instrumental no vocals")
     tracks, seen = [], set()
     try:
         html = _fetch(f"https://pixabay.com/music/search/{q}/")
@@ -51,7 +57,9 @@ def search_tracks(query, limit=8):
             if slug in seen or slug in {"search","trending","categories"}: continue
             seen.add(slug)
             title = re.sub(r"-\d+$", "", slug).replace("-", " ").title()
-            tracks.append({"title": title, "url": f"https://pixabay.com/music/{slug}/", "duration": 0.0, "tags": [q]})
+            candidate={"title":title,"tags":[q],"query":query}
+            if not _instrumental_ok(candidate): continue
+            tracks.append({"title": title, "url": f"https://pixabay.com/music/{slug}/", "duration": 0.0, "tags": [q], "query": query})
             if len(tracks) >= limit: break
     except Exception as e:
         print(f"  [PIXABAY] search failed: {e}")

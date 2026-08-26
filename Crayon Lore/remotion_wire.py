@@ -192,7 +192,8 @@ def build_manifest(shots: list, events: list, audio_mix: str,
 
 
 def _run_remotion(manifest: dict, out_path: str, cwd: Path,
-                  transparent: bool = False) -> bool:
+                  transparent: bool = False,
+                  composition: str = "SplitNodeVideo") -> bool:
     # REUSE-BY-DEFAULT (Joe 2026-08-25): skip the expensive npx remotion render
     # if the final video already exists and is non-trivial. All 5 pipelines
     # inherit this reuse when REGEN_VIDEO is unset.
@@ -202,7 +203,7 @@ def _run_remotion(manifest: dict, out_path: str, cwd: Path,
         return True
     props_path = cwd / "manifest_input.json"
     props_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
-    cmd = [NPX, "remotion", "render", "SplitNodeVideo", str(out_path),
+    cmd = [NPX, "remotion", "render", composition, str(out_path),
            "--props", str(props_path)]
     if transparent:
         cmd += ["--codec", "vp9", "--image-format", "png", "--pixel-format", "yuva420p", "--muted", "--hardware-acceleration", "disable"]
@@ -281,7 +282,7 @@ def _build_timeline(manifest: dict, episode_dir, width: int, height: int,
 
 def render_video(shots, events, audio_mix, out_path, width=2560, height=1440,
                  fps=24, parallax=True, episode_dir=None, pipeline="pipeline",
-                 fallback=None):
+                 fallback=None, composition="SplitNodeVideo", manifest_override=None):
     """Render via Remotion. Returns (ok, final_path).
 
     parallax defaults ON (Joe 2026-08-20): every shot gets a 2.5D MiDaS
@@ -303,11 +304,20 @@ def render_video(shots, events, audio_mix, out_path, width=2560, height=1440,
             return (True, fallback())
         return (False, "")
 
-    # 1) manifest
-    manifest = build_manifest(shots, events, audio_mix, width, height, fps,
-                              episode_dir)
-    print(f"[REMOTION] {len(manifest['shots'])} shots, "
-          f"{len(manifest['events'])} events, {pipeline}")
+    # 1) manifest.  Native compositions receive their complete manifest from
+    # the pipeline and must not be rebuilt from an empty generic shot list.
+    if manifest_override is not None:
+        manifest = json.loads(json.dumps(manifest_override))
+        manifest["width"] = int(width)
+        manifest["height"] = int(height)
+        manifest["fps"] = int(fps)
+        if not manifest.get("audioMix") and audio_mix:
+            manifest["audioMix"] = audio_mix
+    else:
+        manifest = build_manifest(shots, events, audio_mix, width, height, fps,
+                                  episode_dir)
+    print(f"[REMOTION] {len(manifest.get('shots', []))} shots, "
+          f"{len(manifest.get('events', []))} events, {pipeline}")
 
     # 2) optional parallax pre-render (default ON; REMOTION_PARALLAX=0 disables)
     if parallax and os.environ.get("REMOTION_PARALLAX", "1") != "0" and episode_dir:
@@ -334,8 +344,9 @@ def render_video(shots, events, audio_mix, out_path, width=2560, height=1440,
             except Exception as e:
                 print(f"[PARALLAX] failed: {e} - continuing with Ken Burns")
             # rebuild so shots reference the clips
-            manifest = build_manifest(shots, events, audio_mix, width, height,
-                                      fps, episode_dir)
+            if manifest_override is None:
+                manifest = build_manifest(shots, events, audio_mix, width, height,
+                                          fps, episode_dir)
 
         # 2b. chapter card artwork parallax (chapter cards should also be parallax)
         _chap_dir = Path(episode_dir) / "parallax_chapters"
@@ -351,7 +362,7 @@ def render_video(shots, events, audio_mix, out_path, width=2560, height=1440,
             if out.is_file() and out.stat().st_size > 2000:
                 continue
             dur = max((ev.get("end") or ev.get("start", 0) + 5) - ev.get("start", 0), 2.0)
-            ccmd = [sys.executable, str(REMOTION_DIR / "depthflow_render.py"), src,
+            ccmd = [r"F:/ComfyUI_windows_portable/python_embeded/python.exe", str(REMOTION_DIR / "depthflow_render.py"), src,
                     "--output", str(out),
                     "--time", str(min(dur, 6.0)),
                     "--fps", str(fps),
@@ -436,7 +447,8 @@ def render_video(shots, events, audio_mix, out_path, width=2560, height=1440,
     print(f"[REMOTION] assets staged in {public_dir}")
 
     # 4) render
-    ok = _run_remotion(manifest, out_path, REMOTION_DIR)
+    ok = _run_remotion(manifest, out_path, REMOTION_DIR,
+                       composition=composition)
     if ok:
         print(f"[REMOTION] DONE {out_path} ({os.path.getsize(out_path)//1024}KB)")
         return (True, out_path)

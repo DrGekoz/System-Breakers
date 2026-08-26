@@ -1,0 +1,135 @@
+{
+  "red": {
+    "name": "red",
+    "main": "#d22222",
+    "dim": "#581818",
+    "bright": "#f68383",
+    "accent": "#eea357"
+  },
+  "orange": {
+    "name": "orange",
+    "main": "#d26e22",
+    "dim": "#583318",
+    "bright": "#f6b583",
+    "accent": "#eee457"
+  },
+  "yellow": {
+    "name": "yellow",
+    "main": "#ecc91c",
+    "dim": "#706113",
+    "bright": "#fcea91",
+    "accent": "#c5f663"
+  },
+  "green": {
+    "name": "green",
+    "main": "#22d262",
+    "dim": "#18582f",
+    "bright": "#83f6ad",
+    "accent": "#57eeda"
+  },
+  "mint": {
+    "name": "mint",
+    "main": "#22d2a6",
+    "dim": "#185848",
+    "bright": "#83f6d9",
+    "accent": "#57c8ee"
+  },
+  "aqua": {
+    "name": "aqua",
+    "main": "#22bbd2",
+    "dim": "#184f58",
+    "bright": "#83e6f6",
+    "accent": "#578fee"
+  },
+  "blue": {
+    "name": "blue",
+    "main": "#226bd2",
+    "dim": "#183258",
+    "bright": "#83b3f6",
+    "accent": "#6457ee"
+  },
+  "purple": {
+    "name": "purple",
+    "main": "#7422d2",
+    "dim": "#351858",
+    "bright": "#b883f6",
+    "accent": "#e957ee"
+  },
+  "magenta": {
+    "name": "magenta",
+    "main": "#d222b5",
+    "dim": "#58184d",
+    "bright": "#f683e3",
+    "accent": "#ee578a"
+  },
+  "red-orange": {
+    "name": "red-orange",
+    "main": "#d24822",
+    "dim": "#582518",
+    "bright": "#f69c83",
+    "accent": "#eec357"
+  },
+  "orange-yellow": {
+    "name": "orange-yellow",
+    "main": "#d29122",
+    "dim": "#584018",
+    "bright": "#f6cc83",
+    "accent": "#daee57"
+  },
+  "yellow-green": {
+    "name": "yellow-green",
+    "main": "#66d019",
+    "dim": "#2d5312",
+    "bright": "#acfa75",
+    "accent": "#48f357"
+  },
+  "green-mint": {
+    "name": "green-mint",
+    "main": "#22d283",
+    "dim": "#18583b",
+    "bright": "#83f6c2",
+    "accent": "#57e6ee"
+  },
+  "mint-aqua": {
+    "name": "mint-aqua",
+    "main": "#22d2c9",
+    "dim": "#185854",
+    "bright": "#83f6f0",
+    "accent": "#57aaee"
+  },
+  "aqua-blue": {
+    "name": "aqua-blue",
+    "main": "#2294d2",
+    "dim": "#184158",
+    "bright": "#83cef6",
+    "accent": "#576eee"
+  },
+  "blue-purple": {
+    "name": "blue-purple",
+    "main": "#2522d2",
+    "dim": "#191858",
+    "bright": "#8483f6",
+    "accent": "#a557ee"
+  },
+  "purple-magenta": {
+    "name": "purple-magenta",
+    "main": "#b222d2",
+    "dim": "#4c1858",
+    "bright": "#e183f6",
+    "accent": "#ee57be"
+  },
+  "magenta-pink": {
+    "name": "magenta-pink",
+    "main": "#d2227a",
+    "dim": "#581838",
+    "bright": "#f683bc",
+    "accent": "#ee5757"
+  },
+  "warm-gold": {
+    "name": "warm-gold",
+    "main": "#e8a916",
+    "dim": "#664d14",
+    "bright": "#fbd987",
+    "accent": "#d7f65a"
+  }
+}

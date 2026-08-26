@@ -1,3 +1,8 @@
+
+try:
+    from shared_rss import RSS_FEEDS as SHARED_RSS_FEEDS
+except ImportError:
+    SHARED_RSS_FEEDS = []
 #!/usr/bin/env python3
 """
 THE CRAYON DIET
@@ -182,7 +187,7 @@ YOUTUBE_LANGUAGE = "en"
 YOUTUBE_MADE_FOR_KIDS = False
 
 # Discord announcement bot
-DISCORD_BOT_TOKEN = "REMOVED_DISCORD_TOKEN"
+DISCORD_BOT_TOKEN = os.environ.get("DISCORD_BOT_TOKEN", "").strip()
 DISCORD_ANNOUNCE_CHANNELS = [
     "1531987596698189904",
     "1531988312024154245",
@@ -225,9 +230,14 @@ RSS_FEEDS = {
     ],
 }
 
+# Webapp/common RSS pool: native parser remains authoritative; invalid items are dropped by shared pre-poll.
+# Keep the native category mapping available; the shared pool is used for web discovery.
+SHARED_RSS_POOL = SHARED_RSS_FEEDS
+
 # -- Bot Registry ---------------------------------------------------
 BOTS = {
     "duck_pope": {
+
         "name": "Duck Pope",
         "display_name": "Duck Pope",
         "voice_ref": str(VOICE_REFS_DIR / "duck_pope_deep.wav"),
@@ -3216,34 +3226,41 @@ def _youtube_upload(video_path: str, thumbnail_path: str,
             return None
 
     # Upload thumbnail if we have a video ID
+    if video_id and not os.path.isfile(thumbnail_path):
+        print("  [FAIL] No custom thumbnail available; refusing upload success")
+        return None
     if video_id and os.path.isfile(thumbnail_path):
-        _upload_thumbnail(video_id, thumbnail_path)
+        if not _upload_thumbnail(video_id, thumbnail_path):
+            print("  [FAIL] Video uploaded but custom thumbnail attachment failed")
+            return None
     elif video_id:
         print("  [THUMB] no thumbnail generated - video uploaded WITHOUT thumbnail")
 
     return video_id
 
 
-def _upload_thumbnail(video_id: str, thumbnail_path: str):
-    """Upload thumbnail via YouTube Data API v3."""
+def _upload_thumbnail(video_id: str, thumbnail_path: str) -> bool:
+    """Upload and attach thumbnail; False is a hard upload failure."""
     if not os.path.isfile(thumbnail_path) or not YOUTUBE_CREDENTIALS.is_file():
-        return
+        print("  [FAIL] Thumbnail file or YouTube credentials missing")
+        return False
     try:
         creds = _get_youtube_creds()
         if not creds:
-            return
-        r = requests.post(
-            f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={video_id}",
-            headers={"Authorization": f"Bearer {creds.token}"},
-            files={"thumbnail": open(thumbnail_path, "rb")},
-            timeout=30
-        )
+            print("  [FAIL] YouTube credentials unavailable for thumbnail")
+            return False
+        with open(thumbnail_path, "rb") as fh:
+            r = requests.post(
+                f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={video_id}",
+                headers={"Authorization": f"Bearer {creds.token}"},
+                files={"thumbnail": fh}, timeout=30)
         if r.status_code == 200:
-            print(f"  [OK] Thumbnail uploaded")
-        else:
-            print(f"  [WARN] Thumbnail upload failed: {r.status_code}")
+            print("  [OK] Thumbnail uploaded and attached")
+            return True
+        print(f"  [FAIL] Thumbnail upload failed: {r.status_code} {r.text[:300]}")
     except Exception as e:
-        print(f"  [WARN] Thumbnail upload error: {e}")
+        print(f"  [FAIL] Thumbnail upload error: {e}")
+    return False
 
 
 def _cd_srt_upload(video_id: str, all_tts_files: list, tts_text_map: dict,
@@ -4009,6 +4026,7 @@ async def run_game(mode: str, topic: str, episode_num: int,
             if round_num > total_rounds:
                 break
 
+            print(f"[TASK START] round-{round_num}", flush=True)
             print(f"\n  {'-'*50}")
             print(f"  ROUND {round_num}/{total_rounds}")
             if current_para and current_para.strip():
@@ -4088,9 +4106,11 @@ async def run_game(mode: str, topic: str, episode_num: int,
             filled = int(bar_len * round_num / total_rounds)
             bar = "=" * filled + "-" * (bar_len - filled)
             print(f"  [{bar}] Round {round_num}/{total_rounds} ({pct}%)")
+            print(f"[TASK DONE] round-{round_num}", flush=True)
 
             await asyncio.sleep(0.3)
 
+    print("[TASK START] final-production", flush=True)
     # -- WINNER ANNOUNCEMENT (always TTS, always in video) --
     print(f"\n  FINAL SCORES")
     for k, v in sorted(scores.items(), key=lambda x: x[1], reverse=True):
@@ -4384,8 +4404,8 @@ async def run_game(mode: str, topic: str, episode_num: int,
     # Delete resume state on successful completion
     try:
         if RESUME_FILE.exists():
-            RESUME_FILE.unlink()
-            print(f"  [STATE] Resume state cleared")
+            print(f"  [STATE] Resume state retained: {RESUME_FILE}")
+            print(f"  [STATE] Resume state retained: {RESUME_FILE}")
     except:
         pass
 
@@ -4409,6 +4429,9 @@ def print_banner():
   ==============================================
     """
     print(banner)
+
+
+    print("[TASK DONE] final-production", flush=True)
 
 
 async def _resume_episode(state: dict):
@@ -4629,8 +4652,8 @@ async def _resume_episode(state: dict):
     # Delete resume state
     try:
         if RESUME_FILE.exists():
-            RESUME_FILE.unlink()
-            print(f"  [STATE] Resume state cleared")
+            print(f"  [STATE] Resume state retained: {RESUME_FILE}")
+            print(f"  [STATE] Resume state retained: {RESUME_FILE}")
     except:
         pass
 
@@ -4784,6 +4807,21 @@ def _acquire_single_instance_lock() -> bool:
 
 def main():
     print_banner()
+    if os.environ.get("WEB_RUN") == "1":
+        mode=os.environ.get("WEB_MODE","debate"); topic=os.environ.get("WEB_TOPIC","") or os.environ.get("WEB_SOURCE_VALUE","") or ""
+        ep=int(os.environ.get("WEB_EPISODE","1") or 1); rounds=int(os.environ.get("WEB_ROUNDS","1") or 1)
+        upload=os.environ.get("WEB_UPLOAD","0") == "1"; shorts=os.environ.get("WEB_RENDER_SHORTS","0") == "1"
+        short_count=int(os.environ.get("WEB_SHORT_COUNT","3") or 3)
+        if os.environ.get("SKIP_RESUME_MENU") == "1":
+            if os.environ.get("WEB_RESUME") == "1":
+                resume_state = _load_resume_state(RESUME_FILE)
+                if resume_state:
+                    print("[RESUME] Webapp resume: continuing saved Crayon Diet episode", flush=True)
+                    asyncio.run(_resume_episode(resume_state))
+                    return
+            asyncio.run(run_game(mode,topic,ep,article_url=os.environ.get("WEB_SOURCE_URL",""),auto_upload=upload,custom_rounds=rounds,short_count=short_count,render_shorts=shorts))
+            return
+
 
     # -- Single-instance guard (concurrent runs collide on batch_temp) --
     if not _acquire_single_instance_lock():
@@ -4819,7 +4857,7 @@ def main():
             return
         else:
             try:
-                RESUME_FILE.unlink()
+                print(f"  [STATE] Resume state retained: {RESUME_FILE}")
                 print(f"  [RESUME] State deleted, starting fresh")
             except:
                 pass

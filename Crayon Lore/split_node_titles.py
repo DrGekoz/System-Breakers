@@ -304,43 +304,28 @@ def _keyword_events(ev, W, H, fps) -> list[str]:
                  for w in str(ev.get("text", "")).split()]
     if not words:
         return []
-    fontsize = int(H * 0.05)
-    cy = int(H * 0.62)
+    fontsize = int(H * 0.12)
+    cy = int(H * 0.50)
     entries = []
     for wd in words:
         t = _escape_kw(str(wd.get("text", "")).upper())
-        wpx = _text_width("Bahnschrift", fontsize, t)
-        entries.append((t, max(int(wpx), int(fontsize * 0.55)),
-                        float(wd.get("start") or 0.0),
-                        float(wd.get("end") or 0.0)))
+        entries.append((t, float(wd.get("start") or 0.0), float(wd.get("end") or 0.0)))
     if not entries:
         return []
-    gap = int(fontsize * 0.18)
-    total = sum(w for _, w, _, _ in entries) + gap * (len(entries) - 1)
-    x0 = W / 2.0 - total / 2.0
-    starts = [st for _, _, st, _ in entries]
-    ends = [en for _, _, _, en in entries]
+    starts = [st for _, st, _ in entries]
+    ends = [en for _, _, en in entries]
     g_start = min(starts)
-    g_end = (max(max(starts), max(e for e in ends if e > 0)) + 0.9
-             if any(e > 0 for e in ends) else g_start + 1.2)
-    if g_end <= g_start + 0.5:
-        g_end = g_start + 1.2
-    pop = min(0.28, (g_end - g_start) * 0.4)
-    pop_ms = int(pop * 1000)
+    g_end = max(max(starts), max(ends)) + 0.55
     lines = []
-    x = x0
-    for text, width, wst, _wen in entries:
-        cx = int(x + width / 2.0)
-        glow = (f"{{\\an5\\pos({cx},{cy})\\blur(12)\\bord(2)\\1c&H0000D7FF&\\alpha&H70&"
-                f"\\fscx(70)\\fscy(70)\\t(0,{pop_ms},\\fscx(100)\\fscy(100)\\alpha&H55&)"
-                f"\\t({pop_ms},{int((g_end - wst) * 1000)},\\alpha&H80&)}}{text}")
-        core = (f"{{\\an5\\pos({cx},{cy})\\1c&HFFFFFF&\\bord(3)\\3c&H000000&\\shad(0)"
-                f"\\fscx(60)\\fscy(60)\\alpha&HFF&"
-                f"\\t(0,{pop_ms},\\fscx(110)\\fscy(110)\\alpha&H00&)"
-                f"\\t({pop_ms},{pop_ms + 250},\\fscx(100)\\fscy(100))}}{text}")
-        lines.append(_dialog(wst, g_end, "KwGlow", glow, layer=5))
-        lines.append(_dialog(wst, g_end, "KwCore", core, layer=7))
-        x += width + gap
+    for text, wst, wen in entries:
+        if wen <= wst:
+            wen = wst + 0.4
+        fade_end = wen + 0.55
+        # One centered word per event. The next word naturally replaces it.
+        tag = (f"{{\\an5\\pos({W//2},{cy})\\fs{fontsize}\\bord(5)\\3c&H000000&"
+               f"\\1c&HFFFFFF&\\shad(0)\\alpha&H00&\\t(0,120,\\fscx(108)\\fscy(108))"
+               f"\\t({int((wen-wst)*1000)},{int((fade_end-wst)*1000)},\\alpha&HFF&)}}{text}")
+        lines.append(_dialog(wst, fade_end, "KwCore", tag, layer=7))
     return lines
 
 

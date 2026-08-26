@@ -365,6 +365,7 @@ class Codex:
         import glob
         import tempfile
         import uuid
+        timeout = int(os.environ.get("CODEX_IMAGE_TIMEOUT", str(timeout)))
         # Per-call CODEX_HOME isolation (Joe 2026-08-16): each parallel codex
         # call runs in its OWN fresh CODEX_HOME so its output lands in a unique
         # generated_images/ namespace. The images ARE generated but, under 5-way
@@ -607,6 +608,8 @@ class Codex:
                                               timeout, before)
             print("  [CODEX] could not deterministically locate this call's "
                   "output ('Saved at:' path missing) - returning failure to retry")
+            if out_text.strip():
+                print(f"  [CODEX] output tail: {out_text.strip()[-600:]}")
             _cleanup_home()
             return False
         try:
