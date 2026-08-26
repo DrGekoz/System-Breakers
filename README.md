@@ -1,87 +1,88 @@
-# System Breakers
+# AI Video Studio
 
 <div align="center">
 
 [![GitHub stars](https://img.shields.io/github/stars/DrGekoz/System-Breakers?style=for-the-badge&logo=github)](https://github.com/DrGekoz/System-Breakers/stargazers)
 [![Latest release](https://img.shields.io/github/v/release/DrGekoz/System-Breakers?style=for-the-badge&logo=github)](https://github.com/DrGekoz/System-Breakers/releases)
-[![License](https://img.shields.io/badge/license-personal%20project-blue?style=for-the-badge)](LICENSE)
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-yellow?style=for-the-badge&logo=buy-me-a-coffee)](https://www.buymeacoffee.com/drgekoz)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-yellow?style=for-the-badge&logo=buy-me-a-coffee)](https://www.buymeacoffee.com/your-account)
 
-**Local-first AI video production control plane**
-
-RSS and story input in. Narrated, illustrated YouTube episodes out.
+**Local-first, multi-pipeline AI video production**
 
 </div>
 
-## What it does
+AI Video Studio turns article, story and topic input into narrated, illustrated video episodes through a single workflow dashboard.
 
-System Breakers provides one control dashboard for the project's five production pipelines:
+## Pipelines
 
-- Split Node documentary episodes
-- Split Node Shorts
-- Crayon Diet debates
-- Crayon Lore episodes
-- Consciousness Protocol sleep, affirmation and brain-hack episodes
+- **Documentary Style**: long-form narrated documentary production
+- **Short Documentary Clips**: vertical short-form episodes
+- **Debate Show**: multi-character debate production
+- **Lore Stories**: scripted lore and story episodes
+- **Guided Experiences**: meditation, affirmation and terminal-style experiences
 
-The control server preserves each pipeline's existing renderer, resume state, YouTube authentication and Melbourne-time scheduling. It adds orchestration without replacing those systems.
+## Core features
 
-## Production workflow
+- Workflow dashboard with live progress and event history
+- Persisted FIFO generation queue to prevent GPU/render collisions
+- Render/upload overlap after a render completes
+- Sandbox mode for safe local runs without publishing
+- Resume state and control-server restart recovery
+- Retry and cancellation controls for background workflows
+- Prompt and visual-reference review before image generation
+- Secure local asset previews
+- Remotion-based rendering support
+- Local and cloud provider routing
+- YouTube, Discord and calendar integrations through configurable adapters
 
-1. Choose a pipeline and configure its real setup questions.
-2. Discover or provide a story/article.
-3. Review persisted narration, prompts and visual references where available.
-4. Start production with an explicit production or sandbox mode.
-5. Monitor live task progress and event history from the dashboard.
-6. Rendered episodes enter a persisted FIFO generation queue.
-7. The next render can begin while the previous finished render uploads.
+## Workflow
 
-## Queue and safety
+1. Choose a pipeline.
+2. Configure the pipeline-specific production settings.
+3. Select or provide a topic, article or story.
+4. Review prompts and visual references where supported.
+5. Run in sandbox mode or production mode.
+6. Monitor generation, rendering and upload from the dashboard.
 
-- One generation slot prevents GPU/render collisions.
-- YouTube upload runs independently after render handoff.
-- Queue state survives control-server restarts.
-- Failed and stopped workflows can be retried.
-- Queued workflows can be removed before generation.
-- Sandbox mode disables external publishing side effects.
-- Workflow events are append-only.
-- Destructive and external actions require confirmation.
+## Setup
 
-## Requirements
+Requirements:
 
 - Windows 10/11
 - Python 3.11+
 - Node.js and npm
-- FFmpeg with NVENC for supported GPUs
-- LM Studio for local language-model services
-- Optional: ComfyUI, RunPod, Higgsfield, Stable Audio 3 and YouTube OAuth credentials depending on pipeline and provider selection
+- FFmpeg
+- Optional local/cloud image, video, audio and language-model providers
+- Optional YouTube OAuth credentials for publishing
 
-## Start the control plane
-
-```bat
+```bash
 python system_breakers_control.py
 ```
 
-Then open:
+Open:
 
 ```text
-http://127.0.0.1:8771
+http://127.0.0.1:8773/system_breakers.html
 ```
 
-For production use, configure the provider credentials and pipeline-specific environment variables locally. Secrets and generated media are intentionally excluded from Git.
+Create `.env` from `.env.example` and provide your own credentials. No channel branding, private assets, generated media or personal machine paths are required by the generic distribution.
 
 ## Repository layout
 
 ```text
-system_breakers_control.py   Control server and workflow API
-system_breakers.html          Dashboard UI
-system_breakers.py            Split Node pipeline
-Shorts/                      Shorts pipeline
-Crayon Diet/                 Debate pipeline
-Crayon Lore/                 Lore pipeline
-Consciousness Protocol/      Meditation and brain-hack pipeline
-remotion-renderer/            Shared Remotion rendering engine
+system_breakers_control.py    Workflow control server
+system_breakers.html           Dashboard UI
+system_breakers.py             Documentary Style pipeline
+Shorts/                       Short Documentary Clips pipeline
+Crayon Diet/                  Debate Show pipeline
+Crayon Lore/                  Lore Stories pipeline
+Consciousness Protocol/       Guided Experiences pipeline
+remotion-renderer/             Shared Remotion renderer
 ```
 
-## Status
+## Safety
 
-This repository is released as an actively developed local-first production system. Manual end-to-end validation of the configured providers and YouTube accounts remains environment-specific.
+Generated media, credentials, resume state, cast references and local configuration are excluded from Git. Use sandbox mode before connecting external publishing accounts.
+
+## License
+
+This is a generic project template. Add the license and provider terms appropriate for your own distribution before commercial release.
