@@ -985,7 +985,19 @@ class Handler(SimpleHTTPRequestHandler):
                 folder = target.parent
             else:
                 folder = target
-            folder=folder.resolve()
+            # Root-level resume state files are safe to remove only when they
+            # belong to a configured pipeline root. Resolve their episode folder
+            # when present, otherwise remove the stale state entry itself.
+            pipeline_roots={Path(cfg.get("root",ROOT)).resolve() for cfg in PIPELINES.values()}
+            if m_state and target.parent in pipeline_roots:
+                wanted=f"ep{int(m_state.group(1)):03d}"
+                episodes_root=target.parent/"episodes"
+                episode=next((p for p in episodes_root.glob("ep*") if p.name.lower()==wanted.lower()),None)
+                if episode and episode.exists():
+                    count,size=folder_stats(episode); shutil.rmtree(episode)
+                else: count,size=0,0
+                target.unlink(missing_ok=True); target.with_suffix(target.suffix+".bak").unlink(missing_ok=True)
+                return json_response(self,200,{"ok":True,"deleted":str(episode or target),"file_count":count,"size":human_size(size)})
             if not str(folder).lower().startswith(str(root).lower()) or not re.match(r"^ep\d+",folder.name,re.I):
                 return json_response(self,400,{"error":"invalid_resume_directory"})
             if not folder.exists():
