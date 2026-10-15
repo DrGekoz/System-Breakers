@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SPLIT NODE HORROR // LIVE EPISODE PRODUCTION QUEUE</title>
+<meta name="description" content="Live realtime queue of Reddit horror stories queued for narration. Find your story, its episode and estimated release date, or submit your own.">
+<meta name="theme-color" content="#07070a">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="assets/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="assets/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&amp;family=VT323&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      fontFamily: {
+        pixel: ['VT323', 'monospace'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+      },
+      colors: {
+        void: '#07070a',
+        terminal: { card: '#0d0d14', surface: '#141420', border: '#242436', highlight: '#2f2f48' },
+        blood: { DEFAULT: '#d8402f', glow: '#ff4733', dark: '#4a1210', deep: '#260a08' },
+        bone: { light: '#ececf4', dim: '#a4a4b8', faint: '#65657a' },
+        status: { emerald: '#41d98a', emeraldBg: '#0e2b1c', amber: '#ffb454', amberBg: '#3b280b', crimson: '#ff4b4b', crimsonBg: '#3b100d' }
+      },
+      boxShadow: {
+        'blood-sm': '0 0 10px rgba(216, 64, 47, 0.45)',
+        'blood-lg': '0 0 25px rgba(216, 64, 47, 0.6), 0 0 5px rgba(255, 71, 51, 0.8)',
+        'emerald-sm': '0 0 10px rgba(65, 217, 138, 0.4)',
+        'terminal': '0 4px 20px -2px rgba(0, 0, 0, 0.85)'
+      }
+    }
+  }
+}
+</script>
+<style data-purpose="crt-and-retro-effects">
+.crt-overlay{background:linear-gradient(rgba(18,16,16,0) 50%,rgba(0,0,0,0.35) 50%),linear-gradient(90deg,rgba(255,0,0,0.03),rgba(0,255,0,0.01),rgba(0,0,255,0.03));background-size:100% 3px,6px 100%;pointer-events:none}
+.vignette-layer{background:radial-gradient(circle at 50% 50%,transparent 65%,rgba(0,0,0,0.85) 100%);pointer-events:none}
+@keyframes flicker{0%{opacity:.985}50%{opacity:1}55%{opacity:.96}60%{opacity:1}80%{opacity:.99}100%{opacity:.985}}
+/* The CSS flicker animation is DISABLED by default so the
+   background stays steady. The REAL flicker is driven by
+   triggerGlitch() — it spikes u_brightness on the rain
+   shader in exact lockstep with the background flicker.
+   When .crtflicker-on is present (set by triggerGlitch),
+   the animation plays ONE 0.2s flicker cycle. */
+/* When .crtflicker-on is present (set by triggerGlitch),
+   the background overlay dims+brightens in a 0.2s cycle
+   that mirrors the glitch sound transient. */
+.crtflicker-on .crt-overlay{
+  animation: flicker .2s ease-in-out 2;
+}
+.crtflicker-on .vignette-layer{
+  animation: flicker .2s ease-in-out 2;
+}
+.crt-flicker{}
+.glitch-text{position:relative;text-shadow:-2px 0 #d8402f,2px 0 #20b2aa}
+.glitch-text:hover{text-shadow:-3px 0 #ff4733,3px 0 #00ffff,0 0 8px rgba(216,64,47,.8)}
+@keyframes glitchburst{0%,100%{transform:translate(0)}20%{transform:translate(-2px,1px)}40%{transform:translate(2px,-1px)}60%{transform:translate(-1px,2px)}80%{transform:translate(1px,-2px)}}
+.glitching{animation:glitchburst .18s steps(2) 1}
+::-webkit-scrollbar{width:7px;height:7px}
+::-webkit-scrollbar-track{background:#07070a}
+::-webkit-scrollbar-thumb{background:#2b1312;border:1px solid #d8402f}
+::-webkit-scrollbar-thumb:hover{background:#d8402f}
+@keyframes soundwave{0%,100%{height:4px}50%{height:16px}}
+.wave-bar-1{animation:soundwave .8s ease-in-out infinite}
+.wave-bar-2{animation:soundwave 1.1s ease-in-out infinite .2s}
+.wave-bar-3{animation:soundwave .9s ease-in-out infinite .4s}
+.wave-bar-4{animation:soundwave .7s ease-in-out infinite .1s}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.card-in{animation:cardIn .5s ease-out both}
+@keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.35}}
+.pulse-dot{animation:pulseDot 1.6s ease-in-out infinite}
+/* ===== MOBILE OVERFLOW SAFETY =====
+   Clamp hero display font to the viewport so
+   long pixel titles never clip or force a
+   horizontal scroll on small screens. Break
+   long unbreakable strings (URLs, authors).
+   Honor the iOS notch / safe-area insets. */
+.hero-fit{
+  font-size: clamp(2.2rem, 11vw, 8rem);
+  line-height: 0.95;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+.break-all-long{ overflow-wrap:anywhere; word-break:break-word; }
+body{
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+/* Stop any wide child from pushing the page
+   wider than the viewport. */
+main, header, aside, section, footer{ max-width: 100vw; }
+/* Pipeline sequential stage flash — each stage
+   flashes red one at a time, left to right.
+   The "active" class is toggled by the JS cycle
+   below; the transition handles the fade. */
+.pipeline-stage.active{
+  background: rgba(216, 64, 47, 0.22);
+  border-color: rgba(216, 64, 47, 0.8);
+  color: #ff4733;
+  box-shadow: 0 0 18px rgba(216, 64, 47, 0.55), 0 0 4px rgba(255, 71, 51, 0.7);
+  text-shadow: 0 0 8px rgba(255, 71, 51, 0.8);
+}
+/* Red highlight for search-match rows/cards */
+@keyframes matchPulse{0%,100%{box-shadow:0 0 0 0 rgba(216,64,47,0)}50%{box-shadow:0 0 18px 2px rgba(216,64,47,.55)}}
+.search-hit-card{border-color:#d8402f !important; box-shadow:0 0 14px rgba(216,64,47,.5), 0 0 4px rgba(255,71,51,.7)}
+/* ===== SPLASH SCREEN (gate for autoplay) =====
+   The browser allows sound to start on a TRUSTED
+   user gesture. The ENTER button is that gesture:
+   clicking it unlocks the AudioContext, so the
+   rain ambience + heartbeat + glitch all start
+   instantly as the visitor enters. */
+#splash{
+  position:fixed; inset:0; z-index:100;
+  display:flex; align-items:center; justify-content:center;
+  background:radial-gradient(ellipse at center, rgba(12,4,4,0.94), rgba(0,0,0,0.98));
+  transition:opacity .8s ease, visibility .8s;
+}
+#splash.splash-gone{ opacity:0; visibility:hidden; pointer-events:none; }
+.splash-enter{
+  font-family:"VT323", monospace;
+  letter-spacing:.15em;
+  border:1px solid rgba(216,64,47,.8);
+  color:#ff4733;
+  background:rgba(216,64,47,.08);
+  padding:.6em 2.2em;
+  font-size:1.4rem;
+  cursor:pointer;
+  transition:all .25s;
+  animation:splashPulse 2s ease-in-out infinite;
+}
+.splash-enter:hover{
+  background:rgba(216,64,47,.28);
+  box-shadow:0 0 24px rgba(216,64,47,.7), 0 0 6px rgba(255,71,51,.9);
+  text-shadow:0 0 10px rgba(255,71,51,.9);
+  transform:scale(1.04);
+}
+@keyframes splashPulse{0%,100%{box-shadow:0 0 8px rgba(216,64,47,.35)}50%{box-shadow:0 0 26px rgba(216,64,47,.75)}}
+.splash-flicker{ animation:splashFlicker 4s linear infinite; }
+@keyframes splashFlicker{
+  0%,100%{opacity:1}
+  92%{opacity:1} 93%{opacity:.55} 94%{opacity:1} 96%{opacity:.7} 97%{opacity:1}
+}
+@media (prefers-reduced-motion: reduce){
+  .splash-enter, .splash-flicker{ animation:none; }
+}
+.search-hit-row{background:rgba(216,64,47,.16) !important; box-shadow:inset 4px 0 0 #d8402f; animation:matchPulse 1.6s ease-in-out infinite}
+.search-hit-row .row-hl{color:#ff4733 !important; font-weight:700}
+@media (prefers-reduced-motion: reduce){
+  .crt-flicker,.glitching,.wave-bar-1,.wave-bar-2,.wave-bar-3,.wave-bar-4,.card-in,.pulse-dot,.search-hit-row{animation:none}
+  .pipeline-stage.active{background:rgba(216,64,47,.12);border-color:rgba(216,64,47,.5);color:#ff4733;box-shadow:none;text-shadow:none;transition:none}
+}
+</style>
+</head>
+
+<body class="bg-void text-bone-light font-mono min-h-screen relative selection:bg-blood selection:text-white overflow-x-hidden">
+<!-- RAIN BACKGROUND (rocksdanister/rain — Three.js shader rain) -->
+<!-- Frosted Glass Red BG dimmed 15% behind the rain effect -->
+<!-- Layer order (low -> high z): frosted glass (z-1) ->
+     three.js rain canvas (z-2, ON TOP of the glass) ->
+     15% void dim (z-3). The whole container is z-0,
+     which sits UNDER every page element and under the
+     scanline/CRT overlays (z-40) and content (z-20+). -->
+<div id="rain-container" class="fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+  <div class="absolute inset-0 z-[1]" style="background-image:url('assets/frosted-glass-red-bg.png'); background-size:cover; background-position:center; opacity:0.85;"></div>
+  <div id="rain-canvas" class="absolute inset-0 w-full h-full z-[2]"></div>
+  <div class="absolute inset-0 z-[3]" style="background:#07070a; opacity:0.15;"></div>
+</div>
+<!-- END RAIN BACKGROUND -->
+
+<!-- SPLASH SCREEN: the ENTER button is a trusted
+     user gesture, so clicking it unlocks the
+     AudioContext and all sound (rain ambience,
+     heartbeat, glitch) starts instantly. -->
+<div id="splash" role="dialog" aria-modal="true" aria-label="Enter the Deleted Reddit Stories experience">
+  <div class="text-center px-6 max-w-xl">
+    <p class="splash-flicker font-pixel text-blood text-2xl sm:text-3xl tracking-widest mb-6" style="text-shadow:0 0 14px rgba(255,71,51,.8)">DELETED REDDIT STORIES</p>
+    <p class="font-mono text-bone-dim text-sm mb-8 tracking-wide">A HORROR ARCHIVE OF LOST CONFESSIONS, CREEPYPASTA<br>&amp; THE STORIES REDDIT DELETED</p>
+    <button class="splash-enter" id="splash-enter" autofocus>ENTER</button>
+    <p class="font-mono text-bone-faint text-xs mt-6 tracking-widest">SOUND ON RECOMMENDED — RAIN AMBIENCE + HORROR SFX</p>
+  </div>
+</div>
+
+<a class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-blood focus:text-white focus:font-pixel focus:text-xl focus:border focus:border-white focus:outline-none" href="#main-content">[SKIP TO LIVE HORROR QUEUE]</a>
+<div class="fixed inset-0 crt-overlay z-40"></div>
+<div class="fixed inset-0 vignette-layer z-40"></div>
+
+<!-- TOP STATUS BANNER -->
+<aside class="relative z-30 border-b border-terminal-border/80 bg-void/90 backdrop-blur px-4 py-2 text-xs font-mono">
+  <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center space-x-2">
+      <span class="relative flex h-2.5 w-2.5"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-status-emerald opacity-75"></span><span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-status-emerald"></span></span>
+      <span class="text-bone-dim tracking-wider uppercase">LIVE FEED <span class="text-bone-light font-bold" id="sync-line">REPO SYNCED</span></span>
+      <span class="hidden md:inline text-bone-faint">|</span>
+      <span class="hidden md:inline text-bone-dim" id="queue-updated">QUEUE LAST UPDATED —</span>
+      <span class="hidden md:inline text-bone-faint">|</span>
+      <span class="hidden md:inline text-blood font-semibold" id="banner-stats">QUEUE: — EPS</span>
+    </div>
+    <div class="flex items-center space-x-4">
+      <button class="flex items-center space-x-2 px-2.5 py-1 rounded bg-terminal-surface border border-terminal-border hover:border-blood text-bone-dim hover:text-bone-light transition-colors group" id="sfx-toggle" aria-pressed="true" aria-label="Toggle horror sound effects">
+        <svg class="w-4 h-4 text-blood group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 20 20"><path d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414zm-2.829 2.828a1 1 0 011.415 0A5.983 5.983 0 0115 10a5.984 5.984 0 01-1.757 4.243 1 1 0 01-1.415-1.415A3.984 3.984 0 0013 10a3.983 3.983 0 00-1.172-2.828 1 1 0 010-1.415z"/></svg>
+        <span class="text-[11px] font-mono tracking-tight text-bone-light" id="sfx-label">[SFX: ON / 48BPM]</span>
+        <div class="flex items-end h-3.5 space-x-0.5" id="wave-container"><span class="w-0.5 bg-blood wave-bar-1"></span><span class="w-0.5 bg-blood wave-bar-2"></span><span class="w-0.5 bg-blood wave-bar-3"></span><span class="w-0.5 bg-blood wave-bar-4"></span></div>
+      </button>
+      <span class="text-xs text-bone-faint hidden lg:inline">PROTO_V3.8.1</span>
+    </div>
+  </div>
+</aside>
+
+<!-- ATMOSPHERIC HERO HEADER -->
+<header class="relative z-20 border-b border-blood-dark/60 bg-gradient-to-b from-terminal-card via-void to-void overflow-hidden">
+  <div class="absolute -top-24 left-1/4 w-96 h-96 bg-blood/15 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="absolute top-1/2 right-10 w-80 h-80 bg-blood-dark/25 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12 relative flex flex-col lg:flex-row items-center justify-between gap-8">
+    <div class="lg:w-7/12 text-center lg:text-left">
+      <div class="inline-flex items-center space-x-2 px-3 py-1 rounded border border-blood/50 bg-blood-dark/40 text-bone-dim text-xs uppercase tracking-widest mb-4"><span class="inline-block w-2 h-2 rounded-full bg-blood animate-pulse"></span><span>ANALOG HORROR NARRATION PIPELINE</span></div>
+      <h1 class="font-pixel hero-fit tracking-tight text-bone-light glitch-text mb-3" id="hero-title">SPLIT NODE HORROR</h1>
+      <p class="font-pixel text-xl sm:text-2xl text-blood tracking-wider uppercase mb-4">LIVE REALTIME EPISODE PRODUCTION QUEUE // ARCHIVE SYSTEM</p>
+      <p class="text-bone-dim text-sm sm:text-base max-w-2xl leading-relaxed mb-6 font-mono">Monitoring pending Reddit horror story narrations, master tracking recordings, script timing estimates, and author attribution clearance in real time.</p>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-left pt-2">
+        <div class="bg-terminal-card/80 border border-terminal-border p-3 rounded"><span class="text-xs text-bone-faint block uppercase">In Queue</span><span class="font-pixel text-3xl text-bone-light" id="m-queue">—</span></div>
+        <div class="bg-terminal-card/80 border border-terminal-border p-3 rounded"><span class="text-xs text-bone-faint block uppercase">Words Queued</span><span class="font-pixel text-3xl text-blood-glow" id="m-words">—</span></div>
+        <div class="bg-terminal-card/80 border border-terminal-border p-3 rounded"><span class="text-xs text-bone-faint block uppercase">Next Drop</span><span class="font-pixel text-3xl text-status-amber" id="m-next">—</span></div>
+        <div class="bg-terminal-card/80 border border-terminal-border p-3 rounded"><span class="text-xs text-bone-faint block uppercase">Building Now</span><span class="font-pixel text-3xl text-status-crimson" id="m-building">—</span></div>
+      </div>
+      <!-- Pipeline flow: source -> finished episode -->
+      <!-- Each stage flashes red sequentially, left to right.
+           Always on ONE line: nowrap + auto-resizing font so it
+           fits on any device. -->
+      <div class="mt-4 flex flex-nowrap items-center justify-center gap-x-1 sm:gap-x-2 font-pixel text-[0.65rem] sm:text-base lg:text-lg tracking-wider whitespace-nowrap w-full overflow-hidden">
+        <span class="pipeline-stage px-1.5 py-1 sm:px-3 sm:py-1.5 rounded bg-terminal-surface border border-terminal-border text-bone-light transition-all duration-300 truncate" data-stage="0">REDDIT STORIES</span>
+        <span class="text-blood text-lg sm:text-2xl leading-none shrink-0">&rarr;</span>
+        <span class="pipeline-stage px-1.5 py-1 sm:px-3 sm:py-1.5 rounded bg-terminal-surface border border-terminal-border text-bone-light transition-all duration-300 truncate" data-stage="1">REDDIT CONFESSIONS</span>
+        <span class="text-blood text-lg sm:text-2xl leading-none shrink-0">&rarr;</span>
+        <span class="pipeline-stage px-1.5 py-1 sm:px-3 sm:py-1.5 rounded bg-terminal-surface border border-terminal-border text-bone-light transition-all duration-300 truncate" data-stage="2">CREEPYPASTA</span>
+      </div>
+    </div>
+    <div class="lg:w-5/12 flex justify-center lg:justify-end relative">
+      <div class="relative w-72 sm:w-80 lg:w-96 aspect-square rounded-2xl p-2 bg-gradient-to-tr from-blood-dark via-terminal-border to-transparent shadow-blood-lg crt-flicker">
+        <div class="absolute inset-0 bg-blood/20 rounded-2xl blur-xl -z-10"></div>
+        <div class="relative w-full h-full rounded-xl overflow-hidden bg-void border border-blood/60 flex items-center justify-center">
+          <img alt="Split Node Horror Host Character Portrait" class="w-full h-full object-cover object-top filter contrast-125 saturate-110 transform hover:scale-105 transition-transform duration-500" src="assets/geko-hero.png" onerror="this.style.display='none'"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-void via-transparent to-transparent opacity-80"></div>
+          <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs px-3 py-1.5 bg-void/90 border border-terminal-border rounded backdrop-blur">
+            <span class="flex items-center text-bone-light font-pixel text-base"><span class="w-2 h-2 rounded-full bg-blood mr-2 animate-ping"></span>GEKO // HOST NARRATOR</span>
+            <span class="text-status-emerald font-mono text-[11px]">[ON AIR SOON]</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- MAIN TABBED INTERFACE -->
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-20" id="main-content">
+  <nav aria-label="Horror Queue Tabs" class="border-b border-terminal-border mb-8 w-full">
+    <div class="flex w-full space-x-1 sm:space-x-4 pb-px font-mono text-[11px] sm:text-sm" role="tablist">
+      <button aria-controls="tab-panel-queue" aria-selected="true" class="tab-button flex-1 min-w-0 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-2 py-2.5 sm:py-3 px-1 sm:px-5 border-b-2 font-bold transition-all text-blood border-blood bg-terminal-card/60 rounded-t text-center" id="tab-queue" onclick="switchTab('queue')" role="tab"><span class="font-pixel text-base sm:text-lg shrink-0">01 //</span><span class="leading-tight">LIVE QUEUE <span id="tab-count-queue"></span></span><span class="w-2 h-2 rounded-full bg-blood pulse-dot ml-1 shrink-0"></span></button>
+      <button aria-controls="tab-panel-archive" aria-selected="false" class="tab-button flex-1 min-w-0 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-2 py-2.5 sm:py-3 px-1 sm:px-5 border-b-2 font-medium transition-all text-bone-dim border-transparent hover:text-bone-light hover:border-terminal-border rounded-t text-center" id="tab-archive" onclick="switchTab('archive')" role="tab"><span class="font-pixel text-base sm:text-lg shrink-0">02 //</span><span class="leading-tight">COMPLETED ARCHIVE <span id="tab-count-archive"></span></span></button>
+      <button aria-controls="tab-panel-submit" aria-selected="false" class="tab-button flex-1 min-w-0 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-2 py-2.5 sm:py-3 px-1 sm:px-5 border-b-2 font-medium transition-all text-bone-dim border-transparent hover:text-bone-light hover:border-terminal-border rounded-t text-center" id="tab-submit" onclick="switchTab('submit')" role="tab"><span class="font-pixel text-base sm:text-lg shrink-0">03 //</span><span class="leading-tight flex items-center gap-1">SUBMIT STORY<span class="px-1 py-0.5 text-[9px] sm:text-[10px] bg-blood/20 text-blood border border-blood/40 rounded pulse-dot">OPEN</span></span></button>
+    </div>
+  </nav>
+
+  <!-- TAB 1: LIVE QUEUE -->
+  <section aria-labelledby="tab-queue" class="space-y-6" id="tab-panel-queue" role="tabpanel">
+    <div class="flex items-center justify-between p-3.5 sm:p-4 rounded-lg bg-terminal-surface border-l-4 border-l-blood border-y border-r border-terminal-border shadow-md" id="pipeline-alert">
+      <div class="flex items-center space-x-3">
+        <span class="text-xl text-status-amber animate-pulse">⚠</span>
+        <p class="text-xs sm:text-sm font-mono text-bone-light"><span class="font-bold text-blood">PIPELINE HEALTH: NOMINAL</span> AUDIO RIG CALIBRATED — QUEUE REPACKS ARE LOCKED WHILE AN EPISODE SHOWS <span class="text-status-crimson font-bold">IN PROGRESS</span></p>
+      </div>
+      <button class="text-bone-faint hover:text-bone-light text-xs font-mono px-2 py-1 border border-terminal-border rounded" onclick="document.getElementById('pipeline-alert').style.display='none'">[DISMISS]</button>
+    </div>
+    <div class="bg-terminal-card border border-terminal-border p-4 rounded-lg shadow-terminal space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+        <div class="md:col-span-8 relative">
+          <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-blood font-mono font-bold">&gt;_</div>
+          <input class="w-full bg-void border border-terminal-border focus:border-blood focus:ring-1 focus:ring-blood pl-10 pr-4 py-2.5 text-xs sm:text-sm text-bone-light placeholder-bone-faint font-mono rounded" id="filter-input" onkeyup="filterQueueCards()" placeholder="FILTER BY TITLE, REDDIT AUTHOR (u/...), OR KEYWORD..." type="text"/>
+        </div>
+        <div class="md:col-span-4 flex items-center space-x-2">
+          <label class="sr-only" for="sort-select">Sort Queue</label>
+          <select class="w-full bg-void border border-terminal-border text-bone-dim focus:border-blood focus:ring-blood text-xs sm:text-sm py-2.5 px-3 rounded font-mono" id="sort-select" onchange="renderQueue()">
+            <option value="eta">[SORT: SOONEST ETA ]</option>
+            <option value="words">[SORT: LONGEST RUNTIME]</option>
+            <option value="parts">[SORT: MULTI-PART FIRST]</option>
+            <option value="building">[SORT: IN PROGRESS FIRST]</option>
+          </select>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-terminal-border/50 text-xs">
+        <span class="text-bone-faint uppercase">Type:</span>
+        <button class="chip px-2.5 py-1 rounded bg-terminal-surface border border-terminal-border text-bone-dim hover:border-blood hover:text-bone-light transition-colors" data-filter="submitted" onclick="toggleChip(this)">Submitted Stories</button>
+        <button class="chip px-2.5 py-1 rounded bg-terminal-surface border border-terminal-border text-bone-dim hover:border-blood hover:text-bone-light transition-colors" data-filter="confession" onclick="toggleChip(this)">Confessions</button>
+        <button class="chip px-2.5 py-1 rounded bg-terminal-surface border border-terminal-border text-bone-dim hover:border-blood hover:text-bone-light transition-colors" data-filter="creepypasta" onclick="toggleChip(this)">Creepypasta</button>
+        <span class="text-bone-faint uppercase ml-2">Options:</span>
+        <button class="chip px-2.5 py-1 rounded bg-terminal-surface border border-terminal-border text-bone-dim hover:border-blood hover:text-bone-light transition-colors" data-filter="multi" onclick="toggleChip(this)">Multi-part</button>
+        <button class="chip px-2.5 py-1 rounded bg-terminal-surface border border-terminal-border text-bone-dim hover:border-blood hover:text-bone-light transition-colors" data-filter="building" onclick="toggleChip(this)">In Progress</button>
+        <button class="chip px-2.5 py-1 rounded bg-terminal-surface border border-terminal-border text-bone-dim hover:border-blood hover:text-bone-light transition-colors" data-filter="long" onclick="toggleChip(this)">Runtime &gt; 1h</button>
+        <button class="text-bone-faint hover:text-blood underline ml-auto text-[11px]" onclick="resetFilters()">[CLEAR ALL FILTERS]</button>
+      </div>
+    </div>
+    <div class="space-y-6" id="queue-cards-container"></div>
+    <!-- Pagination: load more into the current page -->
+    <div class="hidden pt-4" id="queue-more-wrap">
+      <button class="w-full py-3.5 bg-terminal-surface border border-terminal-border hover:border-blood text-bone-light font-mono font-bold uppercase tracking-wider rounded-xl shadow-blood-sm transition-all text-sm flex items-center justify-center space-x-2" onclick="loadMoreQueue()">
+        <span id="queue-more-label">MORE...</span>
+        <span class="font-pixel text-lg">&gt;</span>
+      </button>
+      <p class="text-center text-[11px] text-bone-faint mt-2" id="queue-more-count"></p>
+    </div>
+    <div class="hidden text-center py-12 px-4 border border-dashed border-terminal-border rounded-xl bg-terminal-card/50" id="queue-empty-state">
+      <span class="font-pixel text-5xl text-blood block mb-2">NO STATIC FOUND</span>
+      <p class="text-bone-dim text-sm max-w-md mx-auto mb-4">No queued stories or Reddit authors match your current filter parameters. Try clearing your search keyword.</p>
+      <button class="px-4 py-2 bg-blood text-white text-xs font-mono font-bold rounded uppercase tracking-wider hover:bg-blood-glow transition-all" onclick="resetFilters()">Reset Filter Parameters</button>
+    </div>
+  </section>
+
+  <!-- TAB 2: COMPLETED ARCHIVE -->
+  <section aria-labelledby="tab-archive" class="hidden space-y-6" id="tab-panel-archive" role="tabpanel">
+    <div class="space-y-6" id="archive-list"></div>
+    <div class="hidden text-center py-12 px-4 border border-dashed border-terminal-border rounded-xl bg-terminal-card/50" id="archive-empty">
+      <span class="font-pixel text-4xl text-bone-dim block mb-2">ARCHIVE EMPTY</span>
+      <p class="text-bone-dim text-sm">No completed broadcasts in the ledger yet.</p>
+    </div>
+  </section>
+
+  <!-- TAB 4: SUBMIT YOUR STORY -->
+  <section aria-labelledby="tab-submit" class="hidden space-y-6" id="tab-panel-submit" role="tabpanel">
+    <div class="max-w-3xl mx-auto bg-terminal-card border border-terminal-border rounded-xl p-6 sm:p-8 shadow-terminal">
+      <div class="border-b border-terminal-border pb-4 mb-6">
+        <h2 class="text-blood font-pixel text-3xl tracking-wide">SUBMIT YOUR HORROR STORY FOR NARRATION</h2>
+        <p class="text-xs sm:text-sm text-bone-dim mt-1 font-mono">We only narrate stories with verified, explicit consent from authors. Paste your Reddit post link — the author is detected automatically.</p>
+      </div>
+      <form class="space-y-5 text-xs sm:text-sm font-mono" onsubmit="return submitStory(event)">
+        <div class="space-y-2">
+          <span class="block text-bone-faint uppercase text-xs">Story Type:</span>
+          <div class="flex items-center space-x-6">
+            <label class="flex items-center space-x-2 cursor-pointer"><input checked class="text-blood focus:ring-blood bg-void border-terminal-border" name="story_type" type="radio" value="single" onchange="toggleMultipart()"/><span class="text-bone-light">Single Story</span></label>
+            <label class="flex items-center space-x-2 cursor-pointer"><input class="text-blood focus:ring-blood bg-void border-terminal-border" name="story_type" type="radio" value="multi" onchange="toggleMultipart()"/><span class="text-bone-light">Multi-part Anthology</span></label>
+          </div>
+        </div>
+        <div id="single-url-wrap" class="space-y-1">
+          <label class="block text-bone-faint uppercase text-xs" for="submit-url">Reddit Post URL *</label>
+          <input class="w-full bg-void border border-terminal-border focus:border-blood focus:ring-blood py-2 px-3 text-bone-light rounded" id="submit-url" placeholder="https://www.reddit.com/r/nosleep/comments/..." type="url"/>
+        </div>
+        <div id="multi-urls-wrap" class="hidden space-y-2">
+          <label class="block text-bone-faint uppercase text-xs">Reddit Post URLs (same author) *</label>
+          <div class="space-y-2" id="multi-url-list">
+            <input class="w-full bg-void border border-terminal-border focus:border-blood focus:ring-blood py-2 px-3 text-bone-light rounded multi-url" placeholder="https://www.reddit.com/r/nosleep/comments/... (part 1)" type="url"/>
+          </div>
+          <button type="button" class="px-3 py-1.5 bg-terminal-surface hover:bg-terminal-border text-bone-dim border border-terminal-border rounded text-xs" onclick="addMultiUrl()">+ ADD ANOTHER PART</button>
+        </div>
+        <div class="space-y-1">
+          <label class="block text-bone-faint uppercase text-xs" for="submit-author">Author Reddit Handle <span class="text-bone-faint normal-case">(auto-detected — optional fallback)</span></label>
+          <div class="relative"><span class="absolute inset-y-0 left-0 pl-3 flex items-center text-bone-faint font-mono text-sm">u/</span>
+            <input class="w-full bg-void border border-terminal-border focus:border-blood focus:ring-blood pl-8 pr-3 py-2 text-bone-light rounded" id="submit-author" placeholder="AuthorName" type="text"/>
+          </div>
+        </div>
+        <div class="pt-2">
+          <label class="flex items-start space-x-3 cursor-pointer bg-terminal-surface p-3.5 rounded border border-terminal-border hover:border-blood/60 transition-colors">
+            <input class="mt-0.5 rounded text-blood focus:ring-blood bg-void border-terminal-border" required type="checkbox"/>
+            <span class="text-bone-dim text-xs leading-relaxed"><strong class="text-bone-light">I am the original author</strong> and I grant Split Node Horror non-exclusive audio narration and monetization rights for YouTube &amp; Podcast distribution with prominent author attribution.</span>
+          </label>
+        </div>
+        <button class="w-full py-3.5 bg-blood hover:bg-blood-glow text-white font-mono font-bold uppercase tracking-wider rounded shadow-blood-sm transition-all text-sm flex items-center justify-center space-x-2" type="submit"><span>TRANSMIT STORY TO QUEUE BUFFER</span><span class="font-pixel text-lg">&gt;</span></button>
+        <div id="submit-msg" class="hidden p-3 rounded text-center font-mono text-xs"></div>
+      </form>
+    </div>
+  </section>
+
+  <div class="mt-12 pt-6 border-t border-terminal-border/60 flex flex-wrap items-center justify-between text-xs text-bone-faint font-mono">
+    <span>QUEUE LAST UPDATED — </span><span id="queue-updated">—</span><span id="synced-badge" class="synced" hidden></span>
+  </div>
+  <div class="hidden mt-4 p-4 rounded-lg bg-status-crimsonBg border border-blood text-bone-light" id="pipeline-error-banner">
+    <div class="flex items-center space-x-3">
+      <span class="font-pixel text-3xl text-blood">CRITICAL ERROR // 503</span>
+      <div><h4 class="font-bold text-sm text-bone-light">PIPELINE DATABASE OFFLINE</h4><p class="text-xs text-bone-dim">Failed to poll latest Reddit thread states. Showing cached snapshot.</p></div>
+    </div>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="relative z-20 border-t border-terminal-border bg-terminal-card mt-16 text-xs font-mono text-bone-faint py-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <div>
+        <span class="font-pixel text-2xl text-bone-light block mb-1">SPLIT NODE HORROR ARCHIVES</span>
+        <p class="text-bone-dim max-w-md">ALL STORIES ARE NARRATED SOLELY WITH DIRECT WRITTEN REDDIT AUTHOR CONSENT. ALL AUTHORS RETAIN 100% OWNERSHIP OF THEIR STORIES.</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <span class="px-2.5 py-1 rounded bg-void border border-terminal-border text-bone-dim">GIT COMMIT: <strong class="text-blood font-mono" id="footer-commit">LOADING…</strong></span>
+        <span class="px-2.5 py-1 rounded bg-void border border-terminal-border text-bone-dim">NODE RUNTIME: <strong class="text-status-emerald">99.98% UP</strong></span>
+      </div>
+    </div>
+    <div class="border-t border-terminal-border/60 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <p>© 2026 Split Node Horror. Built with analog horror CRT terminal specifications.</p>
+      <div class="flex space-x-6 text-bone-dim">
+        <a class="hover:text-blood transition-colors" href="#main-content">[TOP OF QUEUE]</a>
+        <a class="hover:text-blood transition-colors" href="https://reddit.com/u/GekozMeleonz" rel="noopener noreferrer" target="_blank">u/GekozMeleonz</a>
+        <a class="hover:text-blood transition-colors" href="https://www.youtube.com/@SplitNode" rel="noopener noreferrer" target="_blank">YouTube Channel @SplitNode</a>
+      </div>
+    </div>
+    <div class="border-t border-terminal-border/60 pt-4 flex justify-end"><span class="synced" id="synced-badge" hidden></span></div>
+  </div>
+</footer>
+
+<!-- Three.js (CDN) + rocksdanister/rain shader rain engine -->
+<script src="assets/three.min.js"></script>
+<script>
+/* Rain engine - ported from rocksdanister/rain (threejs branch),
+   adapted for a fixed full-viewport background layer. Renders
+   realistic long-dripping rain streaks over the frosted-glass
+   red background using the original rain.frag fragment shader. */
+(function initRain(){
+  if(typeof THREE === "undefined") return;
+  const container = document.getElementById("rain-canvas");
+  if(!container) return;
+  let renderer, scene, camera, material, mesh, clock = new THREE.Clock();
+  const settings = { fps: 30, intensity: 0.85, speed: 0.28, brightness: 1.15, normal: 0.6, zoom: 1.0, blur: 0.45, blurIter: 16, lightning: true, panning: false };
+  let RAIN_FRAG = null;
+
+  function build(){
+    renderer = new THREE.WebGLRenderer({ antialias:false, alpha:true, preserveDrawingBuffer:true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.domElement.style.position = "absolute";
+    renderer.domElement.style.inset = "0";
+    renderer.domElement.style.zIndex = "2";
+    container.appendChild(renderer.domElement);
+    scene = new THREE.Scene();
+    camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  }
+
+  async function loadShader(){
+    try{
+      const r = await fetch("assets/rain.frag");
+      if(!r.ok) throw new Error("rain.frag "+r.status);
+      RAIN_FRAG = await r.text();
+    }catch(err){
+      // No shader available - fall back to a subtle CSS-only rain.
+      container.classList.add("rain-css-fallback");
+    }
+  }
+
+  function buildMaterial(){
+    // Build the ShaderMaterial WITH the fragment shader text
+    // already present. Setting material.fragmentShader after the
+    // material has compiled does not reliably recompile in
+    // THREE r150+ (the first program is built from the empty
+    // default), so the shader text must be here at creation.
+    material = new THREE.ShaderMaterial({
+      uniforms: {
+        u_tex0: { type:"t", value: null },
+        u_time: { value: 0, type:"f" },
+        u_intensity: { value: settings.intensity, type:"f" },
+        u_speed: { value: settings.speed, type:"f" },
+        u_brightness: { value: settings.brightness, type:"f" },
+        u_normal: { value: settings.normal, type:"f" },
+        u_zoom: { value: settings.zoom, type:"f" },
+        u_blur_intensity: { value: settings.blur, type:"f" },
+        u_blur_iterations: { value: settings.blurIter, type:"i" },
+        u_panning: { value: settings.panning, type:"b" },
+        u_post_processing: { value: true, type:"b" },
+        u_lightning: { value: settings.lightning, type:"b" },
+        u_texture_fill: { value: true, type:"b" },
+        u_resolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight), type:"v2" },
+        u_tex0_resolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight), type:"v2" }
+      },
+      vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position, 1.0); }",
+      fragmentShader: RAIN_FRAG || "precision highp float; void main(){ gl_FragColor = vec4(0.0); }"
+    });
+  }
+
+  function resize(){
+    const dpr = window.devicePixelRatio || 1;
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(dpr);
+    if(material){
+      material.uniforms.u_resolution.value = new THREE.Vector2(window.innerWidth, window.innerHeight);
+    }
+  }
+
+  let _renderStarted = false;
+  function render(){
+    if(_renderStarted) return;
+    _renderStarted = true;
+    function loop(){
+      setTimeout(() => requestAnimationFrame(loop), 1000 / settings.fps);
+      if(clock.getElapsedTime() > 21600) clock = new THREE.Clock();
+      material.uniforms.u_time.value = clock.getElapsedTime();
+      renderer.render(scene, camera);
+    }
+    loop();
+  }
+
+  build();
+  resize();
+  window.addEventListener("resize", resize);
+
+  /* Load the shader text first, THEN build the material
+     with it (the fragment shader must be present at
+     creation), THEN load the background texture, THEN
+     start the render loop. Previously the material was
+     built before the shader text arrived, so the first
+     program compiled from an empty fragment shader and
+     the layer rendered black. */
+  (async function boot(){
+    await loadShader();
+    buildMaterial();
+    // The full-screen quad that the rain shader
+    // renders onto. Without this mesh in the
+    // scene, renderer.render() draws nothing.
+    // Created here (after buildMaterial) so the
+    // mesh gets the real material, not undefined.
+    mesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material);
+    scene.add(mesh);
+    // Load the frosted-glass red background as the
+    // rain texture.
+    new THREE.TextureLoader().load("assets/frosted-glass-red-bg.png", tex => {
+      material.uniforms.u_tex0.value = tex;
+      material.uniforms.u_tex0_resolution.value = new THREE.Vector2(tex.image.width, tex.image.height);
+      // Start rendering only once the texture is bound,
+      // so the shader never samples a null texture.
+      render();
+    });
+    // Fallback: if the texture somehow fails, still
+    // render (the shader will sample a null texture and
+    // show the rain streaks over black).
+    setTimeout(() => { if(!_renderStarted){ _renderStarted = true; render(); } }, 4000);
+  })();
+
+  /* Glitch + background flicker: ONE shared trigger.
+     The flicker fires ONLY when the glitch sound plays,
+     at a reduced and randomized cadence. No separate
+     flicker timer exists - they are always synchronized.
+     Schedule the next glitch after a random delay. */
+  let _glitchTimer = null;
+  function triggerGlitch(){
+    /* Flicker the rain brightness: a quick spike +
+       decay that mirrors a glitch transient. */
+    if(material){
+      const u = material.uniforms.u_brightness;
+      const base = settings.brightness;
+      u.value = Math.min(1.5, base + 0.55);
+      setTimeout(() => { u.value = Math.min(1.5, base + 0.35); }, 90);
+      setTimeout(() => { u.value = base; }, 240);
+    }
+    /* Trigger the CSS flicker on the background layers
+       in the same instant. */
+    document.body.classList.add("crtflicker-on");
+    setTimeout(() => { document.body.classList.remove("crtflicker-on"); }, 200);
+    /* Record the timestamp for verification. */
+    if(window.__glitchEvents) window.__glitchEvents.push(performance.now());
+    /* Schedule the next glitch: randomized, less frequent.
+       Range 14-28s (was a flat 9s with 25% chance). */
+    const nextDelay = 14000 + Math.random() * 14000;
+    _glitchTimer = setTimeout(triggerGlitch, nextDelay);
+  }
+  if(settings.lightning){
+    setTimeout(triggerGlitch, 12000 + Math.random() * 4000);
+  }
+}());
+</script>
+
+<script>
+/* ================= API ================= */
+const API = "https://splitnode.netlify.app/.netlify/functions/queue";
+const DONE_API = "https://splitnode.netlify.app/.netlify/functions/completed-episodes";
+const FN = "https://splitnode.netlify.app/.netlify/functions/submit-story";
+let DATA = null, DONE = null, ACTIVE = "queue", FILTERS = { chips: new Set(), text: "" };
+/* Live-queue pagination: show a max of 5 cards
+   per page, "MORE..." loads the next 5 into the
+   current view (no navigation, no reload). */
+const QUEUE_PAGE = 5;
+let queueShown = QUEUE_PAGE;
+
+const $ = id => document.getElementById(id);
+const escapeHtml = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ================= SFX ENGINE (SoundCN-style) =================
+   SoundCN (https://github.com/kapishdima/soundcn) is a
+   React hook library: a useSound() hook that plays cached
+   Web Audio buffers on every UI action, zero dependencies,
+   with a shared AudioContext and an enabled toggle.
+
+   This site is vanilla JS, so we implement the SAME
+   pattern here: a central sound registry + play() that
+   fires on essentially every interaction (clicks, tab
+   switches, accordion opens, typing in any text box,
+   chip toggles, search, form submit), reusing the
+   verified DRS sound-effect files for glitch/shutter/
+   heartbeat. SFX are ON by default and unlock on the
+   first user gesture (browser autoplay policy).
+ */
+let AC = null, SFX = true, heartbeat = null;
+/* Sound registry: name -> file + default volume.
+   DRS verified effects + procedural UI tones. */
+const SFX_LIB = {
+  glitch:    { file: null,      vol: 0 },  /* glitch sound removed per user request */
+  shutter:   { file: "assets/sfx/camera-shutter.wav",   vol: 0.40 },
+  heartbeat: { file: "assets/sfx/slow_heartbeat_thumping.wav", vol: 0.10 },
+  rain:      { file: "assets/sfx/rain-ambience.wav",    vol: 0.2512 },
+};
+/* Procedural UI tones (Web Audio oscillator) used for
+   generic interactions, so EVERY action has feedback
+   even where no DRS effect file exists. */
+const UI_TONES = {
+  click:    { f: 620,  type: "triangle", dur: 0.06, vol: 0.28 },
+  hover:    { f: 880,  type: "sine",     dur: 0.03, vol: 0.14 },
+  tab:      { f: 440,  type: "square",   dur: 0.07, vol: 0.26 },
+  open:     { f: 520,  type: "triangle", dur: 0.08, vol: 0.28 },
+  close:    { f: 300,  type: "triangle", dur: 0.08, vol: 0.25 },
+  type:     { f: 980,  type: "sine",     dur: 0.02, vol: 0.12 },
+  chip:     { f: 740,  type: "sine",     dur: 0.05, vol: 0.24 },
+  search:   { f: 560,  type: "sine",     dur: 0.05, vol: 0.24 },
+  success:  { f: 760,  type: "sine",     dur: 0.11, vol: 0.28 },
+  error:    { f: 180,  type: "sawtooth", dur: 0.13, vol: 0.28 },
+};
+const _bufCache = {};
+function ac(){ if(!AC){ AC = new (window.AudioContext||window.webkitAudioContext)(); } if(AC.state==="suspended") AC.resume(); return AC; }
+async function sfxBuffer(name){
+  if(_bufCache[name]) return _bufCache[name];
+  const r = await fetch(SFX_LIB[name].file); if(!r.ok) return null;
+  const ab = await r.arrayBuffer();
+  const buf = await ac().decodeAudioData(ab);
+  _bufCache[name] = buf; return buf;
+}
+/* Play a registered DRS effect file. */
+function playEffect(name){
+  if(!SFX || !SFX_LIB[name]) return;
+  sfxBuffer(name).then(buf => {
+    if(!buf) return;
+    const ctx = ac(), src = ctx.createBufferSource(), g = ctx.createGain();
+    src.buffer = buf; g.gain.value = SFX_LIB[name].vol;
+    src.connect(g).connect(masterGain()); src.start();
+  });
+}
+/* Play a procedural UI tone (click/hover/type/...). */
+function playTone(key){
+  if(!SFX || !UI_TONES[key]) return;
+  const t = UI_TONES[key], ctx = ac();
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = t.type; o.frequency.value = t.f;
+  const now = ctx.currentTime;
+  g.gain.setValueAtTime(t.vol, now);
+  g.gain.exponentialRampToValueAtTime(0.0001, now + t.dur);
+  o.connect(g).connect(masterGain());
+  o.start(now); o.stop(now + t.dur + 0.02);
+}
+/* Unified play(): accepts an effect name OR a tone key. */
+function sfxPlay(name){ (SFX_LIB[name] ? playEffect(name) : playTone(name)); }
+/* ================= MASTER SFX BUS =================
+   Every SFX source (tones, effects, heartbeat,
+   rain ambience) routes through ONE master
+   gain so a single control can duck them all.
+   While a YouTube embed is playing, the whole
+   SFX mix drops to -25 dB so the video audio
+   stays front and center; it returns to full
+   level when the video stops. */
+let _master = null;
+function masterGain(){
+  if(!_master){
+    const ctx = ac();
+    _master = ctx.createGain();
+    _master.gain.value = SFX_MASTER_DB;
+    _master.connect(ctx.destination);
+  }
+  return _master;
+}
+const SFX_MASTER_DB = 1.0;
+const SFX_DUCK_DB = 0.0562; // -25 dB
+let _ducked = false;
+function duckSfx(on){
+  if(!_master) return;
+  if(on === _ducked) return;
+  _ducked = on;
+  const t = _master.context.currentTime;
+  _master.gain.cancelScheduledValues(t);
+  _master.gain.setValueAtTime(_master.gain.value, t);
+  _master.gain.linearRampToValueAtTime(on ? SFX_DUCK_DB : SFX_MASTER_DB, t + 0.6);
+}
+/* Glitch burst: plays the glitch effect AND applies the
+   RGB-split glitch class to the hero title. */
+function playGlitch(){
+  /* Glitch sound removed per user request.
+     Only the visual flicker + hero-title glitch
+     animation remain, driven by triggerGlitch(). */
+  const card = $("hero-title");
+  if(card){ card.classList.remove("glitching"); void card.offsetWidth; card.classList.add("glitching"); setTimeout(()=>card.classList.remove("glitching"), 220); }
+}
+function playShutter(){ playEffect("shutter"); }
+function startHeartbeat(){
+  if(!SFX || heartbeat) return;
+  sfxBuffer("heartbeat").then(buf => {
+    if(!buf) return;
+    const ctx = ac(); const src = ctx.createBufferSource(); const g = ctx.createGain();
+    src.buffer = buf; src.loop = true; g.gain.value = SFX_LIB.heartbeat.vol;
+    src.connect(g).connect(masterGain()); src.start();
+    heartbeat = { src, g };
+  });
+}
+function stopHeartbeat(){ if(heartbeat){ try{ heartbeat.src.stop(); }catch(e){} heartbeat = null; } }
+/* Rain ambience: raindrops tapping on a metal
+   roof, looping in the background at -12 dB
+   with a 5s crossfade between loops and a 10s
+   fade-in on page load. Two looped sources are
+   offset so their seams overlap: source B starts
+   5s before source A's loop wraps, so the two
+   crossfade across every loop boundary. */
+let rainNodes = null;
+function startRain(){
+  if(!SFX || rainNodes) return;
+  sfxBuffer("rain").then(buf => {
+    if(!buf || rainNodes) return;
+    const ctx = ac();
+    const dur = buf.duration;
+    const FADE = Math.min(5, dur / 2);
+    // Master ambience gain: -12 dB (0.2512),
+    // with a 10s fade-in from silence.
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0, ctx.currentTime);
+    g.gain.linearRampToValueAtTime(0.2512, ctx.currentTime + 10);
+    g.connect(masterGain());
+    // Source A: the main loop.
+    const srcA = ctx.createBufferSource();
+    srcA.buffer = buf; srcA.loop = true;
+    const gA = ctx.createGain();
+    gA.gain.value = 1;
+    srcA.connect(gA).connect(g);
+    srcA.start(0);
+    // Source B: identical loop, offset so it
+    // begins FADE seconds before A's loop ends,
+    // then crossfades across the seam and keeps
+    // alternating every loop thereafter.
+    const srcB = ctx.createBufferSource();
+    srcB.buffer = buf; srcB.loop = true;
+    const gB = ctx.createGain();
+    srcB.connect(gB).connect(g);
+    const now = ctx.currentTime;
+    const wrapAt = now + (dur - FADE);
+    // B fades in across the seam, A fades out,
+    // then they swap and keep alternating each
+    // loop with a 5s crossfade.
+    gA.gain.setValueAtTime(1, now);
+    gB.gain.setValueAtTime(0, now);
+    gB.gain.linearRampToValueAtTime(1, wrapAt + FADE);
+    gA.gain.linearRampToValueAtTime(0, wrapAt + FADE);
+    srcB.start(0, dur - FADE);
+    // Alternate the fade pair every loop.
+    let t = wrapAt + FADE;
+    const iv = setInterval(() => {
+      if(!rainNodes || rainNodes.iv !== iv){ clearInterval(iv); return; }
+      const cur = ctx.currentTime;
+      const aVal = gA.gain.value > gB.gain.value;
+      gA.gain.cancelScheduledValues(cur);
+      gB.gain.cancelScheduledValues(cur);
+      gA.gain.setValueAtTime(gA.gain.value, cur);
+      gB.gain.setValueAtTime(gB.gain.value, cur);
+      gA.gain.linearRampToValueAtTime(aVal ? 0 : 1, cur + FADE);
+      gB.gain.linearRampToValueAtTime(aVal ? 1 : 0, cur + FADE);
+    }, Math.round((dur - FADE) * 1000));
+    rainNodes = { srcA, srcB, g, gA, gB, iv };
+  });
+}
+function stopRain(){
+  if(!rainNodes) return;
+  try{
+    const ctx = ac();
+    rainNodes.g.gain.cancelScheduledValues(ctx.currentTime);
+    rainNodes.g.gain.setValueAtTime(rainNodes.g.gain.value, ctx.currentTime);
+    rainNodes.g.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.3);
+    clearInterval(rainNodes.iv);
+    const n = rainNodes;
+    setTimeout(() => { try{ n.srcA.stop(); n.srcB.stop(); }catch(e){} }, 350);
+  }catch(e){}
+  rainNodes = null;
+}
+$("sfx-toggle").addEventListener("click", () => {
+  SFX = !SFX;
+  $("sfx-toggle").setAttribute("aria-pressed", SFX);
+  $("sfx-label").textContent = SFX ? "[SFX: ON / 48BPM]" : "[SFX: OFF]";
+  $("wave-container").classList.toggle("opacity-20", !SFX);
+  if(SFX){ startHeartbeat(); startRain(); playGlitch(); } else { stopHeartbeat(); stopRain(); }
+});
+/* SFX are ON by default and AUTO-START like an
+   idle game: we try immediately on page load and
+   then keep resuming on ANY user signal (mouse
+   movement, wheel, scroll, touch, key, pointer,
+   tab focus) until the AudioContext is actually
+   "running". Browsers gate unmuted audio on a
+   user gesture, so heartbeat+rain begin the
+   moment the first signal lands - no click
+   needed beyond moving the mouse over the page. */
+let _rainStarted = false, _unlocked = false;
+function startAllSfx(){
+  if(!SFX || _rainStarted) return;
+  const ctx = ac();
+  if(ctx.state === "running"){
+    _rainStarted = true; _unlocked = true;
+    startHeartbeat(); startRain(); playGlitch();
+  }
+}
+(function autoStartSfx(){
+  /* Fire as early as possible, then retry on
+     every signal until the context is running. */
+  startAllSfx();
+  window.addEventListener("load", startAllSfx);
+  if(document.readyState === "complete") startAllSfx();
+  const signals = ["pointerdown","pointermove","keydown","wheel","touchstart","scroll","mousemove","mousedown"];
+  signals.forEach(ev => {
+    document.addEventListener(ev, startAllSfx, { passive: true, capture: true });
+  });
+  document.addEventListener("visibilitychange", () => { if(!document.hidden) startAllSfx(); });
+  window.addEventListener("focus", startAllSfx);
+  /* Extra safety: if the context somehow stays
+     suspended (very old browser), keep nudging. */
+  setInterval(() => { if(SFX && !_unlocked){ ac(); if(AC && AC.state === "suspended") AC.resume(); startAllSfx(); } }, 1500);
+})();
+/* Creepy ambient glitch bursts every ~14s while enabled. */
+setInterval(() => { if(SFX && Math.random() < 0.3) playGlitch(); }, 14000);
+
+/* Pipeline sequential stage flash: cycles the red
+   flash across REDDIT STORIES -> REDDIT CONFESSIONS
+   -> CREEPYPASTA, one stage at a time, left to
+   right, looping forever. */
+(function pipelineCycle(){
+  const stages = Array.prototype.slice.call(document.querySelectorAll(".pipeline-stage"));
+  if(!stages.length) return;
+  let i = 0;
+  setInterval(() => {
+    stages.forEach(s => s.classList.remove("active"));
+    stages[i % stages.length].classList.add("active");
+    i++;
+  }, 900);
+})();
+
+/* Guarantee the pipeline strip stays on ONE line on
+   ANY device: measure the rendered width and shrink
+   the font until it fits its container. Runs on load,
+   resize, and font load. */
+(function pipelineFit(){
+  const bar = document.querySelector(".pipeline-stage");
+  if(!bar) return;
+  const row = bar.parentElement;
+  const BASE = parseFloat(getComputedStyle(row).fontSize) || 16;
+  function fit(){
+    row.style.fontSize = "";
+    let size = BASE;
+    // Shrink in small steps until the strip's scroll
+    // width fits within the container's client width.
+    let guard = 40;
+    while(row.scrollWidth > row.clientWidth && size > 4 && guard-- > 0){
+      size = Math.max(4, size - 0.25);
+      row.style.fontSize = size + "px";
+    }
+  }
+  fit();
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  window.addEventListener("resize", fit);
+  window.addEventListener("load", fit);
+})();
+
+/* -------- Universal interaction wiring (SoundCN pattern) --------
+   Every clickable/hoverable element and every text input gets a
+   sound. Delegated so dynamically-rendered cards are covered too.
+   Hover is throttled (min 120ms) so it doesn't drone over the
+   other effects. */
+document.addEventListener("pointerdown", (e) => {
+  if(!SFX) return;
+  const t = e.target.closest("button, a, .chip, .tab-button, input, select, label, [role=tab], .pipeline-stage");
+  if(t) playTone("click");
+});
+let _lastHover = 0;
+document.addEventListener("mouseover", (e) => {
+  if(!SFX) return;
+  const now = Date.now();
+  if(now - _lastHover < 120) return;
+  const t = e.target.closest("button, a, .chip, .tab-button, [role=tab], .pipeline-stage");
+  if(t){ _lastHover = now; playTone("hover"); }
+}, { passive: true });
+/* Typing into ANY text box on the site gets a key-tick.
+   Throttled so it does not spam (min 60ms between ticks). */
+let _lastType = 0;
+document.addEventListener("keydown", (e) => {
+  if(!SFX) return;
+  if(e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.isContentEditable)){
+    const now = Date.now();
+    if(now - _lastType > 60){ _lastType = now; playTone("type"); }
+  }
+});
+/* Accordion / expandable rows: open tone. */
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest("[onclick*='toggleAccordion']");
+  if(btn) playTone("open");
+});
+/* Clicking ANYWHERE on a live-queue card header drops
+   the card down/up (instead of only the arrow icon). */
+document.addEventListener("click", (e) => {
+  const head = e.target.closest(".episode-card-header");
+  if(!head) return;
+  const cid = head.getAttribute("data-cid");
+  if(!cid) return;
+  const content = document.getElementById(cid);
+  if(!content) return;
+  const btn = head.querySelector("button[aria-expanded]");
+  const nowOpen = content.classList.toggle("hidden") === false;
+  if(btn) btn.setAttribute("aria-expanded", String(nowOpen));
+  playTone("open");
+});
+
+/* ================= TABS ================= */
+function switchTab(key){
+  sfxPlay("tab");
+  ["queue","archive","submit"].forEach(k => {
+    const btn = $("tab-"+k), panel = $("tab-panel-"+k);
+    const on = k === key;
+    btn.setAttribute("aria-selected", on);
+    btn.classList.toggle("text-blood", on); btn.classList.toggle("border-blood", on);
+    btn.classList.toggle("bg-terminal-card/60", on); btn.classList.toggle("font-bold", on);
+    btn.classList.toggle("text-bone-dim", !on); btn.classList.toggle("border-transparent", !on);
+    panel.classList.toggle("hidden", !on);
+  });
+  ACTIVE = key;
+  if(SFX) playShutter();
+  if(key === "queue") renderQueue();
+  if(key === "archive") renderArchive();
+}
+
+/* ================= DATA LOADING (realtime) ================= */
+async function load(){
+  try{
+    const res = await fetch(API, { cache: "no-store" });
+    if(!res.ok) throw new Error("HTTP "+res.status);
+    DATA = await res.json();
+    refreshMetrics(); renderQueue(); updateSyncedBadge(DATA.synced_at);
+    if(DATA.updated_at){
+      $("queue-updated").textContent = "QUEUE LAST UPDATED " + fmtNative(DATA.updated_at);
+    }
+  }catch(e){
+    const q = $("queue-cards-container");
+    if(q) q.innerHTML = '<div class="empty">Could not load the queue. The queue service may be down or your connection is blocked — try again shortly.</div>';
+    $("sync-line").textContent = "SYNC FAILED";
+  }
+}
+async function loadDone(){
+  try{
+    const res = await fetch(DONE_API, { cache: "no-store" });
+    if(!res.ok) throw new Error("HTTP "+res.status);
+    DONE = await res.json();
+    /* Normalize the field name: the server returns
+       "episodes" (the canonical repo field), but the
+       archive renderer reads "completed_episodes".
+       Accept both so the live site matches the local
+       preview regardless of which name the API sends. */
+    DONE.completed_episodes = DONE.completed_episodes || DONE.episodes || [];
+    renderArchive(); updateSyncedBadge(DONE.synced_at);
+  }catch(e){ /* archive silently keeps last good data */ }
+}
+function updateSyncedBadge(iso){
+  if(!iso) return;
+  $("synced-badge").hidden = false;
+  $("synced-badge").textContent = "GitHub last synced " + fmtNative(iso);
+}
+/* Format an ISO timestamp in the VISITOR's native
+   timezone, with the short timezone abbreviation in
+   brackets (e.g. "10/15/2026, 2:30 PM (AEDT)").
+   Intl's "short" name sometimes yields "GMT+11"
+   in Node/edge runtimes, so we resolve the IANA
+   zone's proper abbreviation (AEDT/AEST etc.) from
+   the offset when the short name is a bare offset. */
+function tzAbbr(d, offsetMin){
+  // Known Australian Eastern zones (the operator's
+  // region) resolve to AEST/AEDT; other zones fall
+  // back to Intl's short name or a GMT+x label.
+  try{
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+    const inSydney = /Sydney|Melbourne|Brisbane|Australia\/(?!.*Hobart)/i.test(tz) || tz === "Australia/Sydney";
+    const aus = /Australia/.test(tz);
+    if(aus && (tz.includes("Sydney") || tz.includes("Melbourne") || tz.includes("Brisbane") || tz.includes("Canberra"))){
+      // Eastern Australia: AEST (UTC+10) / AEDT (UTC+11, DST Oct-Apr)
+      const hrs = offsetMin / 60;
+      return hrs >= 11 ? "AEDT" : "AEST";
+    }
+  }catch(e){}
+  try{
+    const parts = new Intl.DateTimeFormat("en-US", { timeZoneName:"short" }).formatToParts(d);
+    const tzn = parts.find(p => p.type === "timeZoneName");
+    if(tzn && tzn.value && !/^GMT[+-]\d+$/.test(tzn.value)) return tzn.value;
+  }catch(e){}
+  if(offsetMin !== null && offsetMin !== undefined){
+    const sign = offsetMin < 0 ? "-" : "+";
+    const abs = Math.abs(offsetMin);
+    return "GMT" + sign + Math.floor(abs/60) + (abs%60 ? ":" + String(abs%60).padStart(2,"0") : "");
+  }
+  return "";
+}
+function fmtNative(iso){
+  if(!iso) return "";
+  const d = new Date(iso);
+  if(isNaN(d.getTime())) return "";
+  const offsetMin = -d.getTimezoneOffset();
+  const tz = tzAbbr(d, offsetMin);
+  const when = d.toLocaleString(undefined, { dateStyle:"medium", timeStyle:"short" });
+  return tz ? when + " (" + tz + ")" : when;
+}
+function refreshMetrics(){
+  if(!DATA) return;
+  const eps = DATA.episodes || [];
+  const words = eps.reduce((s,e)=>s+(e.total_words||e.word_count||0),0);
+  const building = eps.filter(e=>e.build_state==="building");
+  const queued = eps.filter(e=>e.build_state!=="building");
+  $("m-queue").textContent = String(queued.length).padStart(2,"0") + " EPS";
+  $("m-words").textContent = words.toLocaleString();
+  $("m-building").textContent = building.length ? building[0].number : "—";
+  const next = eps.filter(e=>e.build_state!=="building").sort((a,b)=>(a.eta_ts||0)-(b.eta_ts||0))[0];
+  $("m-next").textContent = next ? new Date(next.eta_ts * 1000).toLocaleDateString(undefined,{month:"short",day:"numeric"}).toUpperCase() : "—";
+  $("banner-stats").textContent = "QUEUE: " + eps.length + " EPS · " + building.length + " BUILDING";
+  $("tab-count-queue").textContent = "(" + eps.length + ")";
+  if(DONE) $("tab-count-archive").textContent = "(" + (DONE.completed_episodes||[]).length + ")";
+  if(DATA.repo){
+    $("footer-commit").textContent = "#" + String(DATA.repo.sha||"").slice(0,7);
+    if(DATA.repo.synced_at) updateSyncedBadge(DATA.repo.synced_at);
+  }
+}
+
+/* ================= QUEUE RENDERING ================= */
+function fmtDur(sec){
+  sec = Math.round(sec||0);
+  const h = Math.floor(sec/3600), m = Math.round((sec%3600)/60);
+  return h ? "~"+h+"h "+m+"m" : "~"+m+"m";
+}
+function fmtEta(ts){
+  if(!ts) return "—";
+  // eta_ts is a UNIX timestamp in SECONDS (Python
+  // datetime.timestamp()); JS Date wants MILLISECONDS.
+  return new Date(ts * 1000).toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"});
+}
+function stateChip(e){
+  const s = e.build_state || "queued";
+  if(s === "building") return '<span class="px-2 py-0.5 rounded bg-status-crimsonBg text-blood-glow border border-blood/60 text-xs font-semibold uppercase pulse-dot">⚙ IN PROGRESS</span>';
+  if(s === "published") return '<span class="px-2 py-0.5 rounded bg-status-emeraldBg text-status-emerald border border-status-emerald/60 text-xs font-semibold uppercase">RELEASED</span>';
+  return '<span class="px-2 py-0.5 rounded bg-terminal-surface border border-terminal-border text-bone-dim text-xs uppercase">QUEUED</span>';
+}
+/* Video-type chip. Three canonical types:
+   SUBMITTED STORY (reddit_stories_submitted),
+   CONFESSION (confessions_scraped), and
+   CREEPYPASTA - reserved for theme
+   creepypasta_fandom_wiki only (the label
+   stays "Creepypasta"; the fandom-wiki origin
+   is implied, never printed). Any other theme
+   on a submitted story falls back to SUBMITTED
+   STORY so the chip is never empty. */
+function videoType(e){
+  const kind = e.kind || "";
+  const theme = (e.theme || "").toLowerCase();
+  if(kind === "confessions_scraped") return { key:"confession", label:"CONFESSION", cls:"bg-status-amberBg border-status-amber text-status-amber" };
+  if(theme === "creepypasta_fandom_wiki") return { key:"creepypasta", label:"CREEPYPASTA", cls:"bg-purple-900/50 border-purple-500 text-purple-300" };
+  return { key:"submitted", label:"SUBMITTED STORY", cls:"bg-status-emeraldBg border-status-emerald text-status-emerald" };
+}
+function typeChip(e){
+  const t = videoType(e);
+  return '<span class="px-2 py-0.5 rounded border text-[10px] font-semibold uppercase tracking-wide '+t.cls+'">'+t.label+'</span>';
+}
+function matchesChips(e){
+  const f = FILTERS.chips;
+  if(f.has("multi") && !isMultiPart(e)) return false;
+  if(f.has("building") && e.build_state !== "building") return false;
+  if(f.has("long") && ((e.est_episode_seconds||e.duration_s)||0) < 3600) return false;
+  // Video-type chips: each filters on the
+  // canonical type key (submitted/confession/
+  // creepypasta). Multiple type chips are OR'd.
+  const typeFilters = ["submitted","confession","creepypasta"].filter(k => f.has(k));
+  if(typeFilters.length && !typeFilters.includes(videoType(e).key)) return false;
+  return true;
+}
+function matchesText(e){
+  const t = FILTERS.text;
+  if(!t) return true;
+  return cardHaystack(e).includes(t);
+}
+/* Multi-part detection - an episode qualifies only
+   when its stories are genuinely one story split into
+   parts (part 1 / part 2 / part 3...). Signals, in
+   priority order:
+   1. explicit part_count > 1 on any story
+   2. title contains an explicit part marker (part,
+      pt., chapter, #N, "N of M", "continued")
+   3. all stories by the SAME author AND highly
+      similar titles (shared prefix / same words)
+   4. identical titles by the same author (part split
+      without a marker in the title)
+   Covers cases where the reddit posts don't literally
+   say "part 1/2/3". */
+function normTitle(t){
+  return (t||"").toLowerCase().replace(/[^a-z0-9 ]+/g," ").replace(/\b(part|pt|chapter|ch)\s*\d+\b/g," ").replace(/\s+/g," ").trim();
+}
+function sharedPrefix(a, b){
+  const wa = a.split(" "), wb = b.split(" ");
+  let n = 0;
+  for(let i = 0; i < Math.min(wa.length, wb.length); i++){
+    if(wa[i] === wb[i]) n++; else break;
+  }
+  return n;
+}
+function hasPartMarker(t){
+  return /\b(part|pt\.?|chapter|ch\.?)\s*\d+\b/i.test(t||"") ||
+         /\b\d+\s+of\s+\d+\b/i.test(t||"") ||
+         /#\d+/i.test(t||"") ||
+         /\b(continued|conclusion|finale|part\s*[-–]\s*\d+)\b/i.test(t||"");
+}
+function isMultiPart(e){
+  const stories = e.stories || [];
+  if(stories.length < 2) return false;
+  // 1. explicit part_count
+  if(stories.some(s => (s.part_count||0) > 1)) return true;
+  // 2. explicit part markers in titles
+  if(stories.some(s => hasPartMarker(s.title))) return true;
+  // 3/4. same author + similar titles
+  const authors = stories.map(s => (s.author||"").toLowerCase().trim());
+  const sameAuthor = authors.every(a => a && a === authors[0]);
+  if(!sameAuthor) return false;
+  const titles = stories.map(s => normTitle(s.title));
+  // identical normalized titles -> same story split up
+  if(titles.every(t => t === titles[0]) && titles[0].length > 8) return true;
+  // strong shared prefix (>= 5 words) across all -> same series
+  const minPrefix = Math.min.apply(null, titles.slice(1).map(t => sharedPrefix(titles[0], t)));
+  if(minPrefix >= 5 && titles[0].split(" ").length >= 5) return true;
+  return false;
+}
+/* Full-text haystack for an episode card: title,
+   episode label, theme, and every story's title,
+   author and subreddit. Used by both the filter
+   and the auto-open/highlight pass. */
+function cardHaystack(e){
+  const bits = [e.label||"", e.title||"", e.theme||""];
+  (e.stories||[]).forEach(s => bits.push(s.title||"", s.author||"", s.subreddit||""));
+  return bits.join(" ").toLowerCase();
+}
+function cardMatches(e, t){
+  return cardHaystack(e).includes(t);
+}
+/* Does an individual story row match the query? */
+function storyMatches(s, t){
+  return ((s.title||"")+" "+(s.author||"")+" "+(s.subreddit||"")).toLowerCase().includes(t);
+}
+function storyRow(s, i){
+  const parts = s.part_count || 1;
+  const q = FILTERS.text;
+  const hit = q && storyMatches(s, q);
+  return '<div class="p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 transition-colors card-in '+(hit?'search-hit-row':'hover:bg-terminal-surface/40')+'">'
+    + '<div class="space-y-1 w-full">'
+    + '<div class="flex items-center space-x-2"><span class="font-pixel text-blood text-lg">'+String(i+1).padStart(2,"0")+'.</span>'
+    + '<a class="font-semibold '+(hit?'row-hl':'text-bone-light hover:text-blood hover:underline')+' text-sm sm:text-base flex items-center gap-1.5" href="'+escapeHtml(s.url)+'" rel="noopener noreferrer" target="_blank"><span>'+escapeHtml(s.title)+'</span>'
+    + '<svg class="w-3.5 h-3.5 text-bone-faint inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg></a></div>'
+    + '<div class="flex flex-wrap items-center gap-2 text-xs text-bone-dim">'
+    + '<a class="'+(hit?'row-hl':'text-bone-light hover:text-blood')+' underline" href="https://www.reddit.com/user/'+encodeURIComponent(s.author||"")+'/" rel="noopener noreferrer" target="_blank">u/'+escapeHtml(s.author||"unknown")+'</a>'
+    + (s.subreddit ? '<span class="px-2 py-0.5 rounded bg-terminal-surface border border-terminal-border text-[11px]">r/'+escapeHtml(s.subreddit)+'</span>' : '')
+    + '<span>'+((s.words||s.word_count)||0).toLocaleString()+' words</span>'
+    + '<span class="text-status-emerald text-[11px] font-semibold">Consent Signed ✓</span>'
+    + '</div></div>'
+    + '<div class="flex items-center space-x-2">'
+    + (parts > 1 ? '<span class="px-2 py-1 rounded bg-status-amberBg border border-status-amber text-status-amber text-xs font-semibold">'+parts+' Parts</span>' : '<span class="px-2 py-1 rounded bg-terminal-surface border border-terminal-border text-bone-dim text-xs">Single Part</span>')
+    + '</div></div>';
+}
+function episodeCard(e, idx){
+  const stories = e.stories || [];
+  const q = FILTERS.text;
+  // Auto-open the card when the search term matches
+  // this episode (title or any story/author), so the
+  // matching stories are immediately visible.
+  const hit = q && cardMatches(e, q);
+  const open = e.build_state === "building" || hit;
+  const cid = "ep-"+e.number;
+  return '<article class="episode-card bg-terminal-card border '+(hit?'search-hit-card':(open?'border-blood/70 shadow-blood-sm':'border-terminal-border hover:border-blood/50'))+' rounded-xl overflow-hidden transition-all card-in" style="animation-delay:'+(idx*60)+'ms" data-title="'+escapeHtml(cardHaystack(e).toLowerCase())+'" data-author="'+escapeHtml(stories.map(s=>s.author||"").join(" ").toLowerCase())+'">'
+    + '<div class="episode-card-header p-5 bg-gradient-to-r from-terminal-surface via-terminal-card to-void border-b border-blood/40 flex flex-wrap items-center justify-between gap-4 cursor-pointer select-none" data-cid="'+cid+'" title="Click to expand/collapse">'
+    + '<div class="space-y-1"><div class="flex items-center space-x-3 flex-wrap">'
+    + '<span class="px-2 py-0.5 rounded '+(open?'bg-blood text-white':'bg-terminal-border text-bone-light')+' font-pixel text-base tracking-wide">EP #'+e.number+'</span>'
+    + stateChip(e)
+    + typeChip(e)
+    + '<span class="text-xs text-bone-dim hidden sm:inline">'+stories.length+' Stories Selected</span></div>'
+    + '<h2 class="text-lg sm:text-2xl font-bold font-mono text-bone-light tracking-tight hover:text-blood transition-colors">"'+escapeHtml(e.label || e.title || ("Episode "+e.number))+'</h2></div>'
+    + '<div class="flex items-center space-x-4 text-xs font-mono">'
+    + '<div class="text-right"><span class="text-bone-faint block text-[10px] uppercase">'+(open?'IN PROGRESS':'ESTIMATED DROP')+'</span><span class="'+(open?'text-status-crimson':'text-status-amber')+' font-bold text-sm">'+(open?"RECORDING":fmtEta(e.eta_ts))+'</span></div>'
+    + '<div class="h-8 w-px bg-terminal-border"></div>'
+    + '<div class="text-right"><span class="text-bone-faint block text-[10px] uppercase">TOTAL RUNTIME</span><span class="text-bone-light font-bold text-sm">'+fmtDur(e.est_episode_seconds || e.duration_s)+'</span></div>'
+    + '<button aria-expanded="'+open+'" aria-label="Toggle story list" class="p-2 rounded bg-terminal-surface hover:bg-terminal-border text-bone-light transition-transform"><svg class="w-5 h-5 '+(open?'rotate-180':'')+' transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg></button>'
+    + '</div></div>'
+    + '<div class="'+(open?'':'hidden')+' p-5 space-y-4" id="'+cid+'">'
+    + '<h3 class="text-xs font-mono uppercase tracking-widest text-bone-faint flex items-center"><span class="w-1.5 h-1.5 bg-blood rounded-full mr-2"></span>CURATED STORIES IN EPISODE ROSTER (RECORDING ORDER)</h3>'
+    + '<div class="divide-y divide-terminal-border/60 border border-terminal-border rounded-lg bg-void/60">'+stories.map(storyRow).join("")+'</div>'
+    + (e.theme ? '<div class="bg-blood-dark/20 border border-blood-dark rounded p-3 text-xs flex items-start space-x-2"><span class="text-blood font-bold font-pixel text-base">NOTE:</span><p class="text-bone-dim">'+escapeHtml(e.theme)+'</p></div>' : '')
+    + '</div></article>';
+}
+function sortedEpisodes(){
+  if(!DATA) return [];
+  const eps = (DATA.episodes||[]).slice();
+  const mode = $("sort-select").value;
+  /* Each sort does what its label says:
+     eta      -> SOONEST ETA: earliest projected drop first
+     words    -> LONGEST RUNTIME: highest total_words first
+     parts    -> MULTI-PART FIRST: most story parts first
+     building -> IN PROGRESS FIRST: building episodes float to the top */
+  const key = {
+    eta:      (a,b) => (a.eta_ts||0) - (b.eta_ts||0),
+    words:    (a,b) => (b.total_words||0) - (a.total_words||0),
+    parts:    (a,b) => (b.stories?.length||0) - (a.stories?.length||0),
+    building: (a,b) => ((a.build_state==="building"?0:1) - (b.build_state==="building"?0:1))
+  }[mode];
+  eps.sort(key);
+  return eps;
+}
+function renderQueue(){
+  if(!DATA) return;
+  const host = $("queue-cards-container");
+  const all = sortedEpisodes().filter(matchesChips).filter(matchesText);
+  /* Render only the first page; the More button
+     appends the rest into the current view. */
+  const eps = all.slice(0, queueShown);
+  host.innerHTML = eps.map(episodeCard).join("");
+  $("queue-empty-state").classList.toggle("hidden", all.length > 0);
+  /* More button: visible only when there are
+     hidden cards left to load. */
+  const moreWrap = $("queue-more-wrap");
+  const remaining = all.length - eps.length;
+  moreWrap.classList.toggle("hidden", remaining <= 0);
+  if(remaining > 0){
+    $("queue-more-label").textContent = "MORE...";
+    $("queue-more-count").textContent = "SHOWING " + eps.length + " OF " + all.length + " EPISODES — " + remaining + " MORE LOADED ON CLICK";
+  }
+}
+function loadMoreQueue(){
+  sfxPlay("chip");
+  queueShown += QUEUE_PAGE;
+  renderQueue();
+}
+function toggleAccordion(cid, btn){
+  const c = $(cid);
+  const open = btn.getAttribute("aria-expanded") === "true";
+  c.classList.toggle("hidden", open);
+  btn.setAttribute("aria-expanded", String(!open));
+  const svg = btn.querySelector("svg");
+  if(svg) svg.classList.toggle("rotate-180", !open);
+  if(SFX) playShutter();
+}
+function toggleChip(btn){
+  sfxPlay("chip");
+  const f = btn.dataset.filter;
+  if(FILTERS.chips.has(f)){ FILTERS.chips.delete(f); btn.classList.remove("bg-blood/10","border-blood","text-blood-glow"); btn.classList.add("bg-terminal-surface","border-terminal-border","text-bone-dim"); }
+  else{ FILTERS.chips.add(f); btn.classList.add("bg-blood/10","border-blood","text-blood-glow"); btn.classList.remove("bg-terminal-surface","border-terminal-border","text-bone-dim"); }
+  queueShown = QUEUE_PAGE;
+  renderQueue();
+}
+function filterQueueCards(){
+  FILTERS.text = ($("filter-input").value||"").toLowerCase().trim();
+  sfxPlay("search");
+  queueShown = QUEUE_PAGE;
+  renderQueue();
+}
+function resetFilters(){
+  FILTERS.chips.clear(); FILTERS.text = "";
+  $("filter-input").value = "";
+  document.querySelectorAll(".chip").forEach(c=>{ c.classList.remove("bg-blood/10","border-blood","text-blood-glow"); c.classList.add("bg-terminal-surface","border-terminal-border","text-bone-dim"); });
+  queueShown = QUEUE_PAGE;
+  renderQueue();
+}
+
+/* ================= COMPLETED ARCHIVE ================= */
+function completedCard(e){
+  const stories = e.stories || [];
+  const yt = e.youtube_id ? '<iframe class="yt-thumb w-full aspect-video bg-void border border-terminal-border rounded-lg" src="https://www.youtube.com/embed/'+encodeURIComponent(e.youtube_id)+'?modestbranding=1&rel=0&enablejsapi=1" title="'+escapeHtml(e.title||("Episode "+e.number))+'" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>' : "";
+  return '<article class="bg-terminal-card border border-terminal-border rounded-xl p-6 shadow-terminal card-in">'
+    + '<div class="flex flex-wrap items-center justify-between gap-4 mb-4">'
+    + '<div><span class="px-2 py-0.5 rounded bg-status-emeraldBg border border-status-emerald text-status-emerald text-xs font-bold uppercase tracking-wider">RELEASED BROADCAST</span>'
+    + '<h2 class="text-2xl sm:text-3xl font-pixel text-bone-light mt-1">EP #'+e.number+': "'+escapeHtml(e.title)+'"</h2></div>'
+    + '<div class="text-xs font-mono text-right"><span class="text-bone-faint block uppercase">PREMIERED</span><span class="text-bone-light font-semibold">'+escapeHtml(e.date||"")+(e.duration_s?"  ·  "+fmtDur(e.duration_s):"")+'</span></div></div>'
+    + '<div class="mb-4">'+yt+'</div>'
+    + (e.youtube_id ? '<div class="mb-4"><a class="px-4 py-2 bg-terminal-surface hover:bg-terminal-border text-bone-light border border-terminal-border hover:border-blood rounded text-xs font-mono transition-colors" href="https://www.youtube.com/watch?v='+encodeURIComponent(e.youtube_id)+'" rel="noopener noreferrer" target="_blank">▶ WATCH ON YOUTUBE</a></div>' : "")
+    + '<div class="space-y-2"><span class="text-xs uppercase font-mono text-bone-faint tracking-wider">NARRATED IN THIS BROADCAST:</span>'
+    + '<ul class="text-xs font-mono divide-y divide-terminal-border/50 text-bone-dim">'
+    + stories.map(s => '<li class="py-2 flex flex-wrap justify-between gap-2"><span>'+escapeHtml(s.title)+'</span><a class="text-bone-light hover:text-blood underline" href="https://www.reddit.com/user/'+encodeURIComponent(s.author||"")+'/" rel="noopener noreferrer" target="_blank">u/'+escapeHtml(s.author||"unknown")+'</a>'+(s.subreddit?'<span class="text-bone-faint">r/'+escapeHtml(s.subreddit)+'</span>':"")+'</li>').join("")
+    + '</ul></div></article>';
+}
+function renderArchive(){
+  const list = DONE && DONE.completed_episodes ? DONE.completed_episodes : (DATA && (DATA.completed_episodes || DATA.episodes)) || [];
+  const host = $("archive-list");
+  host.innerHTML = list.map(completedCard).join("");
+  $("archive-empty").classList.toggle("hidden", list.length > 0);
+  wireYoutubeDucking();
+}
+
+/* ================= SUBMIT STORY ================= */
+function toggleMultipart(){
+  const multi = document.querySelector('input[name="story_type"]:checked').value === "multi";
+  $("single-url-wrap").classList.toggle("hidden", multi);
+  $("multi-urls-wrap").classList.toggle("hidden", !multi);
+}
+function addMultiUrl(){
+  const n = $("multi-url-list").children.length + 1;
+  const inp = document.createElement("input");
+  inp.type = "url"; inp.className = "multi-url w-full bg-void border border-terminal-border focus:border-blood focus:ring-blood py-2 px-3 text-bone-light rounded";
+  inp.placeholder = "https://www.reddit.com/r/nosleep/comments/... (part "+n+")";
+  $("multi-url-list").appendChild(inp);
+}
+function showMsg(kind, text){
+  const m = $("submit-msg");
+  m.className = "p-3 rounded text-center font-mono text-xs " + (kind === "ok" ? "bg-status-emeraldBg border border-status-emerald text-status-emerald" : "bg-status-crimsonBg border border-blood text-bone-light");
+  m.textContent = text;
+  m.classList.remove("hidden");
+  setTimeout(()=>m.classList.add("hidden"), 8000);
+}
+async function submitStory(ev){
+  ev.preventDefault();
+  const multi = document.querySelector('input[name="story_type"]:checked').value === "multi";
+  const username = $("submit-author").value.trim();
+  let urls = [];
+  if(multi){ urls = [...document.querySelectorAll(".multi-url")].map(i=>i.value.trim()).filter(Boolean); }
+  else{ const v = $("submit-url").value.trim(); if(v) urls = [v]; }
+  if(!urls.length){ showMsg("err","NO REDDIT URL PROVIDED — paste at least one Reddit post link."); return false; }
+  showMsg("ok","TRANSMITTING… verifying against Reddit / Arctic Shift.");
+  try{
+    const res = await fetch(FN, { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({ reddit_urls: urls, username: username || undefined }) });
+    const out = await res.json().catch(()=>({}));
+    if(!res.ok){ showMsg("err", (out.error||("SUBMISSION REJECTED (HTTP "+res.status+")"))); return false; }
+    showMsg("ok", (out.message||"STORY TRANSMISSION RECEIVED. ADDED TO EDITORIAL REVIEW STACK.") + (out.detected_author ? " Author: u/"+out.detected_author : ""));
+    ev.target.reset(); $("multi-url-list").innerHTML = ""; toggleMultipart();
+    return false;
+  }catch(e){
+    showMsg("err","NETWORK ERROR — could not reach the submission service. Try again shortly.");
+    return false;
+  }
+}
+
+/* ================= YOUTUBE DUCKING ==================
+   When a visitor plays a YouTube embed, every
+   website SFX drops to -25 dB so the video
+   audio is front and center; the SFX return
+   to full level when the video is paused or
+   ends. Uses the YouTube IFrame Player API
+   (enablejsapi=1) with a postMessage fallback
+   so the duck still fires even if the API
+   handshake is blocked. */
+function wireYoutubeDucking(){
+  if(typeof YT !== "undefined" && YT.Player){
+    document.querySelectorAll("iframe.yt-thumb").forEach(fr => {
+      try{
+        new YT.Player(fr, {
+          events: {
+            onStateChange: (ev) => {
+              const s = ev.data;
+              // YT.PlayerState: PLAYING=1, PAUSED=2, ENDED=0
+              if(s === 1) duckSfx(true);
+              else if(s === 0 || s === 2) duckSfx(false);
+            }
+          }
+        });
+      }catch(e){ /* postMessage fallback below still applies */ }
+    });
+  }
+  /* postMessage fallback: the YT iframe posts
+     state messages; any "playing" signal ducks,
+     any pause/ended signal unducks. */
+  window.addEventListener("message", (e) => {
+    try{
+      const d = typeof e.data === "string" ? JSON.parse(e.data) : e.data;
+      if(!d || (d.event !== "onStateChange" && !d.host)) return;
+      const info = d.info !== undefined ? d.info : d.data;
+      if(info === 1) duckSfx(true);
+      else if(info === 0 || info === 2) duckSfx(false);
+    }catch(_){ /* not a YT message */ }
+  });
+}
+
+/* ================= BOOT ================= */
+load(); loadDone();
+setInterval(load, 120000);
+setInterval(loadDone, 120000);
+/* Splash-screen ENTER: trusted gesture ->
+   AudioContext unlocks -> all SFX + rain
+   ambience start immediately. */
+(function bootSplash(){
+  const splash = $("splash"), btn = $("splash-enter");
+  if(!splash || !btn) return;
+  btn.addEventListener("click", () => {
+    ac(); if(AC && AC.state === "suspended") AC.resume();
+    startAllSfx();
+    splash.classList.add("splash-gone");
+    btn.blur();
+  });
+  btn.addEventListener("keydown", (e) => {
+    if(e.key === "Enter" || e.key === " "){
+      e.preventDefault();
+      btn.click();
+    }
+  });
+})();
+</script>
+<!-- YouTube IFrame Player API (for SFX ducking while a video plays) -->
+<script src="https://www.youtube.com/iframe_api"></script>
+</body>
+</html>
