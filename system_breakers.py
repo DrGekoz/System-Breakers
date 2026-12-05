@@ -59,6 +59,12 @@ except Exception:
 
 # -- Config ----------------------------------------------------------
 PROJECT_DIR = Path(__file__).parent.resolve()
+from cross_channel_descriptions import description_for_pipeline, full_length_description_for_pipeline
+from review_gate import review_timeout_seconds
+try:
+    import local_llm
+except ImportError:
+    local_llm = None
 
 # -- Local .env loader (secrets stay out of git) ---------------------
 _ENV_FILE = PROJECT_DIR / ".env"
@@ -134,18 +140,29 @@ def _ep_thumb_dir(episode_num) -> Path:
 FALLBACK_BG = EPISODES_DIR / "_fallback_bg.png"
 EPISODES_DIR.mkdir(parents=True, exist_ok=True)
 
-LM_STUDIO_URL = "http://localhost:1234/v1/chat/completions"
+LM_STUDIO_URL = os.environ.get("LLM_BASE_URL", "http://127.0.0.1:8081/v1/chat/completions")
+
+# All :8081 traffic goes through the shared Bonsai queue (bonsai_queue.py) so
+# concurrent pipelines and agents queue for the single slot instead of racing it.
+# Non-Bonsai URLs and short liveness probes pass straight through untouched.
+try:  # pragma: no cover - optional integration
+    from bonsai_queue import queued_urlopen as _queued_urlopen
+except Exception:  # queue unavailable: never block generation
+    def _queued_urlopen(request, timeout=420.0, **kwargs):
+        import urllib.request as _urllib
+        return _urllib.urlopen(request, timeout=timeout)
+
 POCKET_TTS_URL = "http://127.0.0.1:8769"
 FAL_API_KEY = os.environ.get("FAL_API_KEY", "")
 RUNPOD_API_KEY = os.environ.get("RUNPOD_API_KEY", "")
 RUNPOD_ENDPOINT = "https://api.runpod.ai/v2/z-image-turbo/runsync"
 
-# Split Node narrator now uses the current Crayon Diet narrator clone.
-# Keep the two phase slots so the existing intro/story routing remains intact.
-CRAYON_DIET_NARRATOR = str(PROJECT_DIR / "Crayon Lore" / "voice_refs" / "crayon_narrator.wav")
-INTRO_VOICE = os.environ.get("TTS_VOICE_INTRO", CRAYON_DIET_NARRATOR)
-STORY_VOICE = os.environ.get("TTS_VOICE_STORY", CRAYON_DIET_NARRATOR)
-TTS_VOICE = os.environ.get("TTS_VOICE", CRAYON_DIET_NARRATOR)
+# Split Node narrator voice. Keep the two phase slots so the existing
+# intro/story routing remains intact, but use the same Joe Williams clone.
+SPLIT_NODE_NARRATOR = str(PROJECT_DIR / "voice_refs" / "split_node_joe_williams.wav")
+INTRO_VOICE = os.environ.get("TTS_VOICE_INTRO", SPLIT_NODE_NARRATOR)
+STORY_VOICE = os.environ.get("TTS_VOICE_STORY", SPLIT_NODE_NARRATOR)
+TTS_VOICE = os.environ.get("TTS_VOICE", SPLIT_NODE_NARRATOR)
 
 # Channel / branding
 CHANNEL_NAME = "Split Node"
@@ -335,7 +352,7 @@ def _fetch_hn_algolia(query: str) -> list[dict]:
         url = (f"https://hn.algolia.com/api/v1/search?query={q}&tags=story"
                f"&hitsPerPage=15&numericFilters=points%3E20")
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 SplitNode/1.0"})
-        with urllib.request.urlopen(req, timeout=15, context=ssl_ctx) as r:
+        with _queued_urlopen(req, timeout=15, context=ssl_ctx) as r:
             data = json.loads(r.read())
         items = []
         for h in data.get("hits", []):
@@ -820,6 +837,8 @@ def _describe_style_from_sheets() -> str:
     """Vision model: describe ONLY the shared visual painting/render style of
     the two approved style sheets (prop_style_sheet.png + location_style_sheet.
     png) - never the subjects. Returns a plain-text style descriptor."""
+    if local_llm and local_llm.is_bonsai():
+        return ""
     import base64
     imgs = [str(PROP_STYLE_REF), str(LOCATION_STYLE_REF)]
     imgs = [p for p in imgs if p and os.path.isfile(p)]
@@ -838,15 +857,15 @@ def _describe_style_from_sheets() -> str:
             b64 = base64.b64encode(Path(p).read_bytes()).decode()
             content.append({"type": "image_url",
                             "image_url": {"url": f"data:image/jpeg;base64,{b64}"}})
-        body = json.dumps({"model": "gemma-4-e4b-uncensored-hauhaucs-aggressive",
+        body = json.dumps({"model": "bonsai-27b-q1_0",
                            "messages": [{"role": "user", "content": content}],
                            "max_tokens": 250, "temperature": 0.2}).encode()
-        req = urllib.request.Request("http://localhost:1234/v1/chat/completions",
+        req = urllib.request.Request("http://127.0.0.1:8081/v1/chat/completions",
                                      data=body,
                                      headers={"Content-Type": "application/json"})
-        with urllib.request.urlopen(req, timeout=120) as r:
+        with _queued_urlopen(req, timeout=120) as r:
             out = json.loads(r.read().decode())
-        ans = out["choices"][0]["message"]["content"].strip()
+        ans = _bq.message_text(out)
         # The roleplay-tuned model adds preamble chatter no matter how strict
         # the instruction - the actual descriptor is the LAST paragraph.
         paras = [p.strip() for p in re.split(r"\n\s*\n", ans) if p.strip()]
@@ -1482,7 +1501,7 @@ def _fetch_rss_feed(feed_url: str) -> list[dict]:
         req = urllib.request.Request(feed_url, headers={
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
         })
-        with urllib.request.urlopen(req, timeout=15, context=ssl_ctx) as r:
+        with _queued_urlopen(req, timeout=15, context=ssl_ctx) as r:
             raw = r.read()
         root = ET.fromstring(raw)
         items = []
@@ -1673,7 +1692,7 @@ def _fetch_page_title(url: str) -> str:
         ssl_ctx = ssl._create_unverified_context()
         req = urllib.request.Request(url, headers={
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"})
-        with urllib.request.urlopen(req, timeout=15, context=ssl_ctx) as r:
+        with _queued_urlopen(req, timeout=15, context=ssl_ctx) as r:
             html = r.read().decode("utf-8", errors="replace")
         m = re.search(r"<title[^>]*>(.*?)</title>", html, re.DOTALL | re.IGNORECASE)
         if m:
@@ -2060,18 +2079,20 @@ def _strip_narration_meta(text: str) -> str:
     return _strip_stage_directions(text)
 
 def _llm_score_batch(messages: list[dict], max_tokens: int = 300) -> str:
-    """Minimal LM Studio call for relevance scoring (no stop tokens, low temp)."""
-    data = json.dumps({
-        "model": LLM_MODEL,
-        "messages": messages,
-        "max_tokens": max_tokens,
-        "temperature": 0.2,
-        "stop": [],
-    }).encode()
-    req = urllib.request.Request(LM_STUDIO_URL, data=data,
-                                 headers={"Content-Type": "application/json"})
+    """Relevance scoring through the selected local/cloud LLM backend."""
     try:
-        with urllib.request.urlopen(req, timeout=120) as r:
+        if local_llm and local_llm.is_bonsai():
+            return local_llm.text(messages, max_tokens=max_tokens, temperature=0.2, timeout=420)
+        data = json.dumps({
+            "model": LLM_MODEL,
+            "messages": messages,
+            "max_tokens": max_tokens,
+            "temperature": 0.2,
+            "stop": [],
+        }).encode()
+        req = urllib.request.Request(LM_STUDIO_URL, data=data,
+                                     headers={"Content-Type": "application/json"})
+        with _queued_urlopen(req, timeout=120) as r:
             result = json.loads(r.read())
         return result["choices"][0]["message"]["content"].strip()
     except Exception as e:
@@ -2144,7 +2165,7 @@ def fetch_article_paragraphs(url: str) -> list[str]:
         req = urllib.request.Request(url, headers={
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
         })
-        with urllib.request.urlopen(req, timeout=15, context=ssl_ctx) as r:
+        with _queued_urlopen(req, timeout=15, context=ssl_ctx) as r:
             html = r.read().decode("utf-8", errors="replace")
         # Strip non-article containers BEFORE <p> extraction (nav, footer,
         # sidebar, scripts, forms carry most of the junk that sneaks in)
@@ -2191,6 +2212,8 @@ def fetch_article_paragraphs(url: str) -> list[str]:
 # -- LLM (LM Studio) -------------------------------------------------
 
 def _llm_chat(messages: list[dict], max_tokens: int = 2000, temp: float = 0.8) -> str:
+    if local_llm and local_llm.is_bonsai():
+        return local_llm.text(messages, max_tokens=max_tokens, temperature=temp, timeout=420)
     data = json.dumps({
         "model": LLM_MODEL,
         "messages": messages,
@@ -2199,14 +2222,10 @@ def _llm_chat(messages: list[dict], max_tokens: int = 2000, temp: float = 0.8) -
     }).encode()
     req = urllib.request.Request(LM_STUDIO_URL, data=data,
                                  headers={"Content-Type": "application/json"})
-    # Bumped timeout 180s -> 420s + one retry (Joe 2026-08-16): when the codex
-    # imagegen pool / upscaler is running on the SAME GPU, LM Studio inference
-    # crawls and a 2000-token shot prompt can exceed 180s. A short timeout that
-    # aborts mid-generation makes every shot cascade into a slow retry/fallback.
     last_err = ""
     for attempt in (1, 2):
         try:
-            with urllib.request.urlopen(req, timeout=420) as r:
+            with _queued_urlopen(req, timeout=420) as r:
                 result = json.loads(r.read())
             return result["choices"][0]["message"]["content"].strip()
         except Exception as e:
@@ -2240,8 +2259,8 @@ CODEX_SCRIPT_EFFORT = os.environ.get("CODEX_SCRIPT_EFFORT", "low")
 # model drive the narration writer (_script_chat); LLM_MODEL is always a valid
 # LOCAL model so the aux LM Studio calls (relevance scoring, chapter titles,
 # reachability probe) keep working even when the narrative uses Codex.
-LLM_PROVIDER = os.environ.get("LLM_PROVIDER", "").strip().lower()
-LLM_MODEL = os.environ.get("LLM_MODEL", "").strip()
+LLM_PROVIDER = os.environ.get("LLM_PROVIDER", "bonsai").strip().lower()
+LLM_MODEL = os.environ.get("LLM_MODEL", "bonsai-27b-q1_0").strip()
 NARRATIVE_MODEL = LLM_MODEL or CODEX_SCRIPT_MODEL
 
 # Kill-switch (Joe 2026-08-17): if the active writer backend fails N
@@ -2307,9 +2326,9 @@ def _lmstudio_loaded_models() -> list:
     """IDs of the models currently loaded in LM Studio (/v1/models)."""
     try:
         req = urllib.request.Request(
-            "http://localhost:1234/v1/models",
+            "http://127.0.0.1:8081/v1/models",
             headers={"User-Agent": "splitnode/1.1"})
-        with urllib.request.urlopen(req, timeout=6) as r:
+        with _queued_urlopen(req, timeout=6) as r:
             data = json.loads(r.read().decode())
         return [m.get("id", "") for m in data.get("data", []) if m.get("id")]
     except Exception:
@@ -2344,9 +2363,9 @@ def _select_llm_lmstudio() -> None:
     global LLM_PROVIDER, LLM_MODEL, NARRATIVE_MODEL
     models = _lmstudio_loaded_models()
     if not models:
-        print("  [LLM] LM Studio not reachable / nothing loaded on :1234")
+        print("  [LLM] shared Bonsai not reachable / nothing loaded on :8081")
         LLM_PROVIDER = "lmstudio"
-        LLM_MODEL = LLM_MODEL or "gemma-4-e4b-uncensored-hauhaucs-aggressive"
+        LLM_MODEL = LLM_MODEL or "bonsai-27b-q1_0"
         NARRATIVE_MODEL = LLM_MODEL
         print(f"  [LLM] defaulting to LM Studio / {LLM_MODEL}")
         return
@@ -2381,7 +2400,7 @@ def _select_llm_codex() -> None:
     if not LLM_MODEL:
         locals_ = _lmstudio_loaded_models()
         LLM_MODEL = (locals_[0] if locals_
-                     else "gemma-4-e4b-uncensored-hauhaucs-aggressive")
+                     else "bonsai-27b-q1_0")
     print(f"  [LLM] Codex -> {NARRATIVE_MODEL} (aux LM Studio -> {LLM_MODEL})")
 
 
@@ -4288,7 +4307,7 @@ def _llm_fast_reachable() -> bool:
     try:
         _req = urllib.request.Request(LM_STUDIO_URL, data=json.dumps(_payload).encode(),
                                       headers={"Content-Type": "application/json"})
-        with urllib.request.urlopen(_req, timeout=8) as _r:
+        with _queued_urlopen(_req, timeout=8) as _r:
             _LLM_REACHABLE = _r.status == 200
     except Exception:
         _LLM_REACHABLE = False
@@ -4802,11 +4821,18 @@ def _load_episode_template() -> Optional[dict]:
 
 
 def _gate(label: str) -> bool:
-    """Human review gate. Y/n (default Y) - never blocks unattended runs."""
+    """Human review gate; auto-continues after the shared timeout."""
+    timeout = review_timeout_seconds()
     try:
-        resp = input(f"\n  {label} [Y/n]: ").strip().lower()
+        resp = _input_timeout(
+            f"\n  {label} [Y/n] (auto-continue in {int(timeout)}s): ",
+            timeout,
+            "y",
+        ).strip().lower()
     except Exception:
         resp = ""
+    if not resp:
+        print(f"  [REVIEW] no response after {int(timeout)} seconds; continuing automatically")
     return resp not in ("n", "no")
 
 
@@ -6167,7 +6193,7 @@ def _runpod_generate(prompt: str, seed: int, size: str = "1280*720",
     )
     for attempt in range(3):
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
+            with _queued_urlopen(req, timeout=timeout) as resp:
                 result = json.loads(resp.read().decode())
             if result.get("status") == "COMPLETED":
                 img_url = result.get("output", {}).get("result", "")
@@ -6794,6 +6820,41 @@ def _llm_chapter_bg_prompt(title: str, chapter_num: int,
         return ""
 
 
+def _review_chapter_plan(shot: dict, topic: str = "", shots: Optional[list] = None,
+                         brand_assets: Optional[dict] = None) -> tuple[str, list[str], str]:
+    """Return the chapter card's normal prompt and image refs without rendering."""
+    n = int(shot.get("chapter_num", 1) or 1)
+    title = str(shot.get("chapter_title", "")).strip() or "The Story"
+    context = _chapter_narration_context(shots or [shot], n)
+    brand = _detect_brand_in_chapter(title, context, brand_assets or {})
+    refs: list[str] = []
+    if brand:
+        logo = _find_logo(brand)
+        if logo and os.path.isfile(logo):
+            refs.append(logo)
+    brand_clause = (f" The official {brand} company logo is included in the scene, naturally integrated into the composition like a production detail." if brand and refs else "")
+    prop_clause = _inject_prop_visuals(f"{title} {context}")
+    bg = _llm_chapter_bg_prompt(title, n, topic, context)
+    no_text = ("NO text, NO words, NO letters, NO titles, no watermark. "
+               if not refs else f"No other text besides the {brand} logo.")
+    if bg:
+        prompt = (f"{bg}.{prop_clause} A clean chapter card background with "
+                  f"{no_text} The composition is a striking themed backdrop "
+                  f"with plenty of open negative space in the CENTRE for text "
+                  f"to be overlaid later. minimal clutter, no people as the "
+                  f"main subject. 16:9 widescreen background, {DOF_CLAUSE}. "
+                  f"{_style_inject(allow_logo=bool(refs))}.{brand_clause}")
+    else:
+        prompt = ("A chapter card background. Solid near-black background with "
+                  "a subtle central glow in the centre. "
+                  f"{prop_clause} {_style_inject()} {no_text} Clean, minimal, "
+                  "professional broadcast background plate, no photos, no people, "
+                  "no objects, open negative space in the centre. 16:9 widescreen, "
+                  f"{DOF_CLAUSE}.{brand_clause}")
+    prompt = _ensure_card_prompt_relevant(prompt, title, n, topic)
+    return prompt, refs, (f"brand logo: {brand}" if brand and refs else "")
+
+
 def _generate_chapter_card(shot: dict, episode_num: int,
                            topic: str = None,
                            shots: Optional[list] = None,
@@ -6835,13 +6896,14 @@ def _generate_chapter_card(shot: dict, episode_num: int,
     # shot regen (e.g. a style change) must never wipe existing cards they
     # chose to keep.
     _regen = os.environ.get("REGEN_CHAPTERS", "").strip().lower() in ("1", "yes", "y", "true")
+    _review_override = bool(shot.get("review_touched"))
     if _regen and os.path.isfile(out):
         try:
             os.remove(out)
             print(f"  [CARD] REGEN - dropping stale chapter {n:02d} card")
         except OSError:
             pass
-    if os.path.isfile(out) and os.path.getsize(out) > 1000:
+    if os.path.isfile(out) and os.path.getsize(out) > 1000 and not _review_override:
         return out
     # ---- PREMIUM: chapter context + business logo ref (Joe 2026-08-09) ----
     context = _chapter_narration_context(shots or [], n)
@@ -6908,9 +6970,11 @@ def _generate_chapter_card(shot: dict, episode_num: int,
             "objects, open negative space in the centre. 16:9 widescreen, "
             f"{DOF_CLAUSE}."
         )
-    # LLM relevance gate: cross-check the card background against the article
-    # topic so it matches the STORY, not an off-topic scene (Joe 2026-08-09).
-    prompt = _ensure_card_prompt_relevant(prompt, title, n, topic)
+    if shot.get("review_prompt_locked") and str(shot.get("review_prompt") or shot.get("prompt") or "").strip():
+        prompt = str(shot.get("review_prompt") or shot.get("prompt")).strip()
+    if shot.get("review_refs_locked") and isinstance(shot.get("review_image_refs"), list):
+        card_refs = [str(x) for x in shot.get("review_image_refs", []) if str(x).strip()]
+    prompt = _ensure_card_prompt_relevant(prompt, title, n, topic) if not shot.get("review_prompt_locked") else prompt
     print(f"  [CARD] rendering chapter {n:02d} title card via {backend}...")
     seed = 90000 + n * 137 + episode_num
     ok = _krea_generate(prompt, seed, out, ref_images=card_refs or None, denoise=1.0,
@@ -7010,7 +7074,7 @@ def _upload_to_public_url(image_path: str) -> Optional[str]:
         req = urllib.request.Request(
             "https://0x0.st", data=body, method="POST",
             headers={"Content-Type": f"multipart/form-data; boundary={boundary}"})
-        with urllib.request.urlopen(req, timeout=60) as resp:
+        with _queued_urlopen(req, timeout=60) as resp:
             url = resp.read().decode().strip()
             return url if url.startswith("http") else None
     except Exception as e:
@@ -7019,32 +7083,42 @@ def _upload_to_public_url(image_path: str) -> Optional[str]:
 
 
 def _vision_available() -> bool:
-    """LM Studio vision model loaded? (gemma vision). Never loads it here."""
+    """Is the shared Bonsai server up and serving vision?
+
+    Bonsai now loads its multimodal projector (--mmproj), so image analysis runs
+    on the same shared server as everything else. This used to look for an
+    LM Studio gemma vision model, which meant vision was dead whenever LM Studio
+    was not holding one.
+    """
     try:
-        req = urllib.request.Request("http://localhost:1234/v1/models", method="GET")
-        with urllib.request.urlopen(req, timeout=4) as r:
+        req = urllib.request.Request("http://127.0.0.1:8081/v1/models", method="GET")
+        with _queued_urlopen(req, timeout=4) as r:
             data = json.loads(r.read().decode())
         ids = [m.get("id", "") for m in data.get("data", [])]
-        return any(("gemma" in m and "vision" in m) or "gemma-4-e4b" in m
-                   for m in ids)
+        return any("bonsai" in str(m).lower() for m in ids)
     except Exception:
         return False
 
 
 def _audit_real_photo(image_path: str, char_name: str, role: str) -> bool:
-    """Ask the local vision LLM (gemma-4-e4b, same as script gen) to audit a
-    real-person photo candidate:
+    """Ask the shared Bonsai vision model to audit a real-person photo candidate:
       - does it actually show the person?
       - is it clean of text / logos / watermarks?
     Reply format: PERSON:YES/NO TEXT:YES/NO (TEXT:YES = text/logo/watermark
     PRESENT -> reject). Returns True only when the photo passes BOTH checks.
-    When the vision model isn't loaded, accept best effort (True) - the audit
-    activates automatically once LM Studio serves the gemma model."""
+
+    Bonsai used to be text-only, so this audit was skipped outright whenever
+    Bonsai was the provider - which is why image analysis never ran. It now
+    loads its mmproj, so the audit actually executes; best-effort acceptance is
+    reserved for when the server is genuinely unreachable."""
+    if not _vision_available():
+        print("  [REALREF] no vision model available; accepting best effort")
+        return True
     try:
         import base64
         b64 = base64.b64encode(Path(image_path).read_bytes()).decode()
         body = json.dumps({
-            "model": "gemma-4-e4b-uncensored-hauhaucs-aggressive",
+            "model": "bonsai-27b-q1_0",
             "messages": [{"role": "user", "content": [
                 {"type": "text", "text":
                     "Audit this photograph for a documentary cast reference. "
@@ -7056,14 +7130,14 @@ def _audit_real_photo(image_path: str, char_name: str, role: str) -> bool:
                 {"type": "image_url", "image_url": {"url":
                     f"data:image/jpeg;base64,{b64}"}},
             ]}],
-            "max_tokens": 12, "temperature": 0,
+            "max_tokens": 96, "temperature": 0,
         }).encode()
         req = urllib.request.Request(
-            "http://localhost:1234/v1/chat/completions", data=body,
+            "http://127.0.0.1:8081/v1/chat/completions", data=body,
             headers={"Content-Type": "application/json"})
-        with urllib.request.urlopen(req, timeout=60) as r:
+        with _queued_urlopen(req, timeout=60) as r:
             out = json.loads(r.read().decode())
-        ans = out["choices"][0]["message"]["content"].strip()
+        ans = _bq.message_text(out)
         person = re.search(r"PERSON:\s*(YES|NO)", ans, re.I)
         text = re.search(r"TEXT:\s*(YES|NO)", ans, re.I)
         # REJECT ONLY ON EXPLICIT NO. When the vision model returns something
@@ -7151,7 +7225,7 @@ def _serpapi_web_snippets(query: str, num: int = 3) -> list[str]:
         url = (f"https://serpapi.com/search.json?engine=google&q={q}"
                f"&api_key={key}&num={num}")
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=25) as r:
+        with _queued_urlopen(req, timeout=25) as r:
             data = json.loads(r.read().decode())
         snippets: list[str] = []
         kb = data.get("knowledge_graph", {}) or {}
@@ -7226,7 +7300,7 @@ def _google_images_candidates(char_name: str, role: str) -> list[str]:
         url = (f"https://serpapi.com/search.json?engine=google_images&q={q}"
                f"&api_key={key}&ijn=0&num=6")
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=30) as r:
+        with _queued_urlopen(req, timeout=30) as r:
             data = json.loads(r.read().decode())
         out: list[str] = []
         for res in data.get("images_results", []):
@@ -7255,7 +7329,7 @@ def _openverse_candidates(char_name: str, role: str) -> list[str]:
                 f"https://api.openverse.org/v1/images/?q={qq}&page_size=6"
                 f"&license_type=all",
                 headers={"User-Agent": "splitnode-doc-pipeline/1.0"})
-            with urllib.request.urlopen(req, timeout=25) as r:
+            with _queued_urlopen(req, timeout=25) as r:
                 data = json.loads(r.read().decode())
             hits = [res.get("url") or res.get("thumbnail")
                     for res in data.get("results", []) if res]
@@ -7379,7 +7453,7 @@ def _find_real_reference(char_name: str, role: str) -> Optional[str]:
         for attempt in (1, 2):
             try:
                 req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
-                with urllib.request.urlopen(req, timeout=25) as r:
+                with _queued_urlopen(req, timeout=25) as r:
                     blob = r.read()
                 if len(blob) < 5000:
                     break
@@ -7434,7 +7508,7 @@ def _download_realref_url(char_name: str, url: str, out: Path,
         return None
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=30) as r:
+        with _queued_urlopen(req, timeout=30) as r:
             blob = r.read()
         if len(blob) < 5000:
             print(f"  [REALREF] {char_name}: override too small / no bytes")
@@ -7527,7 +7601,7 @@ def _find_prop_reference(prop: str) -> Optional[str]:
         for attempt in (1, 2):
             try:
                 req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
-                with urllib.request.urlopen(req, timeout=25) as r:
+                with _queued_urlopen(req, timeout=25) as r:
                     blob = r.read()
                 if len(blob) < 5000:
                     break
@@ -7682,7 +7756,7 @@ def _commons_logo_bytes(brand: str) -> Optional[bytes]:
     try:
         req = urllib.request.Request(
             api, headers={"User-Agent": "SplitNode/1.1 (ads.doctor.melbourne@gmail.com)"})
-        with urllib.request.urlopen(req, timeout=30) as r:
+        with _queued_urlopen(req, timeout=30) as r:
             data = json.loads(r.read().decode())
         pages = data.get("query", {}).get("pages", {})
         if not pages:
@@ -8029,7 +8103,7 @@ def _find_logo(brand: str) -> Optional[str]:
         for attempt in (1, 2):
             try:
                 req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
-                with urllib.request.urlopen(req, timeout=25) as r:
+                with _queued_urlopen(req, timeout=25) as r:
                     blob = r.read()
                 if len(blob) < 5000:
                     break
@@ -8367,10 +8441,21 @@ def _generate_prop_asset(prop: str, seed: int, out_dir: Path,
         p = f"{prompt_txt} {_style_inject()}"
         print(f"  [PROP] '{prop}' {view} panel (txt2img+style, "
               f"720p->1080p)...")
-        ok = _krea_generate(p, seed + 111 * len(view), str(pan),
-                            ref_images=None, denoise=1.0, upscale=True,
-                            steps=10, width=1280, height=720,
-                            ref_mode="img2img")
+        # Props must never be generated through Codex. Force the local
+        # ComfyUI/Krea backend for this asset, regardless of the episode's
+        # selected IMAGE_BACKEND. Restore the caller's backend afterwards.
+        _previous_backend = os.environ.get("IMAGE_BACKEND")
+        os.environ["IMAGE_BACKEND"] = "local"
+        try:
+            ok = _krea_generate(p, seed + 111 * len(view), str(pan),
+                                ref_images=None, denoise=1.0, upscale=True,
+                                steps=10, width=1280, height=720,
+                                ref_mode="img2img")
+        finally:
+            if _previous_backend is None:
+                os.environ.pop("IMAGE_BACKEND", None)
+            else:
+                os.environ["IMAGE_BACKEND"] = _previous_backend
         if ok:
             panels[view] = str(pan)
     if not panels:
@@ -9493,8 +9578,10 @@ def _generate_all_shots(shots: list[dict], character_sheets: Optional[dict] = No
         if _regen or not _valid_img:
             # A deleted/invalid image invalidates the prior LLM shot decision.
             # Rebuild the shot prompt and ref check before the regeneration task.
-            _shot.pop("_verified_prompt", None)
-            _shot.pop("_llm_refs", None)
+            if _regen and not _shot.get("review_prompt_locked"):
+                _shot.pop("_verified_prompt", None)
+            if _regen and not _shot.get("review_refs_locked"):
+                _shot.pop("_llm_refs", None)
             _todo.append(_shot)
 
     def _verify_chunk(chunk: list) -> int:
@@ -9628,10 +9715,13 @@ def _generate_all_shots(shots: list[dict], character_sheets: Optional[dict] = No
             # LLM relevance gate (Joe 2026-08-09): cross-check the prompt against the
             # article topic; rewrite the scene + rebuild if it drifted off-story.
             prompt = _ensure_shot_prompt_relevant(prompt, shot, character_sheets, _plock, topic)
-        # Panels were built up front by _build_all_character_sheets (before the
-        # shot loop); _select_shot_refs just picks the PERFECT panel(s) here.
-        refs, notes = _select_shot_refs(shot, sheets, brand_assets,
-                                        llm_refs=shot.get("_llm_refs"))
+        # The review file is authoritative once the user has reviewed a shot.
+        if shot.get("review_refs_locked") and isinstance(shot.get("review_image_refs"), list):
+            refs = [str(x) for x in shot.get("review_image_refs", []) if str(x).strip()]
+            notes = "manual shot-reference review"
+        else:
+            refs, notes = _select_shot_refs(shot, sheets, brand_assets,
+                                            llm_refs=shot.get("_llm_refs"))
         out_path = str((ep_dir or EPISODES_DIR)
                        / _shot_filename(shot, int(shot.get("seq", 0) or (shot.get("narration_idx", idx) + 1))))
         n = len(refs)
@@ -11598,112 +11688,72 @@ def _thumbnail_headline(topic: str) -> str:
         return "THEY BEAT THE SYSTEM"
     return " ".join(words[:3]).upper()
 
-_THUMBNAIL_FONT = r"C:/Windows/Fonts/impact.ttf"      # classic bold YouTube thumbnail font
-_THUMBNAIL_FONT_FALLBACK = "fonts/MyriadPro-Bold.otf"  # project font if Impact missing
+def _thumb_llm(messages, max_tokens: int = 24, temperature: float = 0.9) -> str:
+    """Adapter so the shared thumbnail rules can ask this pipeline's LLM for words."""
+    return _llm_chat(messages, max_tokens=max_tokens, temp=temperature)
 
-def _thumb_font() -> str:
-    if os.path.isfile(_THUMBNAIL_FONT):
-        return _THUMBNAIL_FONT
-    cand = os.path.join(str(PROJECT_DIR), _THUMBNAIL_FONT_FALLBACK) if PROJECT_DIR else _THUMBNAIL_FONT_FALLBACK
-    return cand if os.path.isfile(cand) else _THUMBNAIL_FONT
 
-def _burn_thumbnail_text(scene_path: str, headline: str, out_path: str) -> bool:
-    """Overlay crisp 'SPLIT NODE' (top-left) + a short curiosity headline (lower
-    third) onto the thumbnail via FFmpeg drawtext (Impact, white fill, black
-    stroke, drop shadow). Rendering text IN the image via the image model garbles
-    it; burning vector text guarantees legible, correctly positioned packaging.
-    Aligns with Adam Del Duca's thumbnail rule: ~<=4 words, a curiosity gap the
-    title doesn't answer. The font is staged next to the output as a bare
-    filename so ffmpeg's filter parser never sees a drive-letter colon. Falls
-    back gracefully if FFmpeg/font fails."""
+def _generate_thumbnail(topic: str, output_path: str, bible: Optional[dict] = None,
+                        title: str = "") -> bool:
+    """Generate the episode thumbnail under the shared hard rules (Joe, 2026-12-05).
+
+    Artwork AND typography come from ONE Codex Image Gen call
+    (yt_thumbnail_rules -> CLIProxyAPI gpt-image-2.5-sunburst, quality max).
+    The on-image words are chosen to ADD to the title and are never a repeat of
+    it; 1-3 words, or no text at all. There is no PIL/ffmpeg text pass in this
+    path - a wrong-looking thumbnail is regenerated whole, never patched.
+    """
+    print(f"  [THUMB] Generating thumbnail for: {topic[:60]}...")
     try:
-        pr = subprocess.run(
-            ["ffprobe", "-v", "error", "-select_streams", "v:0",
-             "-show_entries", "stream=width,height", "-of", "csv=p=0:s=x",
-             scene_path], capture_output=True, text=True)
-        if pr.returncode == 0 and "x" in pr.stdout:
-            try:
-                w, h = (int(x) for x in pr.stdout.strip().split("x")[:2])
-            except Exception:
-                w, h = 1280, 720
-        else:
-            w, h = 1280, 720
-        workdir = os.path.dirname(os.path.abspath(out_path)) or "."
-        # Stage the font + text files beside the output (bare names, no colons)
-        font_src = _thumb_font()
-        font_name = os.path.basename(font_src)
-        local_font = os.path.join(workdir, font_name)
-        if os.path.abspath(font_src) != os.path.abspath(local_font):
-            shutil.copyfile(font_src, local_font)
-        wm_tf = os.path.join(workdir, "_thumb_wordmark.txt")
-        hd_tf = os.path.join(workdir, "_thumb_headline.txt")
-        with open(wm_tf, "w", encoding="utf-8") as fh:
-            fh.write("SPLIT NODE")
-        with open(hd_tf, "w", encoding="utf-8") as fh:
-            fh.write(headline)
-        wm_size = max(24, int(h * 0.060))
-        wm_border = max(2, int(h * 0.005))
-        hd_size = max(32, int(h * 0.100))
-        # Fit the headline to the width (Impact cap-width estimate ~0.52*size)
-        est = sum(0.52 * hd_size for ch in headline if not ch.isspace()) \
-            + 0.2 * hd_size * max(0, len(headline.split()) - 1)
-        if est > 0.88 * w:
-            hd_size = max(24, int(hd_size * (0.88 * w) / est))
-        hd_border = max(3, int(h * 0.007))
-        vf = (
-            f"drawtext=fontfile={font_name}:fontsize={wm_size}:fontcolor=white:"
-            f"borderw={wm_border}:bordercolor=black:shadowx=3:shadowy=3:"
-            f"shadowcolor=black@0.6:textfile={os.path.basename(wm_tf)}:"
-            f"x={max(16, int(w * 0.02))}:y={max(16, int(h * 0.02))},"
-            f"drawtext=fontfile={font_name}:fontsize={hd_size}:fontcolor=white:"
-            f"borderw={hd_border}:bordercolor=black:shadowx=4:shadowy=4:"
-            f"shadowcolor=black@0.7:textfile={os.path.basename(hd_tf)}:"
-            f"x=(w-text_w)/2:y={int(h * 0.80)}"
-        )
-        cmd = ["ffmpeg", "-y", "-v", "error", "-i", scene_path,
-               "-vf", vf, "-frames:v", "1", out_path]
-        r = subprocess.run(cmd, capture_output=True, text=True, cwd=workdir)
-        for tmp in (local_font, wm_tf, hd_tf):
-            if os.path.exists(tmp):
-                try:
-                    os.remove(tmp)
-                except Exception:
-                    pass
-        return r.returncode == 0 and os.path.isfile(out_path) \
-            and os.path.getsize(out_path) > 1000
+        import yt_thumbnail_rules as R
     except Exception as e:
-        print(f"  [THUMB] text burn error: {e}")
+        print(f"  [FAIL] thumbnail rules module unavailable: {e}")
         return False
 
-def _generate_thumbnail(topic: str, output_path: str) -> bool:
-    print(f"  [THUMB] Generating thumbnail for: {topic[:60]}...")
-    headline = _thumbnail_headline(topic)
-    # Use the SAME channel style prompt as the main video (Joe 2026-08-09) so
-    # the thumbnail matches the episode's look exactly - no generic hardcoded
-    # style that drifts from the actual video.
-    style = _style_inject().strip()
-    prompt = _sanitize_image_prompt(
-        f"YouTube documentary thumbnail, {style}, "
-        f"dramatic cinematic scene related to: {topic[:120]}. "
-        f"Include the exact headline text '{headline}' as large, crisp, correctly spelled "
-        "thumbnail typography integrated into the artwork, plus the exact channel wordmark "
-        "'SPLIT NODE'. Moody lighting, dark color grade, high contrast, bold clickable "
-        "composition, 16:9 landscape. No other text, no watermarks, no captions, no "
-        "speech bubbles. GPT Image 2 must render the requested headline and wordmark."
+    title = (title or topic or "Split Node").strip()
+    hook_parts = []
+    if isinstance(bible, dict):
+        hook_parts = [bible.get("deeper_question", ""), bible.get("visual_hook", "")]
+    hook = " ".join(x.strip() for x in hook_parts if x and x.strip()) or topic
+    subject = (
+        "the single most striking visual moment of this story, shot close and huge "
+        f"so it fills the frame: {topic[:160]}"
     )
-    scene = os.path.join(os.path.dirname(output_path) or ".",
-                         "_ep_scene.png")
+    style = _style_inject().strip()
     try:
-        import providers
-        ok = providers.generate_thumbnail(prompt, scene, seed=70001)
-        if ok and os.path.isfile(scene) and os.path.getsize(scene) > 1000:
-            shutil.copyfile(scene, output_path)
-            print(f"  [OK] Thumbnail GPT Image 2 text artwork: {os.path.getsize(output_path)//1024}KB -> {output_path}")
-            return os.path.isfile(output_path) and os.path.getsize(output_path) > 1000
-        print("  [FAIL] Thumbnail provider returned no usable image")
+        info = R.make(
+            show="Split Node",
+            title=title,
+            hook=hook,
+            subject=subject,
+            out_path=output_path,
+            wordmark="SPLIT NODE",
+            aspect="16:9",
+            extra_style=style,
+            llm_call=_thumb_llm,
+        )
+    except R.PhraseRejected as e:
+        # A caller-supplied phrase broke a hard rule: drop the words, keep the art.
+        print(f"  [THUMB] phrase rejected ({e}) - regenerating with no on-image text")
+        try:
+            info = R.make(show="Split Node", title=title, hook=hook, subject=subject,
+                          out_path=output_path, phrase="", wordmark="SPLIT NODE",
+                          aspect="16:9", extra_style=style)
+        except Exception as inner:
+            print(f"  [FAIL] Thumbnail error: {inner}")
+            return False
     except Exception as e:
         print(f"  [FAIL] Thumbnail error: {e}")
-    return False
+        return False
+
+    ok = os.path.isfile(output_path) and os.path.getsize(output_path) > 1000
+    if ok:
+        print(f"  [OK] Thumbnail ({info.get('phrase') or 'no text'}): "
+              f"{os.path.getsize(output_path)//1024}KB -> {output_path}")
+    else:
+        print("  [FAIL] Thumbnail produced no usable image")
+    return ok
+
 
 # -- Titles / description --------------------------------------------
 
@@ -11930,6 +11980,9 @@ def _get_youtube_creds():
 
 def _upload_video_with_progress(video_path: str, title: str, description: str,
                                 tags_str: str, privacy: str = "public") -> Optional[str]:
+    description = full_length_description_for_pipeline(
+        description, "split-node", tags=tags_str, context=title
+    )
     creds = _get_youtube_creds()
     if not creds:
         return None
@@ -12033,26 +12086,14 @@ def _upload_video_with_progress(video_path: str, title: str, description: str,
         return None
 
 def _upload_thumbnail(video_id: str, thumbnail_path: str) -> bool:
-    if not os.path.isfile(thumbnail_path):
-        print("  [FAIL] Thumbnail file missing")
+    creds = _get_youtube_creds()
+    if not creds:
+        print("  [FAIL] YouTube credentials unavailable for thumbnail")
         return False
-    try:
-        creds = _get_youtube_creds()
-        if not creds:
-            print("  [FAIL] YouTube credentials unavailable for thumbnail")
-            return False
-        with open(thumbnail_path, "rb") as fh:
-            r = requests_post(
-                f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={video_id}",
-                headers={"Authorization": f"Bearer {creds.token}"},
-                files={"thumbnail": fh}, timeout=30)
-        if r.status_code == 200:
-            print("  [OK] Thumbnail uploaded and attached")
-            return True
-        print(f"  [FAIL] Thumbnail upload failed: {r.status_code} {r.text[:300]}")
-    except Exception as e:
-        print(f"  [FAIL] Thumbnail upload error: {e}")
-    return False
+    import youtube_thumbnail
+    ok = youtube_thumbnail.upload(video_id, thumbnail_path, creds.token)
+    print("  [OK] Thumbnail uploaded and attached" if ok else "  [FAIL] Thumbnail upload failed")
+    return ok
 
 def _add_video_to_playlist(video_id: str) -> bool:
     creds = _get_youtube_creds()
@@ -12161,7 +12202,7 @@ except ImportError:
         if json is not None:
             hdrs["Content-Type"] = "application/json"
         req = urllib.request.Request(url, data=body, headers=hdrs, method=method)
-        with urllib.request.urlopen(req, timeout=timeout) as r:
+        with _queued_urlopen(req, timeout=timeout) as r:
             return r
     def requests_get(url, headers=None, timeout=30):
         return _urllib_req("GET", url, headers=headers, timeout=timeout)
@@ -12249,7 +12290,7 @@ def _preflight() -> bool:
     ok = True
     try:
         req = urllib.request.Request(POCKET_TTS_URL + "/health", method="GET")
-        with urllib.request.urlopen(req, timeout=5) as r:
+        with _queued_urlopen(req, timeout=5) as r:
             if r.status == 200:
                 print(f"  [OK] PocketTTS server ({TTS_VOICE} voice)")
             else:
@@ -12262,7 +12303,7 @@ def _preflight() -> bool:
             "messages": [{"role": "user", "content": "ping"}],
             "max_tokens": 1,
         }).encode(), headers={"Content-Type": "application/json"})
-        with urllib.request.urlopen(req, timeout=10) as r:
+        with _queued_urlopen(req, timeout=10) as r:
             print(f"  [OK] LM Studio reachable")
     except Exception as e:
         print(f"  [WARN] LM Studio not reachable: {e}")
@@ -13452,8 +13493,12 @@ def _resume_episode(state: dict) -> None:
                     if ch["name"] not in sheets_cache:
                         print(f"  [SHEET] {ch['name']} not in pre-built cache "
                               f"(face panel had failed) - shot renders w/o face ref")
-            refs, notes = _select_shot_refs(shot, sheets_cache, brand_assets,
-                                            llm_refs=shot.get("_llm_refs"))
+            if shot.get("review_refs_locked") and isinstance(shot.get("review_image_refs"), list):
+                refs = [str(x) for x in shot.get("review_image_refs", []) if str(x).strip()]
+                notes = "manual shot-reference review"
+            else:
+                refs, notes = _select_shot_refs(shot, sheets_cache, brand_assets,
+                                                llm_refs=shot.get("_llm_refs"))
             out_path = str(ep_shot_dir
                            / _shot_filename(shot, int(shot.get("seq", 0) or (shot.get("narration_idx", idx) + 1))))
             n = len(refs)
@@ -13622,7 +13667,8 @@ def _resume_episode(state: dict) -> None:
             print(f"    [{ev['kind']}] @{ev['start']:.2f}s '{ev.get('text', ev.get('title', ''))}'")
 
     # 4. Video render - single pass (finished mix reused, then one encode)
-    if video_path and os.path.isfile(video_path) and os.path.getsize(video_path) > 1000:
+    _force_video_regen = os.environ.get("REGEN_VIDEO", "0").strip().lower() in ("1", "yes", "y", "true") or os.environ.get("REGEN_CLIPS", "0").strip().lower() in ("1", "yes", "y", "true") or os.environ.get("REGEN_IMAGES", "0").strip().lower() in ("1", "yes", "y", "true")
+    if not _force_video_regen and video_path and os.path.isfile(video_path) and os.path.getsize(video_path) > 1000:
         print(f"  [RESUME] Video exists, skipping: {video_path}")
     else:
         _web_task_start("render")
@@ -13649,10 +13695,16 @@ def _resume_episode(state: dict) -> None:
 
     # 4. Titles / description / tags (stored, or regenerated once)
     if not titles:
-        print("\n[TITLES] Generating...")
-        titles = _generate_titles(topic, episode_num)
-        for i, t in enumerate(titles):
-            print(f"  Title {i+1}: {t}")
+        # Fictional/manual idea workflows already supply the video title.
+        # Generate and score alternatives only for URL/RSS article sources.
+        if not article_url and os.environ.get("WEB_SOURCE_MODE", "rss").strip().lower() in ("fictional", "manual"):
+            titles = [topic.strip()] if topic.strip() else []
+            print(f"  [TITLES] Using selected idea as title: {titles[0] if titles else '(none)'}")
+        else:
+            print("\n[TITLES] Generating...")
+            titles = _generate_titles(topic, episode_num)
+            for i, t in enumerate(titles):
+                print(f"  Title {i+1}: {t}")
     if not description:
         description = _generate_description(topic, episode_num, article_url)
         description = _append_chapters_to_description(description, title_events)
@@ -14015,7 +14067,7 @@ def _episode_setup(default_ep: int):
     if _needs_comfy:
         try:
             req = urllib.request.Request("http://127.0.0.1:8188/system_stats", method="GET")
-            with urllib.request.urlopen(req, timeout=4) as r:
+            with _queued_urlopen(req, timeout=4) as r:
                 _comfy_ok = r.status == 200
         except Exception:
             _comfy_ok = False
@@ -14410,10 +14462,14 @@ def _phase_finish(ep_ctx: dict) -> None:
     if egg_report:
         print(f"\n  {egg_report}")
 
-    # 8. Titles + description
-    titles = _generate_titles(topic, episode_num, bible=story_bible)
-    for i, t in enumerate(titles):
-        print(f"  Title {i+1}: {t}")
+    # 8. Titles + description. Selected fictional/manual ideas are already titles.
+    if not article_url and os.environ.get("WEB_SOURCE_MODE", "rss").strip().lower() in ("fictional", "manual"):
+        titles = [topic.strip()] if topic.strip() else []
+        print(f"  [TITLES] Using selected idea as title: {titles[0] if titles else '(none)'}")
+    else:
+        titles = _generate_titles(topic, episode_num, bible=story_bible)
+        for i, t in enumerate(titles):
+            print(f"  Title {i+1}: {t}")
     description = _generate_description(topic, episode_num, article_url, bible=story_bible)
     description = _append_chapters_to_description(description, title_events)
     llm_tags = _generate_tags(topic, episode_num)

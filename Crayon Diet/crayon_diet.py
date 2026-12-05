@@ -59,6 +59,12 @@ PROJECT_DIR = Path(__file__).parent.resolve()
 _PARENT = PROJECT_DIR.parent
 if str(_PARENT) not in sys.path:
     sys.path.insert(0, str(_PARENT))
+from local_llm import is_bonsai as _local_llm_is_bonsai, text as _local_llm_text
+
+# Shared YouTube-thumbnail hard rules: one Codex route, art + typography in one call.
+import yt_thumbnail_rules as R  # noqa: E402  (System Breakers root added above)
+
+from cross_channel_descriptions import description_for_pipeline, full_length_description_for_pipeline
 
 # Discord invite for video descriptions
 DISCORD_INVITE = "https://discord.gg/RTjfPRHddB"
@@ -124,7 +130,7 @@ def _validate_environment():
     try:
         import urllib.request
         req = urllib.request.Request(POCKET_TTS_URL, method="GET")
-        with urllib.request.urlopen(req, timeout=5) as r:
+        with _queued_urlopen(req, timeout=5) as r:
             if r.status == 200:
                 print(f"  [OK] PocketTTS server at {POCKET_TTS_URL}")
             else:
@@ -150,7 +156,18 @@ def _validate_environment():
     return all_good
 
 
-LM_STUDIO_URL = "http://localhost:1234/v1/chat/completions"
+LM_STUDIO_URL = os.environ.get("LLM_BASE_URL", "http://127.0.0.1:8081/v1/chat/completions")
+
+# All :8081 traffic goes through the shared Bonsai queue (bonsai_queue.py) so
+# concurrent pipelines and agents queue for the single slot instead of racing it.
+# Non-Bonsai URLs and short liveness probes pass straight through untouched.
+try:  # pragma: no cover - optional integration
+    from bonsai_queue import queued_urlopen as _queued_urlopen
+except Exception:  # queue unavailable: never block generation
+    def _queued_urlopen(request, timeout=420.0, **kwargs):
+        import urllib.request as _urllib
+        return _urllib.urlopen(request, timeout=timeout)
+
 # Canonical cloud fallback name used by the shared System Breakers launchers.
 # Crayon Diet remains local-first unless its launcher supplies a cloud backend.
 FALLBACK_LLM_MODEL = os.environ.get("FALLBACK_LLM_MODEL", "gpt-5.6-luna")
@@ -422,7 +439,7 @@ def _fetch_rss_feed(feed_url: str) -> list[dict]:
         req = urllib.request.Request(feed_url, headers={
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
         })
-        with urllib.request.urlopen(req, timeout=15, context=ssl_ctx) as r:
+        with _queued_urlopen(req, timeout=15, context=ssl_ctx) as r:
             raw = r.read()
         root = ET.fromstring(raw)
         items = []
@@ -642,9 +659,9 @@ def _pick_article_from_feeds() -> tuple[str, str]:
 # ====================================================================
 
 def _llm_chat(messages: list[dict], max_tokens: int = 250, temp: float = 0.85) -> str:
-    """Call LM Studio (OpenAI-compatible API). Returns text response."""
+    """Call the selected local LLM backend. Bonsai is local-first and no-thinking."""
     total_chars = sum(len(str(m.get("content", ""))) for m in messages)
-    MAX_PROMPT_CHARS = (12222 - max_tokens - 100) * 4  # ~47K chars for 12K context model
+    MAX_PROMPT_CHARS = (12222 - max_tokens - 100) * 4
     if total_chars > MAX_PROMPT_CHARS:
         for m in messages:
             if m["role"] == "system" and len(m["content"]) > 2000:
@@ -654,24 +671,17 @@ def _llm_chat(messages: list[dict], max_tokens: int = 250, temp: float = 0.85) -
             for m in messages:
                 if m["role"] == "user" and len(m["content"]) > 500:
                     m["content"] = m["content"][:497] + "..."
-    data = json.dumps({
-        "model": "gemma-4-e4b-uncensored-hauhaucs-aggressive",
-        "messages": messages,
-        "max_tokens": max_tokens,
-        "temperature": temp,
-        "stop": ["\n\n"],
-    }).encode()
-    req = urllib.request.Request(
-        LM_STUDIO_URL,
-        data=data,
-        headers={"Content-Type": "application/json"}
-    )
     try:
-        with urllib.request.urlopen(req, timeout=120) as r:
+        if _local_llm_is_bonsai():
+            return _local_llm_text(messages, max_tokens=max_tokens, temperature=temp, timeout=420)
+        data = json.dumps({"model": "bonsai-27b-q1_0",
+                           "messages": messages, "max_tokens": max_tokens,
+                           "temperature": temp, "stop": ["\n\n"]}).encode()
+        req = urllib.request.Request(LM_STUDIO_URL, data=data,
+                                     headers={"Content-Type": "application/json"})
+        with _queued_urlopen(req, timeout=120) as r:
             result = json.loads(r.read())
-        text = result["choices"][0]["message"]["content"].strip()
-        text = text.strip("\"'")
-        return text
+        return result["choices"][0]["message"]["content"].strip().strip("\"'")
     except Exception as e:
         print(f"  [LLM error] {e}")
         return "I plead the fifth... or whatever the cheese version of that is."
@@ -729,18 +739,16 @@ def _is_junk_paragraph(text: str) -> bool:
     return False
 
 def _llm_score_batch(messages: list[dict], max_tokens: int = 300) -> str:
-    """Minimal LM Studio call for relevance scoring (no stop tokens, low temp)."""
-    data = json.dumps({
-        "model": "gemma-4-e4b-uncensored-hauhaucs-aggressive",
-        "messages": messages,
-        "max_tokens": max_tokens,
-        "temperature": 0.2,
-        "stop": [],
-    }).encode()
-    req = urllib.request.Request(LM_STUDIO_URL, data=data,
-                                 headers={"Content-Type": "application/json"})
+    """Relevance scoring through the selected local LLM backend."""
     try:
-        with urllib.request.urlopen(req, timeout=120) as r:
+        if _local_llm_is_bonsai():
+            return _local_llm_text(messages, max_tokens=max_tokens, temperature=0.2, timeout=420)
+        data = json.dumps({"model": "bonsai-27b-q1_0",
+                           "messages": messages, "max_tokens": max_tokens,
+                           "temperature": 0.2, "stop": []}).encode()
+        req = urllib.request.Request(LM_STUDIO_URL, data=data,
+                                     headers={"Content-Type": "application/json"})
+        with _queued_urlopen(req, timeout=120) as r:
             result = json.loads(r.read())
         return result["choices"][0]["message"]["content"].strip()
     except Exception as e:
@@ -813,7 +821,7 @@ def fetch_article_paragraphs(url: str) -> list[str]:
         req = urllib.request.Request(url, headers={
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
         })
-        with urllib.request.urlopen(req, timeout=15, context=ssl_ctx) as r:
+        with _queued_urlopen(req, timeout=15, context=ssl_ctx) as r:
             html = r.read().decode("utf-8", errors="replace")
         html = re.sub(r'\s+style="[^"]*"', '', html, flags=re.IGNORECASE)
         html = re.sub(r"\s+style='[^']*'", '', html, flags=re.IGNORECASE)
@@ -1096,7 +1104,7 @@ def _download_music(output_path: str) -> bool:
     url = random.choice(SOUNDHELIX_URLS)
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "CrayonDiet/1.0"})
-        with urllib.request.urlopen(req, timeout=30) as r:
+        with _queued_urlopen(req, timeout=30) as r:
             with open(output_path, "wb") as f:
                 f.write(r.read())
         return os.path.getsize(output_path) > 50000
@@ -2607,135 +2615,87 @@ def _render_shorts(tts_files: list[str], bot_keys: list[str], episode_num: int, 
 #  Thumbnail Generator
 # ====================================================================
 
-def _codex_ps_quote(s: str) -> str:
-    """Single-quote a path for a PowerShell -Command string (Split Node pattern)."""
-    return "'" + s.replace("'", "''") + "'"
+CRAYON_DIET_LOOK = (
+    "Chaotic neon TV-studio debate-show energy: the characters crammed around a glossy "
+    "high-tech debate desk, hot magenta and cyan studio lighting, blown-out spotlights "
+    "and lens flare, chunky cel-shaded 3D-cartoon rendering with thick readable shapes, "
+    "meme energy, zero photorealism, high-impact YouTube thumbnail framing."
+)
 
 
-def _codex_thumb_snapshot(generated) -> set:
-    """Set of existing codex outputs on disk (both call_* and ig_* naming)."""
-    out = set()
-    for p in generated.rglob("call_*.png"):
-        out.add(os.path.abspath(str(p)))
-    for p in generated.rglob("ig_*.png"):
-        out.add(os.path.abspath(str(p)))
-    return out
+def _thumbnail_llm(messages, max_tokens: int = 200, temperature: float = 0.8) -> str:
+    """Adapter: yt_thumbnail_rules' llm_call(messages, max_tokens=, temperature=)
+    shape onto this pipeline's own _llm_chat(messages, max_tokens=, temp=)."""
+    return _llm_chat(messages, max_tokens=max_tokens, temp=temperature)
 
 
-def _thumbnail_headline(topic: str) -> str:
-    """Short all-caps clickbait headline for the thumbnail (2-4 words)."""
-    msg = [
-        {"role": "system", "content": (
-            "Write a short clickbait YouTube thumbnail headline for a debate-show "
-            "episode about: a hot tech/AI/internet topic. Rules: exactly 2-4 words, "
-            "ALL CAPS, curiosity gap, dramatic, no punctuation except maybe one "
-            "exclamation mark. Return ONLY the headline."
-        )},
-        {"role": "user", "content": f"Topic: {topic}\n\nWrite the headline."}
-    ]
-    text = _llm_chat(msg, max_tokens=30, temp=0.9).strip().strip('"\'')
-    if text and 1 < len(text.split()) <= 5:
-        return text.upper()
-    # Fallback: keyword extraction from the topic
-    stop = {"that", "with", "from", "your", "this", "what", "the",
-            "and", "for", "are", "was", "how", "why", "who"}
-    words = [w for w in re.findall(r"[A-Za-z0-9']+", topic)
-             if w.lower() not in stop and len(w) > 3]
-    if not words:
-        return "THE DEBATE"
-    return " ".join(words[:3]).upper()
+def _thumbnail_subject(topic: str, winner: str = "", hook: str = "") -> str:
+    """ONE line: the single most striking visual moment of this episode.
+
+    Derived in code from the episode itself (hard rule 2: one idea, never the
+    whole video) so the image model is never asked to invent the episode.
+    """
+    beat = re.sub(r"\s+", " ", str(topic or hook or "")).strip().rstrip(".")
+    if len(beat) > 110:
+        beat = beat[:110].rsplit(" ", 1)[0] + "..."
+    lead = (winner or "Big Tony Mozarella").strip()
+    subject = (
+        f"{lead} planted at the neon-lit debate desk, one hand slammed flat on the "
+        f"table mid-ruling and a scorecard held up in the other, while the rest of "
+        f"the Crayon Diet cast erupt in a shouting wall right behind them"
+    )
+    if beat:
+        subject += f" over {beat}"
+    return subject + "."
 
 
-def _generate_thumbnail(topic: str, output_path: str) -> bool:
-    """Generate a 16:9 thumbnail via Codex CLI GPT Image 2 (bot images as refs).
-    GPT Image 2 renders the channel wordmark + clickbait headline text DIRECTLY
-    into the image (Joe 2026-08-20) - no ffmpeg text burn."""
+def _generate_thumbnail(topic: str, output_path: str,
+                        title: str = "", hook: str = "", winner: str = "") -> bool:
+    """Generate the 16:9 thumbnail through yt_thumbnail_rules.make().
+
+    ONE Codex Image Gen call renders the artwork AND its typography (Joe
+    2026-12-05). PIL text, ffmpeg drawtext, post-hoc overlays and every
+    fallback provider are banned for thumbnails - a failure here is a hard
+    gate, never a silent downgrade.
+    """
     print(f"  [THUMB] Generating thumbnail for: {topic[:60]}...")
-    headline = _thumbnail_headline(topic)
     bot_order = ["duck_pope", "broccolini_biceps", "big_tony", "bro_tech", "skibidi_sarah"]
     refs = []
     for bk in bot_order:
-        img_path = BOTS[bk]["image"]
-        if os.path.isfile(img_path):
-            refs.append(os.path.abspath(img_path))
+        img_path = BOTS.get(bk, {}).get("image", "")
+        if img_path and os.path.isfile(img_path):
+            name = BOTS[bk].get("display_name", BOTS[bk].get("name", bk))
+            refs.append({
+                "path": os.path.abspath(img_path),
+                "role": "identity",
+                "note": (f"{name}: this is that character's exact face and colours - "
+                         f"same head shape, features and palette, no redesign. Do not "
+                         f"copy any text, lettering, logo, caption or background that "
+                         f"appears inside the reference image."),
+            })
     print(f"  [THUMB] Attaching {len(refs)} bot reference images")
 
-    prompt = (
-        f"Compose ALL 5 characters into a dramatic YouTube-style debate show thumbnail "
-        f"for 'The Crayon Diet'. Characters described in the reference images. "
-        f"Topic: {topic[:150]}. "
-        f"They're all arguing in a chaotic TV studio with neon colors and meme energy. "
-        f"16:9 landscape. "
-        f"Large bold uppercase text 'THE CRAYON DIET' in the top-left corner. "
-        f"Large bold uppercase clickbait headline text '{headline}' centered in the "
-        f"lower third. Crisp legible text, high-impact YouTube thumbnail. "
-        f"CRITICAL: only the exact text 'THE CRAYON DIET' (top-left) and the headline "
-        f"(lower third) may appear as text. No other words, letters, numbers, "
-        f"logos, watermarks or captions anywhere in the image."
-    )
-
-    generated = Path.home() / ".codex" / "generated_images"
-    generated.mkdir(parents=True, exist_ok=True)
-    before = _codex_thumb_snapshot(generated)
-
-    # Feed /imagegen + prompt via a temp file piped through Get-Content — Windows
-    # PowerShell argument-parser limit chokes on multi-KB prompt strings inline
-    # (Split Node Joe 2026-08-09 fix).
-    _tmp = os.path.join(tempfile.gettempdir(), f"crayon_thumb_{int(time.time())}.txt")
+    subject = _thumbnail_subject(topic, winner=winner, hook=hook)
     try:
-        with open(_tmp, "w", encoding="utf-8") as f:
-            f.write("/imagegen " + prompt)
-    except Exception as e:
-        print(f"  [THUMB] could not write codex prompt temp file: {e}")
+        info = R.make(
+            show="The Crayon Diet",
+            title=(title or topic),
+            hook=(hook or topic),
+            subject=subject,
+            out_path=output_path,
+            wordmark="THE CRAYON DIET",
+            refs=refs,
+            aspect="16:9",
+            extra_style=CRAYON_DIET_LOOK,
+            llm_call=_thumbnail_llm,
+            timeout=900,
+        )
+    except Exception as exc:
+        print(f"  [FAIL] thumbnail: {type(exc).__name__}: {str(exc)[:400]}")
         return False
-
-    ref_args = "".join(" -i " + _codex_ps_quote(r) for r in refs)
-    ps_cmd = (f"Get-Content -Raw {_codex_ps_quote(_tmp)} | "
-              f"codex exec --skip-git-repo-check {ref_args}")
-    cmd = ["powershell.exe", "-NoProfile", "-Command", ps_cmd]
-    try:
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
-    except subprocess.TimeoutExpired:
-        print("  [THUMB] codex timed out generating thumbnail")
-        try:
-            os.remove(_tmp)
-        except Exception:
-            pass
-        return False
-    try:
-        os.remove(_tmp)
-    except Exception:
-        pass
-
-    # Claim the output DETERMINISTICALLY from codex's own "Saved at: <path>"
-    # line (race-free), falling back to the newest new file only if unparseable.
-    out_text = re.sub(r"\x1b\[[0-9;]*m", "", (proc.stdout or "") + "\n" + (proc.stderr or ""))
-    m = re.search(r"Saved at:\s*(\S+\.png)", out_text, re.IGNORECASE)
-    chosen = m.group(1) if m else None
-    if chosen and not os.path.isabs(chosen):
-        chosen = os.path.abspath(chosen)
-    if not (chosen and os.path.isfile(chosen)):
-        after = _codex_thumb_snapshot(generated)
-        new = [p for p in (after - before) if os.path.isfile(p)]
-        if new:
-            chosen = max(new, key=os.path.getmtime)
-
-    if chosen and os.path.isfile(chosen) and os.path.getsize(chosen) > 1000:
-        shutil.copyfile(chosen, output_path)
-        print(f"  [OK] Thumbnail: {os.path.getsize(output_path)//1024}KB -> {output_path}")
-        return True
-    print("  [FAIL] codex returned no usable thumbnail - falling back to FAL GPT Image 2")
-    try:
-        from srt_builder import _fal_gpt_image_2
-        ok = _fal_gpt_image_2(prompt, output_path,
-                              width=1280, height=720, seed=70001)
-        if ok:
-            print(f"  [OK] FAL thumbnail: {os.path.getsize(output_path)//1024}KB -> {output_path}")
-            return True
-        print("  [FAIL] FAL thumbnail also failed")
-    except Exception as fe:
-        print(f"  [FAL] fallback error: {str(fe)[:140]}")
-    return False
+    print(f"  [OK] Thumbnail: {int(info.get('bytes') or 0)//1024}KB -> {output_path} "
+          f"(on-image text: {info.get('phrase') or 'none'})")
+    return True
 
 
 # ====================================================================
@@ -2907,6 +2867,12 @@ def _upload_video_with_progress(video_path: str, title: str, description: str,
     Uses the resumable upload protocol. Falls back to subprocess youtube-upload
     if the direct API method fails.
     """
+    if is_short:
+        description = description_for_pipeline(description, "crayon-diet")
+    else:
+        description = full_length_description_for_pipeline(
+            description, "crayon-diet", tags=tags_str, context=title
+        )
     creds = _get_youtube_creds()
     if not creds:
         return None
@@ -3056,7 +3022,7 @@ def _upload_via_schedule_server(video_path: str, title: str, description: str,
             method="POST"
         )
         # Longer timeout for upload
-        with urllib.request.urlopen(req, timeout=3600) as r:
+        with _queued_urlopen(req, timeout=3600) as r:
             result = json.loads(r.read())
         if result.get("status") == "ok":
             vid = result.get("video_id", "")
@@ -3113,7 +3079,7 @@ def _send_to_schedule_server(video_id: str, publish_at: str, title: str,
             headers={"Content-Type": "application/json"},
             method="POST"
         )
-        with urllib.request.urlopen(req, timeout=15) as r:
+        with _queued_urlopen(req, timeout=15) as r:
             result = json.loads(r.read())
         if result.get("status") == "ok":
             print(f"  [SCHED] Scheduled! Video goes public at {result.get('publish_at', publish_at)}")
@@ -3152,15 +3118,12 @@ def _youtube_upload(video_path: str, thumbnail_path: str,
     llm_tags = _generate_tags(topic, mode, episode_num) if topic else []
     all_tags = YOUTUBE_BASE_TAGS + [t for t in llm_tags if t not in YOUTUBE_BASE_TAGS]
     tags_str = ",".join(all_tags)
-    # Append Discord invite to description - early access pitch
-    disc_line = f"\n\n🎮 Join our Discord & watch episodes EARLY before they go public!\n{DISCORD_INVITE}"
-    if DISCORD_INVITE not in description:
-        full_description = description + disc_line + "\n\nTags: " + tags_str
-    else:
-        full_description = description + "\n\nTags: " + tags_str
-    # Append YouTube chapters last (they must be a contiguous block to be parsed)
+    description_with_chapters = description
     if chapters:
-        full_description += "\n\n" + chapters
+        description_with_chapters += "\n\nChapters:\n" + chapters
+    full_description = full_length_description_for_pipeline(
+        description_with_chapters, "crayon-diet", tags=all_tags, context=title
+    )
 
     # Try schedule server first (uploads now, or defers to publish at right time)
     status, video_id = _upload_via_schedule_server(
@@ -3240,27 +3203,14 @@ def _youtube_upload(video_path: str, thumbnail_path: str,
 
 
 def _upload_thumbnail(video_id: str, thumbnail_path: str) -> bool:
-    """Upload and attach thumbnail; False is a hard upload failure."""
-    if not os.path.isfile(thumbnail_path) or not YOUTUBE_CREDENTIALS.is_file():
-        print("  [FAIL] Thumbnail file or YouTube credentials missing")
+    creds = _get_youtube_creds()
+    if not creds:
+        print("  [FAIL] YouTube credentials unavailable for thumbnail")
         return False
-    try:
-        creds = _get_youtube_creds()
-        if not creds:
-            print("  [FAIL] YouTube credentials unavailable for thumbnail")
-            return False
-        with open(thumbnail_path, "rb") as fh:
-            r = requests.post(
-                f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={video_id}",
-                headers={"Authorization": f"Bearer {creds.token}"},
-                files={"thumbnail": fh}, timeout=30)
-        if r.status_code == 200:
-            print("  [OK] Thumbnail uploaded and attached")
-            return True
-        print(f"  [FAIL] Thumbnail upload failed: {r.status_code} {r.text[:300]}")
-    except Exception as e:
-        print(f"  [FAIL] Thumbnail upload error: {e}")
-    return False
+    import youtube_thumbnail
+    ok = youtube_thumbnail.upload(video_id, thumbnail_path, creds.token)
+    print("  [OK] Thumbnail uploaded and attached" if ok else "  [FAIL] Thumbnail upload failed")
+    return ok
 
 
 def _cd_srt_upload(video_id: str, all_tts_files: list, tts_text_map: dict,
@@ -3391,6 +3341,7 @@ def _youtube_upload_short(video_path: str, titles: list[str],
     tags_str = ",".join(all_tags)
     disc_line = f"\n\n🎮 Join our Discord & watch episodes EARLY before they go public!\n{DISCORD_INVITE}"
     description = f"Clip from The Crayon Diet #{episode_num:03d}{disc_line}\n\nTags: {tags_str}"
+    description = description_for_pipeline(description, "crayon-diet")
     size_mb = os.path.getsize(video_path) / (1024*1024)
     print(f"\n  Short {short_num}: {title} ({size_mb:.0f}MB)")
 
@@ -3602,13 +3553,16 @@ def _discord_post_announcement(video_url: str, title: str, episode_num: int,
                  "Hype, funny, makes people want to watch. No em dashes. One or two emojis max."},
                 {"role": "user", "content": f"Write the announcement.\n\n{context_desc}\nURL: {video_url}"}
             ]
-            data = json.dumps({"model": "gemma-4-e4b-uncensored-hauhaucs-aggressive",
-                               "messages": msg, "max_tokens": 300, "temperature": 0.7}).encode()
-            req = urllib.request.Request(LM_STUDIO_URL, data=data,
-                                         headers={"Content-Type": "application/json"})
-            with urllib.request.urlopen(req, timeout=120) as r:
-                result = json.loads(r.read())
-            ann_text = result["choices"][0]["message"]["content"].strip().strip("\"'")
+            if _local_llm_is_bonsai():
+                ann_text = _local_llm_text(msg, max_tokens=300, temperature=0.7, timeout=420)
+            else:
+                data = json.dumps({"model": "bonsai-27b-q1_0",
+                                   "messages": msg, "max_tokens": 300, "temperature": 0.7}).encode()
+                req = urllib.request.Request(LM_STUDIO_URL, data=data,
+                                             headers={"Content-Type": "application/json"})
+                with _queued_urlopen(req, timeout=120) as r:
+                    result = json.loads(r.read())
+                ann_text = result["choices"][0]["message"]["content"].strip().strip("\"'")
             if ann_text and len(ann_text) > 20:
                 content = ann_text
         except Exception as e:
@@ -4330,7 +4284,12 @@ async def run_game(mode: str, topic: str, episode_num: int,
     print(f"  {'='*50}")
     thumb_name = f"ep{episode_num}_{topic_slug}_{timestamp}.png"
     thumb_path = str(THUMBNAILS_DIR / thumb_name)
-    thumb_ok = _generate_thumbnail(topic, thumb_path)
+    thumb_ok = _generate_thumbnail(
+        topic, thumb_path,
+        title=(titles[0] if titles else ""),
+        hook=cold_open_line,
+        winner=winner_name,
+    )
 
     # -- YOUTUBE UPLOAD (long-form) --
     # Build YouTube chapters from the segment timeline (#5)
@@ -4605,7 +4564,12 @@ async def _resume_episode(state: dict):
             print(f"  [RESUME] Thumbnail exists, skipping")
             thumb_ok = True
         else:
-            thumb_ok = _generate_thumbnail(topic, thumb_path)
+            thumb_ok = _generate_thumbnail(
+                topic, thumb_path,
+                title=(titles[0] if titles else ""),
+                hook="",
+                winner=winner_name,
+            )
 
     # Description
     llm_desc = _generate_description(topic, episode_num, mode, winner_name, winner_score)

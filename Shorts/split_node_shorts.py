@@ -33,6 +33,9 @@ PROJECT_DIR = Path(__file__).resolve().parent
 if str(PROJECT_DIR.parent) not in sys.path:
     sys.path.insert(0, str(PROJECT_DIR.parent))
 
+from cross_channel_descriptions import description_for_pipeline
+from local_llm import is_bonsai as _local_llm_is_bonsai, text as _local_llm_text
+
 # ---- env loader -----------------------------------------------------
 def _load_dotenv():
     env = PROJECT_DIR / ".env"
@@ -64,14 +67,25 @@ CUSTOM_STYLES_FILE = STYLE_DIR / "custom_styles.json"
 REJECT_COOLDOWN_DAYS = float(os.environ.get("REJECT_COOLDOWN_DAYS", "14"))  # 2 weeks
 
 # ---- services -------------------------------------------------------
-LM_STUDIO_URL = os.environ.get("LM_STUDIO_URL", "http://localhost:1234/v1/chat/completions")
-LLM_MODEL = os.environ.get("LLM_MODEL", "gemma-4-e4b-uncensored-hauhaucs-aggressive")
+LM_STUDIO_URL = os.environ.get("LLM_BASE_URL", "http://127.0.0.1:8081/v1/chat/completions")
+
+# All :8081 traffic goes through the shared Bonsai queue (bonsai_queue.py) so
+# concurrent pipelines and agents queue for the single slot instead of racing it.
+# Non-Bonsai URLs and short liveness probes pass straight through untouched.
+try:  # pragma: no cover - optional integration
+    from bonsai_queue import queued_urlopen as _queued_urlopen
+except Exception:  # queue unavailable: never block generation
+    def _queued_urlopen(request, timeout=420.0, **kwargs):
+        import urllib.request as _urllib
+        return _urllib.urlopen(request, timeout=timeout)
+
+LLM_MODEL = os.environ.get("LLM_MODEL", "bonsai-27b-q1_0")
 
 # ---- LLM backend selection (Joe 2026-08-16) ------------------------------
 # Chosen at startup via _select_llm(): either LM Studio (a loaded local model)
 # or Codex (a cloud OpenAI model, listed cheapest-first). _llm_chat dispatches
 # to Codex when LLM_PROVIDER=='codex', else LM Studio with LLM_MODEL.
-LLM_PROVIDER = os.environ.get("LLM_PROVIDER", "lmstudio").strip().lower()
+LLM_PROVIDER = os.environ.get("LLM_PROVIDER", "bonsai").strip().lower()
 NARRATIVE_MODEL = LLM_MODEL
 
 # Approx USD per 1M input tokens for the Codex/OpenAI models that actually work
@@ -97,9 +111,9 @@ def _lmstudio_loaded_models() -> list:
     """IDs of the models currently loaded in LM Studio (/v1/models)."""
     try:
         req = urllib.request.Request(
-            "http://localhost:1234/v1/models",
+            "http://127.0.0.1:8081/v1/models",
             headers={"User-Agent": "splitnode/1.1"})
-        with urllib.request.urlopen(req, timeout=6) as r:
+        with _queued_urlopen(req, timeout=6) as r:
             data = json.loads(r.read().decode())
         return [m.get("id", "") for m in data.get("data", []) if m.get("id")]
     except Exception:
@@ -130,9 +144,9 @@ def _select_llm_lmstudio() -> None:
     global LLM_PROVIDER, LLM_MODEL, NARRATIVE_MODEL
     models = _lmstudio_loaded_models()
     if not models:
-        print("  [LLM] LM Studio not reachable / nothing loaded on :1234")
+        print("  [LLM] shared Bonsai not reachable / nothing loaded on :8081")
         LLM_PROVIDER = "lmstudio"
-        LLM_MODEL = LLM_MODEL or "gemma-4-e4b-uncensored-hauhaucs-aggressive"
+        LLM_MODEL = LLM_MODEL or "bonsai-27b-q1_0"
         NARRATIVE_MODEL = LLM_MODEL
         print(f"  [LLM] defaulting to LM Studio / {LLM_MODEL}")
         return
@@ -166,7 +180,7 @@ def _select_llm_codex() -> None:
     if not LLM_MODEL:
         locals_ = _lmstudio_loaded_models()
         LLM_MODEL = (locals_[0] if locals_
-                     else "gemma-4-e4b-uncensored-hauhaucs-aggressive")
+                     else "bonsai-27b-q1_0")
     print(f"  [LLM] Codex -> {NARRATIVE_MODEL} (aux LM Studio -> {LLM_MODEL})")
 
 
@@ -468,23 +482,22 @@ def _hands_clause() -> str:
             "no deformed or misplaced digits.")
 
 
-# ---- LLM (gemma 4 uncensored via LM Studio) ------------------------
+# ---- LLM (local Bonsai / Codex) -------------------------------------
 def _llm_chat(messages, max_tokens=900, temp=0.8) -> str:
     if LLM_PROVIDER == "codex":
         return _codex_llm_chat(messages, max_tokens=max_tokens, temp=temp)
+    if _local_llm_is_bonsai():
+        return _local_llm_text(messages, max_tokens=max_tokens, temperature=temp, timeout=420)
     data = json.dumps({
         "model": LLM_MODEL, "messages": messages,
         "max_tokens": max_tokens, "temperature": temp,
     }).encode()
     req = urllib.request.Request(LM_STUDIO_URL, data=data,
                                  headers={"Content-Type": "application/json"})
-    # Bumped timeout 180s -> 420s + one retry (Joe 2026-08-16): when the codex
-    # imagegen pool / upscaler runs on the SAME GPU, LM Studio inference crawls
-    # and a shot prompt can exceed 180s -> aborts mid-gen -> slow retry/fallback.
     last_err = ""
     for attempt in (1, 2):
         try:
-            with urllib.request.urlopen(req, timeout=420) as r:
+            with _queued_urlopen(req, timeout=420) as r:
                 result = json.loads(r.read())
             return result["choices"][0]["message"]["content"].strip()
         except Exception as e:
@@ -504,13 +517,19 @@ def _llm_reachable() -> bool:
     """
     if LLM_PROVIDER == "codex":
         return _codex_available()
+    if _local_llm_is_bonsai():
+        try:
+            return bool(_local_llm_text([{"role": "user", "content": "hi"}],
+                                        max_tokens=2, temperature=0.1, timeout=20))
+        except Exception:
+            return False
     try:
         _payload = {"model": LLM_MODEL,
                     "messages": [{"role": "user", "content": "hi"}],
                     "max_tokens": 2, "temperature": 0.1}
         req = urllib.request.Request(LM_STUDIO_URL, data=json.dumps(_payload).encode(),
                                      headers={"Content-Type": "application/json"})
-        with urllib.request.urlopen(req, timeout=8) as r:
+        with _queued_urlopen(req, timeout=8) as r:
             return r.status == 200
     except Exception:
         return False
@@ -535,7 +554,7 @@ def _fetch_rss(feed_url):
         req = urllib.request.Request(feed_url, headers={
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
                           "AppleWebKit/537.36 SplitNodeShorts/1.0"})
-        with urllib.request.urlopen(req, timeout=15, context=ssl_ctx) as r:
+        with _queued_urlopen(req, timeout=15, context=ssl_ctx) as r:
             raw = r.read()
         root = ET.fromstring(raw)
         items = []
@@ -762,7 +781,7 @@ def _fetch_page_title(url):
     try:
         ssl_ctx = ssl._create_unverified_context()
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=15, context=ssl_ctx) as r:
+        with _queued_urlopen(req, timeout=15, context=ssl_ctx) as r:
             html = r.read().decode("utf-8", errors="ignore")
         m = re.search(r"<title[^>]*>(.*?)</title>", html, re.S | re.I)
         if m:
@@ -985,7 +1004,7 @@ def fetch_article_paragraphs(url):
     try:
         ssl_ctx = ssl._create_unverified_context()
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=20, context=ssl_ctx) as r:
+        with _queued_urlopen(req, timeout=20, context=ssl_ctx) as r:
             html = r.read().decode("utf-8", errors="ignore")
         html = re.sub(r"(?is)<(script|style|nav|footer|header|aside|form|figure|iframe)[^>]*>.*?</\1>", " ", html)
         paras = re.findall(r"<p[^>]*>(.*?)</p>", html, re.S | re.I)
@@ -1330,7 +1349,7 @@ def _extract_media_url(out):
 def _download(url, out_path):
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=120) as r, open(out_path, "wb") as f:
+        with _queued_urlopen(req, timeout=120) as r, open(out_path, "wb") as f:
             shutil.copyfileobj(r, f)
         return os.path.getsize(out_path) > 1000
     except Exception as e:
@@ -1806,62 +1825,50 @@ def _fmt(s):
 
 
 # ---- thumbnail ------------------------------------------------------
-def _thumbnail_headline(topic: str) -> str:
-    """Short all-caps clickbait headline for the thumbnail (2-4 words)."""
-    msg = [
-        {"role": "system", "content": (
-            "Write a short clickbait YouTube Shorts thumbnail headline for a "
-            "money-exploit / loophole story. Rules: exactly 2-4 words, ALL CAPS, "
-            "curiosity gap, dramatic, no punctuation except maybe one exclamation "
-            "mark. Return ONLY the headline."
-        )},
-        {"role": "user", "content": f"Story: {topic}\n\nWrite the headline."}
-    ]
-    text = _llm_chat(msg, max_tokens=30, temp=0.9).strip().strip('"\'')
-    if text and 1 < len(text.split()) <= 5:
-        return text.upper()
-    # Fallback: keyword extraction from the topic
-    stop = {"that", "with", "from", "your", "this", "what", "the",
-            "and", "for", "are", "was", "how", "why", "who", "money",
-            "loophole", "exploit"}
-    words = [w for w in re.findall(r"[A-Za-z0-9']+", topic)
-             if w.lower() not in stop and len(w) > 3]
-    if not words:
-        return "FREE MONEY"
-    return " ".join(words[:3]).upper()
+def _thumb_llm(messages, max_tokens: int = 24, temperature: float = 0.9) -> str:
+    """Adapter so the shared thumbnail rules can ask this pipeline's LLM for words."""
+    return _llm_chat(messages, max_tokens=max_tokens, temp=temperature)
 
 
-def _generate_thumbnail(topic: str, output_path: str) -> bool:
-    """Generate a 16:9 YouTube thumbnail via Codex CLI GPT Image 2 with the
-    channel wordmark + clickbait headline text rendered DIRECTLY in the image
-    (Joe 2026-08-20) - no ffmpeg text burn."""
+def _generate_thumbnail(topic: str, output_path: str, title: str = "") -> bool:
+    """Generate the Shorts thumbnail under the shared hard rules (Joe, 2026-12-05).
+
+    One Codex Image Gen call produces the artwork AND its typography
+    (yt_thumbnail_rules -> CLIProxyAPI gpt-image-2.5-sunburst). The on-image
+    words ADD to the title, never repeat it, and are 1-3 words or nothing.
+    No PIL or ffmpeg text pass exists on this path.
+    """
     print(f"  [THUMB] Generating thumbnail for: {topic[:60]}...")
-    headline = _thumbnail_headline(topic)
-    style = _style_descriptor().strip()
-    prompt = _sanitize_image_prompt(
-        f"YouTube Shorts thumbnail, {style}, "
-        f"dramatic cinematic money-exploit scene related to: {topic[:120]}. "
-        "High contrast, bold and clickable composition, 9:16 portrait vertical format for TikTok and YouTube Shorts. "
-        "Large bold uppercase text 'SPLIT NODE' in the top-left corner. "
-        f"Large bold uppercase clickbait headline text '{headline}' centered in the "
-        "lower third. Crisp legible text, high-impact YouTube thumbnail. "
-        "CRITICAL: only the exact text 'SPLIT NODE' (top-left) and the headline "
-        "(lower third) may appear as text. No other words, letters, numbers, "
-        "logos, watermarks or captions anywhere in the image."
-    )
-    ok = _generate_image_codex(prompt, output_path, timeout=900)
-    if not ok:
-        # FALLBACK: Codex CLI failed -> FAL GPT Image 2
-        try:
-            from srt_builder import _fal_gpt_image_2
-            print("  [THUMB] codex failed - falling back to FAL GPT Image 2")
-            ok = _fal_gpt_image_2(prompt, output_path,
-                                  width=720, height=1280, seed=70001)
-            if ok:
-                return True
-        except Exception as fe:
-            print(f"  [FAL] thumbnail fallback failed: {str(fe)[:140]}")
+    try:
+        import yt_thumbnail_rules as R
+    except Exception as e:
+        print(f"  [FAIL] thumbnail rules module unavailable: {e}")
         return False
+
+    title = (title or topic or "Split Node Shorts").strip()
+    subject = (
+        "the single most striking visual moment of this money story, shot close "
+        f"and huge so it fills the vertical frame: {topic[:150]}"
+    )
+    try:
+        info = R.make(
+            show="Split Node Shorts",
+            title=title,
+            hook=topic,
+            subject=subject,
+            out_path=output_path,
+            wordmark="SPLIT NODE",
+            aspect="9:16",
+            extra_style=_style_descriptor().strip(),
+            llm_call=_thumb_llm,
+        )
+    except Exception as e:
+        print(f"  [FAIL] Thumbnail error: {e}")
+        return False
+
+    ok = os.path.isfile(output_path) and os.path.getsize(output_path) > 1000
+    print(f"  [THUMB] {'OK' if ok else 'failed'} "
+          f"({info.get('phrase') or 'no text'}) -> {output_path}")
     return ok
 
 
@@ -1876,6 +1883,7 @@ def _get_youtube_creds():
         "Split Node Shorts", secrets_dir=secret_dir)
 
 def _upload_video(video_path, title, description, tags_str, privacy="public"):
+    description = description_for_pipeline(description, "split-node-shorts")
     creds = _get_youtube_creds()
     if not creds:
         return None
@@ -1954,27 +1962,9 @@ def _upload_video(video_path, title, description, tags_str, privacy="public"):
         return None
 
 def _upload_thumbnail(video_id, thumb_path):
-    if not os.path.isfile(thumb_path):
-        print("  [FAIL] Thumbnail file missing")
-        return False
-    import requests
-    creds = _get_youtube_creds()
-    if not creds:
-        print("  [FAIL] YouTube credentials unavailable for thumbnail")
-        return False
-    try:
-        with open(thumb_path, "rb") as fh:
-            r = requests.post(
-                f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={video_id}",
-                headers={"Authorization": f"Bearer {creds.token}"},
-                files={"thumbnail": fh}, timeout=30)
-        if r.status_code == 200:
-            print("  [OK] Thumbnail uploaded and attached")
-            return True
-        print(f"  [FAIL] Thumbnail upload failed: {r.status_code} {r.text[:300]}")
-    except Exception as e:
-        print(f"  [FAIL] Thumbnail error: {e}")
-    return False
+    # YouTube custom-thumbnail attachment is unavailable for this Shorts API path.
+    print("  [THUMB] Shorts thumbnail API upload skipped by platform limitation")
+    return True
 
 def _playlist_id(creds, name):
     import requests
@@ -2262,7 +2252,7 @@ def _whisper_episode(ep_dir, narration_map, tts_clips):
 
 def _gemma_pick_short(narration, target=60.0, count=1, episode_title="",
                       excluded=()):
-    """Ask local gemma-4-e4b to pick the best ~`target`-second window(s) of
+    """Ask the shared Bonsai model to pick the best ~`target`-second window(s) of
     narration that condense the episode into a self-contained short.
     narration = {idx: {text, dur}}. Returns a list of idx-lists (one per short),
     each a contiguous run of indices summing ~target seconds."""
@@ -2641,7 +2631,7 @@ def run():
         print(f"  [SA3] port check skipped ({e}) - will fall back if music is needed")
 
     if not _llm_reachable():
-        print("  [FATAL] LM Studio not reachable. Load gemma-4-e4b-uncensored first.")
+        print("  [FATAL] Bonsai not reachable on :8081. Start the shared Bonsai server first.")
         return
 
     # Ping the live video-model price every run; surface a change if it moved.

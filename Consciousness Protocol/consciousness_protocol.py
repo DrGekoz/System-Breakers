@@ -87,6 +87,11 @@ PROJECT_DIR = Path(__file__).parent.resolve()
 # Make shared modules (srt_builder.py) importable from parent dir
 if str(PROJECT_DIR.parent) not in sys.path:
     sys.path.insert(0, str(PROJECT_DIR.parent))
+from cross_channel_descriptions import description_for_pipeline, full_length_description_for_pipeline
+from local_llm import is_bonsai as _local_llm_is_bonsai, text as _local_llm_text
+
+# Shared YouTube-thumbnail hard rules: one Codex route, art + typography in one call.
+import yt_thumbnail_rules as R  # noqa: E402  (System Breakers root added above)
 
 # -- Local .env loader -------------------------------------------------
 _ENV_FILE = PROJECT_DIR / ".env"
@@ -197,8 +202,19 @@ def _save_episode_num(episode_num: int) -> None:
     EPISODE_COUNTER_FILE.write_text(str(int(episode_num)))
 
 
-LM_STUDIO_URL = "http://localhost:1234/v1/chat/completions"
-LM_MODEL = "gemma-4-e4b-uncensored-hauhaucs-aggressive"
+LM_STUDIO_URL = os.environ.get("LLM_BASE_URL", "http://127.0.0.1:8081/v1/chat/completions")
+
+# All :8081 traffic goes through the shared Bonsai queue (bonsai_queue.py) so
+# concurrent pipelines and agents queue for the single slot instead of racing it.
+# Non-Bonsai URLs and short liveness probes pass straight through untouched.
+try:  # pragma: no cover - optional integration
+    from bonsai_queue import queued_urlopen as _queued_urlopen
+except Exception:  # queue unavailable: never block generation
+    def _queued_urlopen(request, timeout=420.0, **kwargs):
+        import urllib.request as _urllib
+        return _urllib.urlopen(request, timeout=timeout)
+
+LM_MODEL = os.environ.get("LLM_MODEL", "bonsai-27b-q1_0")
 # Shared cloud fallback identifier for launcher-level failover.
 FALLBACK_LLM_MODEL = os.environ.get("FALLBACK_LLM_MODEL", "gpt-5.6-luna")
 
@@ -206,7 +222,7 @@ FALLBACK_LLM_MODEL = os.environ.get("FALLBACK_LLM_MODEL", "gpt-5.6-luna")
 # The user picks the loaded LM Studio model at startup (or passes env vars
 # LLM_PROVIDER/LLM_MODEL to skip the prompt for headless/cron runs). The
 # chosen model drives _llm_chat/_llm_json everywhere in this pipeline.
-LLM_PROVIDER = os.environ.get("LLM_PROVIDER", "lmstudio").strip().lower()
+LLM_PROVIDER = os.environ.get("LLM_PROVIDER", "bonsai").strip().lower()
 LLM_MODEL_ENV = os.environ.get("LLM_MODEL", "").strip()
 if LLM_MODEL_ENV:
     LM_MODEL = LLM_MODEL_ENV
@@ -217,9 +233,9 @@ def _lmstudio_loaded_models() -> list:
     """IDs of models currently loaded in LM Studio (/v1/models)."""
     try:
         req = urllib.request.Request(
-            "http://localhost:1234/v1/models",
+            "http://127.0.0.1:8081/v1/models",
             headers={"User-Agent": "consciousness-protocol/1.0"})
-        with urllib.request.urlopen(req, timeout=6) as r:
+        with _queued_urlopen(req, timeout=6) as r:
             data = json.loads(r.read().decode())
         return [m.get("id", "") for m in data.get("data", []) if m.get("id")]
     except Exception:
@@ -230,15 +246,16 @@ def _select_llm() -> None:
     LLM_MODEL env var skips the prompt (headless/cron runs). Lists the
     models currently loaded in LM Studio so the user picks a real one."""
     global LM_MODEL
-    if LLM_MODEL_ENV or os.environ.get("WEB_RUN") == "1":
-        print(f"  [LLM] model={LM_MODEL} ({'env/web' if not LLM_MODEL_ENV else 'env'})")
+    if LLM_PROVIDER == "bonsai" or LLM_MODEL_ENV or os.environ.get("WEB_RUN") == "1":
+        print(f"  [LLM] Bonsai local backend, model={LM_MODEL}, "
+              f"context={os.environ.get('Bonsai_PIPELINE_CONTEXT', '75000')} (shared), reasoning=none")
         return
     models = _lmstudio_loaded_models()
     if not models:
-        print(f"  [LLM] LM Studio not reachable / nothing loaded on :1234 - "
+        print(f"  [LLM] shared Bonsai not reachable / nothing loaded on :8081 - "
               f"defaulting to {LM_MODEL}")
         return
-    print("\n  Select the LLM model for this run (LM Studio :1234):")
+    print("\n  Select the LLM model for this run (shared Bonsai :8081):")
     print("    0) Keep default - %s" % LM_MODEL)
     for i, m in enumerate(models, 1):
         print(f"    {i}) {m}")
@@ -252,6 +269,7 @@ def _select_llm() -> None:
     print(f"  [LLM] LM Studio -> {LM_MODEL}\n")
 
 POCKET_TTS_URL = "http://127.0.0.1:8769"
+_FFPROBE_EXE: Optional[str] = None   # resolved once by _ffprobe_exe()
 RUNPOD_ENDPOINT = "https://api.runpod.ai/v2/z-image-turbo/runsync"
 RUNPOD_API_KEY = os.environ.get("RUNPOD_API_KEY", "")
 
@@ -627,16 +645,54 @@ def log(msg: str) -> None:
     else:
         print(line, flush=True)
 
+def _ffprobe_exe() -> str:
+    """Resolve ffprobe once.
+
+    A bare 'ffprobe' can fail inside pipeline subprocesses (PATH differences
+    between the webapp, the shell, and the pipeline Python). When that
+    happened the duration came back as 0.0 and stage_tts rejected clips it had
+    just generated, abandoning the rest of the paragraph.
+    """
+    global _FFPROBE_EXE
+    if _FFPROBE_EXE:
+        return _FFPROBE_EXE
+    cand = shutil.which("ffprobe")
+    if not cand:
+        for c in (Path(os.environ.get("LOCALAPPDATA", "")) / "Microsoft" / "WinGet" / "Links" / "ffprobe.exe",
+                  Path("C:/ffmpeg/bin/ffprobe.exe"),
+                  Path("C:/Program Files/ffmpeg/bin/ffprobe.exe")):
+            if c.exists():
+                cand = str(c)
+                break
+    _FFPROBE_EXE = cand or "ffprobe"
+    return _FFPROBE_EXE
+
+
+def _wav_duration(path) -> float:
+    """Pure-Python WAV duration fallback (no external tools)."""
+    try:
+        import wave
+        with wave.open(str(path), "rb") as w:
+            fr = w.getframerate() or 0
+            return (w.getnframes() / fr) if fr else 0.0
+    except Exception:
+        return 0.0
+
+
 def _get_audio_duration(path) -> float:
     try:
         r = subprocess.run(
-            ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+            [_ffprobe_exe(), "-v", "error", "-show_entries", "format=duration",
              "-of", "default=noprint_wrappers=1", str(path)],
             capture_output=True, text=True, timeout=60)
         m = re.search(r"([\d.]+)", r.stdout or "")
-        return float(m.group(1)) if m else 0.0
+        if m:
+            return float(m.group(1))
     except Exception:
-        return 0.0
+        pass
+    # ffprobe missing/failed -> read the WAV header so a valid clip is never
+    # reported as zero-length.
+    return _wav_duration(path)
 
 
 def _mp4_ok(path, min_bytes: int = 5000) -> bool:
@@ -701,6 +757,34 @@ def _gpu_wait(threshold: float = 98.0, sustain: float = 10.0) -> None:
 LLM_BATCH = 5  # concurrent prompts per batch (beats and paragraphs)
 
 def _llm_chat(messages: list[dict], max_tokens: int = 400, temp: float = 0.75) -> str:
+    # Codex backend: use the authenticated OpenAI/Codex model directly when
+    # requested, so CP can run without LM Studio. Keep each call isolated.
+    if LLM_PROVIDER == "codex":
+        prompt = "\\n\\n".join(
+            f"{m.get('role', 'user').upper()}: {m.get('content', '')}"
+            for m in messages)
+        out = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "Temp" / f"cp_codex_{uuid.uuid4().hex}.txt"
+        try:
+            codex_cmd = shutil.which("codex.CMD") or shutil.which("codex") or "codex.CMD"
+            cmd = [codex_cmd, "exec", "--skip-git-repo-check",
+                   "--ephemeral", "-m", LM_MODEL, "-o", str(out), "-"]
+            p = subprocess.run(cmd, input=prompt, text=True, capture_output=True,
+                               timeout=420, cwd=str(PROJECT_DIR))
+            if p.returncode == 0 and out.is_file():
+                return out.read_text(encoding="utf-8").strip()
+            log(f"  [Codex error] {(p.stderr or p.stdout)[-300:]}")
+        except Exception as e:
+            log(f"  [Codex error] {e}")
+        finally:
+            try: out.unlink(missing_ok=True)
+            except Exception: pass
+        return ""
+    if _local_llm_is_bonsai():
+        try:
+            return _local_llm_text(messages, max_tokens=max_tokens, temperature=temp, timeout=420)
+        except Exception as e:
+            log(f"  [Bonsai error] {str(e)[:200]}")
+            return ""
     data = json.dumps({
         "model": LM_MODEL,
         "messages": messages,
@@ -712,7 +796,7 @@ def _llm_chat(messages: list[dict], max_tokens: int = 400, temp: float = 0.75) -
     last_err = ""
     for attempt in range(2):
         try:
-            with urllib.request.urlopen(req, timeout=180) as r:
+            with _queued_urlopen(req, timeout=180) as r:
                 result = json.loads(r.read())
             return result["choices"][0]["message"]["content"].strip()
         except Exception as e:
@@ -775,7 +859,7 @@ def _tts_multipart(text: str, voice_wav: str, out_path: str,
                                  method="POST",
                                  headers={"Content-Type": "multipart/form-data; boundary=" + boundary})
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
+        with _queued_urlopen(req, timeout=timeout) as r:
             raw = r.read()
         if len(raw) < 1000:
             log(f"  [TTS] too small ({len(raw)}b)")
@@ -1197,13 +1281,17 @@ def stage_tts(idea_path: str) -> None:
             out = out_dir / f"p{n}_{s_i:02d}.wav"
             if out.exists() and os.path.getsize(out) > 1000:
                 continue
+            log(f"  [tts] generating p{n}.{s_i} ({len(sent.split())} words)")
             sent_ok = False
             for attempt in range(3):
                 if _tts_multipart(sent, cur_ref, str(out)):
                     _normalize_voice(str(out))
                     d = _get_audio_duration(out)
                     wc = max(len(sent.split()), 1)
-                    if d >= wc * 0.12:
+                    # d <= 0 means the duration could not be measured at all;
+                    # the clip is >1KB and came back HTTP 200, so keep it
+                    # rather than discarding the rest of the paragraph.
+                    if d <= 0 or d >= wc * 0.12:
                         sent_ok = True
                         break
                 log(f"  [tts] p{n}.{s_i} attempt {attempt + 1} failed, retrying...")
@@ -1630,7 +1718,10 @@ def stage_music(idea_path: str, minutes: Optional[int] = None) -> None:
     voice_wav = audio_dir / "voice.wav"
     log("[music] building voice track (concat + padding)...")
     voice_len = _build_voice_track(slug, voice_wav, fw)
-    video_len = max(voice_len, minutes * 60)
+    # The requested duration is authoritative. Voice is trimmed/padded by the
+    # mix filter below; never expand a requested short video to manuscript
+    # duration when the LLM produced extra sentence chunks.
+    video_len = float(minutes * 60)
     log(f"[music] voice {voice_len:.0f}s | video target {video_len:.0f}s "
         f"({video_len / 3600:.2f}h) | freq={freq} Hz beat={beat}")
 
@@ -2179,6 +2270,13 @@ def _render_terminal_video(fw: dict, mix: Path, theme: str | None = None) -> Opt
         ctm.build_terminal_manifest(fw, str(sync_voice), str(manifest_path),
                                     width=2560, height=1440, fps=24,
                                     theme=theme)
+        # TerminalPromptVideo must receive the authoritative duration explicitly.
+        # Without this, the shared Remotion adapter can infer duration only from
+        # the first visible terminal lines and render a few seconds.
+        _native_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        _native_manifest["audioDuration"] = round(float(_get_audio_duration(mix) or 0.0), 3)
+        _native_manifest["durationInSeconds"] = _native_manifest["audioDuration"]
+        manifest_path.write_text(json.dumps(_native_manifest, indent=2), encoding="utf-8")
     except SystemExit:
         log("[render] terminal manifest build failed - falling back to plates")
         return None
@@ -2651,7 +2749,7 @@ def _get_youtube_creds():
             YOUTUBE_CREDENTIALS,
             project_dir=PROJECT_DIR,
             label="Consciousness Protocol",
-            secrets_dir=PROJECT_DIR.parent,
+            secrets_dir=PROJECT_DIR,
         )
         if creds:
             return creds
@@ -2695,6 +2793,9 @@ def _get_youtube_creds():
         log(f"  [WARN] Credential load failed: {e}")
         return None
 
+DISCORD_INVITE = "https://discord.gg/RTjfPRHddB"
+
+
 def _upload_metadata(fw: dict) -> tuple:
     """Title / description / tags for the video, from the framework + series."""
     series_cfg = _series_for(fw)
@@ -2726,6 +2827,8 @@ def _upload_metadata(fw: dict) -> tuple:
         f"{freq_line}"
         f"{len_line}\n\n"
         f"{CHANNEL_DESCRIPTION}\n\n"
+        f"Join the Crayon Diet Discord for early episodes and community discussion:\n"
+        f"{DISCORD_INVITE}\n\n"
         f"#ConsciousnessProtocol #SleepMeditation #GuidedSleep #ASMRWhisper "
         f"#DeepSleep #Hypnosis #Meditation #Relaxation "
         f"{'#' + f'{freq:g}'.replace('.', '') + 'Hz ' if freq else ''}"
@@ -2780,7 +2883,16 @@ def _merge_tags(persistent: list, topic: list) -> list:
     """Persistent + topic tags, deduped case-insensitively, <=480 chars."""
     seen, out = set(), []
     for t in list(persistent) + list(topic):
-        k = t.strip().lower()
+        if not isinstance(t, str):
+            continue
+        # YouTube rejects malformed keyword entries (newlines/control bytes,
+        # oversized individual phrases, and punctuation-only values).
+        t = re.sub(r"[\\x00-\\x1f\\x7f]", " ", t).strip()
+        t = re.sub(r"\\s+", " ", t)
+        t = re.sub(r"[^\\w\\s#&+.'-]", "", t, flags=re.UNICODE)
+        if not t or len(t) > 60 or not re.search(r"[\\w]", t, re.UNICODE):
+            continue
+        k = t.lower()
         if k and k not in seen:
             seen.add(k)
             out.append(t.strip())
@@ -2812,6 +2924,9 @@ def _verify_youtube_channel(creds) -> bool:
 
 def _upload_video(video_path: str, title: str, description: str,
                   tags: list, privacy: str = YOUTUBE_PRIVACY) -> Optional[str]:
+    description = full_length_description_for_pipeline(
+        description, "consciousness-protocol", tags=tags, context=title
+    )
     creds = _get_youtube_creds()
     if not creds or not _verify_youtube_channel(creds):
         return None
@@ -2920,76 +3035,64 @@ def _upload_video(video_path: str, title: str, description: str,
         return None
 
 def _set_youtube_thumbnail(video_id: str, thumb_path: str) -> bool:
-    """Set the thumbnail on an uploaded video via the YouTube API."""
     creds = _get_youtube_creds()
     if not creds:
         return False
-    try:
-        with open(thumb_path, "rb") as f:
-            r = _requests.post(
-                f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set"
-                f"?videoId={video_id}",
-                headers={
-                    "Authorization": f"Bearer {creds.token}",
-                    "Content-Type": ("image/jpeg" if str(thumb_path).lower().endswith((".jpg", ".jpeg"))
-                                     else "image/png"),
-                },
-                data=f.read(), timeout=60)
-        ok = r.status_code in (200, 201)
-        if ok:
-            log(f"  [thumb] set on https://youtu.be/{video_id}")
-        else:
-            log(f"  [thumb] set failed (HTTP {r.status_code})")
-        return ok
-    except Exception as e:
-        log(f"  [thumb] error: {e}")
-        return False
+    import youtube_thumbnail
+    ok = youtube_thumbnail.upload(video_id, thumb_path, creds.token)
+    log("  [thumb] custom thumbnail attached" if ok else "  [thumb] custom thumbnail failed")
+    return ok
 
 
-def _thumbnail_headline(topic: str) -> str:
-    """Short all-caps clickbait headline for the thumbnail (2-4 words)."""
-    msg = [
-        {"role": "system", "content": (
-            "Write a short clickbait YouTube thumbnail headline for a sleep "
-            "meditation / subconscious-programming video. Rules: exactly 2-4 words, "
-            "ALL CAPS, curiosity gap, calm but dramatic, no punctuation except "
-            "maybe one exclamation mark. Return ONLY the headline."
-        )},
-        {"role": "user", "content": f"Topic: {topic}\n\nWrite the headline."}
-    ]
-    text = _llm_chat(msg, max_tokens=30, temp=0.9).strip().strip('"\'')
-    if text and 1 < len(text.split()) <= 5:
-        return text.upper()
-    # Fallback: keyword extraction from the topic
-    stop = {"that", "with", "from", "your", "this", "what", "the",
-            "and", "for", "are", "was", "how", "why", "who", "sleep",
-            "meditation", "protocol", "guided"}
-    words = [w for w in re.findall(r"[A-Za-z0-9']+", topic)
-             if w.lower() not in stop and len(w) > 3]
-    if not words:
-        return "DEEP SLEEP"
-    return " ".join(words[:3]).upper()
+def _thumbnail_llm(messages, max_tokens: int = 200, temperature: float = 0.8) -> str:
+    """Adapter: yt_thumbnail_rules' llm_call(messages, max_tokens=, temperature=)
+    shape onto this pipeline's own _llm_chat(messages, max_tokens=, temp=)."""
+    return _llm_chat(messages, max_tokens=max_tokens, temp=temperature)
+
+
+def _thumbnail_subject(fw: dict, robot: bool) -> str:
+    """ONE line: the single most striking visual moment of this episode.
+
+    Derived in code from the framework (hard rule 2: one idea, never the whole
+    video) so the image model is never asked to invent the episode.
+    """
+    beat = re.sub(r"\s+", " ",
+                  str(fw.get("hook") or fw.get("arc") or fw.get("title") or "")).strip().rstrip(".")
+    if len(beat) > 110:
+        beat = beat[:110].rsplit(" ", 1)[0] + "..."
+    if robot:
+        core = ("a single colossal human brain hanging in a dark server void, built from "
+                "glowing phosphor wireframe, thick cables of light pouring into it and "
+                "flaring white where they connect")
+    else:
+        core = ("one small figure floating weightless above a mirror-calm night ocean, a "
+                "soft column of silver light opening in the star-filled sky directly "
+                "above them")
+    if beat:
+        return f"{core} - the single moment this episode turns on: {beat}."
+    return f"{core}."
 
 
 def _generate_thumbnail(fw: dict, out_path: str) -> bool:
-    """Generate a 16:9 YouTube thumbnail with Codex CLI gpt-image-2.
+    """Generate the 16:9 thumbnail through yt_thumbnail_rules.make().
 
-    Uses the CP series style (sleep/affirmation = calm dreamy; brain-hack =
-    terminal/quantum) with the channel wordmark + a short headline rendered
-    DIRECTLY by GPT Image 2 (Joe 2026-08-20) - no ffmpeg text burn.
+    ONE Codex Image Gen call renders the art AND its typography (Joe
+    2026-12-05), using the CP series look (sleep/affirmation = calm dreamy;
+    brain-hack = terminal/quantum, with the optional terminal-theme colour
+    match). PIL text, ffmpeg drawtext, post-hoc overlays and fallback
+    providers are banned for thumbnails - failure is a hard gate.
     """
-    try:
-        import providers
-    except Exception as e:
-        log(f"  [thumb] providers import failed: {e}")
-        return False
     series_cfg = _series_for(fw)
-    title = fw.get("title", "")
-    topic = fw.get("hook") or fw.get("arc") or title
-    headline = _thumbnail_headline(title or topic)
+    raw_title = str(fw.get("title") or fw.get("slug") or "Consciousness Protocol")
+    try:
+        title = _upload_metadata(fw)[0]      # exactly the title YouTube will show
+    except Exception:
+        title = raw_title
+    hook = str(fw.get("hook") or fw.get("arc") or raw_title)
+    robot = series_cfg["voice"] == "robot"
     terminal_theme = (fw.get("terminal_theme") or os.environ.get("CP_TERMINAL_THEME") or "").strip()
 
-    if series_cfg["voice"] == "robot":
+    if robot:
         style = (
             "dark terminal UI aesthetic, glowing phosphor text matrix, "
             "holographic data overlays, quantum code injection visual, "
@@ -3005,25 +3108,28 @@ def _generate_thumbnail(fw: dict, out_path: str) -> bool:
         )
     if terminal_theme:
         style += f" Match the thumbnail colors to the selected terminal theme '{terminal_theme}'."
-    prompt = (
-        f"YouTube thumbnail for: {title[:100]}. {style}. "
-        "Bold, eye-catching, high-detail composition. "
-        "Large bold uppercase text 'CONSCIOUSNESS PROTOCOL' in the top-left corner. "
-        f"Large bold uppercase clickbait headline text '{headline}' centered in the "
-        "lower third. Crisp legible text, high-impact YouTube thumbnail. "
-        "CRITICAL: only the exact text 'CONSCIOUSNESS PROTOCOL' (top-left) and the "
-        f"headline '{headline}' (lower third) may appear as text. No other words, "
-        "letters, numbers, logos, watermarks or captions anywhere in the image. "
-        "16:9 landscape."
-    )
-    log(f"[thumb] Codex gpt-image-2: {topic[:60]}... (headline '{headline}')")
-    ok = providers.generate_thumbnail(
-        prompt, out_path, seed=70001, backend="codex", model="gpt-image-2")
-    if ok and os.path.isfile(out_path) and os.path.getsize(out_path) > 1000:
-        log(f"  [OK] thumbnail -> {out_path} ({os.path.getsize(out_path)//1024}KB)")
-        return True
-    log("  [FAIL] thumbnail generation failed")
-    return False
+    subject = _thumbnail_subject(fw, robot)
+    log(f"[thumb] yt_thumbnail_rules: {hook[:60]}...")
+    try:
+        info = R.make(
+            show="Consciousness Protocol",
+            title=title,
+            hook=hook,
+            subject=subject,
+            out_path=out_path,
+            wordmark="CONSCIOUSNESS PROTOCOL",
+            aspect="16:9",
+            extra_style=style,
+            llm_call=_thumbnail_llm,
+            timeout=900,
+        )
+    except Exception as exc:
+        log(f"  [FAIL] thumbnail: {type(exc).__name__}: {str(exc)[:400]}")
+        return False
+    size_kb = (os.path.getsize(out_path) // 1024) if os.path.isfile(out_path) else 0
+    log(f"  [OK] thumbnail -> {out_path} ({size_kb}KB, "
+        f"on-image text: {info.get('phrase') or 'none'})")
+    return True
 
 
 def stage_upload(idea_path: str) -> None:
@@ -3054,18 +3160,22 @@ def stage_upload(idea_path: str) -> None:
         f"series {series_cfg['label']}: {len(persistent)} persistent + "
         f"{len(topic_tags)} topic = {len(tags)} total, {len(','.join(tags))} chars")
 
-    # generate thumbnail (Codex gpt-image-2) before upload
+    # generate thumbnail before upload; reuse a valid existing fallback asset
     thumb = thumb_dir / "thumbnail.png"
-    _generate_thumbnail(fw, str(thumb))
+    upload_thumb = thumb
+    existing_jpg = thumb_dir / "thumbnail.jpg"
+    if existing_jpg.exists() and 1000 < existing_jpg.stat().st_size <= 2_000_000:
+        upload_thumb = existing_jpg
+        log(f"  [thumb] reusing existing JPEG ({existing_jpg.stat().st_size // 1024}KB)")
+    else:
+        _generate_thumbnail(fw, str(thumb))
 
     vid = _upload_video(str(video), title, desc, tags)
     if not vid:
         log("[upload] FAILED")
         sys.exit(1)
-    # YouTube thumbnails must be <=2 MB. Codex commonly produces PNGs over
-    # that limit, so always create a compact JPEG upload asset when possible.
-    upload_thumb = thumb
-    if thumb.exists() and thumb.stat().st_size > 1000:
+    # YouTube thumbnails must be <=2 MB. Convert generated PNG when needed.
+    if upload_thumb == thumb and thumb.exists() and thumb.stat().st_size > 1000:
         try:
             from PIL import Image
             upload_thumb = thumb_dir / "thumbnail.jpg"
@@ -3105,7 +3215,8 @@ def stage_upload(idea_path: str) -> None:
         _spec = _ilu.spec_from_file_location("cp_discord_bot", _discord_path)
         _cp_discord = _ilu.module_from_spec(_spec)
         _spec.loader.exec_module(_cp_discord)
-        announcement=f"**{title}**\n{desc[:500]}\n\nWatch now: https://youtu.be/{vid}"
+        announcement_desc = desc.replace(DISCORD_INVITE, "").replace(DISCORD_INVITE.rstrip("/"), "")
+        announcement=f"**{title}**\n{announcement_desc[:500]}\n\nWatch now: https://youtu.be/{vid}"
         results=_cp_discord.send_to_all(announcement)
         ok=sum(1 for _,r in results if not r.get("error"))
         log(f"[discord] Announcement sent to {ok}/{len(results)} configured channels")
@@ -3292,6 +3403,13 @@ def main() -> None:
             _fw = _load_idea(idea)
         except SystemExit:
             _fw = None
+        # CLI duration is authoritative; framework generation may omit or
+        # hallucinate its own target. Persist the selected duration before any
+        # downstream stage (especially music) reads it.
+        if _fw is not None and args.minutes:
+            _fw["target_minutes"] = int(args.minutes)
+            _fw_path = Path(idea)
+            _fw_path.write_text(json.dumps(_fw, indent=2, ensure_ascii=False), encoding="utf-8")
         paras = _paragraph_target(minutes, _fw)
         log("=" * 58)
         log(f"  FULL BUILD PLAN - {minutes} min video")
