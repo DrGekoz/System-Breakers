@@ -850,18 +850,29 @@ def main():
     # rather than something discovered by watching the finished video.
     story_numbers = sorted({int(i.get("story") or 0) for i in timeline
                             if i.get("kind") == "story_card" and i.get("story")})
+    # Randomized combined-pool assignments are frozen in text_background_plan.json. This runs for
+    # EVERY source mode: `background_for_story()` falls back to `BACKGROUNDS[(story-1) % len]`, a
+    # fixed story->plate mapping with no entropy, which is why every episode's story cards landed on
+    # the same plates in the same order (Joe, 2026-12-07).
+    text_background_plan = _assign_text_card_backgrounds(
+        ep, timeline, force=os.environ.get("DRS_TEXT_BACKGROUND_RESHUFFLE") == "1")
     if not custom_original:
-        story_backgrounds = {n: background_for_story(n, ep) for n in story_numbers}
-        for n, bg in story_backgrounds.items():
-            print(f"[BACKGROUND] story {n:02d} -> {bg.name}", flush=True)
+        # The per-card plan above already covers every story card, so the old per-story plate
+        # resolution is only a fallback for a manifest that somehow escaped the plan. Resolving it
+        # eagerly printed "story 01 -> <plate>" for a picture that was not used (Joe, 2026-12-07).
+        if (text_background_plan.get("assignments") or {}):
+            story_backgrounds = {}
+            print(f"[BACKGROUND] per-card plan governs {len(text_background_plan['assignments'])} "
+                  f"story card(s); no per-story plate resolved", flush=True)
+        else:
+            story_backgrounds = {n: background_for_story(n, ep) for n in story_numbers}
+            for n, bg in story_backgrounds.items():
+                print(f"[BACKGROUND] story {n:02d} -> {bg.name}", flush=True)
     else:
         story_backgrounds = {}
         print("[BACKGROUND] original-story cards are already composited; using prepared title cards",flush=True)
     if custom_original:
-        # Randomized combined-pool assignments are frozen in text_background_plan.
         episode_root=ep
-        text_background_plan = _assign_text_card_backgrounds(
-            ep, timeline, force=os.environ.get("DRS_TEXT_BACKGROUND_RESHUFFLE") == "1")
         plate_name = "haunted_room"  # legacy fallback metadata only; cards use per-card picks
         plate=Path(text_background_plan["pool"][0]) if text_background_plan.get("pool") else None
         if plate is None:
@@ -894,7 +905,8 @@ def main():
         (ep/"render_manifest.json").write_text(json.dumps(man,indent=2),encoding="utf-8")
         (ep/"render_timing_audit.json").write_text(json.dumps({"story_card_composites":sum(x.get("kind")=="story_card" for x in timeline),"background_plan":str(ep/TEXT_BACKGROUND_PLAN),"background_pool_count":len(text_background_plan.get("pool",[])),"background_unique_count":len(set(text_background_plan.get("assignments",{}).values())),"completed":True},indent=2),encoding="utf-8")
 
-    reused = [bg.name for bg in story_backgrounds.values()]
+    reused = [Path(x).name for x in (text_background_plan.get("assignments") or {}).values()] \
+        or [bg.name for bg in story_backgrounds.values()]
     dupes = sorted({b for b in reused if reused.count(b) > 1})
     if dupes:
         print(f"[BACKGROUND] NOTE: {len(story_numbers)} stories share an "
@@ -980,7 +992,9 @@ def main():
                 if not audio_path.is_file():
                     raise FileNotFoundError(f"story card is missing authoritative TTS audio: {audio_path}")
                 seconds=duration(audio_path)
-                bg=story_backgrounds.get(int(story)) or background_for_story(story,ep)
+                planned_bg = item.get("background_video")
+                bg = (Path(planned_bg) if planned_bg else
+                      (story_backgrounds.get(int(story)) or background_for_story(story,ep)))
                 render_card(src,audio_path,normalized,bg,seconds)
             else:
                 normalize_voice = item.get("kind") in {"synctoon_intro", "synctoon_outro", "comments", "transition"}
