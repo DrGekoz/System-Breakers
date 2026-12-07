@@ -51,6 +51,29 @@ ui_check.js
 _music_pipeline_test.py
 __pycache__/
 
+# Runtime/debug artifacts
+.system_breakers_control.lock
+control_workflows.bak
+*/decompiled/
+*/ideas/
+voice_refs/
+remotion-renderer/_layout_tmp/
+
 .rejected_articles.json
 .used_articles.json
 */.shotlist_incomplete.*
+
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/
+
+# Local Netlify folder
+.netlify
+
+.scratch/
+
+# Local binary caches and vendored checkouts (long paths break git index on Windows)
+Deleted Reddit Stories/cache/
+*/cache/sfx_library/
+AudioMuse-AI/
+Deep Space Social Club/AI-DJ-Mixing-System/
+backups/*.bundle
