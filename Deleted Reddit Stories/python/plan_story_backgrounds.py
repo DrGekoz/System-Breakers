@@ -14,7 +14,7 @@ This module owns two jobs:
 
 2. **Growing the pool** (`--generate`) - the pool has no upstream source; the 18
    existing videos were hand-supplied and nothing on this box regenerates them.
-   `--generate` asks LM Studio Gemma 4 for scene briefs, renders each one as a still with
+   `--generate` asks the local Gemma 4 cpp server for scene briefs, renders each one as a still with
    the remote `rygel` GPT Image 2 backend (which costs the local GPU nothing),
    and turns each still into a 60 s Ken Burns background video at the pool's
    exact stream profile with FFmpeg.
@@ -305,7 +305,7 @@ def _briefs(count: int) -> list[str]:
         if match:
             scenes = [s.strip() for s in json.loads(match.group(0)) if str(s).strip()]
     except Exception as exc:  # noqa: BLE001
-        print(f"[BG] LM Studio Gemma 4 briefs failed ({exc}); using the curated seed set")
+        print(f"[BG] Gemma cpp briefs failed ({exc}); using the curated seed set")
     if len(scenes) < count:
         rng = random.Random(f"drs-bg-{count}")
         rest = [s for s in SEED_SCENES if s not in scenes]

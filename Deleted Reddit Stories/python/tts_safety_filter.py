@@ -4,14 +4,14 @@ Two-stage design:
 
 1. **Deterministic scan** (regex, microseconds). Finds policy-trigger words/phrases in the
    text. Clean text returns untouched, so the common case costs nothing.
-2. **Contextual rewrite** (LM Studio Gemma 4, only when stage 1 hits). The flagged sentence is sent to the local model with allowed safe alternatives for that term, and the rewritten sentence is substituted. The sentence must stay otherwise verbatim: the
+2. **Contextual rewrite** (local Gemma 4 cpp server, only when stage 1 hits). The flagged sentence is sent to the local model with allowed safe alternatives for that term, and the rewritten sentence is substituted. The sentence must stay otherwise verbatim: the
    validator rejects any rewrite that changes too much, drops the event, or leaves a trigger
    behind, and the deterministic replacement is used instead.
 
 Scope rules (do not break these):
   * TTS input only. Story JSON, card text, manifests and metadata keep the author's original
     words verbatim so attribution and the written record stay intact.
-  * Never raise. If LM Studio Gemma 4 is unavailable, busy, slow, or returns nonsense, the deterministic
+  * Never raise. If the local Gemma 4 cpp server is unavailable, busy, slow, or returns nonsense, the deterministic
     replacement is used so a render can never fail because of this filter.
   * Every replacement is returned as an auditable hit for the episode manifest, marked
     ``llm`` (contextual rewrite) or ``fixed`` (deterministic fallback).
@@ -172,7 +172,7 @@ def _key(sentence: str, term: str) -> str:
 
 
 def _lm_rewrite(sentence: str, term: str, safe: list[str], fallback: str) -> tuple[str, str] | None:
-    """Ask LM Studio Gemma 4 to rewrite one sentence.
+    """Ask the local Gemma 4 cpp server to rewrite one sentence.
 
     Returns ``(rewritten_sentence, changed_fragment)`` or None on any failure. The changed
     fragment is what actually replaced the trigger, recorded in the audit hits.

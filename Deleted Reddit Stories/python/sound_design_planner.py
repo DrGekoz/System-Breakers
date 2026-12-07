@@ -70,7 +70,7 @@ MAX_PROMPT_CHARS = 120
 _DIALOGUE_QUOTE_RE = re.compile(r"\u201c([^\u201d]+)\u201d|\"([^\"]+)\"|\u2018([^\u2019]+)\u2019")
 LLM_TIMEOUT = float(os.environ.get("DRS_SOUND_LLM_TIMEOUT", "420"))
 # The shared Gemma 4 server can be mid-boot when the planner first calls it
-# LM Studio can briefly answer 503 while Gemma is loading; retries cover that
+# The Gemma cpp server can briefly answer 503 while the model loads; retries cover that
 # short transition without attempting to start or load a model.
 LLM_ATTEMPTS = int(os.environ.get("DRS_SOUND_LLM_ATTEMPTS", "7"))
 LLM_RETRY_DELAYS = [15, 30, 45, 60, 90, 120]

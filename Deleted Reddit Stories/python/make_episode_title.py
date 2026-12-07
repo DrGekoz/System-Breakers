@@ -589,7 +589,7 @@ def main() -> int:
     elif result["candidates"]:
         chosen = max(result["candidates"], key=lambda c: c["total"])
     else:
-        raise SystemExit("LM Studio Gemma 4 returned no usable title candidates")
+        raise SystemExit("the local Gemma cpp server returned no usable title candidates")
     result["existing_titles_checked"] = len(existing)
     result["chosen"] = chosen
     (ep / "title_candidates.json").write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")

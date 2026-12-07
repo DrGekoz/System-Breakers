@@ -202,7 +202,24 @@ def _save_episode_num(episode_num: int) -> None:
     EPISODE_COUNTER_FILE.write_text(str(int(episode_num)))
 
 
-LM_STUDIO_URL = os.environ.get("LLM_BASE_URL", "http://127.0.0.1:8081/v1/chat/completions")
+# Local text inference is the ONE Gemma 4 uncensored llama.cpp server (gemma_cpp.py, :8083).
+# LM Studio is retired (Joe, 2026-12-05); Bonsai on :8081 is a separate, opt-in provider.
+_LOCAL_MODEL_ALIAS = "gemma4-uncensored-drs"
+_LOCAL_CHAT_URL = "http://127.0.0.1:8083/v1/chat/completions"
+_LOCAL_MODELS_URL = "http://127.0.0.1:8083/v1/models"
+_LOCAL_PORT_LABEL = ":8083"
+try:  # pragma: no cover - the server module lives up the tree
+    import sys as _sys
+    _sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    import gemma_cpp as _gemma_cpp
+    _LOCAL_CHAT_URL = _gemma_cpp.CHAT_URL
+    _LOCAL_MODELS_URL = _gemma_cpp.MODELS_URL
+    _LOCAL_MODEL_ALIAS = _gemma_cpp.ALIAS
+    _LOCAL_PORT_LABEL = f":{_gemma_cpp.PORT}"
+except Exception:  # noqa: BLE001 - never block a run on the helper being absent
+    _gemma_cpp = None
+LOCAL_LLM_URL = os.environ.get("LLM_BASE_URL", _LOCAL_CHAT_URL)
+LM_STUDIO_URL = LOCAL_LLM_URL  # historical name; this is the Gemma cpp endpoint
 
 # All :8081 traffic goes through the shared Bonsai queue (bonsai_queue.py) so
 # concurrent pipelines and agents queue for the single slot instead of racing it.
@@ -214,26 +231,27 @@ except Exception:  # queue unavailable: never block generation
         import urllib.request as _urllib
         return _urllib.urlopen(request, timeout=timeout)
 
-LM_MODEL = os.environ.get("LLM_MODEL", "bonsai-27b-q1_0")
+LM_MODEL = os.environ.get("LLM_MODEL", _LOCAL_MODEL_ALIAS)
 # Shared cloud fallback identifier for launcher-level failover.
 FALLBACK_LLM_MODEL = os.environ.get("FALLBACK_LLM_MODEL", "gpt-5.6-luna")
 
 # ---- LLM backend selection (hardened like Split Node 2026-08-16) ---------
-# The user picks the loaded LM Studio model at startup (or passes env vars
-# LLM_PROVIDER/LLM_MODEL to skip the prompt for headless/cron runs). The
-# chosen model drives _llm_chat/_llm_json everywhere in this pipeline.
-LLM_PROVIDER = os.environ.get("LLM_PROVIDER", "bonsai").strip().lower()
+# The user picks the loaded model from the local Gemma 4 uncensored cpp server at
+# startup (or passes env vars LLM_PROVIDER/LLM_MODEL to skip the prompt for
+# headless/cron runs). The chosen model drives _llm_chat/_llm_json everywhere.
+# LM Studio is retired (Joe, 2026-12-07).
+LLM_PROVIDER = os.environ.get("LLM_PROVIDER", "local").strip().lower()
 LLM_MODEL_ENV = os.environ.get("LLM_MODEL", "").strip()
 if LLM_MODEL_ENV:
     LM_MODEL = LLM_MODEL_ENV
 elif not LLM_MODEL_ENV and not LLM_PROVIDER:
-    LLM_PROVIDER = "lmstudio"
+    LLM_PROVIDER = "local"
 
-def _lmstudio_loaded_models() -> list:
-    """IDs of models currently loaded in LM Studio (/v1/models)."""
+def _local_models() -> list:
+    """IDs of models the local Gemma 4 uncensored cpp server reports."""
     try:
         req = urllib.request.Request(
-            "http://127.0.0.1:8081/v1/models",
+            _LOCAL_MODELS_URL,
             headers={"User-Agent": "consciousness-protocol/1.0"})
         with _queued_urlopen(req, timeout=6) as r:
             data = json.loads(r.read().decode())
@@ -241,21 +259,25 @@ def _lmstudio_loaded_models() -> list:
     except Exception:
         return []
 
+
+# Historical name: saved scripts and older callers still reference it.
+_lmstudio_loaded_models = _local_models
+
 def _select_llm() -> None:
-    """Startup prompt: pick the LM Studio model for this run.
+    """Startup prompt: pick the local Gemma cpp model for this run.
     LLM_MODEL env var skips the prompt (headless/cron runs). Lists the
-    models currently loaded in LM Studio so the user picks a real one."""
+    models the local server actually hosts so the user picks a real one."""
     global LM_MODEL
     if LLM_PROVIDER == "bonsai" or LLM_MODEL_ENV or os.environ.get("WEB_RUN") == "1":
         print(f"  [LLM] Bonsai local backend, model={LM_MODEL}, "
               f"context={os.environ.get('Bonsai_PIPELINE_CONTEXT', '75000')} (shared), reasoning=none")
         return
-    models = _lmstudio_loaded_models()
+    models = _local_models()
     if not models:
-        print(f"  [LLM] shared Bonsai not reachable / nothing loaded on :8081 - "
-              f"defaulting to {LM_MODEL}")
+        print(f"  [LLM] local Gemma cpp server not reachable / nothing loaded on "
+              f"{_LOCAL_PORT_LABEL} - defaulting to {LM_MODEL}")
         return
-    print("\n  Select the LLM model for this run (shared Bonsai :8081):")
+    print(f"\n  Select the LLM model for this run (Gemma cpp {_LOCAL_PORT_LABEL}):")
     print("    0) Keep default - %s" % LM_MODEL)
     for i, m in enumerate(models, 1):
         print(f"    {i}) {m}")
@@ -266,7 +288,7 @@ def _select_llm() -> None:
         LM_MODEL = models[int(idx) - 1]
     except (ValueError, IndexError):
         pass
-    print(f"  [LLM] LM Studio -> {LM_MODEL}\n")
+    print(f"  [LLM] Gemma cpp -> {LM_MODEL}\n")
 
 POCKET_TTS_URL = "http://127.0.0.1:8769"
 _FFPROBE_EXE: Optional[str] = None   # resolved once by _ffprobe_exe()

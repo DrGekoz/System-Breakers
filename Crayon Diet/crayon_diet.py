@@ -655,7 +655,7 @@ def _pick_article_from_feeds() -> tuple[str, str]:
 
 
 # ====================================================================
-#  LLM Client (LM Studio)
+#  LLM Client (local Gemma cpp server, :8083)
 # ====================================================================
 
 def _llm_chat(messages: list[dict], max_tokens: int = 250, temp: float = 0.85) -> str:

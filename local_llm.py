@@ -16,6 +16,10 @@ except Exception:  # noqa: BLE001 - never break imports when the helper is absen
     _gemma_cpp = None
 
 BONSAI_PROVIDERS = {"bonsai", "local-bonsai", "bonsai-27b"}
+# Gemma 4 uncensored llama.cpp is THE local text model (Joe, 2026-12-07). The old
+# "lmstudio" names stay accepted so saved configs and env files keep working, but they
+# resolve to the Gemma cpp server, never to LM Studio.
+GEMMA_PROVIDERS = {"local", "gemma", "gemma-cpp", "gemma4", "llamacpp", "local-llamacpp"}
 LMSTUDIO_PROVIDERS = {"lmstudio", "lm-studio", "local-lmstudio", "local-lm-studio"}
 DEFAULT_BONSAI_MODEL = "bonsai-27b-q1_0"
 DEFAULT_BONSAI_URL = "http://127.0.0.1:8081/v1/chat/completions"
@@ -42,7 +46,7 @@ def provider() -> str:
     explicit = os.environ.get("LLM_LOCAL_PROVIDER")
     if explicit:
         return explicit.strip().lower()
-    selected = os.environ.get("LLM_PROVIDER", "bonsai").strip().lower()
+    selected = os.environ.get("LLM_PROVIDER", "local").strip().lower()
     # Codex is narrative-only in shared pipelines; DRS pins LLM_LOCAL_PROVIDER
     # explicitly and therefore never inherits this fallback.
     return "bonsai" if selected == "codex" else selected
@@ -52,7 +56,7 @@ def model() -> str:
     selected = provider()
     if selected in BONSAI_PROVIDERS:
         fallback = DEFAULT_BONSAI_MODEL
-    elif selected in DRS_GEMMA_PROVIDERS:
+    elif selected in DRS_GEMMA_PROVIDERS or selected in GEMMA_PROVIDERS:
         fallback = DEFAULT_DRS_GEMMA_MODEL
     else:
         fallback = DEFAULT_LMSTUDIO_MODEL
@@ -185,9 +189,12 @@ def text(messages: list[dict], *, max_tokens: int = 2000, temperature: float = 0
                     continue
                 raise
         raise last_exc if last_exc else RuntimeError("CommandCode request failed")
-    if selected not in (LMSTUDIO_PROVIDERS | DRS_GEMMA_PROVIDERS):
+    if selected not in (LMSTUDIO_PROVIDERS | DRS_GEMMA_PROVIDERS | GEMMA_PROVIDERS):
         raise ValueError(f"unsupported local LLM provider: {selected!r}")
-    default_url = DEFAULT_DRS_GEMMA_URL if selected in DRS_GEMMA_PROVIDERS else DEFAULT_LMSTUDIO_URL
+    # Every local name - gemma, local, llamacpp, and the retired lmstudio alias - resolves to
+    # the ONE Gemma 4 uncensored llama.cpp server (Joe, 2026-12-07).
+    default_url = (DEFAULT_DRS_GEMMA_URL if selected in (DRS_GEMMA_PROVIDERS | GEMMA_PROVIDERS)
+                   else DEFAULT_LMSTUDIO_URL)
     base_url = os.environ.get("LLM_BASE_URL", default_url).rstrip("/")
     if enforced:
         expected_base = os.environ.get("DRS_LLM_PINNED_API_BASE", DEFAULT_DRS_GEMMA_URL).rstrip("/")

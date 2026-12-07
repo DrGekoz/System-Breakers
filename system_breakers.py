@@ -140,7 +140,24 @@ def _ep_thumb_dir(episode_num) -> Path:
 FALLBACK_BG = EPISODES_DIR / "_fallback_bg.png"
 EPISODES_DIR.mkdir(parents=True, exist_ok=True)
 
-LM_STUDIO_URL = os.environ.get("LLM_BASE_URL", "http://127.0.0.1:8081/v1/chat/completions")
+# Local text inference is the ONE Gemma 4 uncensored llama.cpp server (gemma_cpp.py, :8083).
+# LM Studio is retired (Joe, 2026-12-05) and Bonsai on :8081 is a separate, opt-in provider.
+# This default used to be :8081, so every "local" call went to the wrong service while the
+# logs called it LM Studio (Joe, 2026-12-07).
+_LOCAL_MODEL_ALIAS = "gemma4-uncensored-drs"
+_LOCAL_CHAT_URL = "http://127.0.0.1:8083/v1/chat/completions"
+_LOCAL_MODELS_URL = "http://127.0.0.1:8083/v1/models"
+_LOCAL_PORT_LABEL = ":8083"
+try:  # pragma: no cover - the server module lives beside this file
+    import gemma_cpp as _gemma_cpp
+    _LOCAL_CHAT_URL = _gemma_cpp.CHAT_URL
+    _LOCAL_MODELS_URL = _gemma_cpp.MODELS_URL
+    _LOCAL_MODEL_ALIAS = _gemma_cpp.ALIAS
+    _LOCAL_PORT_LABEL = f":{_gemma_cpp.PORT}"
+except Exception:  # noqa: BLE001 - never block a run on the helper being absent
+    _gemma_cpp = None
+LOCAL_LLM_URL = os.environ.get("LLM_BASE_URL", _LOCAL_CHAT_URL)
+LM_STUDIO_URL = LOCAL_LLM_URL  # historical name; this is the Gemma cpp endpoint
 
 # All :8081 traffic goes through the shared Bonsai queue (bonsai_queue.py) so
 # concurrent pipelines and agents queue for the single slot instead of racing it.
@@ -2254,13 +2271,14 @@ CODEX_SCRIPT_MODEL = os.environ.get("CODEX_SCRIPT_MODEL", "gpt-5.4")
 CODEX_SCRIPT_EFFORT = os.environ.get("CODEX_SCRIPT_EFFORT", "low")
 
 # ---- LLM backend selection (Joe 2026-08-16) ------------------------------
-# Chosen at startup via _select_llm(): either LM Studio (a loaded local model)
-# or Codex (a cloud OpenAI model, listed cheapest-first). LLM_PROVIDER + the
-# model drive the narration writer (_script_chat); LLM_MODEL is always a valid
-# LOCAL model so the aux LM Studio calls (relevance scoring, chapter titles,
-# reachability probe) keep working even when the narrative uses Codex.
-LLM_PROVIDER = os.environ.get("LLM_PROVIDER", "bonsai").strip().lower()
-LLM_MODEL = os.environ.get("LLM_MODEL", "bonsai-27b-q1_0").strip()
+# Chosen at startup via _select_llm(): either the local Gemma 4 uncensored
+# llama.cpp server (:8083, gemma_cpp.py) or Codex (a cloud OpenAI model, listed
+# cheapest-first). LLM_PROVIDER + the model drive the narration writer
+# (_script_chat); LLM_MODEL always names a model the LOCAL server hosts, so the
+# aux calls (relevance scoring, chapter titles, reachability probe) keep working
+# even when the narration uses Codex. LM Studio is retired.
+LLM_PROVIDER = os.environ.get("LLM_PROVIDER", "local").strip().lower()
+LLM_MODEL = os.environ.get("LLM_MODEL", _LOCAL_MODEL_ALIAS).strip()
 NARRATIVE_MODEL = LLM_MODEL or CODEX_SCRIPT_MODEL
 
 # Kill-switch (Joe 2026-08-17): if the active writer backend fails N
@@ -2274,7 +2292,7 @@ _LLM_FAIL_DISABLE = os.environ.get("LLM_FAIL_DISABLE", "").strip().lower() in ("
 def _llm_kill_switch_available() -> bool:
     """True when the OTHER writer backend exists and can take over."""
     if LLM_PROVIDER == "codex":
-        return _codex_available() and bool(_llmstudio_loaded_models())
+        return _codex_available() and bool(_local_models())
     return _codex_available()
 
 def _llm_note_failure() -> None:
@@ -2290,13 +2308,13 @@ def _llm_note_failure() -> None:
             LLM_PROVIDER = "lmstudio"
             NARRATIVE_MODEL = LLM_MODEL or NARRATIVE_MODEL
             print(f"  [KILL-SWITCH] codex failed {_LLM_FAIL_LIMIT}x consecutively - "
-                  f"switching the writer to LM Studio for the rest of the run"
+                  f"switching the writer to the local Gemma cpp server for the rest of the run"
                   f" (was {_old})")
         else:
             LLM_PROVIDER = "codex"
             NARRATIVE_MODEL = CODEX_SCRIPT_MODEL
             CODEX_SCRIPT_MODEL = NARRATIVE_MODEL
-            print(f"  [KILL-SWITCH] LM Studio failed {_LLM_FAIL_LIMIT}x consecutively - "
+            print(f"  [KILL-SWITCH] local Gemma cpp failed {_LLM_FAIL_LIMIT}x consecutively - "
                   f"switching the writer to codex ({CODEX_SCRIPT_MODEL}) for the "
                   f"rest of the run (was {_old})")
 
@@ -2322,11 +2340,11 @@ CODEX_MODEL_CATALOG = {
 }
 
 
-def _lmstudio_loaded_models() -> list:
-    """IDs of the models currently loaded in LM Studio (/v1/models)."""
+def _local_models() -> list:
+    """Model ids the local Gemma 4 uncensored cpp server reports (/v1/models)."""
     try:
         req = urllib.request.Request(
-            "http://127.0.0.1:8081/v1/models",
+            _LOCAL_MODELS_URL,
             headers={"User-Agent": "splitnode/1.1"})
         with _queued_urlopen(req, timeout=6) as r:
             data = json.loads(r.read().decode())
@@ -2335,9 +2353,13 @@ def _lmstudio_loaded_models() -> list:
         return []
 
 
+# Historical name: callers and saved scripts still reference it.
+_lmstudio_loaded_models = _local_models
+
+
 def _select_llm() -> None:
     """Startup prompt: pick the LLM backend + model.
-      1 = LM Studio (lists currently-loaded models, you pick)
+      1 = local Gemma 4 uncensored cpp server (lists its models, you pick)
       2 = Codex     (lists models sorted cheapest-first, you pick)
     LLM_PROVIDER + LLM_MODEL env vars skip the prompt (headless/cron runs)."""
     global LLM_PROVIDER, LLM_MODEL, NARRATIVE_MODEL, CODEX_SCRIPT_MODEL
@@ -2350,26 +2372,26 @@ def _select_llm() -> None:
         print(f"  [LLM] backend={LLM_PROVIDER} model={NARRATIVE_MODEL} (env)")
         return
     print("\n  Select the LLM backend for this run:")
-    print("    1) LM Studio  (local - shows loaded models, you pick)")
+    print(f"    1) Gemma 4 uncensored  (llama.cpp {_LOCAL_PORT_LABEL} - shows loaded models)")
     print("    2) Codex      (cloud OpenAI - models sorted by cheapest)")
-    choice = input("  LLM backend [1/2, Enter=LM Studio]: ").strip().lower()
+    choice = input(f"  LLM backend [1/2, Enter=Gemma cpp {_LOCAL_PORT_LABEL}]: ").strip().lower()
     if choice in ("2", "codex"):
         _select_llm_codex()
     else:
-        _select_llm_lmstudio()
+        _select_llm_local()
 
 
-def _select_llm_lmstudio() -> None:
+def _select_llm_local() -> None:
     global LLM_PROVIDER, LLM_MODEL, NARRATIVE_MODEL
-    models = _lmstudio_loaded_models()
+    models = _local_models()
     if not models:
-        print("  [LLM] shared Bonsai not reachable / nothing loaded on :8081")
+        print(f"  [LLM] local Gemma cpp server not reachable / nothing loaded on {_LOCAL_PORT_LABEL}")
         LLM_PROVIDER = "lmstudio"
-        LLM_MODEL = LLM_MODEL or "bonsai-27b-q1_0"
+        LLM_MODEL = LLM_MODEL or _LOCAL_MODEL_ALIAS
         NARRATIVE_MODEL = LLM_MODEL
-        print(f"  [LLM] defaulting to LM Studio / {LLM_MODEL}")
+        print(f"  [LLM] defaulting to the local Gemma cpp server / {LLM_MODEL}")
         return
-    print("  Loaded LM Studio models:")
+    print(f"  Loaded models on the Gemma cpp server {_LOCAL_PORT_LABEL}:")
     for i, m in enumerate(models, 1):
         print(f"    {i}) {m}")
     idx = input(f"  Pick model [1-{len(models)}, Enter={models[0]}]: ").strip()
@@ -2379,7 +2401,7 @@ def _select_llm_lmstudio() -> None:
         LLM_MODEL = models[0]
     LLM_PROVIDER = "lmstudio"
     NARRATIVE_MODEL = LLM_MODEL
-    print(f"  [LLM] LM Studio -> {LLM_MODEL}")
+    print(f"  [LLM] Gemma cpp -> {LLM_MODEL}")
 
 
 def _select_llm_codex() -> None:
@@ -2398,10 +2420,10 @@ def _select_llm_codex() -> None:
     CODEX_SCRIPT_MODEL = NARRATIVE_MODEL
     # Keep a valid LOCAL model for the aux LM Studio calls (relevance, titles).
     if not LLM_MODEL:
-        locals_ = _lmstudio_loaded_models()
+        locals_ = _local_models()
         LLM_MODEL = (locals_[0] if locals_
                      else "bonsai-27b-q1_0")
-    print(f"  [LLM] Codex -> {NARRATIVE_MODEL} (aux LM Studio -> {LLM_MODEL})")
+    print(f"  [LLM] Codex -> {NARRATIVE_MODEL} (aux local Gemma cpp -> {LLM_MODEL})")
 
 
 def _codex_available() -> bool:
@@ -4254,7 +4276,7 @@ def _llm_json(messages: list[dict], max_tokens: int = 1200, temp: float = 0.5) -
 
 def _script_json(messages: list[dict], max_tokens: int = 1200, temp: float = 0.5) -> dict:
     """JSON LLM call routed through the selected SCRIPT backend (codex when
-    LLM_PROVIDER == 'codex', else LM Studio). Same tolerant extraction as
+    LLM_PROVIDER == 'codex', else the local Gemma cpp server). Same tolerant extraction as
     _llm_json. The narration-plan phase used to hard-wire _llm_json (LM
     Studio only), which serialized the whole run into 420s timeouts when
     LM Studio was busy during imagegen - routing it through the writer
@@ -4272,9 +4294,9 @@ def _script_json(messages: list[dict], max_tokens: int = 1200, temp: float = 0.5
 
 def _backend_json(messages: list[dict], max_tokens: int = 1200, temp: float = 0.5) -> dict:
     """JSON LLM call that follows the run's writer backend: codex when selected
-    (PLAN_BACKEND=lmstudio forces LM Studio), else LM Studio."""
+    (PLAN_BACKEND=local forces the local Gemma cpp server), else the local server."""
     if LLM_PROVIDER == "codex" and \
-            os.environ.get("PLAN_BACKEND", "auto").strip().lower() != "lmstudio":
+            os.environ.get("PLAN_BACKEND", "auto").strip().lower() not in ("lmstudio", "local"):
         return _script_json(messages, max_tokens=max_tokens, temp=temp)
     return _llm_json(messages, max_tokens=max_tokens, temp=temp)
 

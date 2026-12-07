@@ -77,3 +77,6 @@ Deleted Reddit Stories/cache/
 AudioMuse-AI/
 Deep Space Social Club/AI-DJ-Mixing-System/
 backups/*.bundle
+
+# Windows redirection artefact, not a real file
+nul

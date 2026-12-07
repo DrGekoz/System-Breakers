@@ -67,7 +67,24 @@ CUSTOM_STYLES_FILE = STYLE_DIR / "custom_styles.json"
 REJECT_COOLDOWN_DAYS = float(os.environ.get("REJECT_COOLDOWN_DAYS", "14"))  # 2 weeks
 
 # ---- services -------------------------------------------------------
-LM_STUDIO_URL = os.environ.get("LLM_BASE_URL", "http://127.0.0.1:8081/v1/chat/completions")
+# Local text inference is the ONE Gemma 4 uncensored llama.cpp server (gemma_cpp.py, :8083).
+# LM Studio is retired (Joe, 2026-12-05); Bonsai on :8081 is a separate, opt-in provider.
+_LOCAL_MODEL_ALIAS = "gemma4-uncensored-drs"
+_LOCAL_CHAT_URL = "http://127.0.0.1:8083/v1/chat/completions"
+_LOCAL_MODELS_URL = "http://127.0.0.1:8083/v1/models"
+_LOCAL_PORT_LABEL = ":8083"
+try:  # pragma: no cover - the server module lives one folder up
+    import sys as _sys
+    _sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    import gemma_cpp as _gemma_cpp
+    _LOCAL_CHAT_URL = _gemma_cpp.CHAT_URL
+    _LOCAL_MODELS_URL = _gemma_cpp.MODELS_URL
+    _LOCAL_MODEL_ALIAS = _gemma_cpp.ALIAS
+    _LOCAL_PORT_LABEL = f":{_gemma_cpp.PORT}"
+except Exception:  # noqa: BLE001 - never block a run on the helper being absent
+    _gemma_cpp = None
+LOCAL_LLM_URL = os.environ.get("LLM_BASE_URL", _LOCAL_CHAT_URL)
+LM_STUDIO_URL = LOCAL_LLM_URL  # historical name; this is the Gemma cpp endpoint
 
 # All :8081 traffic goes through the shared Bonsai queue (bonsai_queue.py) so
 # concurrent pipelines and agents queue for the single slot instead of racing it.
@@ -79,13 +96,13 @@ except Exception:  # queue unavailable: never block generation
         import urllib.request as _urllib
         return _urllib.urlopen(request, timeout=timeout)
 
-LLM_MODEL = os.environ.get("LLM_MODEL", "bonsai-27b-q1_0")
+LLM_MODEL = os.environ.get("LLM_MODEL", _LOCAL_MODEL_ALIAS)
 
 # ---- LLM backend selection (Joe 2026-08-16) ------------------------------
-# Chosen at startup via _select_llm(): either LM Studio (a loaded local model)
-# or Codex (a cloud OpenAI model, listed cheapest-first). _llm_chat dispatches
-# to Codex when LLM_PROVIDER=='codex', else LM Studio with LLM_MODEL.
-LLM_PROVIDER = os.environ.get("LLM_PROVIDER", "bonsai").strip().lower()
+# Chosen at startup via _select_llm(): either the local Gemma 4 uncensored
+# llama.cpp server (:8083) or Codex (a cloud OpenAI model, listed cheapest-first).
+# _llm_chat dispatches to Codex when LLM_PROVIDER=='codex', else the local server.
+LLM_PROVIDER = os.environ.get("LLM_PROVIDER", "local").strip().lower()
 NARRATIVE_MODEL = LLM_MODEL
 
 # Approx USD per 1M input tokens for the Codex/OpenAI models that actually work
@@ -107,11 +124,11 @@ def _task_done(name: str) -> None:
     print(f"[TASK DONE] {name}", flush=True)
 
 
-def _lmstudio_loaded_models() -> list:
-    """IDs of the models currently loaded in LM Studio (/v1/models)."""
+def _local_models() -> list:
+    """Model ids the local Gemma 4 uncensored cpp server reports (/v1/models)."""
     try:
         req = urllib.request.Request(
-            "http://127.0.0.1:8081/v1/models",
+            _LOCAL_MODELS_URL,
             headers={"User-Agent": "splitnode/1.1"})
         with _queued_urlopen(req, timeout=6) as r:
             data = json.loads(r.read().decode())
@@ -120,9 +137,13 @@ def _lmstudio_loaded_models() -> list:
         return []
 
 
+# Historical name: saved scripts and older callers still reference it.
+_lmstudio_loaded_models = _local_models
+
+
 def _select_llm() -> None:
     """Startup prompt: pick the LLM backend + model.
-      1 = LM Studio (lists currently-loaded models, you pick)
+      1 = local Gemma 4 uncensored cpp server (lists its models, you pick)
       2 = Codex     (lists models sorted cheapest-first, you pick)
     LLM_PROVIDER + LLM_MODEL env vars skip the prompt (headless/cron runs)."""
     global LLM_PROVIDER, LLM_MODEL, NARRATIVE_MODEL
@@ -131,26 +152,26 @@ def _select_llm() -> None:
         print(f"  [LLM] backend={LLM_PROVIDER} model={NARRATIVE_MODEL} (env)")
         return
     print("\n  Select the LLM backend for this run:")
-    print("    1) LM Studio  (local - shows loaded models, you pick)")
+    print(f"    1) Gemma 4 uncensored  (llama.cpp {_LOCAL_PORT_LABEL} - shows loaded models)")
     print("    2) Codex      (cloud OpenAI - models sorted by cheapest)")
-    choice = input("  LLM backend [1/2, Enter=LM Studio]: ").strip().lower()
+    choice = input(f"  LLM backend [1/2, Enter=Gemma cpp {_LOCAL_PORT_LABEL}]: ").strip().lower()
     if choice in ("2", "codex"):
         _select_llm_codex()
     else:
-        _select_llm_lmstudio()
+        _select_llm_local()
 
 
-def _select_llm_lmstudio() -> None:
+def _select_llm_local() -> None:
     global LLM_PROVIDER, LLM_MODEL, NARRATIVE_MODEL
-    models = _lmstudio_loaded_models()
+    models = _local_models()
     if not models:
-        print("  [LLM] shared Bonsai not reachable / nothing loaded on :8081")
-        LLM_PROVIDER = "lmstudio"
-        LLM_MODEL = LLM_MODEL or "bonsai-27b-q1_0"
+        print(f"  [LLM] local Gemma cpp server not reachable / nothing loaded on {_LOCAL_PORT_LABEL}")
+        LLM_PROVIDER = "local"
+        LLM_MODEL = LLM_MODEL or _LOCAL_MODEL_ALIAS
         NARRATIVE_MODEL = LLM_MODEL
-        print(f"  [LLM] defaulting to LM Studio / {LLM_MODEL}")
+        print(f"  [LLM] defaulting to the local Gemma cpp server / {LLM_MODEL}")
         return
-    print("  Loaded LM Studio models:")
+    print(f"  Loaded models on the Gemma cpp server {_LOCAL_PORT_LABEL}:")
     for i, m in enumerate(models, 1):
         print(f"    {i}) {m}")
     idx = input(f"  Pick model [1-{len(models)}, Enter={models[0]}]: ").strip()
@@ -158,9 +179,9 @@ def _select_llm_lmstudio() -> None:
         LLM_MODEL = models[int(idx) - 1]
     except (ValueError, IndexError):
         LLM_MODEL = models[0]
-    LLM_PROVIDER = "lmstudio"
+    LLM_PROVIDER = "local"
     NARRATIVE_MODEL = LLM_MODEL
-    print(f"  [LLM] LM Studio -> {LLM_MODEL}")
+    print(f"  [LLM] Gemma cpp -> {LLM_MODEL}")
 
 
 def _select_llm_codex() -> None:
@@ -178,10 +199,9 @@ def _select_llm_codex() -> None:
     LLM_PROVIDER = "codex"
     # Keep a valid LOCAL model so _llm_reachable()/aux probes don't break.
     if not LLM_MODEL:
-        locals_ = _lmstudio_loaded_models()
-        LLM_MODEL = (locals_[0] if locals_
-                     else "bonsai-27b-q1_0")
-    print(f"  [LLM] Codex -> {NARRATIVE_MODEL} (aux LM Studio -> {LLM_MODEL})")
+        locals_ = _local_models()
+        LLM_MODEL = (locals_[0] if locals_ else _LOCAL_MODEL_ALIAS)
+    print(f"  [LLM] Codex -> {NARRATIVE_MODEL} (aux local Gemma cpp -> {LLM_MODEL})")
 
 
 def _codex_llm_chat(messages, max_tokens=900, temp=0.8) -> str:
@@ -192,7 +212,7 @@ def _codex_llm_chat(messages, max_tokens=900, temp=0.8) -> str:
     arg-length fix). Uses per-call CODEX_HOME isolation + one retry + surfaced
     stderr (Joe 2026-08-16), mirroring Split Node / Crayon Lore."""
     if not _codex_available():
-        print("  [CODEX] codex CLI not found on PATH - falling back to LM Studio")
+        print("  [CODEX] codex CLI not found on PATH - falling back to the local Gemma cpp server")
         return ""
     sys_p = next((m.get("content", "") for m in messages
                   if m.get("role") == "system"), "")
@@ -264,7 +284,7 @@ def _codex_llm_chat(messages, max_tokens=900, temp=0.8) -> str:
         if attempt == 1:
             print(f"  [CODEX] LLM call failed ({last_err}) - retrying once...")
     _cleanup_home()
-    print(f"  [CODEX] LLM call failed ({last_err}) - falling back to LM Studio")
+    print(f"  [CODEX] LLM call failed ({last_err}) - falling back to the local Gemma cpp server")
     return ""
 POCKET_TTS_URL = os.environ.get("POCKET_TTS_URL", "http://127.0.0.1:8769")
 # Voice clones (Joe 2026-08-14): reuse Split Node's two clones instead of the
@@ -508,7 +528,7 @@ def _llm_chat(messages, max_tokens=900, temp=0.8) -> str:
     return ""
 
 def _llm_reachable() -> bool:
-    """Liveness probe of LM Studio (ported from Split Node 2026-08-09).
+    """Liveness probe of the local Gemma 4 cpp server (ported from Split Node 2026-08-09).
 
     Probes the CHAT endpoint (NOT /v1/models) with a short timeout: /v1/models
     can still respond while inference is dead/hung, which would let the gate
@@ -2592,7 +2612,7 @@ def run():
     print(f"  style={_active_style_name()}  target={int(TARGET_SECONDS)}s  max={int(MAX_SECONDS)}s")
     print("=" * 58)
 
-    # Pick the LLM backend + model (LM Studio loaded models, or Codex cheapest).
+    # Pick the LLM backend + model (Gemma cpp loaded models, or Codex cheapest).
     _select_llm()
 
     # Ask which mode: make Shorts from an existing Split Node episode, or the
@@ -2631,7 +2651,8 @@ def run():
         print(f"  [SA3] port check skipped ({e}) - will fall back if music is needed")
 
     if not _llm_reachable():
-        print("  [FATAL] Bonsai not reachable on :8081. Start the shared Bonsai server first.")
+        print(f"  [FATAL] local Gemma cpp server not reachable on {_LOCAL_PORT_LABEL}. "
+              "Start it with Gemma4-Cpp-Server.bat first.")
         return
 
     # Ping the live video-model price every run; surface a change if it moved.

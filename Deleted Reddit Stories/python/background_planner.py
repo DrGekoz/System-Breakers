@@ -529,8 +529,8 @@ def build_plan(ep: Path, segments: list[str] | None = None,
 
     contexts = [story_context(ep, i, summaries) for i in range(1, max(1, count) + 1)]
     # Adaptive is the production default. Explicit local-model selection is also
-    # routed through the DRS Gemma server; the legacy lmstudio value is accepted
-    # only as a config alias and never targets LM Studio.
+    # routed through the DRS Gemma cpp server (:8083); the legacy lmstudio value is
+    # accepted only as a config alias and never targets LM Studio.
     selector = os.getenv("DRS_BACKGROUND_SELECTOR", "random").strip().lower() or "random"
     picks: dict[int, dict] = {}
     if selector == "random":

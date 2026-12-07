@@ -29,6 +29,28 @@ PORT = int(os.environ.get("GEMMA_CPP_PORT", "8083"))
 ALIAS = os.environ.get("GEMMA_CPP_ALIAS", "gemma4-uncensored-drs")
 BASE_URL = f"http://{HOST}:{PORT}/v1"
 CHAT_URL = f"{BASE_URL}/chat/completions"
+MODELS_URL = f"{BASE_URL}/models"
+HEALTH_URL = f"http://{HOST}:{PORT}/health"
+
+
+def loaded_models(timeout: float = 6.0) -> list[str]:
+    """Model ids the server reports. Empty list when it is not running."""
+    try:
+        req = urllib.request.Request(MODELS_URL, headers={"User-Agent": "gekz/1.0"})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            data = json.loads(r.read().decode())
+        return [str(m.get("id")) for m in data.get("data", []) if m.get("id")]
+    except Exception:  # noqa: BLE001 - a dead server is a normal state here
+        return []
+
+
+def healthy(timeout: float = 3.0) -> bool:
+    """True when something is answering on the Gemma cpp port."""
+    try:
+        with urllib.request.urlopen(HEALTH_URL, timeout=timeout) as r:
+            return r.status == 200
+    except Exception:  # noqa: BLE001
+        return False
 MODEL_PATH = Path(os.environ.get(
     "GEMMA_CPP_MODEL",
     r"F:\LM Studio Models\models\HauhauCS\Gemma-4-E4B-Uncensored-HauhauCS-Aggressive"

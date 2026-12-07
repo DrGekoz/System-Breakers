@@ -1,5 +1,5 @@
 """Cast likeness pipeline: Google-image-search each archetype, download
-candidates, ask the LOCAL vision LLM (LM Studio) for a detailed face
+candidates, ask the LOCAL vision LLM (Gemma cpp server) for a detailed face
 description, save to cast_refs/faces.json.
 
 Usage:
@@ -15,8 +15,25 @@ import sys
 import time
 import urllib.request
 
-LM_URL = "http://localhost:1234/v1/chat/completions"
-VISION_MODEL = "gemma-4-e4b-uncensored-hauhaucs-aggressive"
+LM_URL = "http://127.0.0.1:8081/v1/chat/completions"
+VISION_MODEL = "bonsai-27b-q1_0"
+try:  # shared Bonsai queue (queueing + reasoning-aware reads)
+    sys.path.insert(0, r"F:\aaaaaVIBECODING\System Breakers")
+    import bonsai_queue as _bq
+except Exception:
+    class _BqFallback:
+        @staticmethod
+        def queued_urlopen(req, timeout=420.0, **kw):
+            import contextlib, urllib.request as _u
+            return contextlib.nullcontext(_u.urlopen(req, timeout=timeout))
+        @staticmethod
+        def message_text(payload):
+            try:
+                return str((payload.get("choices") or [{}])[0].get("message", {}).get("content") or "").strip()
+            except Exception:
+                return ""
+    _bq = _BqFallback()
+
 OUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cast_refs")
 FACES_JSON = os.path.join(OUT_DIR, "faces.json")
 
@@ -153,15 +170,15 @@ def vision_describe(image_path):
                  "image_url": {"url": f"data:image/jpeg;base64,{b64}"}},
             ]},
         ],
-        "max_tokens": 700,
+        "max_tokens": 1500,
         "temperature": 0.2,
     }
     req = urllib.request.Request(LM_URL, data=json.dumps(payload).encode(),
                                  headers={"Content-Type": "application/json"})
     try:
-        with urllib.request.urlopen(req, timeout=180) as r:
+        with _bq.queued_urlopen(req, timeout=180) as r:
             out = json.loads(r.read())
-        return out["choices"][0]["message"]["content"].strip()
+        return _bq.message_text(out)
     except urllib.error.HTTPError as e:
         body = e.read().decode("utf-8", "ignore")[:400]
         print(f"  [VISION] HTTP {e.code}: {body}")
