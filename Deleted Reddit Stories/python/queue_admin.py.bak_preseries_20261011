@@ -1,0 +1,1314 @@
+#!/usr/bin/env python
+"""One admin tool for the Deleted Reddit Stories episode queue.
+
+`cache/Episode Queue.txt` is the ONLY episode queue. Everything else - the published
+log, the queue status file, the launchers, the scheduled task, the watchdog - is either
+derived from it or must not carry an episode list of its own.
+
+Commands
+--------
+    python python/queue_admin.py status            # audit every queue representation
+    python python/queue_admin.py sync              # dry run: regenerate derived files
+    python python/queue_admin.py sync --apply
+    python python/queue_admin.py purge-published   # dry run: drop published episodes
+    python python/queue_admin.py purge-published --apply
+    python python/queue_admin.py add-episode --number 25 --label "..." --source <id>
+                                                   # append one episode block
+
+What "published" means here
+---------------------------
+An episode is published once it has a YouTube upload receipt:
+
+  * `episodes/episode_NNN/youtube_upload_result.json` carries a `video_id`
+
+`episodes/episode_NNN/discord_announcement_result.json` records whether the Discord
+announcement also landed (per-channel receipts with `ok: true`), which the published log
+reports but does not gate on - the early episodes predate the announce step.
+
+Nothing infers publication from memory, from the queue, or from a plan file.
+
+CRLF: the queue is a CRLF file. `Path.read_text()` applies universal-newline
+translation, so the newline test runs on BYTES and the output is encoded to CRLF
+explicitly - otherwise the file silently ends up mixed and every later diff is noise.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+QUEUE = ROOT / "cache" / "Episode Queue.txt"
+PUBLISHED_LOG = ROOT / "docs" / "published_episodes.md"
+STATUS_FILE = ROOT / "logs" / "queue_status.json"
+EPISODES = ROOT / "episodes"
+NAR_MIN, OVERHEAD_S, PER_STORY_S = 0.4, 147, 28
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import episode_queue  # noqa: E402
+from queue_order import order_episode_parts  # noqa: E402
+
+
+# --------------------------------------------------------------------------- receipts
+
+
+def receipts() -> dict[int, dict]:
+    """Per-episode publication receipts, read from disk. No inference."""
+    out: dict[int, dict] = {}
+    if not EPISODES.exists():
+        return out
+    for d in sorted(EPISODES.glob("episode_*")):
+        m = re.fullmatch(r"episode_(\d+)", d.name)
+        if not m:
+            continue
+        ep = int(m.group(1))
+        up, an = d / "youtube_upload_result.json", d / "discord_announcement_result.json"
+        if not up.exists():
+            continue
+        try:
+            upload = json.loads(up.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        video_id = (upload or {}).get("video_id") or ""
+        if not video_id:
+            continue
+        announce: dict = {}
+        if an.exists():
+            try:
+                announce = json.loads(an.read_text(encoding="utf-8")) or {}
+            except (OSError, ValueError):
+                announce = {}
+        channels = announce.get("receipts") or []
+        title = (upload or {}).get("title") or ""
+        if not title:
+            meta = d / "description_meta.json"
+            if meta.exists():
+                try:
+                    title = (json.loads(meta.read_text(encoding="utf-8")) or {}).get("title", "")
+                except (OSError, ValueError):
+                    title = ""
+        out[ep] = {
+            "episode": ep,
+            "folder": d.name,
+            "video_id": video_id,
+            "title": title,
+            "privacy": (upload or {}).get("privacy"),
+            "thumbnail": bool((upload or {}).get("thumbnail_set")),
+            "announced": bool(channels) and all(c.get("ok") for c in channels),
+            "channels": [c.get("channel_id") for c in channels],
+        }
+    return out
+
+
+def is_published(ep: int, recs: dict[int, dict]) -> bool:
+    """A YouTube upload receipt is what makes an episode published.
+
+    An episode LEAVES the queue on upload; it carries both receipts before it ever
+    gets there, so `announced` stays a recorded fact for the log rather than a gate.
+    """
+    r = recs.get(ep)
+    return bool(r and r["video_id"])
+
+
+# ---------------------------------------------------------------------- queue file IO
+
+
+BACKLOG_MARKER = "## BACKLOG"
+
+
+def _split_backlog(text: str) -> tuple[str, str]:
+    """Split the queue text into (main, backlog).
+
+    Everything from the first `## BACKLOG` line to EOF is the deferred backlog.
+    Backlog blocks never match `^## EP<n>` so `episode_queue.load()` and every
+    `kind=` reader ignore them automatically: those stories are NOT in the main
+    queue until a Confessions partner lets them be packed (Joe, 2026-10-09).
+    """
+    idx = text.find("\n" + BACKLOG_MARKER)
+    if idx == -1:
+        return text, ""
+    return text[:idx], text[idx + 1:]
+
+
+def render_backlog(deferred: dict) -> str:
+    """Render the deferred Stories/Confessions batches as the queue's backlog section."""
+    def _as_groups(v):
+        v = list(v or [])
+        if not v:
+            return []
+        return [v] if isinstance(v[0], dict) else [list(g) for g in v]
+
+    groups = _as_groups(deferred.get("reddit_stories_submitted"))
+    conf = _as_groups(deferred.get("confessions_scraped"))
+    if not groups and not conf:
+        return ""
+    out = [BACKLOG_MARKER,
+           "Submitted stories that ARE accepted but are NOT in the main queue yet: each",
+           "needs a Confessions episode as its alternation partner. `repack` re-reads this",
+           "section every run and promotes entries into the numbered queue as soon as a",
+           "partner exists. GENERATED by `python python/queue_admin.py repack` - do not",
+           "hand-edit.", ""]
+    if groups:
+        out.append(f"### BACKLOG stories - {len(groups)} episode batch(es) awaiting a Confessions partner")
+        out.append("")
+        for n, g in enumerate(groups, 1):
+            words = sum(i["words"] for i in g)
+            out.append(f"#### BACKLOG S{n} - {len(g)} stories | narration {mmss(words * NAR_MIN)} | est. total {mmss(words * NAR_MIN + OVERHEAD_S + PER_STORY_S * len(g))}")
+            out.append(render_block("#### BACKLOG S%d" % n, g).split("\n", 1)[1].rstrip("\n"))
+            out.append("")
+    if conf:
+        out.append(f"### BACKLOG confessions - {len(conf)} episode batch(es) awaiting a Stories partner")
+        out.append("")
+        for n, g in enumerate(conf, 1):
+            words = sum(i["words"] for i in g)
+            out.append(f"#### BACKLOG C{n} - {len(g)} stories | narration {mmss(words * NAR_MIN)} | est. total {mmss(words * NAR_MIN + OVERHEAD_S + PER_STORY_S * len(g))}")
+            out.append(render_block("#### BACKLOG C%d" % n, g).split("\n", 1)[1].rstrip("\n"))
+            out.append("")
+    return "\n".join(out).rstrip("\n") + "\n"
+
+
+def read_backlog() -> str:
+    text = QUEUE.read_text(encoding="utf-8").replace("\r\n", "\n")
+    return _split_backlog(text)[1]
+
+
+def load_backlog_items() -> dict:
+    """Backlog items as {kind: [item, ...]} so a repack can re-compete them."""
+    text = read_backlog()
+    if not text:
+        return {"reddit_stories_submitted": [], "confessions_scraped": []}
+    out = {"reddit_stories_submitted": [], "confessions_scraped": []}
+    blocks = re.split(r"(?m)^#### BACKLOG ([SC])(\d+)\b.*$", text)
+    for i in range(1, len(blocks), 3):
+        tag, _n, body = blocks[i], blocks[i + 1], blocks[i + 2]
+        kind = ("reddit_stories_submitted" if tag == "S" else "confessions_scraped")
+        items, cur = [], None
+        for line in body.split("\n"):
+            m = re.match(r"^\d+\.\s+\*\*(.+?)\*\*\s+-\s+(.*)$", line)
+            if m:
+                cur = {"author": m.group(1), "title": m.group(2), "words": 0}
+                items.append(cur)
+                continue
+            u = re.match(r"^\s*-\s+(https?://\S+)\s*$", line)
+            if u and cur is not None:
+                cur["url"] = u.group(1)
+            w = re.match(r"^\s*-\s+([\d,]+)\s+words?\s*->", line)
+            if w and cur is not None:
+                cur["words"] = int(w.group(1).replace(",", ""))
+            th = re.match(r"^\s*-\s+theme:\s*([a-z_]+)\s*$", line)
+            if th and cur is not None:
+                cur["video_type"] = th.group(1)
+        out[kind].extend(items)
+    return out
+
+
+def read_queue() -> tuple[str, dict[int, dict]]:
+    """Return (preamble, {ep: {'header': line, 'items': [...], 'raw': block}}).
+
+    The block for each episode is kept verbatim so a rebuild can be checked against
+    the original text instead of trusting the re-serialiser.
+    """
+    raw = QUEUE.read_bytes()
+    text = raw.decode("utf-8")
+    if b"\r\n" in raw:
+        text = text.replace("\r\n", "\n")
+    text, _backlog = _split_backlog(text)
+    preamble = re.split(r"(?m)^##\s+EP(\d+)\b.*$", text)[0]
+    episodes: dict[int, dict] = {}
+    matches = list(re.finditer(r"(?m)^##\s+EP(\d+)\b.*$", text))
+    for idx, m in enumerate(matches):
+        end = matches[idx + 1].start() if idx + 1 < len(matches) else len(text)
+        ep = int(m.group(1))
+        episodes[ep] = {"header": m.group(0), "body": text[m.end():end]}
+    return preamble, episodes
+
+
+def render_block(header: str, items: list[dict]) -> str:
+    """Serialise one episode block in the queue's canonical shape."""
+    lines = [header, ""]
+    for idx, it in enumerate(items):
+        lines.append(f"{idx + 1}. **{it['author']}** - {it['title']}")
+        if it.get("url"):
+            lines.append(f"   - {it['url']}")
+        if it.get("local"):
+            lines.append(f"   - local source: {it['local']}")
+        lines.append(f"   - {it['words']:,} words -> {mmss(it['words'] * NAR_MIN)}")
+        if it.get("video_type"):
+            lines.append(f"   - theme: {it['video_type']}")
+        if it.get("posted"):
+            # Post timestamp. Only used to ORDER a series whose parts carry no
+            # number (Joe, 2026-10-09) - never shown to a viewer.
+            lines.append(f"   - posted: {int(it['posted'])}")
+        lines.append("")
+    return "\n".join(lines)
+
+
+def write_queue(preamble: str, blocks: list[str], backup_tag: str,
+                backlog: str | None = None) -> Path:
+    if backlog is None:
+        backlog = read_backlog()
+    tail = ("\n" + backlog.rstrip("\n") + "\n") if backlog.strip() else "\n"
+    body = "\n".join([preamble.rstrip("\n")] + blocks).rstrip("\n") + "\n" + tail
+    data = body.replace("\n", "\r\n").encode("utf-8")
+    crlf, lf = data.count(b"\r\n"), data.count(b"\n")
+    if crlf != lf:
+        raise SystemExit(f"[FAIL] rebuilt queue is MIXED: {crlf} CRLF / {lf} LF")
+    stamp = datetime.date.today().strftime("%Y%m%d")
+    backup = QUEUE.with_name(f"{QUEUE.name}.bak_{backup_tag}_{stamp}")
+    backup.write_bytes(QUEUE.read_bytes())
+    QUEUE.write_bytes(data)
+    return backup
+
+
+def mmss(seconds: float) -> str:
+    s = int(round(seconds))
+    return f"{s // 60}m {s % 60:02d}s"
+
+
+def header(ep: int, label: str, items: list[dict]) -> str:
+    if not re.search(r"\bkind=[a-z_]+\b", label, re.I):
+        label = f"kind=reddit_stories_submitted; {label}"
+    words = sum(i["words"] for i in items)
+    narration = words * NAR_MIN
+    est = narration + OVERHEAD_S + PER_STORY_S * len(items)
+    return (f"## EP{ep} - {len(items)} stories | narration {mmss(narration)} | "
+            f"est. total {mmss(est)}  [{label}]")
+
+
+# ------------------------------------------------------------------------- commands
+
+
+def cmd_status(args) -> int:
+    recs = receipts()
+    pub = sorted(e for e in recs if is_published(e, recs))
+    preamble, blocks = read_queue()
+    queued = sorted(blocks)
+    data = episode_queue.load()
+
+    print("QUEUE      ", QUEUE.relative_to(ROOT))
+    print("  episodes ", ", ".join(f"EP{e}" for e in queued) or "(none queued)")
+    print("  preamble says:", _next_line(preamble))
+
+    print("\nPUBLISHED (has a YouTube upload receipt)")
+    for e in pub:
+        r = recs[e]
+        flag = "" if r["announced"] else "   <- no Discord announce receipt"
+        print(f"  EP{e:03d}  {r['video_id']}  announced={r['announced']}  "
+              f"thumb={r['thumbnail']}  {(r['title'] or '')[:58]}{flag}")
+    unannounced = [e for e in pub if not recs[e]["announced"]]
+    if unannounced:
+        print("  (unannounced episodes predate the announce step or lost their receipt)")
+
+    print("\nDRIFT")
+    drift = False
+    overlap = sorted(set(queued) & set(pub))
+    if overlap:
+        drift = True
+        print(f"  [X] queued AND published: {', '.join('EP%d' % e for e in overlap)}")
+    if STATUS_FILE.exists():
+        try:
+            st = json.loads(STATUS_FILE.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            st = {}
+        stale = sorted(int(k) for k in (st.get("episodes") or {})
+                       if int(k) not in data)
+        if stale:
+            drift = True
+            print(f"  [X] {STATUS_FILE.name} tracks episodes not in the queue: "
+                  f"{', '.join('EP%d' % e for e in stale)}")
+        else:
+            print(f"  [OK] {STATUS_FILE.name} matches the queue")
+    for f in sorted(QUEUE.parent.glob(QUEUE.name + ".new")):
+        drift = True
+        print(f"  [X] stale duplicate queue file: {f.name} (delete it)")
+    for f in _hardcoded_ranges():
+        drift = True
+        print(f"  [X] hardcoded episode range/list: {f}")
+    if not drift:
+        print("  [OK] no drift found")
+
+    if args.json:
+        print(json.dumps({"queued": queued, "published": pub,
+                          "receipts": {str(k): v for k, v in recs.items()}},
+                         indent=1))
+    return 0
+
+
+def _next_line(preamble: str) -> str:
+    m = re.search(r"(?m)^Last published episode:.*?next episode is (EP\d+).*$", preamble)
+    return m.group(0).strip() if m else "(no 'Last published' line)"
+
+
+def _hardcoded_ranges() -> list[str]:
+    """Launchers/tasks that carry their own episode list or range."""
+    hits = []
+    pats = re.compile(r"--episodes\s+\S+|--from\s+\d+|--to\s+\d+")
+    for p in list(ROOT.glob("*.bat")) + list((ROOT / "tools").glob("*.bat")) \
+            + list((ROOT / "tools").glob("*.xml")):
+        try:
+            txt = p.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        if pats.search(txt):
+            hits.append(str(p.relative_to(ROOT)))
+    return hits
+
+
+def cmd_sync(args) -> int:
+    recs = receipts()
+    pub = [recs[e] for e in sorted(recs) if is_published(e, recs)]
+    lines = ["# Published Deleted Reddit Stories episodes", "",
+             "Generated from per-episode receipts by `python/queue_admin.py sync` - do not",
+             "hand-edit. An episode appears here once it has a YouTube upload receipt, at",
+             "which point it leaves `cache/Episode Queue.txt`. The Announced column records",
+             "the Discord receipts (the early episodes predate the announce step).", "",
+             "| Episode | YouTube video ID | Title | Announced |", "|---|---|---|---|"]
+    for r in pub:
+        lines.append(f"| EP{r['episode']:03d} | [{r['video_id']}](https://youtu.be/"
+                     f"{r['video_id']}) | {r['title'] or '(title not recorded)'} | "
+                     f"{'yes' if r['announced'] else 'NO'} |")
+    later = [r for r in pub if not r["announced"]]
+    lines += ["", f"Last updated {datetime.date.today().isoformat()}. "
+                  f"{len(pub)} episodes published. Next episode: "
+                  f"EP{max([r['episode'] for r in pub], default=0) + 1}."]
+    if later:
+        lines.append("")
+        lines.append("Announce receipt missing or failed for: "
+                     + ", ".join(f"EP{r['episode']:03d}" for r in later))
+    text = "\n".join(lines) + "\n"
+
+    print(f"published log -> {PUBLISHED_LOG.relative_to(ROOT)} "
+          f"({len(pub)} episodes)")
+    for r in pub:
+        print(f"  EP{r['episode']:03d}  {r['video_id']}  announced={r['announced']}")
+
+    data = episode_queue.load()
+    status: dict = {"episodes": {}, "indices": {}, "events": [], "failures": []}
+    if STATUS_FILE.exists():
+        try:
+            status = json.loads(STATUS_FILE.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            pass
+    kept = {k: v for k, v in (status.get("episodes") or {}).items() if int(k) in data}
+    dropped = sorted(int(k) for k in (status.get("episodes") or {}) if int(k) not in data)
+    status["episodes"] = kept
+
+    def _failure_ep(text: str) -> int | None:
+        m = re.match(r"ep0*(\d+)", text.strip(), re.I)
+        return int(m.group(1)) if m else None
+
+    status["failures"] = [f for f in (status.get("failures") or [])
+                          if _failure_ep(f) in data]
+    status["events"] = [e for e in (status.get("events") or [])
+                        if "ep" not in e.lower()
+                        or _failure_ep(e.split("]")[-1].strip()) in data]
+    status["updated"] = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    print(f"queue status -> {STATUS_FILE.relative_to(ROOT)}: "
+          f"kept {len(kept)} episode records, dropped {dropped or 'none'}")
+
+    if not args.apply:
+        print("\nDRY RUN ONLY - pass --apply to write")
+        return 0
+    PUBLISHED_LOG.parent.mkdir(parents=True, exist_ok=True)
+    PUBLISHED_LOG.write_text(text, encoding="utf-8")
+    STATUS_FILE.parent.mkdir(parents=True, exist_ok=True)
+    STATUS_FILE.write_text(json.dumps(status, indent=2) + "\n", encoding="utf-8")
+    print("\nAPPLIED")
+    return 0
+
+
+def _update_preamble(preamble: str, last_pub: int, next_ep: int) -> str:
+    """Keep the preamble's published/next line in step with the receipts."""
+    line = (f"Last published episode: EP{last_pub}. The next episode is EP{next_ep}.")
+    if re.search(r"(?m)^Last published episode:.*$", preamble):
+        return re.sub(r"(?m)^Last published episode:.*$", line, preamble)
+    return preamble.rstrip("\n") + "\n\n" + line + "\n"
+
+
+def cmd_purge_published(args) -> int:
+    recs = receipts()
+    pub = {e for e in recs if is_published(e, recs)}
+    preamble, blocks = read_queue()
+    data = episode_queue.load()
+
+    keep, drop = [], []
+    for ep in sorted(blocks):
+        (drop if ep in pub else keep).append(ep)
+
+    print(f"queue holds {len(blocks)} episodes: "
+          f"{', '.join('EP%d' % e for e in sorted(blocks)) or '(none)'}")
+    print(f"published (drop): {', '.join('EP%d' % e for e in drop) or 'none'}")
+    print(f"unproduced (keep): {', '.join('EP%d' % e for e in keep) or 'none'}")
+
+    # regression guard: the serialiser must reproduce every ORIGINAL block exactly,
+    # so a rebuild can never silently reformat or drop story lines.
+    for ep in sorted(blocks):
+        items = data.get(ep) or []
+        original = (blocks[ep]["header"] + blocks[ep]["body"]).rstrip("\n")
+        rebuilt = render_block(blocks[ep]["header"], items).rstrip("\n")
+        if original != rebuilt:
+            print(f"[FAIL] EP{ep} does not round-trip through the serialiser")
+            print("--- original ---\n" + original[:800])
+            print("--- rebuilt ---\n" + rebuilt[:800])
+            print("ABORTED - nothing written")
+            return 1
+    print("[OK] every existing block round-trips byte-for-byte through the serialiser")
+
+    blocks_out = [render_block(blocks[ep]["header"], data.get(ep) or []) for ep in keep]
+    if not keep:
+        blocks_out = []
+    last_pub = max(pub) if pub else 0
+    preamble_out = _update_preamble(preamble, last_pub, last_pub + 1)
+    print(f"preamble: 'Last published episode: EP{last_pub}. The next episode is "
+          f"EP{last_pub + 1}.'")
+    if not args.apply:
+        print("\nDRY RUN ONLY - pass --apply to write")
+        return 0
+
+    backup = write_queue(preamble_out, blocks_out, "pre_purge_published")
+    after = episode_queue.load()
+    if sorted(after) != sorted(keep):
+        print(f"[FAIL] post-write parse mismatch: {sorted(after)} != {sorted(keep)}")
+        return 1
+    raw = QUEUE.read_bytes()
+    newlines = "preserved" if raw.count(b"\r\n") == raw.count(b"\n") else "MIXED"
+    print(f"\nAPPLIED. backup -> {backup.name}")
+    print(f"queue now parses as {len(after)} episodes: "
+          f"{', '.join('EP%d' % e for e in sorted(after)) or '(empty)'}, "
+          f"CRLF {newlines}")
+    return 0
+
+
+def _fetch_posts(ids: list[str]) -> dict[str, dict]:
+    """Fetch post metadata from the Arctic Shift archive (reddit.com blocks scripts).
+
+    Written to a file and parsed from the file: post bodies carry raw control characters
+    that break an in-process pipe into json.loads.
+
+    Retried and CHUNKED, because this call sits on the path that adds newly
+    discovered stories to the queue and the archive is not always up: on
+    2026-10-09 a single transient HTTP error (curl exit 22) made `repack --source`
+    exit non-zero, and the 5pm sweep then reported "0 just-queued" while its new
+    stories silently went nowhere. Only a total failure raises now.
+    """
+    import os
+    import subprocess
+    import tempfile
+    import time
+
+    ids = [str(i) for i in ids if i]
+    if not ids:
+        return {}
+    out: dict[str, dict] = {}
+    tmp = Path(tempfile.gettempdir()) / "drs_queue_admin_fetch.json"
+    errors: list[str] = []
+    CHUNK = 50
+    for start in range(0, len(ids), CHUNK):
+        chunk = ids[start:start + CHUNK]
+        url = ("https://arctic-shift.photon-reddit.com/api/posts/ids?ids=" + ",".join(chunk))
+        ok = False
+        for attempt in range(4):
+            try:
+                subprocess.run(["curl", "-sS", "--fail", "-L", "-A", "Mozilla/5.0",
+                                "--max-time", "90", url, "-o", str(tmp)], check=True)
+                data = json.loads(tmp.read_text(encoding="utf-8"))
+                rows = data["data"] if isinstance(data, dict) and "data" in data else data
+                for r in rows or []:
+                    if r.get("id"):
+                        out[r["id"]] = r
+                ok = True
+                break
+            except Exception as exc:  # noqa: BLE001
+                errors.append(f"{exc}")
+                if attempt < 3:
+                    time.sleep(2 ** attempt)
+        if not ok:
+            print(f"[WARN] archive fetch failed for {len(chunk)} id(s) after 4 attempts; "
+                  f"last error: {errors[-1] if errors else 'unknown'}")
+    try:
+        os.unlink(tmp)
+    except OSError:
+        pass
+    if not out and errors:
+        raise RuntimeError(
+            f"Arctic Shift returned nothing for {len(ids)} id(s); last error: {errors[-1]}")
+    return out
+
+
+def _post_url(r: dict, pid: str) -> str:
+    """Canonical source URL for an archived post.
+
+    A user-profile self-post (domain `self.<name>`, permalink under
+    `/user/<name>/...`) is NOT a subreddit post - its Arctic Shift
+    `subreddit` field is the pseudo-subreddit `u_<name>`, so the plain
+    `r/{subreddit}` rendering would build a dead link the scraper cannot
+    resolve. Prefer the record's own permalink when it carries a /user/
+    path; fall back to the subreddit form for ordinary posts.
+    """
+    permalink = (r.get("permalink") or "").lstrip("/")
+    if permalink.startswith("user/") and "/comments/" in permalink:
+        return f"https://www.reddit.com/{permalink.rstrip('/')}/"
+    return f"https://www.reddit.com/r/{r.get('subreddit')}/comments/{pid}/"
+
+
+def _post_words(r: dict) -> int:
+    """Word count on the cleaned body, matching the queue arithmetic."""
+    body = r.get("selftext") or ""
+    return len(re.sub(r"https?://\S+", " ", body).split())
+
+
+def _pid_from_url(url: str) -> str:
+    m = re.search(r"/comments/([A-Za-z0-9]+)", url or "")
+    return m.group(1) if m else ""
+
+
+def _episode_label(header_line: str) -> str:
+    """The [label] tail of an episode header, preserving nested brackets."""
+    m = re.search(r"\s{2}\[(.*)\]\s*$", header_line)
+    return m.group(1) if m else "manual"
+
+
+def cmd_add_source(args) -> int:
+    """Append source(s) to an episode that is already in the queue.
+
+    Re-reads every existing source from the archive so the episode is re-sorted into
+    posting order and the header's word/narration totals are recomputed, rather than
+    leaving a stale header behind.
+    """
+    preamble, blocks = read_queue()
+    data = episode_queue.load()
+    if args.episode not in blocks:
+        print(f"[FAIL] EP{args.episode} is not in the queue; use add-episode instead")
+        return 1
+    existing = data.get(args.episode) or []
+    have = [_pid_from_url(i["url"]) for i in existing if i.get("url")]
+    if any(not p for p in have):
+        print("[FAIL] the episode has a local-source item; add-source only handles URLs")
+        return 1
+    new = [p for p in args.source if p not in have]
+    if not new:
+        print(f"[FAIL] every requested source is already in EP{args.episode}")
+        return 1
+
+    label = args.label or _episode_label(blocks[args.episode]["header"])
+    posts = _fetch_posts(have + new)
+    missing = [p for p in have + new if p not in posts]
+    if missing:
+        print(f"[FAIL] archive has no post for: {missing}")
+        return 1
+
+    published = _published_ids()
+    clashes = [p for p in new if p in published]
+    if clashes:
+        print(f"[FAIL] already published in an episode: {clashes}")
+        return 1
+
+    items = []
+    for pid in sorted(have + new, key=lambda p: posts[p].get("created_utc") or 0):
+        r = posts[pid]
+        items.append({
+            "author": r.get("author", ""),
+            "title": (r.get("title") or "").strip(),
+            "url": _post_url(r, pid),
+            "words": _post_words(r),
+        })
+
+    before = sum(i["words"] for i in existing)
+    after = sum(i["words"] for i in items)
+    hdr = header(args.episode, label, items)
+    print(f"EP{args.episode}: {len(existing)} -> {len(items)} stories, "
+          f"{before:,} -> {after:,} words")
+    print(hdr)
+    for idx, it in enumerate(items):
+        mark = "  (new)" if any(p in _pid_from_url(it["url"]) for p in new) else ""
+        print(f"  {idx + 1}. {it['author']} - {it['title']}")
+        print(f"     {it['url']}\n     {it['words']:,} words -> "
+              f"{mmss(it['words'] * NAR_MIN)}{mark}")
+
+    order = sorted(blocks)
+    out = [(render_block(hdr, items) if ep == args.episode
+            else render_block(blocks[ep]["header"], data.get(ep) or [])) for ep in order]
+    if not args.apply:
+        print("\nDRY RUN ONLY - pass --apply to write")
+        return 0
+    backup = write_queue(preamble, out, f"pre_add_source_ep{args.episode}")
+    after_parsed = episode_queue.load()
+    got = [i["url"] for i in after_parsed.get(args.episode, [])]
+    if got != [i["url"] for i in items]:
+        print("[FAIL] post-write parse mismatch")
+        return 1
+    print(f"\nAPPLIED. backup -> {backup.name}")
+    print(f"EP{args.episode} now {len(items)} stories, "
+          f"narration {mmss(after * NAR_MIN)}, "
+          f"est. total {mmss(after * NAR_MIN + OVERHEAD_S + PER_STORY_S * len(items))}")
+    return 0
+
+
+def cmd_remove_source(args) -> int:
+    """Remove source(s) from an episode already in the queue.
+
+    Re-reads every remaining source from the archive so the episode
+    re-sorts into posting order and the header's word/narration totals
+    are recomputed, rather than leaving a stale header behind. If no
+    sources remain, the episode block is dropped from the queue.
+    """
+    preamble, blocks = read_queue()
+    data = episode_queue.load()
+    if args.episode not in blocks:
+        print(f"[FAIL] EP{args.episode} is not in the queue")
+        return 1
+    existing = data.get(args.episode) or []
+    have = [_pid_from_url(i["url"]) for i in existing if i.get("url")]
+    if any(not p for p in have):
+        print("[FAIL] the episode has a local-source item; remove-source only handles URLs")
+        return 1
+    missing = [p for p in args.source if p not in have]
+    if missing:
+        print(f"[FAIL] these sources are not in EP{args.episode}: {missing}")
+        return 1
+    keep = [p for p in have if p not in args.source]
+
+    label = args.label or _episode_label(blocks[args.episode]["header"])
+    if not keep:
+        print(f"EP{args.episode}: removing all stories -> dropping the episode block")
+        order = sorted(e for e in blocks if e != args.episode)
+        out = [render_block(blocks[ep]["header"], data.get(ep) or []) for ep in order]
+        if not args.apply:
+            print("\nDRY RUN ONLY - pass --apply to write")
+            return 0
+        backup = write_queue(preamble, out, f"pre_remove_source_ep{args.episode}")
+        after = episode_queue.load()
+        if args.episode in after:
+            print("[FAIL] post-write parse mismatch (episode still present)")
+            return 1
+        print(f"\nAPPLIED. backup -> {backup.name}")
+        print(f"queue now holds: {', '.join('EP%d' % e for e in sorted(after))}")
+        return 0
+
+    posts = _fetch_posts(keep)
+    missing = [p for p in keep if p not in posts]
+    if missing:
+        print(f"[FAIL] archive has no post for: {missing}")
+        return 1
+
+    items = []
+    for pid in sorted(keep, key=lambda p: posts[p].get("created_utc") or 0):
+        r = posts[pid]
+        items.append({
+            "author": r.get("author", ""),
+            "title": (r.get("title") or "").strip(),
+            "url": _post_url(r, pid),
+            "words": _post_words(r),
+        })
+
+    before = sum(i["words"] for i in existing)
+    after_w = sum(i["words"] for i in items)
+    hdr = header(args.episode, label, items)
+    print(f"EP{args.episode}: {len(existing)} -> {len(items)} stories, "
+          f"{before:,} -> {after_w:,} words")
+    print(hdr)
+    for idx, it in enumerate(items):
+        print(f"  {idx + 1}. {it['author']} - {it['title']}")
+        print(f"     {it['url']}\n     {it['words']:,} words -> "
+              f"{mmss(it['words'] * NAR_MIN)}")
+
+    order = sorted(blocks)
+    out = [(render_block(hdr, items) if ep == args.episode
+            else render_block(blocks[ep]["header"], data.get(ep) or [])) for ep in order]
+    if not args.apply:
+        print("\nDRY RUN ONLY - pass --apply to write")
+        return 0
+    backup = write_queue(preamble, out, f"pre_remove_source_ep{args.episode}")
+    after_parsed = episode_queue.load()
+    got = [i["url"] for i in after_parsed.get(args.episode, [])]
+    if got != [i["url"] for i in items]:
+        print("[FAIL] post-write parse mismatch")
+        return 1
+    print(f"\nAPPLIED. backup -> {backup.name}")
+    print(f"EP{args.episode} now {len(items)} stories, "
+          f"narration {mmss(after_w * NAR_MIN)}, "
+          f"est. total {mmss(after_w * NAR_MIN + OVERHEAD_S + PER_STORY_S * len(items))}")
+    return 0
+
+
+def _published_ids() -> set[str]:
+    """Post ids already narrated.
+
+    Two sources, because neither is complete on its own:
+
+      * local `episodes/episode_*/story_*.json` (from its own story json) - only
+        exists for episodes produced under the current folder convention;
+      * every post id named in a PUBLISHED YouTube video's description, via
+        `published_stories` - the canonical queue is PURGED of published
+        episodes, so it can never answer "has this already been made?".
+    """
+    published: set[str] = set()
+    for d in sorted((ROOT / "episodes").glob("episode_*")):
+        for f in sorted(d.glob("story_*.json")):
+            try:
+                blob = json.loads(f.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            pid = blob.get("source_post_id") or blob.get("post_id")
+            if pid:
+                published.add(str(pid))
+    try:
+        import published_stories
+        published |= published_stories.completed_ids()
+    except Exception:  # noqa: BLE001 - a missing/stale ledger must not break admin
+        pass
+    return published
+
+
+def cmd_add_episode(args) -> int:
+    preamble, blocks = read_queue()
+    data = episode_queue.load()
+    if args.number in blocks:
+        print(f"[FAIL] EP{args.number} is already in the queue")
+        return 1
+    posts = _fetch_posts(args.source)
+    missing = [i for i in args.source if i not in posts]
+    if missing:
+        print(f"[FAIL] archive has no post for: {missing}")
+        return 1
+    items = []
+    for pid in args.source:
+        r = posts[pid]
+        items.append({
+            "author": r.get("author", ""),
+            "title": r.get("title", "").strip(),
+            "url": _post_url(r, pid),
+            "words": _post_words(r),
+            "posted": int(r.get("created_utc") or 0),
+        })
+    # A cron can discover parts newest-first (Part 5 before Part 1). Normalize
+    # explicit series parts before writing the authoritative episode queue.
+    items = order_episode_parts(items)
+    # a source that has never been published, checked against every episode's own story json
+    clashes = [i for i in args.source if i in _published_ids()]
+    if clashes:
+        print(f"[FAIL] already published in an episode: {clashes}")
+        return 1
+
+    hdr = header(args.number, args.label, items)
+    print(hdr)
+    for idx, it in enumerate(items):
+        print(f"  {idx + 1}. {it['author']} - {it['title']}")
+        print(f"     {it['url']}")
+        print(f"     {it['words']:,} words -> {mmss(it['words'] * NAR_MIN)}")
+
+    order = sorted(list(blocks) + [args.number])
+    out = [(render_block(blocks[ep]["header"], data.get(ep) or [])
+            if ep != args.number else render_block(hdr, items)) for ep in order]
+    if not args.apply:
+        print("\nDRY RUN ONLY - pass --apply to write")
+        return 0
+    backup = write_queue(preamble, out, f"pre_add_ep{args.number}")
+    after = episode_queue.load()
+    if [i["url"] for i in after.get(args.number, [])] != [i["url"] for i in items]:
+        print("[FAIL] post-write parse mismatch")
+        return 1
+    print(f"\nAPPLIED. backup -> {backup.name}")
+    print(f"queue now holds: {', '.join('EP%d' % e for e in sorted(after))}")
+    return 0
+
+
+def _repack_label(kind: str, items: list[dict], minutes: int, date: str) -> str:
+    authors: list[str] = []
+    for it in items:
+        a = str(it.get("author") or "").strip()
+        if a and a not in authors:
+            authors.append(a)
+    who = ", ".join(authors[:3])
+    if len(authors) > 3:
+        who += f" +{len(authors) - 3} more"
+    theme = ""
+    try:
+        import video_types as VT
+        if kind != "confessions_scraped":
+            theme = f"{VT.type_of(kind)['label']}; "
+    except Exception:  # noqa: BLE001
+        theme = ""
+    return f"kind={kind}; {theme}{who} [{date} re-packed to ~{minutes}m]"
+
+
+def alternation_ok(kinds: list) -> bool:
+    """True when `kinds` alternates, allowing one trailing run of a single kind.
+
+    Strict Stories/Confessions alternation is required for the paired region. When
+    one pool runs dry the remaining kind is queued as a tail run so eligible
+    Stories are never withheld from the queue purely for lack of a partner
+    (Joe, 2026-10-09: "we want those 145 stories back").
+    """
+    i = 1
+    while i < len(kinds) and kinds[i] != kinds[i - 1]:
+        i += 1
+    if i >= len(kinds):
+        return True
+    return all(k == kinds[i] for k in kinds[i:])
+
+
+def proof_eligible_authors(proof_data: dict, now: float | None = None) -> set[str]:
+    """Authors eligible for a Reddit Stories episode.
+
+    Two independent proofs qualify an author:
+
+    1. Owner-post comment link: a complete owner-post scan found a comment by the
+       author on a post authored by Joe's account that links to a Reddit Story the
+       same account authored. The linked Story need not be the queued item.
+    2. Owner subreddit submission: the author posted a story to Joe's own
+       subreddit (r/SplitNode_Horror). A submission there is direct consent, so it
+       is self-proving and needs no comment link. The same exemption covers that
+       author's other profile-scanned stories.
+    """
+    now = now if now is not None else datetime.datetime.now().timestamp()
+    if not isinstance(proof_data, dict) or proof_data.get("proof_scan_complete") is not True:
+        return set()
+    if int(proof_data.get("built_unix", 0)) < now - 86400:
+        return set()
+    exempt = {str(a).strip().casefold() for a in proof_data.get("exempt_authors", []) if str(a).strip()}
+    exempt |= {str(a).strip().casefold() for a in proof_data.get("owner_override_authors", []) if str(a).strip()}
+    owner_ids = {str(x) for x in proof_data.get("owner_post_ids", [])}
+    if not owner_ids:
+        return exempt
+    reddit_re = re.compile(r"https?://(?:www\.)?(?:reddit\.com|redd\.it)/", re.I)
+    linked = {str(x.get("author") or "").strip().casefold()
+              for x in proof_data.get("entries", [])
+              if x.get("author") and str(x.get("thread_id") or "") in owner_ids
+              and str(x.get("linked_story_author") or "").strip().casefold()
+                  == str(x.get("author") or "").strip().casefold()
+              and x.get("linked_story_author_verified") is True
+              and x.get("comment_url") and reddit_re.search(str(x.get("reddit_link") or ""))}
+    return linked | exempt
+def do_repack(*, stories_minutes: int = 60, confessions_minutes: int = 120,
+              start_episode: int | None = None, add_story_items: list[dict] | None = None,
+              add_confession_items: list[dict] | None = None, apply: bool = False,
+              quiet: bool = False, force_alternating: bool = False) -> dict:
+    """The one place episode LENGTH and NUMBERING are decided.
+
+    Joe's rule (2026-10-09): episodes land as close to ONE HOUR as possible and
+    confessions episodes as close to TWO HOURS as possible. Every writer -
+    `queue_admin.py repack`, the 5pm story sweep and the confessions export -
+    goes through here, so no caller can grow an episode past its target again.
+    Before this, the sweep appended every new story to a single new episode,
+    which is how EP28/EP32/EP33 reached 5-7 hours while EP30 landed at 17 minutes.
+
+    Episodes already in production (a folder exists under episodes/) are PINNED:
+    their number and contents are untouched, because a running queue has already
+    used that folder name.
+    """
+    import episode_packer as PK
+    import episode_queue as EQ
+
+    recs = receipts()
+    data = EQ.load()
+    preamble, blocks = read_queue()
+    today = datetime.date.today().strftime("%Y-%m-%d")
+    say = (lambda *a: None) if quiet else print
+
+    started = {int(m.group(1)) for d in EPISODES.glob("episode_*")
+               if (m := re.fullmatch(r"episode_(\d+)", d.name))}
+    unproduced = [e for e in sorted(blocks) if not is_published(e, recs)]
+    pinned = [e for e in unproduced if e in started]
+    free = [e for e in unproduced if e not in started]
+
+    if start_episode is not None:
+        start = int(start_episode)
+    elif pinned:
+        start = max(pinned) + 1
+    else:
+        start = max((e for e in recs if is_published(e, recs)), default=0) + 1
+
+    pools: dict[str, list[dict]] = {"reddit_stories_submitted": [],
+                                    "confessions_scraped": []}
+    for e in free:
+        kind = EQ.episode_type(e)
+        key = ("confessions_scraped" if kind.startswith("confessions")
+               else "reddit_stories_submitted")
+        pools[key].extend(data.get(e) or [])
+    # Include deferred, valid leftovers from previous parity runs before packing.
+    hold_path = ROOT / "cache" / "alternation_hold.json"
+    if hold_path.exists():
+        try:
+            held = json.loads(hold_path.read_text(encoding="utf-8"))
+            pools["reddit_stories_submitted"].extend(held.get("reddit_stories_submitted", []))
+            pools["confessions_scraped"].extend(held.get("confessions_scraped", []))
+        except (OSError, ValueError) as exc:
+            raise RuntimeError(f"alternation holding file is unreadable: {exc}")
+    try:
+        _bl = load_backlog_items()
+        pools["reddit_stories_submitted"].extend(_bl["reddit_stories_submitted"])
+        pools["confessions_scraped"].extend(_bl["confessions_scraped"])
+    except Exception as exc:  # noqa: BLE001
+        raise RuntimeError(f"queue backlog section is unreadable: {exc}")
+    proof_pending_path = ROOT / "cache" / "proof_pending_story_items.json"
+    if proof_pending_path.exists():
+        try:
+            pending_store=json.loads(proof_pending_path.read_text(encoding="utf-8"))
+            pools["reddit_stories_submitted"].extend(pending_store.get("items",[]))
+        except (OSError,ValueError) as exc:
+            raise RuntimeError(f"proof-pending story file is unreadable: {exc}")
+    if add_story_items:
+        pools["reddit_stories_submitted"].extend(add_story_items)
+    if add_confession_items:
+        pools["confessions_scraped"].extend(add_confession_items)
+    for key in list(pools):
+        unique, seen_ids = [], set()
+        for it in pools[key]:
+            m = re.search(r"/comments/([a-z0-9]+)", str(it.get("url") or ""), re.I)
+            sid = m.group(1).lower() if m else str(it.get("title") or "").casefold()
+            if sid and sid not in seen_ids:
+                seen_ids.add(sid); unique.append(it)
+        pools[key] = unique
+
+    # DROP anything already published. The canonical queue is purged of published
+    # episodes, so without this check a story that has already been narrated -
+    # including one named only in an old video's description - would be queued and
+    # made a second time. Joe's rule, 2026-10-09.
+    dropped: list[dict] = []
+    try:
+        import published_stories as PS
+        for key in list(pools):
+            keep: list[dict] = []
+            for it in pools[key]:
+                (dropped if PS.is_completed(it) else keep).append(it)
+            pools[key] = keep
+    except Exception as exc:  # noqa: BLE001
+        say(f"[repack] WARNING: completed-stories ledger unavailable ({exc}); "
+            f"not dropping already-published stories")
+
+    # A profile-scanned Story is eligible only when its author has ever commented
+    # on one of Joe's own posts with a Reddit link proven to be their own Story.
+    # The linked Story may differ from the currently queued item.
+    unproven: list[dict] = []
+    proof_path = ROOT / "cache" / "submission_proof_ledger.json"
+    proof_data = None
+    if proof_path.exists():
+        try:
+            proof_data = json.loads(proof_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            proof_data = None
+    proof_fresh = bool(proof_data and proof_data.get("proof_scan_complete") is True
+                       and int(proof_data.get("built_unix",0)) >= datetime.datetime.now().timestamp()-86400
+                       and proof_data.get("owner_post_ids"))
+    eligible_authors = proof_eligible_authors(proof_data or {}) if proof_fresh else set()
+    uncertain_authors={str(a).strip().casefold() for a in (proof_data or {}).get("uncertain_authors",[])} if proof_fresh else set()
+    proof_pending=[]; proven=[]
+    for it in pools["reddit_stories_submitted"]:
+        author=str(it.get("author") or "").strip().casefold()
+        if proof_fresh and author in eligible_authors: proven.append(it)
+        elif proof_fresh and author in uncertain_authors: proof_pending.append(it)
+        else: unproven.append(it)
+    if apply and not proof_fresh:
+        raise RuntimeError("fresh complete author-link proof ledger missing; refusing to repack/remove Stories")
+    pools["reddit_stories_submitted"] = proven
+    if proof_pending:
+        say(f"[repack] DEFERRED {len(proof_pending)} Story item(s): owner-post link exists but linked-story authorship is unresolved")
+    if unproven:
+        say(f"[repack] REMOVED {len(unproven)} Story item(s): author has no verified owner-post link to own Story")
+    minutes = {"reddit_stories_submitted": int(stories_minutes),
+               "confessions_scraped": int(confessions_minutes)}
+    plan: list[tuple[str, list[dict]]] = []
+    # Strict source alternation. Retain a valid existing queue's leading kind;
+    # when rebuilding mixed free pools, start with the kind at the first free
+    # queue slot (or Stories if there is no prior queue). Pinned episodes retain
+    # their numbered slots and are not rewritten.
+    free_kinds = [EQ.episode_type(e) for e in free]
+    prior_kind = EQ.episode_type(min(free)) if free else None
+    def _kind_of(e: int) -> str:
+        return EQ.episode_theme(e) or EQ.episode_type(e)
+
+    _all_eps = sorted(EQ.episodes_available())
+    _last_kind = _kind_of(_all_eps[-1]) if _all_eps else ""
+    first_kind = prior_kind if prior_kind else (_last_kind or "reddit_stories_submitted")
+    # The rotation resumes at the kind AFTER the last queued episode.
+    _rot_order = ["confessions_scraped", "creepypasta", "released_files", "journal_entry",
+                  "internet_log", "urban_legend"]
+    if _last_kind in _rot_order:
+        first_kind = _rot_order[(_rot_order.index(_last_kind) + 1) % len(_rot_order)]
+    elif _last_kind:
+        first_kind = _last_kind
+
+    # Every STORY THEME is its own episode type and takes a normal slot in the
+    # alternation (Joe, 2026-10-09): creepypasta, released_files, journal_entry,
+    # internet_log, urban_legend. Confessions anchor the other half of the
+    # sequence. Story slots ROTATE themes so the channel never plays the same
+    # theme twice running while other themes still have inventory.
+    import video_types as VT
+    bodies: dict = {}
+    _bp = ROOT / "cache" / "story_bodies.json"
+    if _bp.exists():
+        try:
+            bodies = json.loads(_bp.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            bodies = {}
+    for it in pools["reddit_stories_submitted"]:
+        if not it.get("video_type"):
+            m = re.search(r"/comments/([a-z0-9]+)", str(it.get("url") or ""), re.I)
+            pid = m.group(1).lower() if m else ""
+            it["video_type"] = VT.classify(it, bodies.get(pid, "") or it.get("body") or "")
+
+    story_pool: dict[str, list[dict]] = {}
+    for it in pools["reddit_stories_submitted"]:
+        story_pool.setdefault(it["video_type"], []).append(it)
+    story_batches = {t: PK.pack(g, float(minutes["reddit_stories_submitted"]) * 60.0)
+                     for t, g in story_pool.items()}
+    conf_batches = PK.pack(pools["confessions_scraped"],
+                           float(minutes["confessions_scraped"]) * 60.0)
+
+    _order = [t for t in VT.children("submitted_stories") if story_batches.get(t)]
+    _order += [t for t in story_batches if t not in _order and story_batches[t]]
+    last_type = prior_kind if prior_kind in story_batches else None
+
+    def _next_story_batch():
+        nonlocal last_type
+        cands = [t for t in _order if story_batches.get(t)]
+        if not cands:
+            return None
+        pick = next((t for t in cands if t != last_type), cands[0])
+        last_type = pick
+        return (pick, story_batches[pick].pop(0))
+
+    # ROUND-ROBIN (Joe, 2026-10-09): confessions AND every story theme take turns.
+    # Each kind is its own episode type, so the rotation cycles through whichever
+    # kinds still have inventory. Confessions now appear once per cycle instead of
+    # every second episode, which drains the restored backlog far faster while
+    # still guaranteeing no two adjacent episodes share a kind.
+    batches = {"confessions_scraped": conf_batches}
+    batches.update(story_batches)
+    rotation = [k for k in (["confessions_scraped"] + _order) if batches.get(k)]
+    # NOTE: `start` (the first episode NUMBER) is computed above - never reuse the
+    # name here, or episode numbering resets.
+    rot_i = 0
+    if first_kind in rotation:
+        rot_i = rotation.index(first_kind)
+    i = rot_i
+    guard = 0
+    while rotation:
+        guard += 1
+        if guard > 20000:
+            raise RuntimeError("round-robin failed to terminate")
+        k = rotation[i % len(rotation)]
+        bucket = batches.get(k) or []
+        if not bucket:
+            rotation.remove(k)
+            if not rotation:
+                break
+            i = i % len(rotation)
+            continue
+        plan.append((k, bucket.pop(0)))
+        i = (i + 1) % len(rotation)
+        if not any(batches.get(x) for x in rotation):
+            break
+    deferred = {
+        "reddit_stories_submitted": [x for t in story_batches for g in story_batches[t] for x in g],
+        "confessions_scraped": [x for g in conf_batches for x in g],
+    }
+    leftovers = sum(len(v) for v in story_batches.values()) + len(conf_batches)
+    if leftovers:
+        say(f"[repack] HOLD: {leftovers} complete episode batch(es) wait for the opposite-kind partner; saved outside the active queue")
+
+    say(f"[repack] pinned (in production, untouched): {pinned or 'none'}")
+    say(f"[repack] free episodes re-packed: {free or 'none'}"
+        + (f"  (+{len(add_story_items or [])} new story source(s))" if add_story_items else "")
+        + (f"  (+{len(add_confession_items or [])} new confession(s))" if add_confession_items else ""))
+    say(f"[repack] targets: stories {minutes['reddit_stories_submitted']}m, "
+        f"confessions {minutes['confessions_scraped']}m")
+    say(f"[repack] {sum(len(g) for _, g in plan)} stories -> {len(plan)} episodes, "
+        f"numbered from EP{start}\n")
+    if dropped:
+        say(f"[repack] DROPPED {len(dropped)} already-published story/stories:")
+        for it in dropped[:12]:
+            say(f"          - {it.get('author')} - {str(it.get('title'))[:64]}")
+        if len(dropped) > 12:
+            say(f"          ... and {len(dropped) - 12} more")
+        say("")
+
+    out_blocks: list[str] = [
+        render_block(blocks[e]["header"], data.get(e) or []).rstrip("\n") for e in pinned]
+
+    numbered: list[tuple[int, str, list[dict]]] = []
+    n = start
+    for key, group in plan:
+        numbered.append((n, key, group))
+        narr = sum(int(i.get("words") or 0) for i in group) * NAR_MIN
+        est = PK.est_seconds(group)
+        _target = minutes["confessions_scraped"] if key == "confessions_scraped" \
+            else minutes["reddit_stories_submitted"]
+        flag = ("  <- over target (one oversized story)"
+                if est > _target * 60.0 * 1.15 else "")
+        try:
+            import video_types as _VT
+            _lbl = "confessions" if key == "confessions_scraped" else _VT.type_of(key)["label"]
+        except Exception:  # noqa: BLE001
+            _lbl = key
+        say(f"  EP{n}  {len(group):>2} stories  narration {mmss(narr):>9}  "
+            f"est. total {mmss(est):>9}{flag}")
+        say(f"         [{_lbl}] {', '.join(sorted({str(i.get('author') or '') for i in group}))[:80]}")
+        n += 1
+
+    # Strict alternation is enforced for production writes. A controlled migration
+    # may retain a backlog of one unmatched tail only when explicitly requested.
+    def _norm(kind: str) -> str:
+        return "confessions_scraped" if str(kind).startswith("confessions") else "reddit_stories_submitted"
+
+    def _kind_id(e: int) -> str:
+        # Compare the THEME, not the canonical type: creepypasta and released_files
+        # are different kinds and may sit next to each other in the rotation.
+        return EQ.episode_theme(e) or _norm(EQ.episode_type(e))
+
+    proposed_kinds = ([_kind_id(e) for e in pinned]
+                      + [k for _, k, _ in numbered])
+    if not alternation_ok(proposed_kinds):
+        raise RuntimeError(f"alternation gate failed before write (only a single trailing run is allowed): {proposed_kinds}")
+
+    for ep, key, group in numbered:
+        _tm = minutes["confessions_scraped"] if key == "confessions_scraped" \
+            else minutes["reddit_stories_submitted"]
+        hdr = header(ep, _repack_label(key, group, _tm, today), group)
+        out_blocks.append(render_block(hdr, group).rstrip("\n"))
+
+    result = {"episodes": {ep: {"kind": k, "items": g} for ep, k, g in numbered},
+              "pinned": pinned, "plan": numbered, "backup": None,
+              "dropped": [{"author": i.get("author"), "title": i.get("title"),
+                           "url": i.get("url")} for i in dropped]}
+    if not apply:
+        say("\nDRY RUN ONLY - pass --apply to write")
+        return result
+    backup = write_queue(preamble, out_blocks, "repack", backlog=render_backlog(deferred))
+    result["backup"] = backup.name
+    hold_tmp = hold_path.with_suffix(".json.tmp")
+    hold_tmp.write_text(json.dumps(deferred, indent=2, ensure_ascii=False), encoding="utf-8")
+    hold_tmp.replace(hold_path)
+    pending_tmp=proof_pending_path.with_suffix(".json.tmp")
+    pending_tmp.write_text(json.dumps({"built_unix":int(datetime.datetime.now().timestamp()),"items":proof_pending},indent=2,ensure_ascii=False),encoding="utf-8")
+    pending_tmp.replace(proof_pending_path)
+    if unproven and apply:
+        audit_path = ROOT / "cache" / "unproven_removed.json"
+        prior = json.loads(audit_path.read_text(encoding="utf-8")) if audit_path.exists() else {"entries": []}
+        known = {str(x.get("post_id")) for x in prior.get("entries", [])}
+        for it in unproven:
+            mm = re.search(r"/comments/([a-z0-9]+)", str(it.get("url") or ""), re.I)
+            pid = mm.group(1).lower() if mm else ""
+            if pid and pid not in known:
+                prior.setdefault("entries", []).append({"post_id":pid,"author":it.get("author"),"title":it.get("title"),"url":it.get("url"),"reason":"No verified comment on a Joe-authored post linking to this author's own Reddit Story","status":"removed_no_author_history","removed_utc":int(datetime.datetime.now().timestamp())})
+                known.add(pid)
+        tmp=audit_path.with_suffix(".json.tmp"); tmp.write_text(json.dumps(prior,indent=2,ensure_ascii=False),encoding="utf-8"); tmp.replace(audit_path)
+    say(f"\n[OK] re-packed {len(plan) + len(pinned)} episodes; backup {backup.name}")
+    return result
+
+
+def cmd_repack(args) -> int:
+    """CLI wrapper around do_repack: adds any --source ids first, then re-packs."""
+    add_stories: list[dict] = []
+    if args.source:
+        posts = _fetch_posts(args.source)
+        missing = [i for i in args.source if i not in posts]
+        if missing:
+            # The archive genuinely does not have these (yet). Warn and carry on
+            # with the rest rather than failing the whole re-pack - the sweep runs
+            # daily and will pick an unindexed post up on a later pass.
+            print(f"[WARN] archive has no post for {len(missing)} id(s), skipped: {missing}")
+        clashes = [i for i in args.source if i in _published_ids()]
+        if clashes:
+            # Already published. do_repack drops these anyway, so warn rather than
+            # failing the batch - one stale id must not cost us every other story.
+            print(f"[WARN] already published, will be dropped: {clashes}")
+            args.source = [i for i in args.source if i not in clashes]
+            posts = {k: v for k, v in posts.items() if k not in clashes}
+        existing = episode_queue.load()
+        have = {str(i.get("url") or "")
+                for items in existing.values() for i in items}
+        for pid in args.source:
+            r = posts[pid]
+            url = _post_url(r, pid)
+            if url in have:
+                continue
+            add_stories.extend(order_episode_parts([{
+                "author": r.get("author", ""), "title": r.get("title", "").strip(),
+                "url": url, "words": _post_words(r),
+                "posted": int(r.get("created_utc") or 0)}]))
+            have.add(url)
+    add_conf: list[dict] = []
+    if getattr(args, "confessions_source", None):
+        posts = _fetch_posts(args.confessions_source)
+        missing = [i for i in args.confessions_source if i not in posts]
+        if missing:
+            print(f"[WARN] archive has no post for {len(missing)} id(s), skipped: {missing}")
+        for pid in args.confessions_source:
+            r = posts.get(pid)
+            if not r:
+                continue
+            add_conf.append({"author": r.get("author", ""),
+                             "title": (r.get("title", "") or "").strip(),
+                             "url": _post_url(r, pid), "words": _post_words(r)})
+    do_repack(stories_minutes=args.stories_minutes,
+              confessions_minutes=args.confessions_minutes,
+              start_episode=args.start_episode,
+              add_story_items=add_stories or None,
+              add_confession_items=add_conf or None,
+              apply=args.apply)
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    p = sub.add_parser("status", help="audit every queue representation")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=cmd_status)
+
+    p = sub.add_parser("sync", help="regenerate derived files (published log, status)")
+    p.add_argument("--apply", action="store_true")
+    p.set_defaults(fn=cmd_sync)
+
+    p = sub.add_parser("purge-published", help="drop published episodes from the queue")
+    p.add_argument("--apply", action="store_true")
+    p.set_defaults(fn=cmd_purge_published)
+
+    p = sub.add_parser("add-episode", help="append one episode block")
+    p.add_argument("--number", type=int, required=True)
+    p.add_argument("--label", required=True)
+    p.add_argument("--source", action="append", required=True,
+                   help="Reddit post id (repeatable, in reading order)")
+    p.add_argument("--apply", action="store_true")
+    p.set_defaults(fn=cmd_add_episode)
+
+    p = sub.add_parser("add-source", help="add source(s) to an episode already queued")
+    p.add_argument("--episode", type=int, required=True)
+    p.add_argument("--source", action="append", required=True,
+                   help="Reddit post id (repeatable)")
+    p.add_argument("--label", help="override the episode's [label] tail")
+    p.add_argument("--apply", action="store_true")
+    p.set_defaults(fn=cmd_add_source)
+
+    p = sub.add_parser("remove-source", help="remove source(s) from a queued episode")
+    p.add_argument("--episode", type=int, required=True)
+    p.add_argument("--source", action="append", required=True,
+                   help="Reddit post id (repeatable)")
+    p.add_argument("--label", help="override the episode's [label] tail")
+    p.add_argument("--apply", action="store_true")
+    p.set_defaults(fn=cmd_remove_source)
+
+    p = sub.add_parser("repack", help="re-pack unproduced episodes to ~60m (~120m confessions)")
+    p.add_argument("--stories-minutes", type=int, default=60)
+    p.add_argument("--confessions-minutes", type=int, default=120)
+    p.add_argument("--start-episode", type=int, default=None,
+                   help="first episode number to write (default: after the last published/pinned)")
+    p.add_argument("--source", action="append", default=[],
+                   help="Reddit post id to ADD then re-pack (repeatable)")
+    p.add_argument("--confessions-source", action="append", default=[],
+                   help="Reddit post id to add to the CONFESSIONS pool then re-pack (repeatable)")
+    p.add_argument("--apply", action="store_true")
+    p.set_defaults(fn=cmd_repack)
+
+    args = ap.parse_args()
+    return args.fn(args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

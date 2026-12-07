@@ -1,0 +1,912 @@
+{
+  "schema": "drs-short",
+  "card_id": "ep27_story_1",
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "duration_s": 105.76,
+  "bg_clip": "drs-shorts/ep27_story_1/bg_clip.mp4",
+  "background_offset_s": 6452.157,
+  "narration": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\shorts\\work\\ep27_story_1\\narration.wav",
+  "music": {
+    "file": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\cache\\music\\REAL music\\Negative Pressure - Clinical body-horror ambient backing track. Sterile, psychiatric, and deeply anxiety-inducing atmosphere. Ultra-spacious and minimalist arrang.wav",
+    "duration_s": 184.0,
+    "volume": 0.18,
+    "fade_in_s": 1.5,
+    "fade_out_s": 3.0
+  },
+  "karaoke": {
+    "cues": [
+      {
+        "start": 0.0,
+        "end": 0.46,
+        "words": [
+          "It",
+          "had",
+          "no"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 0.46,
+        "end": 1.18,
+        "words": [
+          "reason",
+          "to",
+          "hide."
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 2.1,
+        "end": 2.8,
+        "words": [
+          "It",
+          "walked",
+          "on"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 2.8,
+        "end": 4.08,
+        "words": [
+          "all",
+          "fours",
+          "and"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 4.08,
+        "end": 4.92,
+        "words": [
+          "was",
+          "still",
+          "over"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 4.92,
+        "end": 5.88,
+        "words": [
+          "20",
+          "feet",
+          "tall."
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 6.6,
+        "end": 7.34,
+        "words": [
+          "About",
+          "the",
+          "same"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 7.34,
+        "end": 7.98,
+        "words": [
+          "height",
+          "as",
+          "a"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 7.98,
+        "end": 8.84,
+        "words": [
+          "streetlight",
+          "you",
+          "would"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 8.84,
+        "end": 9.5,
+        "words": [
+          "see",
+          "on",
+          "the"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 9.5,
+        "end": 11.68,
+        "words": [
+          "interstate.",
+          "The",
+          "canopy"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 11.68,
+        "end": 12.54,
+        "words": [
+          "bent",
+          "under",
+          "its"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 12.54,
+        "end": 13.7,
+        "words": [
+          "movement",
+          "like",
+          "it"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 13.7,
+        "end": 14.48,
+        "words": [
+          "was",
+          "reacting",
+          "to"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 14.48,
+        "end": 15.18,
+        "words": [
+          "weight",
+          "that",
+          "didn't"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 15.18,
+        "end": 16.98,
+        "words": [
+          "belong",
+          "there.",
+          "Its"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 16.98,
+        "end": 18.22,
+        "words": [
+          "body",
+          "was",
+          "scarred,"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 18.56,
+        "end": 19.66,
+        "words": [
+          "soaked,",
+          "and",
+          "wrong"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 19.66,
+        "end": 21.32,
+        "words": [
+          "in",
+          "proportion.",
+          "Like"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 21.32,
+        "end": 21.68,
+        "words": [
+          "it",
+          "had",
+          "been"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 21.68,
+        "end": 23.04,
+        "words": [
+          "rebuilt",
+          "multiple",
+          "times,"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 23.38,
+        "end": 24.14,
+        "words": [
+          "but",
+          "never",
+          "correctly."
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 25.45,
+        "end": 26.37,
+        "words": [
+          "Noah",
+          "screamed",
+          "once."
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 27.23,
+        "end": 27.97,
+        "words": [
+          "Not",
+          "my",
+          "name,"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 28.29,
+        "end": 28.89,
+        "words": [
+          "not",
+          "for",
+          "help."
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 29.29,
+        "end": 30.09,
+        "words": [
+          "Just",
+          "one",
+          "word."
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 30.09,
+        "end": 32.13,
+        "words": [
+          "Mom.",
+          "Then",
+          "it"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 32.13,
+        "end": 33.58,
+        "words": [
+          "reached",
+          "him.",
+          "There"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 33.58,
+        "end": 34.28,
+        "words": [
+          "was",
+          "no",
+          "struggle,"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 34.8,
+        "end": 36.78,
+        "words": [
+          "no",
+          "continuation.",
+          "Whatever"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 36.78,
+        "end": 38.26,
+        "words": [
+          "happened",
+          "was",
+          "immediate."
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 39.0,
+        "end": 40.34,
+        "words": [
+          "Like",
+          "his",
+          "body"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 40.34,
+        "end": 41.42,
+        "words": [
+          "stopped",
+          "belonging",
+          "to"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 41.42,
+        "end": 42.52,
+        "words": [
+          "him",
+          "the",
+          "moment"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 42.52,
+        "end": 43.04,
+        "words": [
+          "it",
+          "got",
+          "to"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 43.04,
+        "end": 44.24,
+        "words": [
+          "him.",
+          "It",
+          "ripped"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 44.24,
+        "end": 45.56,
+        "words": [
+          "him",
+          "apart.",
+          "It"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 45.56,
+        "end": 46.22,
+        "words": [
+          "tore",
+          "his",
+          "arms"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 46.22,
+        "end": 47.44,
+        "words": [
+          "off,",
+          "grabbed",
+          "him"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 47.44,
+        "end": 48.06,
+        "words": [
+          "by",
+          "his",
+          "feet,"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 48.48,
+        "end": 49.54,
+        "words": [
+          "and",
+          "viciously",
+          "swung"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 49.54,
+        "end": 50.34,
+        "words": [
+          "him",
+          "into",
+          "the"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 50.34,
+        "end": 51.5,
+        "words": [
+          "ground.",
+          "There",
+          "was"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 51.5,
+        "end": 52.16,
+        "words": [
+          "so",
+          "much",
+          "blood."
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 53.14,
+        "end": 54.96,
+        "words": [
+          "It",
+          "stopped.",
+          "It"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 54.96,
+        "end": 55.78,
+        "words": [
+          "walked",
+          "towards",
+          "the"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 55.78,
+        "end": 57.69,
+        "words": [
+          "water.",
+          "Each",
+          "step"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 57.69,
+        "end": 58.83,
+        "words": [
+          "sent",
+          "ripples",
+          "all"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 58.83,
+        "end": 59.31,
+        "words": [
+          "the",
+          "way",
+          "to"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 59.31,
+        "end": 60.92,
+        "words": [
+          "the",
+          "raft.",
+          "It"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 60.92,
+        "end": 62.04,
+        "words": [
+          "had",
+          "my",
+          "newborn's"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 62.04,
+        "end": 65.41,
+        "words": [
+          "face.",
+          "Kenzie.",
+          "It"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 65.41,
+        "end": 66.21,
+        "words": [
+          "opened",
+          "its",
+          "mouth"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 66.21,
+        "end": 68.29,
+        "words": [
+          "and",
+          "roared.",
+          "The"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 68.29,
+        "end": 69.37,
+        "words": [
+          "sound",
+          "didn't",
+          "belong"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 69.37,
+        "end": 70.53,
+        "words": [
+          "to",
+          "anything",
+          "alive."
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 71.47,
+        "end": 72.39,
+        "words": [
+          "My",
+          "baby's",
+          "jaw"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 72.39,
+        "end": 73.93,
+        "words": [
+          "unhinged",
+          "too",
+          "far,"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 74.53,
+        "end": 75.95,
+        "words": [
+          "wrong",
+          "angles,",
+          "too"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 75.95,
+        "end": 77.53,
+        "words": [
+          "wide,",
+          "and",
+          "behind"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 77.53,
+        "end": 78.39,
+        "words": [
+          "it",
+          "were",
+          "teeth"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 78.39,
+        "end": 79.79,
+        "words": [
+          "that",
+          "weren't",
+          "human."
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 80.96,
+        "end": 82.32,
+        "words": [
+          "Long,",
+          "jagged,",
+          "bud"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 82.32,
+        "end": 84.92,
+        "words": [
+          "-stained",
+          "fangs.",
+          "Another"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 84.92,
+        "end": 86.42,
+        "words": [
+          "silhouette",
+          "emerged",
+          "from"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 86.42,
+        "end": 87.78,
+        "words": [
+          "the",
+          "trees.",
+          "It"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 87.78,
+        "end": 89.93,
+        "words": [
+          "grabbed",
+          "Noah.",
+          "Every"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 89.93,
+        "end": 90.75,
+        "words": [
+          "bone",
+          "in",
+          "him"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 90.75,
+        "end": 92.69,
+        "words": [
+          "broken.",
+          "His",
+          "body"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 92.69,
+        "end": 93.97,
+        "words": [
+          "hung",
+          "limp",
+          "in"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 93.97,
+        "end": 94.95,
+        "words": [
+          "the",
+          "creature's",
+          "fist"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 94.95,
+        "end": 96.15,
+        "words": [
+          "like",
+          "a",
+          "bag"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 96.15,
+        "end": 98.31,
+        "words": [
+          "of",
+          "groceries.",
+          "It"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 98.31,
+        "end": 99.17,
+        "words": [
+          "climbed",
+          "into",
+          "the"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 99.17,
+        "end": 100.03,
+        "words": [
+          "canopy",
+          "with",
+          "him."
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 100.35,
+        "end": 101.73,
+        "words": [
+          "Before",
+          "disappearing,",
+          "it"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 101.73,
+        "end": 103.17,
+        "words": [
+          "paused",
+          "and",
+          "turned."
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 104.25,
+        "end": 104.73,
+        "words": [
+          "It",
+          "now",
+          "had"
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      },
+      {
+        "start": 104.73,
+        "end": 105.35,
+        "words": [
+          "Noah's",
+          "face."
+        ],
+        "center_x": 0.5,
+        "center_y": 0.5
+      }
+    ],
+    "style": {
+      "fontSize": 64,
+      "fontFamily": "Arial, Helvetica, sans-serif",
+      "fontWeight": 800,
+      "color": "#FFFFFF",
+      "highlightColor": "#FFD400",
+      "strokeColor": "#000000",
+      "strokeWidth": 4,
+      "centerX": 0.5,
+      "centerY": 0.5,
+      "maxWordsPerCue": 4
+    }
+  },
+  "title": {
+    "text": "The Family In The Trees (part 5 finale)",
+    "start_s": 0.0,
+    "end_s": 4.0
+  },
+  "attribution": {
+    "author": "ResponsibleCellist69",
+    "subreddit": "CreepCast_Submissions"
+  },
+  "episode_video_id": "5Ay8bdHQEHc"
+}

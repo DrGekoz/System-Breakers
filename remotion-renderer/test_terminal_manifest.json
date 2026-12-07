@@ -1,0 +1,31 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "audioMix": "audio/mix.wav",
+  "terminal": {
+    "lines": [
+      { "text": "Welcome. Protocol accepted. Systems online.", "start": 0.0, "end": 4.0, "prompt": ">>", "kind": "output" },
+      { "text": "Initializing subconscious override.", "start": 4.5, "end": 9.0, "prompt": ">>", "kind": "output" },
+      { "text": "Scanning belief structures...", "start": 9.5, "end": 13.0, "prompt": ">>", "kind": "status" },
+      { "text": "Installing confidence module.", "start": 13.5, "end": 18.0, "prompt": ">>", "kind": "output" },
+      { "text": "Verify complete. You are ready.", "start": 18.5, "end": 23.0, "prompt": ">>", "kind": "system" }
+    ],
+    "cursorBlink": true,
+    "title": "CONSCIOUSNESS_PROTOCOL.exe"
+  },
+  "charts": [
+    { "type": "flow", "title": "PROTOCOL SEQUENCE", "x": 850, "y": 40, "w": 1000, "h": 150,
+      "steps": ["INITIALIZE", "SCAN", "LOAD", "INSTALL", "VERIFY", "COMPLETE"] },
+    { "type": "gauge", "title": "INSTALL PROGRESS", "x": 850, "y": 210, "w": 260, "h": 220, "value": 0.72, "label": "SKILL PACKAGE" },
+    { "type": "line", "title": "SIGNAL INTEGRITY", "x": 1130, "y": 210, "w": 720, "h": 220,
+      "data": [20, 35, 30, 55, 48, 70, 66, 85, 92], "labels": ["t1","t2","t3","t4","t5","t6","t7","t8","t9"] },
+    { "type": "pie", "title": "SUBCONSCIOUS ALLOCATION", "x": 850, "y": 450, "w": 320, "h": 240,
+      "data": [40, 25, 20, 15], "labels": ["BELIEF", "HABIT", "FOCUS", "CALM"] },
+    { "type": "matrix", "title": "CORE DUMP", "x": 1190, "y": 450, "w": 660, "h": 240,
+      "lines": ["0x7F3A LOAD", "0x9B21 RUN", "0x00FF SYNC", "0xA11C VERIFY", "0xC0DE OK", "0xF00D WRITE"] },
+    { "type": "radar", "title": "SKILL MATRIX", "x": 850, "y": 710, "w": 400, "h": 300,
+      "axes": ["CONFIDENCE", "FOCUS", "CALM", "DRIVE", "EASE"], "values": [0.85, 0.7, 0.9, 0.65, 0.8] },
+    { "type": "scatter", "title": "QUANTUM STATE FIELD", "x": 1270, "y": 710, "w": 580, "h": 300, "n": 45, "seed": 7 }
+  ]
+}

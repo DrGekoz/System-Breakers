@@ -1,0 +1,697 @@
+{
+  "width": 2560,
+  "height": 1440,
+  "fps": 24,
+  "audioMix": "audio/mix.wav",
+  "audioDuration": 543.24,
+  "shots": [
+    {
+      "image": "shots/shot_000.png",
+      "duration": 6.84,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_001.png",
+      "duration": 4.44,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_002.png",
+      "duration": 9.0,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_003.png",
+      "duration": 2.92,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_004.png",
+      "duration": 9.4,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_005.png",
+      "duration": 3.88,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_006.png",
+      "duration": 4.2,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_007.png",
+      "duration": 2.76,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_008.png",
+      "duration": 5.88,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_009.png",
+      "duration": 2.04,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_010.png",
+      "duration": 3.08,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_011.png",
+      "duration": 2.76,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_012.png",
+      "duration": 4.04,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_013.png",
+      "duration": 8.12,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_014.png",
+      "duration": 3.0,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_015.png",
+      "duration": 2.52,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_016.png",
+      "duration": 6.12,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_017.png",
+      "duration": 2.44,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_018.png",
+      "duration": 2.2,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_019.png",
+      "duration": 3.8,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_020.png",
+      "duration": 1.4,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_021.png",
+      "duration": 1.96,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_022.png",
+      "duration": 11.72,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_023.png",
+      "duration": 5.08,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_024.png",
+      "duration": 2.36,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_025.png",
+      "duration": 4.2,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_026.png",
+      "duration": 3.96,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_027.png",
+      "duration": 3.8,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_028.png",
+      "duration": 2.44,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_029.png",
+      "duration": 3.08,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_030.png",
+      "duration": 5.12,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_031.png",
+      "duration": 6.2,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_032.png",
+      "duration": 8.6,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_033.png",
+      "duration": 6.12,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_034.png",
+      "duration": 2.36,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_035.png",
+      "duration": 4.36,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_036.png",
+      "duration": 4.92,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_037.png",
+      "duration": 5.36,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_038.png",
+      "duration": 2.76,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_039.png",
+      "duration": 1.8,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_040.png",
+      "duration": 1.72,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_041.png",
+      "duration": 5.48,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_042.png",
+      "duration": 2.44,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_043.png",
+      "duration": 5.32,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_044.png",
+      "duration": 2.44,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_045.png",
+      "duration": 2.84,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_046.png",
+      "duration": 4.92,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_047.png",
+      "duration": 4.84,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_048.png",
+      "duration": 2.36,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_049.png",
+      "duration": 1.88,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_050.png",
+      "duration": 1.96,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_051.png",
+      "duration": 2.2,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_052.png",
+      "duration": 4.36,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_053.png",
+      "duration": 2.12,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_054.png",
+      "duration": 1.88,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_055.png",
+      "duration": 7.16,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_056.png",
+      "duration": 4.52,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_057.png",
+      "duration": 5.52,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_058.png",
+      "duration": 6.52,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_059.png",
+      "duration": 3.24,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_060.png",
+      "duration": 4.68,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_061.png",
+      "duration": 5.52,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_062.png",
+      "duration": 2.6,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_063.png",
+      "duration": 3.88,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_064.png",
+      "duration": 5.6,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_065.png",
+      "duration": 4.76,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_066.png",
+      "duration": 4.36,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_067.png",
+      "duration": 2.28,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_068.png",
+      "duration": 2.28,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_069.png",
+      "duration": 1.96,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_070.png",
+      "duration": 4.84,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_071.png",
+      "duration": 4.04,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_072.png",
+      "duration": 4.04,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_073.png",
+      "duration": 6.36,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_074.png",
+      "duration": 3.08,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_075.png",
+      "duration": 2.12,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_076.png",
+      "duration": 5.56,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_077.png",
+      "duration": 6.96,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_078.png",
+      "duration": 11.64,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_079.png",
+      "duration": 4.04,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_080.png",
+      "duration": 1.96,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_081.png",
+      "duration": 7.16,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_082.png",
+      "duration": 4.44,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_083.png",
+      "duration": 3.64,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_084.png",
+      "duration": 4.92,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_085.png",
+      "duration": 3.48,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_086.png",
+      "duration": 6.2,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_087.png",
+      "duration": 1.72,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_088.png",
+      "duration": 4.76,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_089.png",
+      "duration": 5.88,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_090.png",
+      "duration": 4.12,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_091.png",
+      "duration": 5.72,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_092.png",
+      "duration": 3.8,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_093.png",
+      "duration": 3.72,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_094.png",
+      "duration": 2.92,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_095.png",
+      "duration": 5.8,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_096.png",
+      "duration": 11.96,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_097.png",
+      "duration": 3.88,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_098.png",
+      "duration": 2.28,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_099.png",
+      "duration": 7.16,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_100.png",
+      "duration": 9.4,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_101.png",
+      "duration": 7.0,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_102.png",
+      "duration": 6.48,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_103.png",
+      "duration": 24.28,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_104.png",
+      "duration": 3.88,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_105.png",
+      "duration": 7.4,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_106.png",
+      "duration": 6.48,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_107.png",
+      "duration": 3.4,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_108.png",
+      "duration": 15.64,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_109.png",
+      "duration": 2.28,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_110.png",
+      "duration": 1.88,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_111.png",
+      "duration": 10.52,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_112.png",
+      "duration": 2.52,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_113.png",
+      "duration": 2.28,
+      "motion": "zoom_in"
+    },
+    {
+      "image": "shots/shot_114.png",
+      "duration": 3.22,
+      "motion": "zoom_in"
+    }
+  ],
+  "events": [
+    {
+      "kind": "chapter",
+      "chapterNum": 1,
+      "title": "",
+      "start": 0.0,
+      "end": 5.0,
+      "hasArtwork": false,
+      "artwork": "",
+      "artworkIsVideo": false,
+      "parallax_video": ""
+    },
+    {
+      "kind": "chapter",
+      "chapterNum": 2,
+      "title": "",
+      "start": 10.0,
+      "end": 15.0,
+      "hasArtwork": false,
+      "artwork": "",
+      "artworkIsVideo": false,
+      "parallax_video": ""
+    },
+    {
+      "kind": "chapter",
+      "chapterNum": 3,
+      "title": "",
+      "start": 20.0,
+      "end": 25.0,
+      "hasArtwork": false,
+      "artwork": "",
+      "artworkIsVideo": false,
+      "parallax_video": ""
+    },
+    {
+      "kind": "chapter",
+      "chapterNum": 4,
+      "title": "",
+      "start": 30.0,
+      "end": 35.0,
+      "hasArtwork": false,
+      "artwork": "",
+      "artworkIsVideo": false,
+      "parallax_video": ""
+    },
+    {
+      "kind": "chapter",
+      "chapterNum": 5,
+      "title": "",
+      "start": 40.0,
+      "end": 45.0,
+      "hasArtwork": false,
+      "artwork": "",
+      "artworkIsVideo": false,
+      "parallax_video": ""
+    },
+    {
+      "kind": "chapter",
+      "chapterNum": 6,
+      "title": "",
+      "start": 50.0,
+      "end": 55.0,
+      "hasArtwork": false,
+      "artwork": "",
+      "artworkIsVideo": false,
+      "parallax_video": ""
+    },
+    {
+      "kind": "chapter",
+      "chapterNum": 7,
+      "title": "",
+      "start": 60.0,
+      "end": 65.0,
+      "hasArtwork": false,
+      "artwork": "",
+      "artworkIsVideo": false,
+      "parallax_video": ""
+    },
+    {
+      "kind": "chapter",
+      "chapterNum": 8,
+      "title": "",
+      "start": 70.0,
+      "end": 75.0,
+      "hasArtwork": false,
+      "artwork": "",
+      "artworkIsVideo": false,
+      "parallax_video": ""
+    },
+    {
+      "kind": "chapter",
+      "chapterNum": 9,
+      "title": "",
+      "start": 80.0,
+      "end": 85.0,
+      "hasArtwork": false,
+      "artwork": "",
+      "artworkIsVideo": false,
+      "parallax_video": ""
+    },
+    {
+      "kind": "chapter",
+      "chapterNum": 10,
+      "title": "",
+      "start": 90.0,
+      "end": 95.0,
+      "hasArtwork": false,
+      "artwork": "",
+      "artworkIsVideo": false,
+      "parallax_video": ""
+    }
+  ],
+  "backgroundVideo": "background/timeline.mp4"
+}

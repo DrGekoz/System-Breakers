@@ -43,6 +43,9 @@ from cross_channel_descriptions import (  # noqa: E402
 
 PIPELINE = "deleted-reddit-stories"
 OWNER = resolve_channel(PIPELINE)
+# Discord rejects a single message over 2000 characters; leave room for the URL
+# line the announcer appends.
+DISCORD_LIMIT = 1850
 
 SUBMIT_STORY_BLOCK = (
     "HAVE A SCARY STORY OF YOUR OWN?\n\n"
@@ -51,6 +54,11 @@ SUBMIT_STORY_BLOCK = (
 )
 
 SECTION_TITLE = "Check out our other channels:"
+SUBMIT_CONFESSION_BLOCK = (
+    "HAVE A CONFESSION OF YOUR OWN?\n\n"
+    "Submit your confession here:\n"
+    "https://splitnode.com.au"
+)
 SOURCE_TITLE = "SOURCE STORIES"
 CHAPTERS_TITLE = "CHAPTERS"
 DISCORD_LEAD = (
@@ -70,7 +78,7 @@ DISCORD_INVITE = "https://discord.gg/RTjfPRHddB"
 UPLOAD_TAG_BUDGET = 380
 UPLOAD_TAG_MAX_COUNT = 25
 
-_HEADINGS = (SUBMIT_STORY_BLOCK.split("\n")[0], SECTION_TITLE, SOURCE_TITLE, CHAPTERS_TITLE, TAGS_TITLE)
+_HEADINGS = (SUBMIT_STORY_BLOCK.split("\n")[0], SUBMIT_CONFESSION_BLOCK.split("\n")[0], SECTION_TITLE, SOURCE_TITLE, CHAPTERS_TITLE, TAGS_TITLE)
 
 
 def _lines(text: str) -> list[str]:
@@ -88,6 +96,8 @@ def strip_generated_sections(description: str) -> str:
     discord_prefix = DISCORD_LEAD.casefold()[:40]
     out: list[str] = []
     for line in _lines(description):
+        if not out and line.strip().casefold() in headings:
+            return ""
         stripped = line.strip()
         lower = stripped.casefold()
         if lower in headings or lower.startswith(discord_prefix):
@@ -103,6 +113,49 @@ def strip_original_provenance_claims(description: str) -> str:
     text=re.sub(r"(?im)^.*(?:r/nosleep[- ]inspired|reddit stories|real reddit|subreddit stories|reddit horror|archive stories|deleted reddit).*$", "", text)
     text=re.sub(r"(?im)^.*r/nosleep label on the text cards.*$", "", text)
     return re.sub(r"\n{3,}","\n\n",text).strip()
+
+
+_PROMPT_LEAK_MARKERS = (
+    "task profile:", "output contract:", "drafting strategy:",
+    "review against constraints:", "word count check:", "final polish.",
+    "analysis of titles", "return only the blurb text",
+)
+
+
+def scrub_prompt_leaks(text: str) -> str:
+    """Drop lines that echo generation instructions.
+
+    The local model occasionally repeats its own prompt inside the blurb
+    ("output contract:", numbered acceptance criteria). Those lines are removed
+    here; ``validate_description_body`` still runs afterwards, so a body made
+    entirely of instructions is still rejected rather than published.
+    """
+    out: list[str] = []
+    for line in str(text or "").splitlines():
+        low = line.casefold()
+        if any(marker in low for marker in _PROMPT_LEAK_MARKERS):
+            # Headings such as "**Criteria for Acceptance (Story):**" carry the
+            # leaked section with them; drop the heading line too.
+            continue
+        if re.match(r"(?i)^\s*\d+[.)]\s+(recounts|reject|accept|judge|reply|return|output|criteria)", line):
+            continue
+        out.append(line)
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(out)).strip()
+
+
+def validate_description_body(body: str) -> None:
+    """Reject leaked generation instructions or internal drafting notes."""
+    text = str(body or "").strip()
+    found = [marker for marker in _PROMPT_LEAK_MARKERS if marker in text.casefold()]
+    if found:
+        raise ValueError("description body contains prompt/internal drafting text: " + ", ".join(found))
+    if len(text) > 5000:
+        raise ValueError("description body exceeds YouTube's description limit")
+    # This validator receives the source body, not the complete description.
+    # Also guard the opposite failure: a corrupted body made solely of generated
+    # headings must not be accepted as publishable copy.
+    if text and not strip_generated_sections(text):
+        raise ValueError("description body is empty after removing generated sections")
 
 
 def _chapter_timestamp(seconds: float) -> str:
@@ -159,13 +212,13 @@ def sources_block(sources) -> str:
         if not url:
             continue
         head = f"{index}. "
-        if title:
-            head += re.sub(r"\s+", " ", str(title)).strip()
+        # Chapters already carry the full story titles. Keep the source ledger
+        # compact so long compilations preserve their opening blurb within YouTube's cap.
         if author:
-            head += f" — u/{str(author).lstrip('u/')}"
-        if subreddit:
-            head += f" (r/{str(subreddit).lstrip('r/')})"
-        rows.append(f"{head}\n{url}")
+            head += f"u/{str(author).removeprefix('u/')}"
+        elif title:
+            head += re.sub(r"\s+", " ", str(title)).strip()
+        rows.append(f"{head} — {url}" if head else url)
     if not rows:
         return ""
     return f"{SOURCE_TITLE}\n" + "\n".join(rows)
@@ -190,6 +243,12 @@ def upload_tags(tags, budget: int = UPLOAD_TAG_BUDGET,
     return selected
 
 
+def _with_reddit_reads(tags):
+    rows = [str(tag) for tag in (tags or []) if str(tag).casefold() != "reddit reads"]
+    rows.append("Reddit reads")
+    return rows
+
+
 def _original_story_tags(tags):
     banned=("reddit","nosleep","subreddit","creepypasta","true scary","real horror","deleted posts","archive stories")
     return [str(t) for t in (tags or []) if not any(w in str(t).casefold() for w in banned)]
@@ -207,15 +266,21 @@ def build_description(
     tags=None,
     context: str = "",
     limit: int = DESCRIPTION_LIMIT,
+    confession: bool = False,
 ) -> str:
     """Compose the canonical description, trimmed to YouTube's limit."""
     body = strip_generated_sections(body)
+    body = scrub_prompt_leaks(body)
+    validate_description_body(body)
+    if not body:
+        raise ValueError("description body is empty after removing generated sections")
     if ep_is_original(body): body=strip_original_provenance_claims(body)
     source_text = sources_block(sources)
     chapter_text = chapters_block(chapters)
 
     fixed_tail = "\n\n".join(
-        part for part in (SUBMIT_STORY_BLOCK, other_channels_section(OWNER), discord_block()) if part
+        part for part in (SUBMIT_CONFESSION_BLOCK if confession else SUBMIT_STORY_BLOCK,
+                          other_channels_section(OWNER), discord_block()) if part
     )
 
     def compose(body_text: str, selected) -> str:
@@ -230,7 +295,7 @@ def build_description(
     if ep_is_original(body):
         candidates=_original_story_tags(tags)
     else:
-        candidates=tags_for_pipeline(PIPELINE,tags=tags,context=context_text)
+        candidates=_with_reddit_reads(tags_for_pipeline(PIPELINE,tags=tags,context=context_text))
     selected: list[str] = []
     for candidate in candidates[:100]:
         trial = selected + [candidate]
@@ -241,19 +306,86 @@ def build_description(
     if not selected and candidates:
         selected = candidates[:1]
     result = compose(body, selected)
-    if len(result) > limit:
-        # Trim the body at a newline, keeping every fixed section intact.
-        keep = min(50, len(candidates))
-        selected = candidates[:keep]
-        budget = max(0, limit - len(compose("", selected)) - 2)
-        if budget > 0:
-            cut = body[:budget]
-            newline = cut.rfind("\n")
-            if newline >= max(0, budget // 2):
-                cut = cut[:newline]
-            body = cut.rstrip()
-        result = compose(body, selected)
-    return result[:limit]
+    if len(result.encode("utf-8")) > DESCRIPTION_LIMIT:
+        # Keep Reddit source links and chapters. For oversized compilations, drop
+        # promotional boilerplate, then truncate blurb/body only if necessary.
+        selected = []
+        chapter_rows = []
+        if isinstance(chapters, dict):
+            chapter_items = [chapters[k] for k in sorted(chapters, key=lambda x: str(x))]
+        else:
+            chapter_items = list(chapters or [])
+        for item in chapter_items:
+            try:
+                sec, label = (item[0], item[1]) if isinstance(item, (list, tuple)) else (item.get("time", item.get("seconds", 0)), item.get("title", item.get("label", "")))
+                label = re.sub(r"\s+", " ", str(label)).strip()
+                if label:
+                    chapter_rows.append(f"{_chapter_timestamp(float(sec))} - {label}")
+            except (TypeError, ValueError, IndexError):
+                continue
+        chapter_text = CHAPTERS_TITLE + "\n" + "\n".join(chapter_rows) if chapter_rows else ""
+        fixed_parts = [source_text, chapter_text, fixed_tail]
+        fixed_no_body = "\n\n".join(part for part in fixed_parts if part)
+        while len(fixed_no_body.encode("utf-8")) > DESCRIPTION_LIMIT and fixed_tail:
+            fixed_tail = ""
+            fixed_parts = [source_text, chapter_text]
+            fixed_no_body = "\n\n".join(part for part in fixed_parts if part)
+        # Keep timestamp order and every chapter, but shorten titles as needed to
+        # preserve the complete source list under YouTube's strict byte cap.
+        while len(fixed_no_body.encode("utf-8")) > DESCRIPTION_LIMIT and chapter_rows:
+            idx = max(range(len(chapter_rows)), key=lambda i: len(chapter_rows[i].encode("utf-8")))
+            prefix, sep, label = chapter_rows[idx].partition(" - ")
+            raw = label.encode("utf-8")
+            excess = len(fixed_no_body.encode("utf-8")) - DESCRIPTION_LIMIT
+            target = max(12, len(raw) - excess - 4)
+            clipped = raw[:target]
+            while True:
+                try:
+                    label = clipped.decode("utf-8").rstrip()
+                    break
+                except UnicodeDecodeError:
+                    clipped = clipped[:-1]
+            chapter_rows[idx] = f"{prefix} - {label}…"
+            fixed_no_body = "\n\n".join(part for part in (source_text, CHAPTERS_TITLE + "\n" + "\n".join(chapter_rows)) if part)
+        chapter_text = CHAPTERS_TITLE + "\n" + "\n".join(chapter_rows) if chapter_rows else ""
+        fixed_no_body = "\n\n".join(part for part in (source_text, chapter_text) if part)
+        if len(fixed_no_body.encode("utf-8")) > DESCRIPTION_LIMIT:
+            raise ValueError("source and chapter sections exceed YouTube UTF-8 byte limit")
+        # The opening blurb is the episode-specific part of the description and is
+        # never truncated: the publish gate requires the composed description to
+        # start with it verbatim. If the budget is tight, generated sections drop
+        # first, in increasing order of importance.
+        body_bytes = len(body.encode("utf-8"))
+        candidates = [
+            (source_text, chapter_text, fixed_tail),
+            # Author credits outrank promo/links and timestamps: the channel's
+            # own ledger (published_stories.py) reads SOURCE CREDIT straight out
+            # of the description, and every author must be credited. Dropping
+            # sources first made ep032 invisible to the completed-episodes list.
+            (source_text, chapter_text, ""),
+            (source_text, "", ""),
+            ("", chapter_text, fixed_tail),
+            ("", chapter_text, ""),
+            ("", "", ""),
+        ]
+        chosen = None
+        for src_part, chap_part, tail_part in candidates:
+            section = "\n\n".join(p for p in (src_part, chap_part) if p)
+            total = body_bytes + (2 if body else 0) + (2 + len(section.encode("utf-8")) if section else 0)
+            if tail_part:
+                total += 2 + len(tail_part.encode("utf-8"))
+            if total <= DESCRIPTION_LIMIT:
+                chosen = (src_part, chap_part, tail_part)
+                break
+        if chosen is None:
+            raise ValueError("description body alone exceeds YouTube UTF-8 byte limit")
+        source_text, chapter_text, fixed_tail = chosen
+        if not body:
+            raise ValueError("description body was squeezed out by source/chapter sections; compact the sections before publishing")
+        result = "\n\n".join(part for part in (body, source_text, chapter_text, fixed_tail) if part)
+    if len(result.encode("utf-8")) > DESCRIPTION_LIMIT:
+        raise ValueError("description cannot be composed below YouTube's UTF-8 byte limit")
+    return result
 
 
 def discord_announcement(description: str) -> str:
@@ -262,6 +394,7 @@ def discord_announcement(description: str) -> str:
     The chapter list is NOT a link section or a tag block, so it stays: Discord
     readers get the same episode blurb and the same timestamps as YouTube.
     """
+    validate_description_body(scrub_prompt_leaks(description))
     lines = _lines(description)
     body: list[str] = []
     chapters: list[str] = []
@@ -283,12 +416,28 @@ def discord_announcement(description: str) -> str:
             continue
         (chapters if mode == "chapters" else body).append(line)
     body_text = re.sub(r"\n{3,}", "\n\n", "\n".join(body)).strip()
+    # Credit/legal boilerplate stays on YouTube. Discord caps a message at 2000
+    # characters, and this block pushed announcements over it (2245 chars on
+    # ep032), which made every post fail with a bare "Hermes send exit 1".
+    body_text = "\n\n".join(
+        para for para in body_text.split("\n\n")
+        if not para.strip().casefold().startswith(
+            ("these are the original reddit posts", "all music and sound effects"))
+    ).strip()
     chapter_text = re.sub(r"\n{3,}", "\n\n", "\n".join(chapters)).strip()
     parts = [body_text] if body_text else []
     if chapter_text:
         # Keep the heading: a bare list of timestamps reads as a formatting bug.
         parts.append(f"{CHAPTERS_TITLE}\n{chapter_text}")
-    return "\n\n".join(parts).strip()
+    announcement = "\n\n".join(parts).strip()
+    if len(announcement) > DISCORD_LIMIT:
+        # Drop trailing chapters rather than truncating mid-line; the blurb and
+        # the earliest timestamps survive.
+        rows = announcement.split("\n")
+        while len("\n".join(rows)) > DISCORD_LIMIT and len(rows) > 2:
+            rows.pop()
+        announcement = "\n".join(rows).rstrip()
+    return announcement
 
 
 def count_description_tags(description: str) -> int:
@@ -436,13 +585,28 @@ def main() -> int:
         chapters=meta.get("chapters"),
         tags=meta.get("tags"),
         context=str(meta.get("title") or ""),
+        confession="confession" in str(meta.get("episode_kind") or meta.get("kind") or "").casefold(),
     )
+    # Do not persist or publish a composition that lost its episode-specific
+    # opening blurb. Generated sections must follow that body, never replace it.
+    expected_body = strip_generated_sections(str(meta.get("body") or ""))
+    try:
+        validate_description_body(expected_body)
+    except ValueError as exc:
+        raise SystemExit(
+            "description_builder: episode body contains internal prompt/draft text; "
+            "edit description_meta.json body to the clean episode-specific blurb, then rerun. "
+            + str(exc)
+        ) from exc
+    if not expected_body or not description.startswith(expected_body):
+        raise ValueError("canonical description lost its opening episode blurb")
     meta["description"] = description
-    meta["upload_tags"] = upload_tags(_original_story_tags(tags_for_pipeline(
+    tag_candidates = (_original_story_tags(tags_for_pipeline(
         PIPELINE, tags=meta.get("tags"), context=str(meta.get("title") or "") + "\n" + description
-    )) if meta.get("source_mode")=="original-drgekoz" else tags_for_pipeline(
+    )) if meta.get("source_mode")=="original-drgekoz" else _with_reddit_reads(tags_for_pipeline(
         PIPELINE, tags=meta.get("tags"), context=str(meta.get("title") or "") + "\n" + description
-    ))
+    )))
+    meta["upload_tags"] = upload_tags(tag_candidates)
     meta["discord_announcement"] = discord_announcement(description)
     meta_path.write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
     (ep / "description.txt").write_text(description, encoding="utf-8")

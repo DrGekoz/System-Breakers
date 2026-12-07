@@ -1,0 +1,75 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "audioMix": "audio/mix_loud.wav",
+  "shots": [
+    {
+      "image": "shots/test_1.png",
+      "duration": 4.0,
+      "motion": "zoom-in"
+    },
+    {
+      "image": "shots/test_2.png",
+      "duration": 4.0,
+      "motion": "slide-right"
+    }
+  ],
+  "events": [
+    {
+      "kind": "chapter",
+      "chapterNum": 1,
+      "title": "THE BEGINNING",
+      "start": 1.0,
+      "end": 4.5,
+      "hasArtwork": false
+    },
+    {
+      "kind": "person",
+      "text": "JOHN SMITH",
+      "start": 4.8
+    },
+    {
+      "kind": "location",
+      "text": "SYDNEY, AUSTRALIA",
+      "start": 6.0
+    },
+    {
+      "kind": "keyword",
+      "words": [
+        {
+          "text": "BITCOIN",
+          "start": 5.5,
+          "end": 6.0
+        },
+        {
+          "text": "MILLION",
+          "start": 6.2,
+          "end": 6.7
+        }
+      ],
+      "groupStart": 5.5,
+      "groupEnd": 7.6
+    },
+    {
+      "kind": "sfx",
+      "type": "chapter",
+      "start": 1.0
+    },
+    {
+      "kind": "sfx",
+      "type": "typewriter",
+      "start": 4.8
+    },
+    {
+      "kind": "sfx",
+      "type": "glitch",
+      "start": 9.5
+    },
+    {
+      "kind": "sfx",
+      "type": "keyword",
+      "start": 5.5
+    }
+  ]
+}

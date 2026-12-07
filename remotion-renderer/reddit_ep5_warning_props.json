@@ -1,0 +1,13 @@
+{
+  "text": "Warning: This episode contains disturbing horror, graphic descriptions, and themes involving violence and death. Viewer discretion is advised.",
+  "kind": "warning",
+  "tts": "reddit_ep5/warning.wav",
+  "click": "reddit_ep5/click.wav",
+  "boom": "reddit_ep5/boom_warning.wav",
+  "font": "Storm Gust",
+  "revealSeconds": 2.5,
+  "glitchHitOffsetSeconds": 1.287664,
+  "glitchDurationSeconds": 3.119,
+  "audioDuration": 10.8,
+  "warningRevealSeconds": 4.0
+}

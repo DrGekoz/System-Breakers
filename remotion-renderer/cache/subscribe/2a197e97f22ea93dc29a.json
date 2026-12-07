@@ -1,0 +1,27 @@
+{
+  "key": "2a197e97f22ea93dc29a",
+  "component_sha256": "a78fb45fa53251d8da5cf8462586b53c7a4ac80cd3026ca6a7cd431c40bbcd43",
+  "props": {
+    "channelName": "Split Node",
+    "avatar": "subscribe/splitnode_avatar.jpg",
+    "font": "subscribe/roboto-latin.woff2",
+    "slideInSeconds": 0.7,
+    "durationSeconds": 5.0,
+    "toggleSeconds": 2.0,
+    "pressLeadSeconds": 0.18,
+    "exitSeconds": 0.75,
+    "exitLeadFrames": 3,
+    "buttonTextBefore": "Subscribe",
+    "buttonTextAfter": "Subscribed",
+    "fps": 30.0,
+    "width": 2560,
+    "height": 1440
+  },
+  "frames": 150,
+  "pix_fmt": "yuva444p12le",
+  "codec": "prores",
+  "bytes": 25556995,
+  "render_seconds": 43.4,
+  "created": 1790687566.6228356,
+  "created_iso": "2026-09-29 23:12:46"
+}

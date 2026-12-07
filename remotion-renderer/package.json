@@ -1,0 +1,27 @@
+{
+  "name": "remotion-renderer",
+  "version": "1.0.0",
+  "description": "Remotion rendering engine for Split Node / Crayon Diet / Crayon Lore / Shorts / Consciousness Protocol",
+  "main": "src/index.ts",
+  "scripts": {
+    "render": "remotion render SplitNodeVideo out/video.mp4",
+    "render:props": "remotion render SplitNodeVideo out/video.mp4 --props",
+    "studio": "remotion studio",
+    "upgrade": "remotion upgrade"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@remotion/cli": "^4.0.513",
+    "@remotion/media": "^4.0.513",
+    "@remotion/media-utils": "^4.0.513",
+    "@types/react": "^19.2.18",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "remotion": "^4.0.513",
+    "typescript": "^7.0.2"
+  },
+  "devDependencies": {}
+}

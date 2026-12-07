@@ -1,0 +1,11 @@
+{
+  "text": "Warning: this episode contains disturbing graphic horror, themes of violence and death, obsessive grief and psychological collapse",
+  "kind": "warning",
+  "font": "Storm Gust",
+  "warningRevealSeconds": 4.0,
+  "warningFadeSeconds": 5.0,
+  "audioDuration": 9.0,
+  "glitchHitOffsetSeconds": 1.287664,
+  "glitchDurationSeconds": 3.119,
+  "cardVersion": 3
+}

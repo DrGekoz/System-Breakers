@@ -1,0 +1,56 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "audioMix": "F:\\aaaaaVIBECODING\\System Breakers\\remotion-renderer\\public\\audio\\mix_loud.wav",
+  "shots": [
+    {
+      "image": "F:\\aaaaaVIBECODING\\System Breakers\\remotion-renderer\\public\\shots\\test_1.png",
+      "duration": 3.6,
+      "motion": null
+    },
+    {
+      "image": "F:\\aaaaaVIBECODING\\System Breakers\\remotion-renderer\\public\\shots\\test_2.png",
+      "duration": 3.1,
+      "motion": null
+    }
+  ],
+  "events": [
+    {
+      "kind": "chapter",
+      "chapterNum": 1,
+      "title": "The Beginning",
+      "start": 1.0,
+      "end": 4.6,
+      "hasArtwork": false,
+      "artwork": ""
+    },
+    {
+      "kind": "person",
+      "text": "John Smith",
+      "start": 4.8
+    },
+    {
+      "kind": "location",
+      "text": "Sydney, Australia",
+      "start": 6.0
+    },
+    {
+      "kind": "keyword",
+      "words": [
+        {
+          "text": "bitcoin",
+          "start": 5.5,
+          "end": 6.0
+        },
+        {
+          "text": "million",
+          "start": 6.2,
+          "end": 6.7
+        }
+      ],
+      "groupStart": 5.5,
+      "groupEnd": 7.6000000000000005
+    }
+  ]
+}

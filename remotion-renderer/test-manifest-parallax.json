@@ -1,0 +1,21 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "audioMix": "audio/mix_loud.wav",
+  "shots": [
+    { "image": "shots/test_1.png", "video": "parallax_test/shot_000.mp4", "duration": 4.0, "motion": "zoom-in" },
+    { "image": "shots/test_2.png", "video": "parallax_test/shot_001.mp4", "duration": 4.0, "motion": "slide-right" }
+  ],
+  "events": [
+    {
+      "kind": "chapter",
+      "chapterNum": 1,
+      "title": "THE BEGINNING",
+      "start": 1.0,
+      "end": 4.5,
+      "hasArtwork": false
+    },
+    { "kind": "sfx", "type": "chapter", "start": 1.0 }
+  ]
+}

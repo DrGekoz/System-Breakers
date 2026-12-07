@@ -85,6 +85,23 @@ def _thumbnail_jpeg(source: Path, out: Path, force: bool = False) -> Path:
 
 
 def _find_video(ep: Path) -> Path:
+    # A rerender may intentionally live beside the previous output while that
+    # file is open in a player. The manifest-selected master is authoritative;
+    # never silently upload the stale canonical filename over a newer render.
+    manifest_path = ep / "render_manifest.json"
+    if manifest_path.is_file():
+        try:
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            selected = Path(manifest.get("final_video", ""))
+            verification = manifest.get("verification", {}).get("synctoon_voice_normalization", {})
+            if selected.is_file() and selected.stat().st_size > 100_000:
+                if not verification.get("ok"):
+                    raise RuntimeError("manifest-selected master lacks verified Synctoon voice normalization")
+                return selected
+        except RuntimeError:
+            raise
+        except Exception as exc:
+            raise RuntimeError(f"cannot validate manifest-selected upload master: {exc}") from exc
     candidates = [
         ep / f"{ep.name}_final.mp4",
         ep / "final.mp4",
@@ -113,7 +130,37 @@ RESUMABLE_INIT = "https://www.googleapis.com/upload/youtube/v3/videos"
 MAX_UPLOAD_ATTEMPTS = 40
 
 
-def resumable_upload(youtube, body: dict, video: Path, token: str) -> dict:
+def _write_upload_progress(path: Path | None, video: Path, uploaded: int, total: int,
+                          status: str, *, video_id: str | None = None, error: str | None = None) -> float:
+    total = max(1, int(total))
+    uploaded = max(0, min(int(uploaded), total))
+    pct = 100.0 * uploaded / total
+    if path is not None:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        data = {
+            "schema": "drs-youtube-upload-progress/1",
+            "status": status,
+            "video_path": str(video.resolve()),
+            "total_bytes": total,
+            "uploaded_bytes": uploaded,
+            "total_mb": round(total / 1_000_000, 3),
+            "uploaded_mb": round(uploaded / 1_000_000, 3),
+            "percent": round(pct, 3),
+            "video_id": video_id,
+            "error": error,
+            "updated_at": time.time(),
+        }
+        tmp = path.with_suffix(path.suffix + ".tmp")
+        tmp.write_text(json.dumps(data, indent=2), encoding="utf-8")
+        tmp.replace(path)
+    print(f"[UPLOAD_BYTES] {video.parent.name} uploaded_mb={uploaded/1_000_000:.2f} "
+          f"total_mb={total/1_000_000:.2f} uploaded_bytes={uploaded} total_bytes={total} "
+          f"percent={pct:.2f} status={status}", flush=True)
+    return pct
+
+
+def resumable_upload(youtube, body: dict, video: Path, token: str,
+                     progress_path: Path | None = None) -> dict:
     """Upload a video with a genuinely resumable session.
 
     googleapiclient's helper aborts the whole upload on a dropped socket
@@ -126,21 +173,28 @@ def resumable_upload(youtube, body: dict, video: Path, token: str) -> dict:
     import requests
 
     total = video.stat().st_size
+    _write_upload_progress(progress_path, video, 0, total, "starting")
     headers = {
         "Authorization": f"Bearer {token}",
         "Content-Type": "application/json; charset=UTF-8",
         "X-Upload-Content-Length": str(total),
         "X-Upload-Content-Type": "video/mp4",
     }
-    init = requests.post(
-        RESUMABLE_INIT,
-        params={"uploadType": "resumable", "part": "snippet,status"},
-        headers=headers, json=body, timeout=60,
-    )
+    try:
+        init = requests.post(
+            RESUMABLE_INIT,
+            params={"uploadType": "resumable", "part": "snippet,status"},
+            headers=headers, json=body, timeout=60,
+        )
+    except requests.RequestException as exc:
+        _write_upload_progress(progress_path, video, 0, total, "failed", error=exc.__class__.__name__)
+        raise
     if init.status_code not in (200, 201):
+        _write_upload_progress(progress_path, video, 0, total, "failed", error=f"HTTP {init.status_code}")
         raise RuntimeError(f"upload session init failed {init.status_code}: {init.text[:400]}")
     session = init.headers.get("Location")
     if not session:
+        _write_upload_progress(progress_path, video, 0, total, "failed", error="missing resumable Location")
         raise RuntimeError("upload session init returned no Location header")
 
     def uploaded_bytes() -> int:
@@ -187,40 +241,52 @@ def resumable_upload(youtube, body: dict, video: Path, token: str) -> dict:
                 except requests.RequestException as exc:
                     attempts += 1
                     if attempts > MAX_UPLOAD_ATTEMPTS:
+                        _write_upload_progress(progress_path, video, position, total, "failed", error=exc.__class__.__name__)
                         raise RuntimeError(f"upload gave up after {attempts} attempts: {exc}")
                     delay = min(60, 5 * attempts)
+                    _write_upload_progress(progress_path, video, position, total, "retrying", error=exc.__class__.__name__)
                     print(f"[UPLOAD] connection lost at {position / total * 100:.1f}% "
                           f"({exc.__class__.__name__}); retry {attempts} in {delay}s", flush=True)
                     time.sleep(delay)
                     resumed = uploaded_bytes()
                     if resumed >= 0:
                         position = resumed
+                        _write_upload_progress(progress_path, video, position, total, "uploading")
                         print(f"[UPLOAD] resuming from {position / total * 100:.1f}%", flush=True)
                         break
                     continue
                 if response.status_code in (200, 201):
+                    _write_upload_progress(progress_path, video, total, total, "uploaded")
                     return response.json()
                 if response.status_code == 308:
-                    position = end + 1
-                    print(f"[UPLOAD] {position / total * 100:.1f}%", flush=True)
+                    acknowledged = response.headers.get("Range") or ""
+                    match = re.search(r"bytes=0-(\d+)", acknowledged)
+                    position = min(total, int(match.group(1)) + 1) if match else 0
+                    pct = _write_upload_progress(progress_path, video, position, total, "uploading")
+                    print(f"[UPLOAD] acknowledged {pct:.1f}% ({position/1_000_000:.2f}/{total/1_000_000:.2f} MB)", flush=True)
                     chunk_ok = True
                 elif response.status_code in (500, 502, 503, 504):
                     attempts += 1
                     if attempts > MAX_UPLOAD_ATTEMPTS:
+                        _write_upload_progress(progress_path, video, position, total, "failed", error=f"HTTP {response.status_code}")
                         raise RuntimeError(f"upload gave up after {attempts} attempts")
                     time.sleep(min(60, 5 * attempts))
                     resumed = uploaded_bytes()
                     if resumed >= 0:
                         position = resumed
+                        _write_upload_progress(progress_path, video, position, total, "uploading")
                     break
                 else:
+                    _write_upload_progress(progress_path, video, position, total, "failed", error=f"HTTP {response.status_code}")
                     raise RuntimeError(
                         f"upload failed {response.status_code}: {response.text[:400]}")
     # Every byte sent but no final response yet - ask once more.
     response = requests.put(session, headers={
         "Content-Range": f"bytes */{total}", "Content-Length": "0"}, timeout=60)
     if response.status_code in (200, 201):
+        _write_upload_progress(progress_path, video, total, total, "uploaded")
         return response.json()
+    _write_upload_progress(progress_path, video, position, total, "failed", error=f"HTTP {response.status_code}")
     raise RuntimeError(f"upload did not complete: {response.status_code} {response.text[:300]}")
 
 
@@ -231,8 +297,11 @@ PINNED_COMMENT_TEXT = (
 )
 
 
-def _post_pinned_comment(youtube, video_id: str) -> None:
-    """Post and pin the 'HAVE A SCARY STORY OF YOUR OWN?' comment with the website link."""
+def _post_pinned_comment(youtube, video_id: str, text: str | None = None) -> dict:
+    """Post a comment and truthfully report whether pinning was confirmed."""
+    comment_text = text or PINNED_COMMENT_TEXT
+    result = {"posted": False, "pinned": False, "comment_id": None,
+              "text": comment_text, "pin_error": None}
     comment_id = None
     for attempt in range(1, 4):
         try:
@@ -242,45 +311,124 @@ def _post_pinned_comment(youtube, video_id: str) -> None:
                     "snippet": {
                         "videoId": video_id,
                         "topLevelComment": {
-                            "snippet": {"textOriginal": PINNED_COMMENT_TEXT}
+                            "snippet": {"textOriginal": comment_text}
                         }
                     }
                 },
             ).execute()
             comment_id = resp.get("id")
             if comment_id:
+                result["posted"] = True
+                result["comment_id"] = comment_id
                 break
         except Exception as exc:
             print(f"[COMMENT] attempt {attempt} failed: {str(exc)[:160]}", flush=True)
             if attempt < 3:
                 import time as _time; _time.sleep(5 * attempt)
             else:
-                print(f"[COMMENT] FAILED to post pinned comment for {video_id}", flush=True)
+                result["pin_error"] = f"post failed: {str(exc)[:300]}"
+                print(f"[COMMENT] FAILED to post comment for {video_id}", flush=True)
+    if not comment_id:
+        # This API cannot pin comments. Recover a prior exact post on resume so
+        # a retry never creates duplicates, then report pinning as unconfirmed.
+        try:
+            existing = youtube.commentThreads().list(
+                part="snippet", videoId=video_id, maxResults=100, order="time").execute()
+            for row in existing.get("items") or []:
+                snippet = row.get("snippet", {}).get("topLevelComment", {}).get("snippet", {})
+                if snippet.get("textOriginal", "").strip() == comment_text.strip():
+                    comment_id = row.get("snippet", {}).get("topLevelComment", {}).get("id") or ""
+                    if comment_id:
+                        result["posted"] = True
+                        result["comment_id"] = comment_id
+                        result["recovered_existing"] = True
+                        break
+        except Exception as exc:
+            result["pin_error"] = f"existing comment lookup failed: {str(exc)[:250]}"
     if comment_id:
         try:
             youtube.commentThreads().markAsPinned(id=comment_id).execute()
-            print("[COMMENT] posted and pinned", flush=True)
+            result["pinned"] = True
+            print("[COMMENT] posted and pin confirmed", flush=True)
         except Exception as exc:
-            print(f"[COMMENT] posted but failed to pin: {str(exc)[:160]}", flush=True)
+            result["pin_error"] = str(exc)[:300]
+            print(f"[COMMENT] posted but pin NOT confirmed: {result['pin_error']}", flush=True)
+    return result
 
 
-def main() -> int:
+def build_parser() -> argparse.ArgumentParser:
+    """Parser split out so the caption default is testable."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--episode", required=True)
     ap.add_argument("--privacy", default="public")
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--skip-captions", action="store_true", help="explicitly publish without native captions")
+    # HARD RULE (Joe, 2026-12-05): never upload a caption track on any YouTube
+    # upload. YouTube's own auto-captions are the only captions. The flag is on by
+    # default; --with-captions exists solely to reproduce a legacy publish.
+    ap.add_argument("--skip-captions", action="store_true", default=True,
+                    help="publish without native captions (default, always on)")
+    ap.add_argument("--with-captions", dest="skip_captions", action="store_false",
+                    help="legacy override: insert a caption track (do not use)")
+    return ap
+
+
+def main() -> int:
+    ap = build_parser()
     args = ap.parse_args()
     ep = Path(args.episode).resolve()
     meta_path = ep / "description_meta.json"
     if not meta_path.exists():
         raise SystemExit(f"missing {meta_path}; run description_builder.py first")
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    import make_episode_title as _title_rules
+    if _title_rules._is_confessions_episode(ep, meta):
+        title = _title_rules._confessions_title(ep, meta)
+        meta["title"] = title
+        meta["title_rule"] = "confessions_hours_negative_word_shortest_story_v1"
+        meta_path.write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
     title = meta.get("title") or ""
     description = meta.get("description") or meta.get("body") or (ep / "description.txt").read_text(encoding="utf-8")
     tags = meta.get("upload_tags") or []
     if not title or not description:
         raise SystemExit("title/description missing from description_meta.json")
+    import description_builder as _description_builder
+    try:
+        body = str(meta.get("body") or "").strip()
+        body = _description_builder.scrub_prompt_leaks(body)
+        _description_builder.validate_description_body(body)
+    except ValueError as exc:
+        raise SystemExit(f"refusing upload: {exc}; rebuild packaging with description_builder.py") from exc
+    expected_body = _description_builder.strip_generated_sections(body)
+    # A generated section at byte zero means the blurb was overwritten or lost.
+    # Validate both the body and rendered copy before upload, rather than trusting
+    # matching description.txt/meta files that can agree on the same bad payload.
+    first_line = str(description).lstrip().splitlines()[0].strip().casefold()
+    generated_heads = {head.casefold() for head in _description_builder._HEADINGS}
+    if not expected_body or first_line in generated_heads or expected_body not in str(description):
+        raise SystemExit(
+            "refusing upload: episode blurb is missing from assembled description; "
+            "rebuild packaging with description_builder.py"
+        )
+    if len(description.encode("utf-8")) > 5000:
+        raise SystemExit("refusing upload: description exceeds YouTube's 5000-byte limit")
+    desc_file = ep / "description.txt"
+    if not desc_file.is_file() or desc_file.read_text(encoding="utf-8").strip() != description.strip():
+        raise SystemExit("refusing upload: description.txt and description_meta.json are missing or inconsistent")
+
+    narrative_path = ep / "narrative_config.json"
+    narrative = json.loads(narrative_path.read_text(encoding="utf-8")) if narrative_path.exists() else {}
+    recommendation = None
+    packaging_module = None
+    if int(narrative.get("growth_rules_version") or 0) >= 1:
+        import make_episode_packaging as packaging_module
+        status = narrative.get("recommendation_status")
+        saved_recommendation = narrative.get("recommendation") or None
+        if status == "selected_published_story":
+            if not packaging_module.is_verified_published_recommendation(ep, saved_recommendation):
+                raise SystemExit("upload blocked: outro recommendation is not verified in the completed published-video ledger")
+            recommendation = saved_recommendation
+        elif status != "omitted_no_eligible_published_story" or saved_recommendation:
+            raise SystemExit("upload blocked: narrative recommendation status is inconsistent")
 
     video = _find_video(ep)
     thumb_source = _find_thumbnail(ep)
@@ -305,6 +453,8 @@ def main() -> int:
         owner=youtube.channels().list(part="snippet",mine=True).execute()
     except Exception as exc:
         if "invalid_grant" in str(exc).lower():
+            if os.environ.get("DRS_MANAGED_AUTH") == "1":
+                raise RuntimeError("[AUTH_REQUIRED] Split Node YouTube OAuth needs re-authentication") from exc
             secret=ROOT.parent/"youtube_reauth.py"
             import importlib.util
             spec=importlib.util.spec_from_file_location("drs_youtube_reauth",secret)
@@ -343,11 +493,16 @@ def main() -> int:
             video_id = pending["video_id"]
             print("[VIDEO] resuming pending private upload", video_id, flush=True)
     if not video_id:
-        response = resumable_upload(youtube, body, video, _creds().token)
+        response = resumable_upload(youtube, body, video, _creds().token, ep / "youtube_upload_progress.json")
         video_id = response["id"]
+        _write_upload_progress(ep / "youtube_upload_progress.json", video, video.stat().st_size,
+                               video.stat().st_size, "uploaded", video_id=video_id)
         pending = {"video_id": video_id, "title": title, "requested_privacy": args.privacy}
         pending_path.write_text(json.dumps(pending, indent=2), encoding="utf-8")
         print("[VIDEO] uploaded privately", video_id, flush=True)
+    else:
+        _write_upload_progress(ep / "youtube_upload_progress.json", video, video.stat().st_size,
+                               video.stat().st_size, "uploaded", video_id=video_id)
 
     # Thumbnail attachment is a hard gate: never let a dropped socket turn a
     # finished upload into a video with a placeholder thumbnail.
@@ -428,14 +583,28 @@ def main() -> int:
     youtube.videos().update(
         part="status",
         body={"id": video_id, "status": {"privacyStatus": args.privacy,
-                                         "selfDeclaredMadeForKids": False}},
+                                         "selfDeclaredMadeForKids": False,
+                                         # part="status" rewrites the whole status
+                                         # block, so an omitted embeddable comes back
+                                         # as False - which is exactly how EP033
+                                         # shipped non-embeddable and made every
+                                         # oEmbed-based delivery check 401.
+                                         "embeddable": True}},
     ).execute()
 
-    # Pin the "HAVE A SCARY STORY OF YOUR OWN?" comment with the website link.
-    _post_pinned_comment(youtube, video_id)
+    if packaging_module is None:
+        import make_episode_packaging as packaging_module
+    confession_episode = "confession" in str(meta.get("episode_kind") or meta.get("kind") or "").casefold()
+    comment_text = packaging_module.pinned_comment_text(
+        recommendation, confession=confession_episode,
+        stories=packaging_module.load_stories(ep),
+    )
+    pinned_comment_result = _post_pinned_comment(youtube, video_id, comment_text)
     verified = youtube.videos().list(part="snippet,status,contentDetails", id=video_id).execute()
     got = (verified.get("items") or [{}])[0]
+    description_verified = got.get("snippet", {}).get("description", "") == description
     ok = (got.get("snippet", {}).get("title") == title
+          and description_verified
           and got.get("status", {}).get("privacyStatus") == args.privacy
           and bool(thumb_result) and (args.skip_captions or bool(caption_id)) and playlist_ok)
     result = {
@@ -451,7 +620,9 @@ def main() -> int:
         "playlist": playlist_result,
         "tags": tags,
         "description_chars": len(description),
-        "title_verified": ok,
+        "title_verified": got.get("snippet", {}).get("title") == title,
+        "description_verified": description_verified,
+        "pinned_comment": pinned_comment_result,
     }
     (ep / "youtube_upload_result.json").write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
     pending_path.unlink(missing_ok=True)

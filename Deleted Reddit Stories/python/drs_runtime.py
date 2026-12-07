@@ -69,7 +69,7 @@ LLM_CONTEXT = 16384
 LLM_START_TIMEOUT_S = 1200
 LLM_START_PROGRESS_INTERVAL_S = 30
 BREEZE_START_TIMEOUT_S = 420
-GPU_WAIT_TIMEOUT_S = 240
+GPU_WAIT_TIMEOUT_S = 1800
 # Free VRAM must exceed the actual Q8 model footprint (~4.1 GiB). Leave a small
 # margin for allocator/driver overhead, but do not require more than desktop
 # workloads can leave available on this 8 GiB card.

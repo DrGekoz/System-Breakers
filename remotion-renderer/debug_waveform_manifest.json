@@ -1,0 +1,15 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "audioMix": "audio/test_brainhack_voice.wav",
+  "voiceOnly": "audio/test_brainhack_voice.wav",
+  "terminal": {
+    "lines": [
+      { "text": "DEBUG WAVEFORM SCALE TEST", "start": 0, "end": 10, "prompt": ">>", "kind": "output" }
+    ],
+    "cursorBlink": true,
+    "title": "CONSCIOUSNESS_PROTOCOL.exe"
+  },
+  "charts": []
+}

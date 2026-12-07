@@ -1,0 +1,16 @@
+{
+  "channelName": "Split Node",
+  "avatar": "subscribe/splitnode_avatar.jpg",
+  "font": "subscribe/roboto-latin.woff2",
+  "slideInSeconds": 0.7,
+  "durationSeconds": 5.0,
+  "toggleSeconds": 2.0,
+  "pressLeadSeconds": 0.18,
+  "exitSeconds": 0.75,
+  "exitLeadFrames": 3,
+  "buttonTextBefore": "Subscribe",
+  "buttonTextAfter": "Subscribed",
+  "fps": 30.0,
+  "width": 2560,
+  "height": 1440
+}

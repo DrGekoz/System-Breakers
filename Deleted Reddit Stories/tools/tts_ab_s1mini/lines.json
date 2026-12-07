@@ -1,0 +1,170 @@
+{
+  "_comment": "DRS TTS engine A/B: identical spoken sentences, each engine's own cue syntax. Breeze = rounded-paren DRS cue + short instruction field (approved Test B method). Fish S1-mini = its own inline marker vocabulary. Both engines use the SAME 30 s slice (ref_30s.wav) cut from the DRS reference file joe_williams_voice_clone_02.wav, so the clone reference is identical; Breeze used to take the full 100 s file, which costs 1249 prompt frames and destabilises the backend.",
+  "breeze_ref": "F:/aaaaaVIBECODING/System Breakers/Deleted Reddit Stories/cache/tts_engine_ab_s1mini/ref_30s.wav",
+  "breeze_cfg": 3.0,
+  "breeze_seed": 42,
+  "fish_checkpoint": "F:/Models/fish-openaudio-s1-mini",
+  "fish_ref": "F:/aaaaaVIBECODING/System Breakers/Deleted Reddit Stories/cache/tts_engine_ab_s1mini/ref_30s.wav",
+  "lines": [
+    {
+      "id": "01",
+      "label": "neutral_narration (baseline)",
+      "cue": "none",
+      "breeze_text": "I pulled into the driveway around ten that night, and the porch light was already off. Nobody in that house ever turned it off early.",
+      "breeze_instruction": null,
+      "fish_text": "I pulled into the driveway around ten that night, and the porch light was already off. Nobody in that house ever turned it off early."
+    },
+    {
+      "id": "02",
+      "label": "chuckles",
+      "cue": "(chuckles) / (chuckling)",
+      "breeze_text": "(chuckles) Of course he already knew exactly what I was going to say before I opened my mouth.",
+      "breeze_instruction": "Chuckle naturally, then speak the line.",
+      "fish_text": "(chuckling) Of course he already knew exactly what I was going to say before I opened my mouth."
+    },
+    {
+      "id": "03",
+      "label": "giggles",
+      "cue": "(giggles) / (laughing)",
+      "breeze_text": "(giggles) You should have seen the look on his face when the door finally swung open.",
+      "breeze_instruction": "Giggle naturally, then speak the line.",
+      "fish_text": "(laughing) You should have seen the look on his face when the door finally swung open."
+    },
+    {
+      "id": "04",
+      "label": "crying",
+      "cue": "(crying) / (crying loudly)",
+      "breeze_text": "(crying) I never got the chance to say goodbye to her, and that's the part that keeps me up.",
+      "breeze_instruction": "Cry naturally while speaking the line.",
+      "fish_text": "(crying loudly) I never got the chance to say goodbye to her, and that's the part that keeps me up."
+    },
+    {
+      "id": "05",
+      "label": "whimpers",
+      "cue": "(whimpers) / (sobbing)",
+      "breeze_text": "(whimpers) Please don't turn the lights off yet, I can still hear something in the hallway.",
+      "breeze_instruction": "Whimper, then speak the line fearfully.",
+      "fish_text": "(sobbing) Please don't turn the lights off yet, I can still hear something in the hallway."
+    },
+    {
+      "id": "06",
+      "label": "groans",
+      "cue": "(groans) / (groaning)",
+      "breeze_text": "(groans) I dragged myself out of bed at four in the morning for a shift nobody else wanted.",
+      "breeze_instruction": "Groan, then speak the line with effort.",
+      "fish_text": "(groaning) I dragged myself out of bed at four in the morning for a shift nobody else wanted."
+    },
+    {
+      "id": "07",
+      "label": "sighs",
+      "cue": "(sighs) / (sighing)",
+      "breeze_text": "(sighs) I should have known it was going to be one of those nights when the phone rang.",
+      "breeze_instruction": "Sigh, then speak the line.",
+      "fish_text": "(sighing) I should have known it was going to be one of those nights when the phone rang."
+    },
+    {
+      "id": "08",
+      "label": "gasps",
+      "cue": "(gasps) / (gasping)",
+      "breeze_text": "(gasps) There was someone standing at the end of the hallway, and they were facing my door.",
+      "breeze_instruction": "Gasp, then speak the line in surprise.",
+      "fish_text": "(gasping) There was someone standing at the end of the hallway, and they were facing my door."
+    },
+    {
+      "id": "09",
+      "label": "whispers",
+      "cue": "(whispers) / (whispering)",
+      "breeze_text": "(whispers) Don't make a sound, he's still downstairs and the light is on.",
+      "breeze_instruction": "Whisper the line.",
+      "fish_text": "(whispering) Don't make a sound, he's still downstairs and the light is on."
+    },
+    {
+      "id": "10",
+      "label": "shouts",
+      "cue": "(shouts) / (shouting)",
+      "breeze_text": "(shouts) Get out of the car, right now, and don't look back!",
+      "breeze_instruction": "Shout the line urgently.",
+      "fish_text": "(shouting) Get out of the car, right now, and don't look back!"
+    },
+    {
+      "id": "11",
+      "label": "singing",
+      "cue": "(singing) / (singing)",
+      "breeze_text": "(singing) Happy birthday to you, happy birthday to you.",
+      "breeze_instruction": "Sing the line melodically.",
+      "fish_text": "(singing) Happy birthday to you, happy birthday to you."
+    },
+    {
+      "id": "12",
+      "label": "stutters",
+      "cue": "(stutters) / (hesitating)+literal stutter",
+      "breeze_text": "(stutters) I d-didn't mean to d-do it, I swear on my mother.",
+      "breeze_instruction": "Stutter at the start, then speak the line.",
+      "fish_text": "(hesitating) I d-didn't mean to d-do it, I swear on my mother."
+    },
+    {
+      "id": "13",
+      "label": "clears_throat",
+      "cue": "(clears throat) / (clears throat)",
+      "breeze_text": "(clears throat) Sorry, where were we again? I lost my train of thought.",
+      "breeze_instruction": "Clear your throat, then speak the line.",
+      "fish_text": "(clears throat) Sorry, where were we again? I lost my train of thought."
+    },
+    {
+      "id": "14",
+      "label": "coughs",
+      "cue": "(coughs) / (coughing)",
+      "breeze_text": "(coughs) The smoke was so thick I could barely see the door in front of me.",
+      "breeze_instruction": "Cough, then speak the line.",
+      "fish_text": "(coughing) The smoke was so thick I could barely see the door in front of me."
+    },
+    {
+      "id": "15",
+      "label": "yawns",
+      "cue": "(yawns) / (yawning)",
+      "breeze_text": "(yawns) I've been awake for almost two days straight, and my eyes are burning.",
+      "breeze_instruction": "Yawn, then speak the line.",
+      "fish_text": "(yawning) I've been awake for almost two days straight, and my eyes are burning."
+    },
+    {
+      "id": "16",
+      "label": "burps",
+      "cue": "(burps) / (burping)",
+      "breeze_text": "(burps) Excuse me, that was the cheap beer talking, not me.",
+      "breeze_instruction": "Burp, then speak the line.",
+      "fish_text": "(burping) Excuse me, that was the cheap beer talking, not me."
+    },
+    {
+      "id": "17",
+      "label": "grunts",
+      "cue": "(grunts) / (grunting)",
+      "breeze_text": "(grunts) I shoved the dresser against the bedroom door with everything I had left.",
+      "breeze_instruction": "Grunt, then speak the line with effort.",
+      "fish_text": "(grunting) I shoved the dresser against the bedroom door with everything I had left."
+    },
+    {
+      "id": "18",
+      "label": "scoffs",
+      "cue": "(scoffs) / (sneering)",
+      "breeze_text": "(scoffs) Yeah, because that plan worked out so well the last time we tried it.",
+      "breeze_instruction": "Scoff, then speak the line dismissively.",
+      "fish_text": "(sneering) Yeah, because that plan worked out so well the last time we tried it."
+    },
+    {
+      "id": "19",
+      "label": "neutral_dialogue (baseline)",
+      "cue": "none",
+      "breeze_text": "\"You need to leave,\" I said. \"Right now, before she gets back.\"",
+      "breeze_instruction": null,
+      "fish_text": "\"You need to leave,\" I said. \"Right now, before she gets back.\""
+    },
+    {
+      "id": "20",
+      "label": "long_narration (length/loop stress)",
+      "cue": "none",
+      "breeze_text": "I spent the next three weeks going through every photograph in the box, and the more I looked, the less sense any of it made. There were people I had never met standing in my kitchen, holding my cups, smiling at a camera that I was sure had never been in that house. My mother's handwriting was on the back of each one, dates I recognised, places I had never been to. By the fourth week I had stopped sleeping properly, and I started keeping the lights on in every room, even in the daytime. When my brother finally called me back, he told me to throw the whole box in the bin and never mention it again, and I could hear in his voice that he already knew what was in there.",
+      "breeze_instruction": null,
+      "fish_text": "I spent the next three weeks going through every photograph in the box, and the more I looked, the less sense any of it made. There were people I had never met standing in my kitchen, holding my cups, smiling at a camera that I was sure had never been in that house. My mother's handwriting was on the back of each one, dates I recognised, places I had never been to. By the fourth week I had stopped sleeping properly, and I started keeping the lights on in every room, even in the daytime. When my brother finally called me back, he told me to throw the whole box in the bin and never mention it again, and I could hear in his voice that he already knew what was in there."
+    }
+  ]
+}

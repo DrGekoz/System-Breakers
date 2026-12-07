@@ -1,0 +1,194 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "terminalSide": "right",
+  "terminal": {
+    "lines": [
+      {
+        "text": "Welcome.",
+        "start": 0.2,
+        "end": 1.2,
+        "prompt": ">>",
+        "kind": "output"
+      },
+      {
+        "text": "Protocol accepted.",
+        "start": 1.4,
+        "end": 2.4,
+        "prompt": ">>",
+        "kind": "output"
+      },
+      {
+        "text": "Systems online.",
+        "start": 2.6,
+        "end": 3.6,
+        "prompt": ">>",
+        "kind": "output"
+      }
+    ],
+    "cursorBlink": true,
+    "title": "CONSCIOUSNESS_PROTOCOL.exe"
+  },
+  "charts": [
+    {
+      "type": "progressBars",
+      "title": "INSTALL COMPONENTS",
+      "bars": [
+        {
+          "label": "CONFIDENCE",
+          "value": 88
+        },
+        {
+          "label": "FOCUS",
+          "value": 75
+        },
+        {
+          "label": "CALM",
+          "value": 92
+        },
+        {
+          "label": "DRIVE",
+          "value": 64
+        }
+      ],
+      "size": "MEDIUM",
+      "x": 12,
+      "y": 24,
+      "w": 540,
+      "h": 249
+    },
+    {
+      "type": "wealthCounter",
+      "title": "WEALTH SIGNAL",
+      "value": 1000000000,
+      "prefix": "$",
+      "suffix": "",
+      "size": "MEDIUM",
+      "x": 12,
+      "y": 285,
+      "w": 540,
+      "h": 249
+    },
+    {
+      "type": "scatter",
+      "title": "QUANTUM STATE FIELD",
+      "n": 45,
+      "seed": 7,
+      "size": "MEDIUM",
+      "x": 12,
+      "y": 546,
+      "w": 540,
+      "h": 249
+    },
+    {
+      "type": "area",
+      "title": "MOMENTUM",
+      "data": [
+        5,
+        15,
+        12,
+        25,
+        22,
+        35,
+        30,
+        45,
+        40,
+        55
+      ],
+      "size": "MEDIUM",
+      "x": 12,
+      "y": 807,
+      "w": 540,
+      "h": 249
+    },
+    {
+      "type": "gauge",
+      "title": "INSTALL PROGRESS",
+      "value": 0.72,
+      "label": "SKILL PACKAGE",
+      "size": "MEDIUM",
+      "x": 564,
+      "y": 24,
+      "w": 540,
+      "h": 249
+    },
+    {
+      "type": "radar",
+      "title": "SKILL MATRIX",
+      "axes": [
+        "CONFIDENCE",
+        "FOCUS",
+        "CALM",
+        "DRIVE",
+        "EASE"
+      ],
+      "values": [
+        0.85,
+        0.7,
+        0.9,
+        0.65,
+        0.8
+      ],
+      "size": "MEDIUM",
+      "x": 564,
+      "y": 285,
+      "w": 540,
+      "h": 249
+    },
+    {
+      "type": "pie",
+      "title": "SUBCONSCIOUS ALLOCATION",
+      "data": [
+        40,
+        25,
+        20,
+        15
+      ],
+      "labels": [
+        "BELIEF",
+        "HABIT",
+        "FOCUS",
+        "CALM"
+      ],
+      "size": "MEDIUM",
+      "x": 564,
+      "y": 546,
+      "w": 540,
+      "h": 249
+    },
+    {
+      "type": "line",
+      "title": "FREQUENCY TRACK",
+      "data": [
+        30,
+        45,
+        40,
+        60,
+        55,
+        75,
+        70,
+        88,
+        82,
+        95
+      ],
+      "labels": [
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6",
+        "t7",
+        "t8",
+        "t9",
+        "t10"
+      ],
+      "size": "MEDIUM",
+      "x": 564,
+      "y": 807,
+      "w": 540,
+      "h": 249
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "image": "F:\\aaaaaVIBECODING\\System Breakers\\remotion-renderer\\public\\shots\\test_1.png",
+    "duration": 4.0,
+    "motion": "zoom-in"
+  },
+  {
+    "image": "F:\\aaaaaVIBECODING\\System Breakers\\remotion-renderer\\public\\shots\\test_2.png",
+    "duration": 4.0,
+    "motion": "slide-right"
+  }
+]
