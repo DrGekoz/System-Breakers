@@ -1,0 +1,998 @@
+{
+  "_comment": "Deleted Reddit Stories spoken-word safety list. 'safe' = contextual alternatives the LLM may substitute; 'fallback' = deterministic replacement used if the LLM is unavailable or its rewrite fails validation. Empty 'safe' means no acceptable synonym exists (slurs) so only the letter-word is used. Applied to TTS input ONLY - story text, cards and metadata stay verbatim.",
+  "terms": {
+    "gang rape": {
+      "safe": [
+        "assault"
+      ],
+      "fallback": "assault"
+    },
+    "gang raped": {
+      "safe": [
+        "assaulted"
+      ],
+      "fallback": "assaulted"
+    },
+    "rape": {
+      "safe": [
+        "assault",
+        "attack"
+      ],
+      "fallback": "r word"
+    },
+    "rapes": {
+      "safe": [
+        "assaults",
+        "attacks"
+      ],
+      "fallback": "r word"
+    },
+    "raped": {
+      "safe": [
+        "assaulted",
+        "attacked"
+      ],
+      "fallback": "r word"
+    },
+    "raping": {
+      "safe": [
+        "assaulting",
+        "attacking"
+      ],
+      "fallback": "r word"
+    },
+    "rapist": {
+      "safe": [
+        "attacker",
+        "assailant"
+      ],
+      "fallback": "r word"
+    },
+    "rapists": {
+      "safe": [
+        "attackers",
+        "assailants"
+      ],
+      "fallback": "r word"
+    },
+    "rapey": {
+      "safe": [
+        "creepy",
+        "predatory"
+      ],
+      "fallback": "r word"
+    },
+    "molest": {
+      "safe": [
+        "abuse"
+      ],
+      "fallback": "m word"
+    },
+    "molests": {
+      "safe": [
+        "abuses"
+      ],
+      "fallback": "m word"
+    },
+    "molested": {
+      "safe": [
+        "abused"
+      ],
+      "fallback": "m word"
+    },
+    "molesting": {
+      "safe": [
+        "abusing"
+      ],
+      "fallback": "m word"
+    },
+    "molester": {
+      "safe": [
+        "abuser",
+        "predator"
+      ],
+      "fallback": "m word"
+    },
+    "molesters": {
+      "safe": [
+        "abusers",
+        "predators"
+      ],
+      "fallback": "m word"
+    },
+    "molestation": {
+      "safe": [
+        "abuse"
+      ],
+      "fallback": "m word"
+    },
+    "child molester": {
+      "safe": [
+        "child abuser",
+        "predator"
+      ],
+      "fallback": "m word"
+    },
+    "sexual": {
+      "safe": [
+        "intimate",
+        "of an intimate nature"
+      ],
+      "fallback": "intimate"
+    },
+    "sexually": {
+      "safe": [
+        "intimately"
+      ],
+      "fallback": "intimately"
+    },
+    "sex": {
+      "safe": [
+        "intimacy"
+      ],
+      "fallback": "intimacy"
+    },
+    "sexy": {
+      "safe": [
+        "alluring",
+        "provocative"
+      ],
+      "fallback": "alluring"
+    },
+    "sexiness": {
+      "safe": [
+        "allure"
+      ],
+      "fallback": "allure"
+    },
+    "sexualised": {
+      "safe": [
+        "objectified",
+        "portrayed as intimate"
+      ],
+      "fallback": "objectified"
+    },
+    "sexualized": {
+      "safe": [
+        "objectified",
+        "portrayed as intimate"
+      ],
+      "fallback": "objectified"
+    },
+    "sexualise": {
+      "safe": [
+        "objectify"
+      ],
+      "fallback": "objectify"
+    },
+    "sexualize": {
+      "safe": [
+        "objectify"
+      ],
+      "fallback": "objectify"
+    },
+    "sexual assault": {
+      "safe": [
+        "assault",
+        "violent assault"
+      ],
+      "fallback": "assault"
+    },
+    "sexual abuse": {
+      "safe": [
+        "abuse",
+        "predatory abuse"
+      ],
+      "fallback": "abuse"
+    },
+    "sexually abused": {
+      "safe": [
+        "abused",
+        "predatorily abused"
+      ],
+      "fallback": "abused"
+    },
+    "porn": {
+      "safe": [
+        "explicit material",
+        "adult material"
+      ],
+      "fallback": "explicit material"
+    },
+    "porno": {
+      "safe": [
+        "explicit material",
+        "adult material"
+      ],
+      "fallback": "explicit material"
+    },
+    "pornography": {
+      "safe": [
+        "explicit material",
+        "adult material"
+      ],
+      "fallback": "explicit material"
+    },
+    "pornographic": {
+      "safe": [
+        "explicit",
+        "adult"
+      ],
+      "fallback": "explicit"
+    },
+    "pornhub": {
+      "safe": [
+        "an adult website"
+      ],
+      "fallback": "an adult website"
+    },
+    "child porn": {
+      "safe": [
+        "abuse material"
+      ],
+      "fallback": "abuse material"
+    },
+    "child pornography": {
+      "safe": [
+        "abuse material"
+      ],
+      "fallback": "abuse material"
+    },
+    "child pornographer": {
+      "safe": [
+        "abuser"
+      ],
+      "fallback": "abuser"
+    },
+    "onlyfans": {
+      "safe": [
+        "a subscription site",
+        "a paid content site"
+      ],
+      "fallback": "a subscription site"
+    },
+    "nude": {
+      "safe": [
+        "undressed",
+        "without clothes"
+      ],
+      "fallback": "undressed"
+    },
+    "nudes": {
+      "safe": [
+        "undressed photos"
+      ],
+      "fallback": "undressed photos"
+    },
+    "naked": {
+      "safe": [
+        "undressed",
+        "without clothes"
+      ],
+      "fallback": "undressed"
+    },
+    "nudity": {
+      "safe": [
+        "undressed state",
+        "bare state"
+      ],
+      "fallback": "undressed state"
+    },
+    "orgasm": {
+      "safe": [
+        "climax"
+      ],
+      "fallback": "climax"
+    },
+    "orgasms": {
+      "safe": [
+        "climaxes"
+      ],
+      "fallback": "climaxes"
+    },
+    "orgasmic": {
+      "safe": [
+        "climactic"
+      ],
+      "fallback": "climactic"
+    },
+    "erection": {
+      "safe": [
+        "arousal"
+      ],
+      "fallback": "arousal"
+    },
+    "erections": {
+      "safe": [
+        "arousal"
+      ],
+      "fallback": "arousal"
+    },
+    "boner": {
+      "safe": [
+        "arousal"
+      ],
+      "fallback": "arousal"
+    },
+    "masturbate": {
+      "safe": [
+        "pleasure himself",
+        "pleasure herself",
+        "pleasure themselves"
+      ],
+      "fallback": "m word"
+    },
+    "masturbated": {
+      "safe": [
+        "pleasured himself",
+        "pleasured herself",
+        "pleasured themselves"
+      ],
+      "fallback": "m word"
+    },
+    "masturbating": {
+      "safe": [
+        "pleasuring himself",
+        "pleasuring herself",
+        "pleasuring themselves"
+      ],
+      "fallback": "m word"
+    },
+    "masturbation": {
+      "safe": [
+        "self-pleasure"
+      ],
+      "fallback": "m word"
+    },
+    "cum": {
+      "safe": [
+        "fluid",
+        "release"
+      ],
+      "fallback": "c word"
+    },
+    "semen": {
+      "safe": [
+        "fluid"
+      ],
+      "fallback": "fluid"
+    },
+    "penis": {
+      "safe": [
+        "groin",
+        "himself"
+      ],
+      "fallback": "p word"
+    },
+    "penises": {
+      "safe": [
+        "groins"
+      ],
+      "fallback": "p word"
+    },
+    "dick": {
+      "safe": [
+        "groin",
+        "himself"
+      ],
+      "fallback": "d word"
+    },
+    "dicks": {
+      "safe": [
+        "groins"
+      ],
+      "fallback": "d word"
+    },
+    "cock": {
+      "safe": [
+        "groin",
+        "himself"
+      ],
+      "fallback": "c word"
+    },
+    "cocks": {
+      "safe": [
+        "groins"
+      ],
+      "fallback": "c word"
+    },
+    "vagina": {
+      "safe": [
+        "groin",
+        "between her legs"
+      ],
+      "fallback": "v word"
+    },
+    "vaginas": {
+      "safe": [
+        "groins"
+      ],
+      "fallback": "v word"
+    },
+    "pussy": {
+      "safe": [
+        "groin",
+        "between her legs"
+      ],
+      "fallback": "p word"
+    },
+    "pussies": {
+      "safe": [
+        "groins"
+      ],
+      "fallback": "p word"
+    },
+    "cunt": {
+      "safe": [
+        "groin"
+      ],
+      "fallback": "c word"
+    },
+    "cunts": {
+      "safe": [
+        "groins"
+      ],
+      "fallback": "c word"
+    },
+    "genitals": {
+      "safe": [
+        "groin"
+      ],
+      "fallback": "groin"
+    },
+    "genital": {
+      "safe": [
+        "groin"
+      ],
+      "fallback": "groin"
+    },
+    "nipple": {
+      "safe": [
+        "chest"
+      ],
+      "fallback": "chest"
+    },
+    "nipples": {
+      "safe": [
+        "chest"
+      ],
+      "fallback": "chest"
+    },
+    "tits": {
+      "safe": [
+        "chest"
+      ],
+      "fallback": "chest"
+    },
+    "tit": {
+      "safe": [
+        "chest"
+      ],
+      "fallback": "chest"
+    },
+    "titties": {
+      "safe": [
+        "chest"
+      ],
+      "fallback": "chest"
+    },
+    "boobs": {
+      "safe": [
+        "chest"
+      ],
+      "fallback": "chest"
+    },
+    "boob": {
+      "safe": [
+        "chest"
+      ],
+      "fallback": "chest"
+    },
+    "breasts": {
+      "safe": [
+        "chest"
+      ],
+      "fallback": "chest"
+    },
+    "breast": {
+      "safe": [
+        "chest"
+      ],
+      "fallback": "chest"
+    },
+    "blowjob": {
+      "safe": [
+        "an intimate act"
+      ],
+      "fallback": "an intimate act"
+    },
+    "blowjobs": {
+      "safe": [
+        "intimate acts"
+      ],
+      "fallback": "intimate acts"
+    },
+    "handjob": {
+      "safe": [
+        "an intimate act"
+      ],
+      "fallback": "an intimate act"
+    },
+    "condom": {
+      "safe": [
+        "protection"
+      ],
+      "fallback": "protection"
+    },
+    "condoms": {
+      "safe": [
+        "protection"
+      ],
+      "fallback": "protection"
+    },
+    "prostitute": {
+      "safe": [
+        "escort"
+      ],
+      "fallback": "escort"
+    },
+    "prostitutes": {
+      "safe": [
+        "escorts"
+      ],
+      "fallback": "escorts"
+    },
+    "hooker": {
+      "safe": [
+        "escort"
+      ],
+      "fallback": "escort"
+    },
+    "hookers": {
+      "safe": [
+        "escorts"
+      ],
+      "fallback": "escorts"
+    },
+    "whore": {
+      "safe": [
+        "derogatory name for a woman"
+      ],
+      "fallback": "w word"
+    },
+    "whores": {
+      "safe": [
+        "derogatory name for women"
+      ],
+      "fallback": "w word"
+    },
+    "slut": {
+      "safe": [
+        "derogatory name for a woman"
+      ],
+      "fallback": "s word"
+    },
+    "sluts": {
+      "safe": [
+        "derogatory name for women"
+      ],
+      "fallback": "s word"
+    },
+    "slutty": {
+      "safe": [
+        "derogatory"
+      ],
+      "fallback": "s word"
+    },
+    "fetish": {
+      "safe": [
+        "fixation",
+        "preference"
+      ],
+      "fallback": "fixation"
+    },
+    "fetishes": {
+      "safe": [
+        "fixations",
+        "preferences"
+      ],
+      "fallback": "fixations"
+    },
+    "incest": {
+      "safe": [
+        "abuse within a family"
+      ],
+      "fallback": "i word"
+    },
+    "incestuous": {
+      "safe": [
+        "abusive within a family"
+      ],
+      "fallback": "i word"
+    },
+    "pedophile": {
+      "safe": [
+        "predator",
+        "child abuser"
+      ],
+      "fallback": "predator"
+    },
+    "pedophiles": {
+      "safe": [
+        "predators",
+        "child abusers"
+      ],
+      "fallback": "predators"
+    },
+    "paedophile": {
+      "safe": [
+        "predator",
+        "child abuser"
+      ],
+      "fallback": "predator"
+    },
+    "paedophiles": {
+      "safe": [
+        "predators",
+        "child abusers"
+      ],
+      "fallback": "predators"
+    },
+    "pedo": {
+      "safe": [
+        "predator"
+      ],
+      "fallback": "predator"
+    },
+    "paedo": {
+      "safe": [
+        "predator"
+      ],
+      "fallback": "predator"
+    },
+    "suicide": {
+      "safe": [
+        "taking their own life",
+        "ending their own life"
+      ],
+      "fallback": "s word"
+    },
+    "suicides": {
+      "safe": [
+        "deaths by their own hand"
+      ],
+      "fallback": "s word"
+    },
+    "suicidal": {
+      "safe": [
+        "thinking of ending their own life"
+      ],
+      "fallback": "s word"
+    },
+    "suicided": {
+      "safe": [
+        "took their own life"
+      ],
+      "fallback": "s word"
+    },
+    "torture": {
+      "safe": [
+        "torment",
+        "brutal mistreatment"
+      ],
+      "fallback": "t word"
+    },
+    "tortured": {
+      "safe": [
+        "tormented",
+        "brutally mistreated"
+      ],
+      "fallback": "t word"
+    },
+    "torturing": {
+      "safe": [
+        "tormenting",
+        "brutally mistreating"
+      ],
+      "fallback": "t word"
+    },
+    "torturer": {
+      "safe": [
+        "tormentor"
+      ],
+      "fallback": "t word"
+    },
+    "dismember": {
+      "safe": [
+        "cut apart"
+      ],
+      "fallback": "d word"
+    },
+    "dismembered": {
+      "safe": [
+        "cut apart"
+      ],
+      "fallback": "d word"
+    },
+    "dismembering": {
+      "safe": [
+        "cutting apart"
+      ],
+      "fallback": "d word"
+    },
+    "dismemberment": {
+      "safe": [
+        "mutilation"
+      ],
+      "fallback": "d word"
+    },
+    "decapitate": {
+      "safe": [
+        "killed"
+      ],
+      "fallback": "d word"
+    },
+    "decapitated": {
+      "safe": [
+        "killed"
+      ],
+      "fallback": "d word"
+    },
+    "decapitation": {
+      "safe": [
+        "killing"
+      ],
+      "fallback": "d word"
+    },
+    "behead": {
+      "safe": [
+        "kill"
+      ],
+      "fallback": "b word"
+    },
+    "beheaded": {
+      "safe": [
+        "killed"
+      ],
+      "fallback": "b word"
+    },
+    "beheading": {
+      "safe": [
+        "killing"
+      ],
+      "fallback": "b word"
+    },
+    "nigger": {
+      "safe": [],
+      "fallback": "n word"
+    },
+    "niggers": {
+      "safe": [],
+      "fallback": "n word"
+    },
+    "nigga": {
+      "safe": [],
+      "fallback": "n word"
+    },
+    "niggas": {
+      "safe": [],
+      "fallback": "n word"
+    },
+    "faggot": {
+      "safe": [],
+      "fallback": "f word"
+    },
+    "faggots": {
+      "safe": [],
+      "fallback": "f word"
+    },
+    "fag": {
+      "safe": [],
+      "fallback": "f word"
+    },
+    "fags": {
+      "safe": [],
+      "fallback": "f word"
+    },
+    "retard": {
+      "safe": [
+        "fool",
+        "idiot"
+      ],
+      "fallback": "r slur"
+    },
+    "retards": {
+      "safe": [
+        "fools",
+        "idiots"
+      ],
+      "fallback": "r slur"
+    },
+    "retarded": {
+      "safe": [
+        "foolish",
+        "cruel"
+      ],
+      "fallback": "r slur"
+    },
+    "retardation": {
+      "safe": [
+        "cruelty"
+      ],
+      "fallback": "r slur"
+    },
+    "tranny": {
+      "safe": [],
+      "fallback": "t word"
+    },
+    "trannies": {
+      "safe": [],
+      "fallback": "t word"
+    },
+    "chink": {
+      "safe": [],
+      "fallback": "c word"
+    },
+    "chinks": {
+      "safe": [],
+      "fallback": "c word"
+    },
+    "spic": {
+      "safe": [],
+      "fallback": "s word"
+    },
+    "spics": {
+      "safe": [],
+      "fallback": "s word"
+    },
+    "kike": {
+      "safe": [],
+      "fallback": "k word"
+    },
+    "kikes": {
+      "safe": [],
+      "fallback": "k word"
+    },
+    "wetback": {
+      "safe": [],
+      "fallback": "w word"
+    },
+    "wetbacks": {
+      "safe": [],
+      "fallback": "w word"
+    },
+    "coon": {
+      "safe": [],
+      "fallback": "c word"
+    },
+    "coons": {
+      "safe": [],
+      "fallback": "c word"
+    },
+    "gook": {
+      "safe": [],
+      "fallback": "g word"
+    },
+    "gooks": {
+      "safe": [],
+      "fallback": "g word"
+    },
+    "rape fantasy": {
+      "safe": [
+        "intimate fantasy"
+      ],
+      "fallback": "intimate fantasy"
+    },
+    "kill myself": {
+      "safe": [
+        "hurt myself",
+        "end my own life"
+      ],
+      "fallback": "k word myself"
+    },
+    "killing myself": {
+      "safe": [
+        "hurting myself",
+        "ending my own life"
+      ],
+      "fallback": "k wording myself"
+    },
+    "killed myself": {
+      "safe": [
+        "hurt myself",
+        "took my own life"
+      ],
+      "fallback": "k worded myself"
+    },
+    "kill yourself": {
+      "safe": [
+        "hurt yourself"
+      ],
+      "fallback": "k word yourself"
+    },
+    "killing yourself": {
+      "safe": [
+        "hurting yourself"
+      ],
+      "fallback": "k wording yourself"
+    },
+    "killed yourself": {
+      "safe": [
+        "hurt yourself"
+      ],
+      "fallback": "k worded yourself"
+    },
+    "kill himself": {
+      "safe": [
+        "hurt himself",
+        "take his own life"
+      ],
+      "fallback": "k word himself"
+    },
+    "kill herself": {
+      "safe": [
+        "hurt herself",
+        "take her own life"
+      ],
+      "fallback": "k word herself"
+    },
+    "killed himself": {
+      "safe": [
+        "hurt himself",
+        "took his own life"
+      ],
+      "fallback": "k worded himself"
+    },
+    "killed herself": {
+      "safe": [
+        "hurt herself",
+        "took her own life"
+      ],
+      "fallback": "k worded herself"
+    },
+    "kills herself": {
+      "safe": [
+        "hurts herself",
+        "takes her own life"
+      ],
+      "fallback": "k words herself"
+    },
+    "kills himself": {
+      "safe": [
+        "hurts himself",
+        "takes his own life"
+      ],
+      "fallback": "k words himself"
+    },
+    "self-harm": {
+      "safe": [
+        "self-injury"
+      ],
+      "fallback": "s h word"
+    },
+    "self harm": {
+      "safe": [
+        "self-injury"
+      ],
+      "fallback": "s h word"
+    },
+    "child abuse": {
+      "safe": [
+        "abuse of a child"
+      ],
+      "fallback": "abuse of a child"
+    },
+    "child abuser": {
+      "safe": [
+        "predator"
+      ],
+      "fallback": "predator"
+    },
+    "underage": {
+      "safe": [
+        "too young"
+      ],
+      "fallback": "too young"
+    }
+  }
+}

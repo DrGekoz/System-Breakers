@@ -1,0 +1,165 @@
+"""Stable ordering helpers for explicitly numbered multipart Reddit stories.
+
+Two detection levels:
+
+  * STRICT - an explicit keyword token: "Part 2", "Pt1/2", "Chapter IV",
+    "Episode 6", "Book 3". Safe on any title.
+  * LOOSE - additionally a TRAILING number or ROMAN numeral ("The Fangs of
+    Dracula XII"). Joe's rule (2026-10-09) is that every part of a story stays in
+    the same episode, and that series carries no "part" keyword at all, so the
+    trailing form has to be recognised.
+
+Loose detection is only acted on when TWO OR MORE items share the resulting
+series key (`order_episode_parts` requires that), so a one-off title ending in a
+number is never grouped. Trailing roman numerals must also be CANONICAL
+(VIII yes, "div" no) so ordinary words are not misread as numerals.
+"""
+from __future__ import annotations
+
+import re
+import unicodedata
+
+_PART = re.compile(r"\b(?:part|pt|chapter|ch|episode|ep|book|vol(?:ume)?)\s*\.?\s*"
+                   r"(\d+|[ivxlcdm]+)(?:\s*/\s*\d+)?\b", re.I)
+# A number/numeral at the very END of the title: "... Dracula XII", "... (2)".
+_TRAILING = re.compile(r"(?:[\s\-–—:,(]+)(\d{1,3}|[ivxlcdm]{1,9})\s*[\)\]\.!?]*\s*$", re.I)
+# A series opener that carries no numeral at all: "Uncle Wayne (Prologue)". Treated
+# as part 0 so it sorts before Part 2/3/4 AND shares their series key - otherwise
+# the prologue lands in its own episode and the rest of the series references a
+# opening the viewer never heard.
+_PROLOGUE = re.compile(r"\b(?:prologue|prelude)\b", re.I)
+_ROMAN_VALUES = (("m", 1000), ("cm", 900), ("d", 500), ("cd", 400),
+                 ("c", 100), ("xc", 90), ("l", 50), ("xl", 40),
+                 ("x", 10), ("ix", 9), ("v", 5), ("iv", 4), ("i", 1))
+
+
+def _int_to_roman(n: int) -> str:
+    out = []
+    for sym, val in _ROMAN_VALUES:
+        while n >= val:
+            out.append(sym)
+            n -= val
+    return "".join(out)
+
+
+def _roman_to_int(token: str) -> int | None:
+    """A CANONICAL roman numeral -> int, else None.
+
+    Only canonical spellings pass: "xii" -> 12, while "div" (parses to 506 but is
+    not how 506 is written) is rejected, so ordinary words cannot be read as part
+    numbers. The old table held only i..x, so a series numbered in roman past ten
+    ("The Fangs of Dracula IV / VII / XII / XVIII") was seen as unrelated stories
+    and could be split across episodes.
+    """
+    t = (token or "").strip().lower()
+    if not t or any(c not in "ivxlcdm" for c in t):
+        return None
+    total, i = 0, 0
+    while i < len(t):
+        for sym, val in _ROMAN_VALUES:
+            if t.startswith(sym, i):
+                total += val
+                i += len(sym)
+                break
+        else:
+            return None
+    if not total or _int_to_roman(total) != t:
+        return None
+    return total
+
+
+def part_number(title: str, loose: bool = False) -> int | None:
+    """The part number of a title, or None when it is not a numbered part."""
+    text = title or ""
+    m = _PART.search(text)
+    if m:
+        token = m.group(1).lower()
+        return int(token) if token.isdigit() else _roman_to_int(token)
+    if _PROLOGUE.search(text):
+        return 0
+    if not loose:
+        return None
+    m = _TRAILING.search(text)
+    if not m:
+        return None
+    token = m.group(1).lower()
+    return int(token) if token.isdigit() else _roman_to_int(token)
+
+
+def _strip_part(title: str, loose: bool) -> str:
+    text = _PART.sub(" ", title or "")
+    text = _PROLOGUE.sub(" ", text)
+    if loose:
+        text = _TRAILING.sub(" ", text)
+    return text
+
+
+def series_key(title: str, author: str = "", loose: bool = False) -> str | None:
+    title = _strip_part(title, loose)
+    title = re.sub(r"\b(?:finale|conclusion|continued)\b", " ", title, flags=re.I)
+    title = unicodedata.normalize("NFKD", title).encode("ascii", "ignore").decode().lower()
+    title = re.sub(r"[^a-z0-9]+", " ", title).strip()
+    if not title:
+        return None
+    author = re.sub(r"[^a-z0-9]+", " ", (author or "").lower()).strip()
+    return f"{author}|{title}"
+
+
+def _parts_of(item: dict) -> tuple[int | None, str | None]:
+    title = str(item.get("title") or "")
+    return (part_number(title, loose=True),
+            series_key(title, str(item.get("author") or ""), loose=True))
+
+
+def _posted_of(item: dict) -> int:
+    """The post timestamp, 0 when unknown (local sources have none)."""
+    v = item.get("posted") or item.get("created_utc") or 0
+    try:
+        return int(v)
+    except (TypeError, ValueError):
+        return 0
+
+
+def order_episode_parts(items: list[dict]) -> list[dict]:
+    """Keep ordinary item positions, but group each multipart story together at
+    its first occurrence, parts in order.
+
+    Part order is decided by, in priority:
+
+      1. the explicit part number ("Part 3", "Pt1/2", "Chapter IV", "Prologue" = 0);
+      2. the post DATE - an author who reposts the same title as a follow-up
+         ("Uncle Wayne", then "Uncle Wayne" again) has no number to go by at all
+         (Joe, 2026-10-09: "if they aren't showing part numbers you can go by the
+         date / time they were posted");
+      3. the original queue position, so nothing moves that need not move.
+    """
+    keys = [_parts_of(it)[1] for it in items]
+    counts: dict[str, int] = {}
+    for k in keys:
+        if k:
+            counts[k] = counts.get(k, 0) + 1
+
+    indexed: dict[str, list[tuple[int, int, int, dict]]] = {}
+    for i, item in enumerate(items):
+        number, key = _parts_of(item)
+        # A lone item is never grouped - an identical title has to occur twice
+        # before "same story, next part" is assumed.
+        if not key or counts.get(key, 0) < 2:
+            continue
+        indexed.setdefault(key, []).append(
+            (number if number is not None else 10 ** 9, _posted_of(item), i, item))
+
+    groups = {k: sorted(v, key=lambda x: (x[0], x[1], x[2]))
+              for k, v in indexed.items() if len(v) > 1}
+    if not groups:
+        return list(items)
+    first = {k: min(x[2] for x in v) for k, v in groups.items()}
+    group_at = {i: k for k, i in first.items()}
+    grouped_indexes = {x[2] for v in groups.values() for x in v}
+    out: list[dict] = []
+    for i, item in enumerate(items):
+        if i in group_at:
+            out.extend(x[3] for x in groups[group_at[i]])
+        elif i not in grouped_indexes:
+            out.append(item)
+    return out

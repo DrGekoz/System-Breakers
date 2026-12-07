@@ -1,0 +1,12 @@
+import json
+from pathlib import Path
+B=Path(r'F:/aaaaaVIBECODING/System Breakers/Deleted Reddit Stories'); E=B/'episodes/episode_002'
+links={1:'https://www.reddit.com/r/nosleep/comments/1wp9pvc/my_landlord_had_one_rule_dont_acknowledge_the/',2:'https://www.reddit.com/r/nosleep/comments/1we4do4/i_killed_a_bear_part_1/',3:'https://www.reddit.com/r/nosleep/comments/1wkcnu0/i_killed_a_bear_part_2/',4:'https://www.reddit.com/r/nosleep/comments/1wpotpz/i_killed_a_bear_part_3/',5:'https://www.reddit.com/r/nosleep/comments/1wpltqy/black_magic_on_family/',6:'https://www.reddit.com/r/nosleep/comments/1whe7xx/ive_been_alone_at_the_bottom_of_the_ocean_for_12',7:'https://www.reddit.com/r/nosleep/comments/1wpewjp/im_no_longer_alone_at_the_bottom_of_the_ocean_i/',8:'https://www.reddit.com/r/nosleep/comments/1wpej77/keep_watching/',9:'https://www.reddit.com/r/nosleep/comments/1wpciwp/the_storage_locker_next_to_mine_has_been_rented/'}
+authors={1:'ADAMCOOLBEANS',2:'JacobAlreadyTaken',3:'JacobAlreadyTaken',4:'JacobAlreadyTaken',5:'Arthedx',6:'Emanresu_4',7:'Emanresu_4',8:'glutenfreesingle',9:'masiha97'}
+titles=[]
+for i in range(1,10):
+ d=json.loads((E/f'story_{i:02d}.json').read_text()); titles.append(d.get('title',f'Story {i}'))
+credits='\n'.join(f'Story {i}: u/{authors.get(i, "")}, source: {links.get(i, "")}' for i in range(1,7))
+desc='''Tonight: six real Reddit r/nosleep stories, including multi-part tales, narrated from the original posts and accompanied by selected real comments where suitable. Comments are clearly attributed to their Reddit usernames.\n\nThis video uses the original Reddit stories and credits each author below. All source links are preserved exactly as retrieved.\n\nAUTHOR AND SOURCE CREDITS\n'''+credits+'''\n\nSelected comments are quoted from the original Reddit comment trees. Reddit usernames and post links are shown for attribution.\n\nSubscribe for more narrated Reddit horror stories.\n\n#redditstories #horrorstories #scarystories #nosleep #creepystories #darkstories'''
+meta={'title':'6 Real Reddit Horror Stories That Should Have Stayed Buried','description':desc,'tags':['reddit stories','real reddit horror stories','nosleep','horror stories','scary stories','creepypasta','dark internet','true scary stories','reddit horror','creepy stories'],'privacyStatus':'public','authors':authors,'sources':links,'story_titles':titles}
+(E/'metadata.json').write_text(json.dumps(meta,indent=2),encoding='utf-8'); (E/'description.txt').write_text(desc,encoding='utf-8'); print(json.dumps(meta,indent=2))
