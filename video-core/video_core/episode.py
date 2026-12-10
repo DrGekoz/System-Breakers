@@ -476,28 +476,48 @@ class EpisodeRunner:
 
         manifest_file = voice_dir / "manifest.json"
         existing = sorted(voice_dir.glob("n*.wav"))
-        if existing and not self.restart:
-            saved = {}
-            if manifest_file.is_file():
-                try:
-                    saved = json.loads(manifest_file.read_text(encoding="utf-8"))
-                except (json.JSONDecodeError, OSError):
-                    saved = {}
-            # Reuse only if the audio was made from THIS text. Otherwise the voice would
-            # say one thing while the timeline, captions and matching believe another.
-            if saved.get("text_sha") == text_sha:
-                clips = self._clips_from_disk(existing)
-                self._end("voice", started, f"reused {len(clips)} clips")
-                return clips
+        saved: dict = {}
+        if manifest_file.is_file():
+            try:
+                saved = json.loads(manifest_file.read_text(encoding="utf-8"))
+            except (json.JSONDecodeError, OSError):
+                saved = {}
+        # Reuse only clips made from THIS text. Otherwise the voice would say one thing
+        # while the timeline, captions and matching believe another. A clip-level map is
+        # what makes a half-finished stage resumable: the 2026-12-07 sauce run died at
+        # clip 10 of 68 and the old all-or-nothing gate meant re-voicing everything.
+        if self.restart or saved.get("text_sha") != text_sha:
             for stale in existing:
                 stale.unlink(missing_ok=True)
+            saved = {"text_sha": text_sha, "clips": {}}
+        else:
+            saved.setdefault("clips", {})
+            if not isinstance(saved["clips"], dict):
+                saved["clips"] = {}
+        manifest_file.write_text(json.dumps(saved, indent=1, ensure_ascii=False),
+                                 encoding="utf-8")
+        reuse = dict(saved["clips"])
 
         voice = HiggsVoice()
-        voice.ensure_ready()
+        if self.voice_pending():
+            # Only demand the service when a clip actually has to be generated; a fully
+            # resumed stage must not fail just because the backend is not loaded.
+            voice.ensure_ready()
+
+        def _record(i: int, n: int, clip: Clip) -> None:
+            saved["clips"][clip.path.name] = clip.text
+            try:
+                manifest_file.write_text(json.dumps(saved, indent=1, ensure_ascii=False),
+                                         encoding="utf-8")
+            except OSError:
+                pass
+            if i % 5 == 0 or i == n:
+                reused = " (resumed)" if clip.attempts == 0 else ""
+                print(f"    clip {i}/{n} {clip.duration_sec:.1f}s{reused}", flush=True)
+
         clips = voice.synthesise(
             text, self.spec.register, voice_dir, prefix="n",
-            progress=lambda i, n, c: print(f"    clip {i}/{n} {c.duration_sec:.1f}s", flush=True)
-            if i % 5 == 0 or i == n else None,
+            progress=_record, reuse=reuse,
         )
         # Persist the clip -> text mapping and the text hash, so a later run can rebuild
         # the timeline with real narration text and knows when the audio is stale.
@@ -506,13 +526,42 @@ class EpisodeRunner:
             encoding="utf-8",
         )
         manifest_file.write_text(
-            json.dumps({"text_sha": text_sha, "clips": len(clips),
-                        "seconds": round(sum(c.duration_sec for c in clips), 2)}, indent=2),
+            json.dumps({"text_sha": text_sha,
+                        "clips": {c.path.name: c.text for c in clips},
+                        "count": len(clips),
+                        "seconds": round(sum(c.duration_sec for c in clips), 2)}, indent=1,
+                       ensure_ascii=False),
             encoding="utf-8",
         )
         total = sum(c.duration_sec for c in clips)
         self._end("voice", started, f"{len(clips)} clips, {total:.0f}s of voice")
         return clips
+
+    def voice_pending(self) -> bool:
+        """True when at least one narration chunk still needs the GPU.
+
+        Lets a resumed run skip the whole LLM->voice->LLM handoff when every clip is
+        already on disk: the sauce ep001 re-run on 2026-12-09 had all 68 clips and would
+        otherwise have stopped the LLM, loaded Higgs for 90 s, and swapped straight back.
+        """
+        from .voice import chunk_text
+
+        voice_dir = self.ep.root / "voice"
+        manifest_file = voice_dir / "manifest.json"
+        if self.restart or not manifest_file.is_file():
+            return True
+        try:
+            saved = json.loads(manifest_file.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            return True
+        mapping = saved.get("clips") or {}
+        if not isinstance(mapping, dict):
+            return True
+        for index, chunk in enumerate(chunk_text(self.narration_text())):
+            name = f"n{index:03d}.wav"
+            if mapping.get(name) != chunk or not (voice_dir / name).is_file():
+                return True
+        return False
 
     def _clips_from_disk(self, files: list[Path]) -> list[Clip]:
         """Rebuild Clip objects from the WAVs, with their real text.
@@ -705,7 +754,32 @@ class EpisodeRunner:
         from .inset_media import editorial_plan
         creative = self.plan_thumbnail()
         editorial = editorial_plan(self.llm,self.spec.id,self.narration_text(),self.ep.root)
-        clips = self.voice()
+        # GPU seam (2026-12-09): the local LLM has finished its editorial pass; hand the card
+        # to the voice backend, then give it back for shot planning. On an 8 GB card the two
+        # residents cannot overlap, and launching Higgs into the LLM's footprint is exactly
+        # how the 2026-12-07 sauce run lost its CUDA backend at clip 10 of 68.
+        from . import gpu_handoff
+        handoff_on = os.environ.get("GEKZ_VRAM_HANDOFF", "1") not in ("0", "false", "False")
+        if handoff_on and self.voice_pending():
+            record = gpu_handoff.pause_local_llm()
+            print(f"[gpu] local LLM pause: {gpu_handoff.handoff_report(record)}", flush=True)
+            resumed = False
+            try:
+                print(f"[gpu] voice backend: {gpu_handoff.ensure_higgs()}", flush=True)
+                clips = self.voice()
+            finally:
+                # The voice backend must let go of the card before the LLM comes back;
+                # otherwise Gemma loads into a full card and answers with empty strings.
+                print(f"[gpu] voice backend released: {gpu_handoff.stop_higgs()}", flush=True)
+                resumed = gpu_handoff.resume_local_llm()
+                print(f"[gpu] local LLM resumed: {resumed}", flush=True)
+            if not resumed:
+                raise RuntimeError(
+                    "the local LLM did not come back after the voice stage; refusing to plan "
+                    "shots without it (the shot library would silently fall back). Free the card "
+                    "and re-run, or set GEKZ_VRAM_HANDOFF=0 to run the old way.")
+        else:
+            clips = self.voice()
         visuals = self.assets(editorial)
 
         # Picture: the shot library draws every shot from the catalogue, one template each.
@@ -764,8 +838,25 @@ class EpisodeRunner:
         if tl is None:
             tl = self.timeline(clips, visuals)
             self.render(tl, [])
-        from .captions import write_captions
-        write_captions(tl, self.ep.root / 'captions.srt')
+        # Memeify pass (Joe, 2026-12-10): fullscreen 1-word reaction cuts, no pip/text.
+        from . import memeify
+        memeified = memeify.apply(video=self.ep.video, timeline=tl,
+                                  episode_root=str(self.ep.root), show_id=self.spec.id)
+        if memeified:
+            self.ep.video = str(memeified)
+            self.ep.duration_sec = probe_video(Path(memeified)).get("duration_sec",
+                                                                    self.ep.duration_sec)
+        from .captions import write_captions, write_captions_from_clips
+        try:
+            write_captions(tl, self.ep.root / 'captions.srt')
+        except ValueError as exc:
+            # The shot manifest can merge narration clips into one visual beat, so its
+            # timeline cannot always place every clip. The clips are measured audio - time
+            # the cues from them instead of shipping an episode with no captions.
+            write_captions_from_clips(clips, self.ep.root / 'captions.srt')
+            note = f'captions timed from narration clips: {exc}'
+            self.ep.warnings.append(note)
+            print(f'[captions] {note}', flush=True)
         if not self.thumbnail(creative):
             raise RuntimeError('thumbnail stage failed; local video and captions preserved')
         self.metadata()
