@@ -130,6 +130,54 @@ def _upload(req, path, state, max_stalls=40):
     raise RuntimeError('Upload chunk limit hit')
 
 
+def _narration_seconds(ep) -> float:
+    """Measured narration length for this episode, 0.0 when it is not on disk."""
+    path = ep.root / 'shotlib' / 'shots' / 'narration.wav'
+    if not path.is_file():
+        return 0.0
+    try:
+        out = subprocess.run(
+            ['ffprobe', '-v', 'error', '-show_entries', 'format=duration',
+             '-of', 'default=nw=1:nk=1', str(path)],
+            capture_output=True, text=True, check=True, timeout=120).stdout.strip()
+        return float(out)
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return 0.0
+
+
+def _claim_marker(state, marker):
+    """Bind a receipt to this release.
+
+    The media gate writes the receipt before any YouTube identity exists, so a receipt
+    on disk can legitimately have no marker yet. Adopt it; only a *different* recorded
+    release in this directory is refused.
+    """
+    if state.setdefault('marker', marker) != marker:
+        raise RuntimeError('Different release recorded in this episode directory')
+    return state
+
+
+def _duration_error(show, video_seconds, narration_seconds):
+    """None when the master's length is explained by its own narration.
+
+    The per-show minute band was only ever a proxy for "did the render use the whole
+    narration". It refused a correct Sauce master (827.5 s for a 1,723-word script
+    that voices at ~125 wpm) because the band assumed ~160 wpm. Measure the narration
+    that is actually on disk instead, and keep the band as the fallback when it is not.
+    """
+    if narration_seconds > 0:
+        slack = max(2.0, narration_seconds * 0.01)
+        if abs(video_seconds - narration_seconds) > slack:
+            return (f'master is {video_seconds:.1f}s but its narration is '
+                    f'{narration_seconds:.1f}s (allowed +/-{slack:.1f}s). Not uploaded.')
+        return None
+    low, high = {'radio': (12, 18), 'sauce': (8, 11), 'iceberg': (18, 25)}.get(show, (0, 24 * 60))
+    if not low * 60 <= video_seconds <= high * 60:
+        return (f'{show} rendered {video_seconds:.1f}s; expected {low}-{high} minutes. '
+                'Not uploaded.')
+    return None
+
+
 def _media(ep):
     if ep.number < 1 or ep.show not in PLAYLISTS:
         raise RuntimeError('Only numbered production episodes may be published')
@@ -165,17 +213,17 @@ def _media(ep):
         print('[publish] media gate reused (master unchanged)', flush=True)
         return video, thumb, srt
     v = probe_video(video)
-    # 4K30 is the finish now (shot library -> VE/CUDA upscale), 1080p remains valid for
-    # shows or episodes finished before that change.
-    if ((v['width'], v['height']) not in ((3840, 2160), (1920, 1080))
+    # 1080p30 is the native finish now (Joe, 2026-12-10): no 4K. Custom-coded visuals
+    # at 1080p30 -> memeified -> upload. 4K is removed from these pipelines.
+    if ((v['width'], v['height']) != (1920, 1080)
             or v['video_codec'] != 'hevc' or v['audio_codec'] != 'aac'
             or abs(v['duration_sec'] - ep.duration_sec) > .09):
         raise RuntimeError(
             f"Video format/timing gate failed ({v['width']}x{v['height']} {v['video_codec']}/"
             f"{v['audio_codec']} {v['duration_sec']:.2f}s vs {ep.duration_sec:.2f}s")
-    low, high = {'radio':(12,18),'sauce':(8,11),'iceberg':(18,25)}[ep.show]
-    if not low*60 <= v['duration_sec'] <= high*60:
-        raise RuntimeError(f"{ep.show} rendered {v['duration_sec']:.1f}s; expected {low}–{high} minutes. Not uploaded.")
+    band_error = _duration_error(ep.show, v['duration_sec'], _narration_seconds(ep))
+    if band_error:
+        raise RuntimeError(band_error)
     subprocess.run(['ffmpeg','-nostdin','-v','error','-xerror','-i',str(video),'-f','null','-'],check=True)
     narration = ep.root / 'shotlib' / 'shots' / 'narration.wav'
     if narration.is_file():
@@ -300,9 +348,8 @@ def release(root, *, public=False, replace=False):
     if len(description) > 5000:
         raise RuntimeError('YouTube description exceeds its limit')
     path = ep.root / 'publish-receipt.json'
-    s: dict = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {'marker':marker}
-    if s['marker'] != marker:
-        raise RuntimeError('Different release recorded in this episode directory')
+    s: dict = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
+    _claim_marker(s, marker)
     # A rebuilt master must never be silently left unpublished (the 2026-12-06 ep001
     # release shipped the looped legacy file after a shot-library rebuild landed).
     previous = s.get('media_sha256')
@@ -345,7 +392,8 @@ def release(root, *, public=False, replace=False):
             tags = [t.strip() for t in tags.split(',') if t.strip()]
         req = yt.videos().insert(part='snippet,status',body={
             'snippet':{'title':meta['title'][:100],'description':description,'categoryId':'28','tags':tags},
-            'status':{'privacyStatus':'unlisted','selfDeclaredMadeForKids':False}},
+            'status':{'privacyStatus':'unlisted','selfDeclaredMadeForKids':False,
+                      'embeddable':True,'publicStatsViewable':True}},
             media_body=MediaFileUpload(str(video),mimetype='video/mp4',chunksize=8*2**20,resumable=True))
         vid = _upload(req,path,s)
     info = _verify_video(yt,vid,marker)
@@ -403,7 +451,7 @@ def release(root, *, public=False, replace=False):
     s['captions_skipped_by_policy'] = True
     _write(path,s)
     if public and info['status']['privacyStatus'] != 'public':
-        yt.videos().update(part='status',body={'id':vid,'status':{'privacyStatus':'public','selfDeclaredMadeForKids':False}}).execute()
+        yt.videos().update(part='status',body={'id':vid,'status':{'privacyStatus':'public','selfDeclaredMadeForKids':False,'embeddable':True,'publicStatsViewable':True}}).execute()
         # videos().list lags behind the update call, so poll instead of trusting a
         # single immediate read (which aborted the release after a successful flip).
         for _ in range(15):
@@ -416,6 +464,24 @@ def release(root, *, public=False, replace=False):
     actual = _verify_video(yt,vid,marker)
     if public and actual['status']['privacyStatus'] != 'public':
         raise RuntimeError('Public status was not verified')
+    if not actual['status'].get('embeddable', True):
+        # part='status' is a full replacement, not a patch: the 2026-12-07 DRS release
+        # shipped non-embeddable because the public flip sent only privacyStatus, and the
+        # Sauce ep001 upload hit the same thing. Repair it rather than leave a video that
+        # every oEmbed/embed check reports as forbidden.
+        yt.videos().update(part='status',body={'id':vid,'status':{
+            'privacyStatus':actual['status']['privacyStatus'],
+            'selfDeclaredMadeForKids':actual['status'].get('selfDeclaredMadeForKids',False),
+            'embeddable':True,'publicStatsViewable':True}}).execute()
+        for _ in range(10):
+            time.sleep(3)
+            if _verify_video(yt,vid,marker)['status'].get('embeddable'):
+                break
+        else:
+            raise RuntimeError('embeddable could not be set on the published video')
+        actual = _verify_video(yt,vid,marker)
+    s['embeddable'] = actual['status'].get('embeddable')
+    _write(path,s)
     if superseded:
         # The replacement is live, verified and in the playlist; only now remove the
         # superseded upload so a failed replacement can never lose the old video.
