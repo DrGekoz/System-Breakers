@@ -782,12 +782,11 @@ class EpisodeRunner:
             clips = self.voice()
         visuals = self.assets(editorial)
 
-        # Picture: the shot library draws every shot from the catalogue, one template each.
-        # There is deliberately NO fallback: a legacy two-shot loop is not an acceptable
-        # episode, so a shot-library failure stops the run with the real error instead of
-        # quietly shipping a worse video (Joe, 2026-12-06). SHOT_ENGINE_FORCE_LEGACY=1 still
-        # switches engines up front when that is deliberately wanted.
-        if os.environ.get("SHOT_ENGINE_FORCE_LEGACY"):
+        # Picture (Joe, 2026-12-10): fully custom-coded visuals for EVERY shot via
+        # Motion Director (motion_first) — no shot-library templates and no Pixabay
+        # B-roll; sourced media may only occupy an inset. SHOT_ENGINE_SHOTLIB=1 opts
+        # back into the template library when that is deliberately wanted.
+        if not os.environ.get("SHOT_ENGINE_SHOTLIB"):
             tl = None
         else:
             started = self._begin("shotlib")
