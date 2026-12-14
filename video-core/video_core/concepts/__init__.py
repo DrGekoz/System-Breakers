@@ -95,3 +95,18 @@ def authored_indices(directory: Path) -> list[int]:
     if not base.is_dir():
         return []
     return sorted(int(p.stem.split("_")[1]) for p in base.glob("shot_*.json"))
+
+
+def build(spec, narration: str, brand_label: str = "GEKZ Radio", fps: int = 30) -> str:
+    """Validate a shot spec against its narration, then render it to a page.
+
+    Validation runs first and reports every problem at once: a shot that fails here must never
+    reach the renderer, and rebuilding the same spec must produce the same bytes.
+    """
+    from . import primitives as _primitives
+    from . import schema as _schema
+    from . import shell as _shell
+
+    _schema.require_valid(spec, narration)
+    chart_html = _primitives.render(spec.chart, spec.chart_args)
+    return _shell.page(spec, chart_html, brand_label=brand_label, fps=fps)
