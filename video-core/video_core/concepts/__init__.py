@@ -108,5 +108,6 @@ def build(spec, narration: str, brand_label: str = "GEKZ Radio", fps: int = 30) 
     from . import shell as _shell
 
     _schema.require_valid(spec, narration)
-    chart_html = _primitives.render(spec.chart, spec.chart_args)
+    chart_html = (spec.chart_html if (spec.chart_html or "").strip()
+                  else _primitives.render(spec.chart, spec.chart_args))
     return _shell.page(spec, chart_html, brand_label=brand_label, fps=fps)

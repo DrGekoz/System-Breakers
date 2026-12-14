@@ -48,6 +48,7 @@ class ShotSpec:
     subs: list[tuple[str, str]] = field(default_factory=list)   # (text, cue word)
     chart: str = ""                                              # primitive name
     chart_args: dict = field(default_factory=dict)
+    chart_html: str = ""                                         # a spine, drawn by the show's pack
     chart_cue: str = ""
     duration: float = 0.0
     extras: list[Beat] = field(default_factory=list)
@@ -72,6 +73,9 @@ def _cue_present(cue: str, narration: str) -> bool:
 
 
 def chart_issues(spec: ShotSpec) -> list[str]:
+    if (spec.chart_html or "").strip():
+        # A pack may draw its own locked spine instead of naming a shared primitive.
+        return []
     if not spec.chart:
         return ["shot has no chart primitive"]
     if spec.chart not in primitives.PRIMITIVES:

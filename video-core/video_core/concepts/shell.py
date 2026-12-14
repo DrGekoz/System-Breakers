@@ -65,7 +65,7 @@ def beats(spec: ShotSpec, chart_html: str, brand_label: str) -> list[tuple[Beat,
         return round(max(0.0, min(duration * fraction, duration - _REVEAL)), 3)
 
     out.append((Beat("mast", "present", (200, 112, 1520, 96),
-                     f'<div class="mast"><strong>{spec.kicker or brand_label}</strong>'
+                     f'<div class="mast"><strong>{spec.kicker}</strong>'
                      f'<span class="tag aqua">{brand_label}</span></div>',
                      spec.head_word), at(_ENTRANCE["mast"])))
     out.append((Beat("headline", "type", (200, 218, 1520, 152),
