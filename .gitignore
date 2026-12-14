@@ -80,3 +80,7 @@ backups/*.bundle
 
 # Windows redirection artefact, not a real file
 nul
+
+# Generated audio/video output (large; regenerated at runtime, never committed)
+remotion-renderer/public/audio/
+Deleted Reddit Stories/logs/synctoon_effect_cache_prototype/
