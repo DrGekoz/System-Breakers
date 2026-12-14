@@ -24,7 +24,23 @@ from .episode import Episode
 
 CHANNEL = 'UCttvR9fM-xSqfDTVJ_sBEpg'
 PLAYLISTS = {'radio': 'GEKZ Radio', 'sauce': 'The Sauce', 'iceberg': 'Iceberg Videos'}
+SHOW_LABELS = {'radio': 'GEKZ Radio', 'sauce': 'The Sauce', 'iceberg': 'Iceberg Videos'}
 CREDENTIALS = Path.home() / '.youtube-upload-credentials-gekz.json'
+
+
+def _release_marker(ep) -> str:
+    """The uniquely identifying description line a release is deduped by.
+
+    It is visible to viewers, so it reads as channel copy rather than pipeline
+    bookkeeping: "GEKZ Radio · Episode 4 · 14 December 2026".
+    """
+    from datetime import datetime
+    try:
+        d = datetime.fromisoformat(str(ep.created))
+        when = f'{d.day} {d.strftime("%B %Y")}'
+    except (TypeError, ValueError):
+        when = str(ep.created)[:10]
+    return f'{SHOW_LABELS[ep.show]} · Episode {ep.number} · {when}'
 
 
 def connect():
@@ -178,6 +194,32 @@ def _duration_error(show, video_seconds, narration_seconds):
     return None
 
 
+def _provenance(ep, video):
+    """A verified non-shotlib master may publish.
+
+    The legacy refusal below exists to stop a two-asset loop reaching the channel. A
+    concept-generator master is a full render, but it does not live under shotlib/, so it
+    must carry its own verification record: `video-provenance.json` written by the
+    episode's pixel/audio gate, naming this exact file and its results.
+    """
+    path = ep.root / 'video-provenance.json'
+    if not path.is_file():
+        return None
+    try:
+        prov = json.loads(path.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        raise RuntimeError('video-provenance.json is unreadable') from None
+    st = video.stat()
+    master = prov.get('master') or {}
+    if master.get('size') != st.st_size or master.get('mtime') != int(st.st_mtime):
+        raise RuntimeError('video-provenance.json does not describe the master on disk')
+    v = prov.get('verified') or {}
+    if not v.get('shots') or v.get('flat_frames') != 0 or float(v.get('audio_correlation_min') or 0) < 0.35:
+        raise RuntimeError('concept-master verification record is incomplete '
+                           '(shots / flat_frames / audio_correlation_min)')
+    return prov
+
+
 def _media(ep):
     if ep.number < 1 or ep.show not in PLAYLISTS:
         raise RuntimeError('Only numbered production episodes may be published')
@@ -186,11 +228,14 @@ def _media(ep):
     # HARD RULE (Joe, 2026-12-06): a legacy motion master is a two-asset loop and is
     # never publishable. The legacy path is opt-in only, so if the recorded master is
     # not a shot-library render the release stops here instead of looping on YouTube.
+    prov = _provenance(ep, video)
     if (not os.environ.get('SHOT_ENGINE_FORCE_LEGACY')
-            and not any(part.lower() == 'shotlib' for part in video.parts)):
+            and not any(part.lower() == 'shotlib' for part in video.parts)
+            and not prov):
         raise RuntimeError(
-            f'Refusing to publish a legacy motion master ({video.name}). '
-            'Re-render through the shot library (SHOT_ENGINE_FORCE_LEGACY=1 only if intended).')
+            f'Refusing to publish an unverified non-shotlib master ({video.name}). '
+            'Re-render through the shot library, or run the episode pixel/audio gate so '
+            'video-provenance.json exists (SHOT_ENGINE_FORCE_LEGACY=1 only if intended)')
     for path in (video, thumb, srt):
         if not path.is_file() or not path.is_relative_to(ep.root):
             raise RuntimeError('Missing episode artifact or artifact outside this episode')
@@ -340,7 +385,7 @@ def release(root, *, public=False, replace=False):
     yt, uploads = connect()
     print('[publish] YouTube channel verified', flush=True)
     meta = json.loads((ep.root / 'metadata.json').read_text(encoding='utf-8'))
-    marker = f'GEKZ release: {ep.show}/{ep.created[:10]}'
+    marker = _release_marker(ep)
     body = scrub_credits(meta['description'])
     if not body:
         raise RuntimeError('description is empty after the credit scrub; rewrite metadata before releasing')

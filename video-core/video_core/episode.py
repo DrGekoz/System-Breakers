@@ -766,6 +766,23 @@ class EpisodeRunner:
             self._end("thumbnail", started, str(exc)[:120], "failed")
             return None
 
+    def _voiced_clips(self) -> list[tuple[str, float]]:
+        """(text, measured seconds) for every voiced line, in clip order.
+
+        Chapters and any other timing work need the real audio length, not a word-count
+        estimate, so measure each clip's WAV header rather than trusting the manifest.
+        """
+        import wave
+        voice_dir = self.ep.root / "voice"
+        manifest = json.loads((voice_dir / "manifest.json").read_text(encoding="utf-8"))
+        texts = manifest.get("clips") or {}
+        clips: list[tuple[str, float]] = []
+        for path in sorted(voice_dir.glob("n*.wav")):
+            with wave.open(str(path)) as handle:
+                seconds = handle.getnframes() / float(handle.getframerate())
+            clips.append((texts.get(path.name, ""), seconds))
+        return clips
+
     def metadata(self) -> dict:
         started = self._begin("metadata")
         text = " ".join(
@@ -823,6 +840,22 @@ class EpisodeRunner:
         # anywhere downstream; ``publish.scrub_credits`` also strips it at upload time.
         if sources:
             meta['description'] += '\n\nSources:\n' + '\n'.join(sources)
+        # Chapters sit above the Sources block in the description (hard rule for all three
+        # shows, Joe 2026-12-14); they are never put in the Discord announcement.
+        from . import chapters as chapters_mod
+        try:
+            voiced = self._voiced_clips()
+            found, warnings = chapters_mod.build(self.ep.script, voiced)
+            for warning in warnings:
+                self.ep.warnings.append(warning)
+                print(f"[CHAPTERS] {warning}", flush=True)
+            if found:
+                meta['description'] = chapters_mod.insert(meta['description'], found)
+                meta['chapters'] = [{'start': round(at, 2), 'title': title} for at, title in found]
+                print(f"[CHAPTERS] {len(found)} chapter markers", flush=True)
+        except (OSError, ValueError) as exc:
+            self.ep.warnings.append(f"chapters unavailable: {exc}")
+            print(f"[CHAPTERS] unavailable: {exc}", flush=True)
         (self.ep.root / "metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
         self.ep.title = meta["title"]
         self._end("metadata", started, meta["title"][:50])
