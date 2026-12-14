@@ -52,11 +52,16 @@ def namespace_ids(text: str, prefix: str) -> tuple[str, int]:
     ordered = sorted(ids, key=len, reverse=True)
     for old in ordered:
         new = f"{prefix}{old}"
-        text = text.replace(f'id="{old}"', f'id="{new}"')
-        text = re.sub(r'([\'\"])#' + re.escape(old) + r'\1', lambda m: f'{m.group(1)}#{new}{m.group(1)}', text)
-        text = re.sub(r'getElementById\((\s*)[\'\"]' + re.escape(old) + r'[\'\"](\s*)\)',
+        # id="..." attributes only. The negative lookbehind (shared with ID_ATTR) already excludes
+        # data-composition-id="...". A bare str.replace would match inside data-composition-id and
+        # rename the composition id the renderer registers/seeks by (a DOM id equal to the comp id).
+        text = re.sub(r'(?<![\w-])id="' + re.escape(old) + r'"', f'id="{new}"', text)
+        text = re.sub(r'([\'"])#' + re.escape(old) + r'\1', lambda m: f'{m.group(1)}#{new}{m.group(1)}', text)
+        text = re.sub(r'getElementById\((\s*)[\'"]' + re.escape(old) + r'[\'"](\s*)\)',
                       lambda m: f'getElementById({m.group(1)}"{new}"{m.group(2)})', text)
-        text = text.replace(f"#{old}", f"#{new}")
+        # CSS '#old' selector. The negative lookahead stops a hex prefix id (e8) from corrupting a
+        # 3/4/6/8-digit hex colour like #e8eef7 into #s_e8eef7.
+        text = re.sub(r'#' + re.escape(old) + r'(?![\da-fA-F])', f'#{new}', text)
     text = _rewrite_script_id_literals(text, [(old, f"{prefix}{old}") for old in ordered])
     return text, len(ids)
 
