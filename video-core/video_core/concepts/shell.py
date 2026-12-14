@@ -68,17 +68,17 @@ def beats(spec: ShotSpec, chart_html: str, brand_label: str) -> list[tuple[Beat,
                      f'<div class="mast"><strong>{spec.kicker}</strong>'
                      f'<span class="tag aqua">{brand_label}</span></div>',
                      spec.head_word), at(_ENTRANCE["mast"])))
-    out.append((Beat("headline", "type", (200, 218, 1520, 152),
+    out.append((Beat("headline", "type", (200, 196, 1520, 206),
                      f'<h1>{spec.headline}</h1>', spec.head_word), at(_ENTRANCE["headline"])))
     for i, (text, cue) in enumerate(spec.subs):
-        out.append((Beat(f"sub{i}", "type", (202, 380 + i * 62, 1500, 58),
+        out.append((Beat(f"sub{i}", "type", (202, 418 + i * 54, 1500, 50),
                          f'<p class="copy muted">{text}</p>', cue),
                     at(_SUB_START + i * _SUB_STEP)))
     for extra in spec.extras:
         out.append((extra, at(_ENTRANCE["chart"])))
     wrapped = ('<div style="height:100%;display:flex;flex-direction:column;justify-content:center;'
                'transform:scale(1.08);transform-origin:left center">' + chart_html + '</div>')
-    out.append((Beat("chart", "line", (200, 512, 1520, 500), wrapped, spec.chart_cue),
+    out.append((Beat("chart", "line", (200, 500, 1520, 520), wrapped, spec.chart_cue),
                 at(_ENTRANCE["chart"])))
     return out
 

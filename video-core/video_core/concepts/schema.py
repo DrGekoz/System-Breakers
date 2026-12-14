@@ -18,7 +18,7 @@ PLACEHOLDER_PATTERNS = (
 )
 
 MOVES = ("present", "type", "line")
-MAX_HEADLINE = 90
+MAX_HEADLINE = 74   # two lines at the shell display size
 MAX_SUBS = 4
 
 

@@ -113,13 +113,15 @@ def flow(steps) -> str:
 
 
 def versus(left, right) -> str:
-    """left/right: (label, [points], colour). Two-column contrast."""
-    def column(side):
-        label, points, color = side
+    """left/right: (label, [points], colour?) — two-column contrast."""
+    def column(side, default):
+        label, points = side[0], side[1]
+        color = side[2] if len(side) > 2 else default
         lis = ''.join(f'<div class="copy muted" style="margin-top:14px">· {p}</div>' for p in points)
         return (f'<div class="panel" style="width:640px;border-left:5px solid {_color(color)}">'
                 f'<div class="tag {color}">{label}</div>{lis}</div>')
-    return f'<div style="display:flex;justify-content:space-between;width:1400px">{column(left)}{column(right)}</div>'
+    return (f'<div style="display:flex;justify-content:space-between;width:1400px">'
+            f'{column(left, "aqua")}{column(right, "amber")}</div>')
 
 
 def elim(nots, reality) -> str:
