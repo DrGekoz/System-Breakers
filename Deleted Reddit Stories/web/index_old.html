@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split Node Horror Stories — Live Queue</title>
+<meta name="description" content="Live queue of Reddit horror stories queued for narration. Find your story, its episode and estimated release date, or submit your own.">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0e">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<style>
+/* ============ DESIGN TOKENS (semantic roles) ============ */
+:root{
+  --bg:#0a0a0e;
+  --bg-2:#101016;
+  --surface:#15151d;
+  --elevated:#1b1b25;
+  --text:#ececf4;
+  --muted:#9c9cb2;
+  --faint:#6a6a80;
+  --border:#2b2b38;
+  --border-strong:#3a3a4c;
+  --primary:#d8402f;
+  --primary-hover:#ef5544;
+  --primary-contrast:#ffffff;
+  --amber:#ffb454;
+  --green:#41d98a;
+  --focus:#7aa7ff;
+  --radius:10px;
+  --radius-lg:14px;
+  --shadow:0 10px 30px rgba(0,0,0,.45);
+  --ease:cubic-bezier(.22,.9,.28,1);
+  --dur:180ms;
+  --font:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  background:var(--bg);color:var(--text);font-family:var(--font);
+  line-height:1.55;min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--primary);color:var(--primary-contrast)}
+
+/* ============ SKIP LINK (a11y) ============ */
+.skip{position:absolute;left:-9999px;top:0;background:var(--primary);
+  color:var(--primary-contrast);padding:10px 16px;border-radius:0 0 8px 0;z-index:60;font-weight:700}
+.skip:focus{left:0}
+
+/* ============ HEADER ============ */
+header.site{position:relative;border-bottom:1px solid var(--border);
+  background:linear-gradient(180deg,#13131b 0%,var(--bg) 100%);
+  overflow:hidden}
+.header-inner{position:relative;z-index:2;max-width:1080px;margin:0 auto;
+  padding:34px 20px 30px}
+.brand{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+h1{font-size:clamp(22px,4vw,30px);font-weight:800;letter-spacing:.2px}
+h1 .red{color:var(--primary)}
+.tagline{color:var(--muted);font-size:14px;margin-top:6px;max-width:60ch}
+.sync{margin-top:12px;font-size:12.5px;color:var(--muted);display:flex;
+  align-items:center;gap:8px;flex-wrap:wrap}
+.sync .dot{flex:0 0 auto;width:9px;height:9px;border-radius:50%;
+  background:var(--green)}
+.sync.stale .dot{background:var(--amber)}
+.sync code{font-family:var(--mono);font-size:11.5px;color:var(--faint)}
+
+/* Geko hero art: atmospheric, right side, never obscures content.
+   Static by default; gentle flicker only when motion allowed. */
+.geko-bg{position:absolute;inset:0;z-index:1;pointer-events:none;
+  display:flex;align-items:center;justify-content:flex-end;
+  opacity:.16;
+  -webkit-mask-image:linear-gradient(90deg,transparent 45%,#000 82%);
+  mask-image:linear-gradient(90deg,transparent 45%,#000 82%)}
+.geko-bg img{max-width:min(58vw,560px);height:auto;
+  filter:sepia(.25) saturate(1.05) contrast(1.02)}
+@media (prefers-reduced-motion:no-preference){
+  .geko-bg img{animation:flicker 7s ease-in-out infinite}
+  @keyframes flicker{0%,100%{opacity:1}47%{opacity:.92}52%{opacity:.97}71%{opacity:.9}}
+}
+
+/* ============ LAYOUT ============ */
+main{max-width:1080px;margin:0 auto;padding:0 20px 40px}
+.wrap{position:relative}
+
+/* ============ TABS ============ */
+nav.tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}
+nav.tabs button{appearance:none;background:var(--surface);
+  border:1px solid var(--border);color:var(--muted);padding:10px 20px;
+  border-radius:999px;font:inherit;font-size:14px;font-weight:600;
+  cursor:pointer;transition:border-color var(--dur) var(--ease),
+  color var(--dur) var(--ease),background var(--dur) var(--ease);
+  min-height:44px}
+nav.tabs button:hover{border-color:var(--border-strong);color:var(--text)}
+nav.tabs button[aria-selected="true"]{background:var(--primary);
+  border-color:var(--primary);color:var(--primary-contrast)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
+
+/* ============ CARDS / CONTROLS ============ */
+.card{background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:22px;margin-bottom:18px;
+  box-shadow:var(--shadow)}
+.card h2{font-size:17px;margin-bottom:8px}
+.card .lede{color:var(--muted);font-size:13.5px;margin-bottom:6px}
+label{display:block;font-size:13px;color:var(--muted);margin:16px 0 7px;
+  font-weight:600}
+input[type=text]{width:100%;background:var(--bg-2);
+  border:1px solid var(--border);border-radius:8px;color:var(--text);
+  padding:12px 14px;font:inherit;font-size:14.5px;min-height:44px;
+  transition:border-color var(--dur) var(--ease)}
+input[type=text]:focus{outline:none;border-color:var(--primary)}
+input[type=text]::placeholder{color:var(--faint)}
+
+.btn{appearance:none;background:var(--primary);color:var(--primary-contrast);
+  border:none;border-radius:8px;padding:12px 24px;font:inherit;font-size:15px;
+  font-weight:700;cursor:pointer;min-height:44px;
+  transition:background var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.btn:hover{background:var(--primary-hover)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.ghost{background:var(--elevated);border:1px solid var(--border);color:var(--text)}
+.btn.ghost:hover{border-color:var(--border-strong);background:var(--elevated)}
+
+/* ============ RADIO GROUP ============ */
+fieldset{border:none;margin:14px 0 4px}
+legend{font-size:13px;color:var(--muted);font-weight:600;margin-bottom:8px;padding:0}
+.radio-row{display:flex;gap:14px;flex-wrap:wrap}
+.radio-row label{display:inline-flex;align-items:center;gap:9px;color:var(--text);
+  font-weight:500;margin:0;cursor:pointer;font-size:14px;min-height:44px}
+.radio-row input{width:18px;height:18px;accent-color:var(--primary)}
+
+/* ============ MULTI-PART LINK LIST ============ */
+.link-list{display:flex;flex-direction:column;gap:8px}
+.link-row{display:flex;gap:8px;align-items:stretch}
+.link-row input{flex:1}
+.icon-btn{appearance:none;background:var(--elevated);border:1px solid var(--border);
+  color:var(--text);width:44px;min-height:44px;border-radius:8px;
+  font:inherit;font-size:20px;font-weight:700;cursor:pointer;flex:0 0 auto;
+  transition:border-color var(--dur) var(--ease),color var(--dur) var(--ease)}
+.icon-btn:hover{border-color:var(--primary);color:var(--primary-hover)}
+.icon-btn.remove{font-size:15px;color:var(--primary-hover)}
+.hint{font-size:12px;color:var(--faint);margin-top:7px}
+
+/* ============ EPISODE / STORY DETAIL ============ */
+.ep-body{font-size:12.5px;color:var(--muted)}
+.ep-est{margin:0 0 10px;font-size:11.5px;color:var(--amber);opacity:.9}
+.story{padding:12px 0;border-bottom:1px solid var(--border)}
+.story:last-child{border-bottom:none}
+a.author{color:var(--primary);text-decoration:none;font-weight:600}
+a.author:hover{text-decoration:underline}
+.yt-thumb{display:block;width:100%;max-width:560px;aspect-ratio:16/9;
+  border-radius:10px;border:1px solid var(--border);margin:4px 0 12px;
+  background:var(--bg-2)}
+
+/* ============ FEEDBACK ============ */
+.result{margin-top:14px;padding:13px 16px;border-radius:8px;font-size:14px;
+  display:none;border:1px solid transparent}
+.result.show{display:block}
+.result.ok{background:rgba(65,217,138,.08);border-color:rgba(65,217,138,.45);
+  color:var(--green)}
+.result.err{background:rgba(216,64,47,.08);border-color:rgba(216,64,47,.5);
+  color:var(--primary-hover)}
+
+/* ============ EPISODE LIST ============ */
+.ep{background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-lg);margin-bottom:14px;overflow:hidden}
+.ep-head{display:flex;justify-content:space-between;align-items:center;gap:8px;
+  flex-wrap:wrap;background:var(--bg-2);padding:14px 18px;cursor:pointer;
+  width:100%;border:none;color:inherit;font:inherit;text-align:left;
+  min-height:44px}
+.ep-head:hover{background:#181821}
+.ep-head .num{font-weight:800;font-size:15.5px;display:flex;align-items:center;
+  gap:10px;flex-wrap:wrap}
+.badge{font-size:10.5px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.7px;color:var(--primary);background:rgba(216,64,47,.12);
+  border:1px solid rgba(216,64,47,.35);padding:2px 8px;border-radius:999px}
+.badge.conf{color:var(--amber);background:rgba(255,180,84,.1);
+  border-color:rgba(255,180,84,.4)}
+.eta{font-size:13px;color:var(--amber);font-weight:600}
+.ep-body{padding:6px 18px 14px}
+.ep-est{margin:0 0 10px;font-size:11.5px;color:var(--amber);opacity:.9}
+.story{padding:12px 0;border-bottom:1px solid var(--border)}
+.story:last-child{border-bottom:none}
+.story .t{font-weight:600;font-size:14.5px}
+.story .t a{color:var(--text);text-decoration:none}
+.story .t a:hover{color:var(--primary-hover);text-decoration:underline}
+.story .meta{font-size:12px;color:var(--faint);margin-top:3px}
+.story .meta .author{color:var(--primary-hover);font-weight:700}
+.story .meta a.author{color:var(--primary-hover)}
+.parts-tag{color:var(--amber);font-weight:700;font-size:12px}
+
+/* search + results */
+.search-bar{display:flex;gap:8px;margin-bottom:18px}
+.search-bar input{flex:1}
+.search-bar .btn{margin-top:0;flex:0 0 auto}
+.res-note{font-size:13px;color:var(--muted);margin-bottom:12px}
+.res-note b{color:var(--text)}
+.story.found{background:rgba(216,64,47,.06);border-radius:8px;
+  padding:12px 14px;margin:0 -14px;border:1px solid rgba(216,64,47,.25)}
+
+/* ============ STATES ============ */
+.loading,.empty{color:var(--faint);text-align:center;padding:44px 16px;
+  font-size:14px}
+.empty{border:1px dashed var(--border);border-radius:var(--radius-lg)}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid var(--border);
+  border-top-color:var(--primary);border-radius:50%;vertical-align:-3px;
+  margin-right:8px;animation:rot 1s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+
+/* ============ FOOTER ============ */
+footer.site{color:var(--faint);font-size:12px;text-align:center;
+  padding:34px 20px 44px;border-top:1px solid var(--border);
+  display:flex;flex-direction:column;gap:8px}
+footer.site .synced{color:var(--green);font-weight:600}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:640px){
+  .header-inner{padding:26px 16px 24px}
+  .geko-bg{opacity:.1}
+  .geko-bg img{max-width:80vw}
+  .ep-head .eta{width:100%}
+  .search-bar{flex-direction:column}
+  .search-bar .btn{width:100%}
+  .yt-thumb{max-width:100%}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <!-- Atmospheric Geko frame (from episode_021 intro render) -->
+  <div class="geko-bg" aria-hidden="true">
+    <img src="assets/geko-hero.png" alt="" loading="eager"
+         width="2560" height="1440" decoding="async">
+  </div>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>Split Node <span class="red">Horror Stories</span></h1>
+    </div>
+    <p class="tagline">Reddit horror stories queued for narration. One episode a day — follow a story from submission to release.</p>
+    <p class="sync" id="sync" role="status" aria-live="polite">
+      <span class="dot" aria-hidden="true"></span>Loading queue…
+    </p>
+  </div>
+</header>
+
+<main id="main">
+  <nav class="tabs" role="tablist" aria-label="Queue sections">
+    <button role="tab" id="tab-queue" aria-selected="true" aria-controls="pane-queue" onclick="showTab('queue')">Live Queue</button>
+    <button role="tab" id="tab-me" aria-selected="false" aria-controls="pane-me" onclick="showTab('me')">Find My Story</button>
+    <button role="tab" id="tab-done" aria-selected="false" aria-controls="pane-done" onclick="showTab('done')">Completed Episodes</button>
+    <button role="tab" id="tab-submit" aria-selected="false" aria-controls="pane-submit" onclick="showTab('submit')">Submit Your Story</button>
+  </nav>
+
+  <div class="wrap">
+    <!-- ============ LIVE QUEUE ============ -->
+    <section id="pane-queue" role="tabpanel" aria-labelledby="tab-queue">
+      <div class="search-bar">
+        <label for="q" class="hint" style="position:absolute;left:-9999px">Filter by story title or Reddit username</label>
+        <input type="text" id="q" placeholder="Filter by story title or Reddit username…" oninput="renderQueue()">
+      </div>
+      <div id="queue" aria-live="polite"><div class="loading"><span class="spin" aria-hidden="true"></span>Loading queue…</div></div>
+    </section>
+
+    <!-- ============ FIND MY STORY ============ -->
+    <section id="pane-me" role="tabpanel" aria-labelledby="tab-me" hidden>
+      <div class="card">
+        <h2>Find your story in the queue</h2>
+        <p class="lede">Enter your Reddit username to see every story you have queued, which episode it is in, and its estimated release date.</p>
+        <label for="uname">Reddit username</label>
+        <div class="search-bar">
+          <input type="text" id="uname" placeholder="e.g. throwaway_spooks" autocomplete="off" autocapitalize="none" spellcheck="false">
+          <button class="btn" onclick="searchUser()">Search</button>
+        </div>
+        <div id="user-results" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ============ COMPLETED EPISODES ============ -->
+    <section id="pane-done" role="tabpanel" aria-labelledby="tab-done" hidden>
+      <div class="card">
+        <h2>Completed episodes</h2>
+        <p class="lede">Every published episode with its YouTube link and the Reddit stories (with usernames) featured in it.</p>
+        <div id="completed-list"></div>
+      </div>
+    </section>
+
+    <!-- ============ SUBMIT ============ -->
+    <section id="pane-submit" role="tabpanel" aria-labelledby="tab-submit" hidden>
+      <div class="card">
+        <h2>Submit your story for narration</h2>
+        <p class="lede">Paste the Reddit link(s) to your story. Long-form horror (300+ words). Multi-part stories stay together in one episode, in the order you list them.</p>
+
+        <fieldset>
+          <legend>Does your story have multiple parts?</legend>
+          <div class="radio-row">
+            <label><input type="radio" name="multi" value="no" checked onchange="toggleMulti()"> No — one part</label>
+            <label><input type="radio" name="multi" value="yes" onchange="toggleMulti()"> Yes — multiple parts</label>
+          </div>
+        </fieldset>
+
+        <div id="single-link">
+          <label for="link-0">Reddit post link</label>
+          <input type="text" id="link-0" placeholder="https://www.reddit.com/r/nosleep/comments/xxxx/my_story_title/" autocomplete="off">
+        </div>
+
+        <div id="multi-links" hidden>
+          <label id="links-label">Links to each part, in order</label>
+          <div class="link-list" id="link-list" aria-labelledby="links-label"></div>
+          <button type="button" class="btn ghost" style="margin-top:6px;padding:9px 16px;font-size:13px" onclick="addLink()">
+            + Add another part
+          </button>
+          <p class="hint">Click <strong>+</strong> as many times as you need — there is no limit. Part 1 first, then part 2, and so on. All parts must be yours, or the whole submission is rejected.</p>
+        </div>
+
+        <label for="submitter">Your Reddit username <span class="hint" style="display:inline">(optional — read automatically from your post)</span></label>
+        <input type="text" id="submitter" placeholder="only needed if the story was just posted" autocomplete="off" autocapitalize="none" spellcheck="false">
+
+        <button class="btn" id="submit-btn" onclick="submitStory()">Submit to the queue</button>
+        <div class="result" id="submit-result" role="alert"></div>
+        <p class="hint" style="margin-top:12px">Links are verified against the real Reddit posts before joining the queue. Duplicate, too-short, or wrong-author stories are rejected with a reason.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site">
+  <span>Split Node Horror Stories · queue data refreshes as it is updated · release dates are estimates (one episode per day) and shift as the queue changes.</span>
+  <span class="synced" id="synced-badge" hidden></span>
+</footer>
+
+<script>
+const API = "https://splitnode.netlify.app/.netlify/functions/queue";
+const DONE_API = "https://splitnode.netlify.app/.netlify/functions/completed-episodes";
+const FN  = "https://splitnode.netlify.app/.netlify/functions/submit-story";
+let DATA = null;
+let DONE = null;
+
+const $ = (id) => document.getElementById(id);
+
+/* ---------- helpers ---------- */
+function escapeHtml(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c =>
+    ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function stale(){
+  if (!DATA || !DATA.updated_at) return true;
+  return (Date.now() - new Date(DATA.updated_at).getTime()) > 30*60*1000;
+}
+function fmtTime(iso){
+  if (!iso) return "unknown";
+  return new Date(iso).toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"});
+}
+function countStories(){
+  let n = 0;
+  (DATA.episodes||[]).forEach(e => n += (e.stories||[]).length);
+  return n + (DATA.backlog_stories||[]).length;
+}
+function episodeDate(epNum){
+  const base = new Date(DATA.last_published_date || Date.now());
+  const d = new Date(base);
+  d.setDate(d.getDate() + Math.max(0, epNum - (DATA.last_published_episode||0)));
+  return d;
+}
+function etaText(epNum){
+  const d = episodeDate(epNum);
+  const days = Math.round((d - new Date())/86400000);
+  const ds = d.toLocaleDateString(undefined,{dateStyle:"medium"});
+  if (days <= 0) return "due imminently (~"+ds+")";
+  if (days === 1) return "~tomorrow ("+ds+")";
+  return "~"+days+" days ("+ds+")";
+}
+
+/* ---------- load ---------- */
+async function load(){
+  try{
+    const r = await fetch(API + "?cb=" + Date.now());
+    if (!r.ok) throw new Error("http " + r.status);
+    DATA = await r.json();
+    $("sync").className = "sync" + (stale() ? " stale" : "");
+    $("sync").innerHTML =
+      '<span class="dot" aria-hidden="true"></span>Queue last updated ' + fmtTime(DATA.updated_at) +
+      (stale() ? " — may be stale (queue PC off)" : "") +
+      " · <code>" + countStories() + " queued stories · " +
+      (DATA.episodes||[]).length + " episodes · " +
+      (DATA.backlog_stories||[]).length + " in backlog</code>";
+    renderQueue();
+    renderCompleted();
+    // "Last synced with GitHub" — the most recent
+    // push from the PC (the repo's latest commit).
+    const badge = $("synced-badge");
+    if (badge){
+      if (DATA.synced_at){
+        badge.hidden = false;
+        badge.textContent = "GitHub last synced " + fmtTime(DATA.synced_at);
+      } else {
+        badge.hidden = true;
+      }
+    }
+  }catch(e){
+    $("queue").innerHTML = '<div class="empty">Could not load the queue. The queue service may be down or your connection is blocked — try again shortly.</div>';
+    $("sync").innerHTML = '<span class="dot" style="background:var(--primary)" aria-hidden="true"></span>Queue load failed';
+  }
+}
+
+/* ---------- tabs ---------- */
+function showTab(name){
+  ["queue","me","done","submit"].forEach(t => {
+    const active = t === name;
+    const pane = $("pane-" + t);
+    pane.hidden = !active;
+    const tab = $("tab-" + t);
+    tab.setAttribute("aria-selected", String(active));
+  });
+}
+
+/* ---------- queue rendering ---------- */
+function storyHtml(s){
+  const url = s.url || "#";
+  const parts = s.parts && s.parts.length > 1
+    ? ' <span class="parts-tag">' + s.parts.length + ' parts</span>' : "";
+  const author = s.author
+    ? '<a class="author" href="https://www.reddit.com/user/' +
+      encodeURIComponent(s.author) +
+      '" target="_blank" rel="noopener noreferrer">u/' + escapeHtml(s.author) + '</a>'
+    : "";
+  return '<div class="story' + (parts ? " multipart" : "") + '">' +
+    '<div class="t"><a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">' +
+      escapeHtml(s.title || "Untitled story") + '</a>' + parts + '</div>' +
+    '<div class="meta">' + author +
+    (s.subreddit ? ' <span class="dot">·</span> r/' + escapeHtml(s.subreddit) : "") +
+    (s.words ? ' <span class="dot">·</span> ' + s.words.toLocaleString() + ' words' : "") +
+    (s.est_narration ? ' <span class="dot">·</span> ' + escapeHtml(s.est_narration) + ' read' : "") +
+    '</div></div>';
+}
+function renderQueue(){
+  if (!DATA) return;
+  const q = ($("q").value || "").trim().toLowerCase();
+  const host = $("queue");
+  const eps = DATA.episodes || [];
+  let any = false, html = "";
+  eps.forEach(e => {
+    const stories = (e.stories||[]).filter(s =>
+      !q || (s.title||"").toLowerCase().includes(q) ||
+            (s.author||"").toLowerCase().includes(q) ||
+            (e.label||"").toLowerCase().includes(q));
+    if (q && !stories.length) return;
+    any = true;
+    const badges = [
+      e.theme ? '<span class="badge">'+escapeHtml(e.theme.replace(/_/g," "))+'</span>' : "",
+      e.kind === "confessions_scraped" ? '<span class="badge conf">confessions</span>' : ""
+    ].join(" ");
+    const est = e.est_episode_duration
+      ? ' · <span title="Estimated episode length: ' + escapeHtml(e.est_episode_duration) + '">' + escapeHtml(e.est_episode_duration) + ' episode</span>' : "";
+    html += '<div class="ep">' +
+      '<button class="ep-head" type="button" aria-expanded="true" ' +
+        'onclick="this.setAttribute(\'aria-expanded\', this.getAttribute(\'aria-expanded\')===\'true\'?\'false\':\'true\');this.nextElementSibling.hidden=!this.nextElementSibling.hidden">' +
+        '<span class="num">Episode ' + e.number + ' ' + badges + '</span>' +
+        '<span class="eta">est. release ' + etaText(e.number) + '</span>' +
+      '</button>' +
+      '<div class="ep-body">' +
+        '<p class="ep-est">' + (e.story_count || e.stories.length) + ' stories · ~' +
+          (e.total_words ? e.total_words.toLocaleString() + ' words' : '—') +
+          est + '</p>' +
+        stories.map(storyHtml).join("") +
+      '</div></div>';
+  });
+  const bl = (DATA.backlog_stories||[]).filter(s =>
+    !q || (s.title||"").toLowerCase().includes(q) || (s.author||"").toLowerCase().includes(q));
+  if (bl.length){
+    any = true;
+    html += '<div class="ep"><div class="ep-head" type="button" tabindex="0">' +
+      '<span class="num">Backlog <span class="badge" style="color:var(--faint);background:none;border-color:var(--border)">awaiting a confessions partner — no episode number yet</span></span>' +
+      '<span class="eta" style="color:var(--faint)">no date until paired</span></div>' +
+      '<div class="ep-body">' + bl.map(storyHtml).join("") + '</div></div>';
+  }
+  host.innerHTML = any ? html : '<div class="empty">No queued stories match your search.</div>';
+}
+
+/* ---------- username search ---------- */
+function searchUser(){
+  const u = ($("uname").value || "").trim().toLowerCase();
+  const host = $("user-results");
+  if (!u){ host.innerHTML = ""; return; }
+  if (!DATA){ host.innerHTML = '<div class="result err show">Queue data not loaded yet — try again in a moment.</div>'; return; }
+  const hits = [];
+  (DATA.episodes||[]).forEach(e => (e.stories||[]).forEach(s => {
+    if ((s.author||"").toLowerCase() === u) hits.push({s, ep:e});
+  }));
+  (DATA.backlog_stories||[])
+    .filter(s => (s.author||"").toLowerCase() === u)
+    .forEach(s => hits.push({s, ep:null}));
+  if (!hits.length){
+    host.innerHTML = '<div class="result err show">No stories by <strong>u/' + escapeHtml(u) + '</strong> are in the queue yet. Submit one with the Submit Your Story tab.</div>';
+    return;
+  }
+  let html = '<p class="res-note"><b>' + hits.length + '</b> queued stor' + (hits.length===1?"y":"ies") +
+    ' by <b>u/' + escapeHtml(u) + '</b>:</p>';
+  hits.forEach(({s, ep}) => {
+    const eta = ep
+      ? '<div class="meta">Episode <b>' + ep.number + '</b> · est. release <b>' + etaText(ep.number) + '</b>' +
+        (ep.theme ? ' · ' + escapeHtml(ep.theme.replace(/_/g," ")) : "") + '</div>'
+      : '<div class="meta">In the backlog — joins an episode when a confessions partner is available</div>';
+    const links = s.parts && s.parts.length > 1
+      ? '<div class="meta">Multi-part: ' + s.parts.map((p,i) =>
+            '<a href="' + escapeHtml(p) + '" target="_blank" rel="noopener noreferrer">part ' + (i+1) + '</a>').join(" &rarr; ") + '</div>'
+      : "";
+    html += '<div class="story found"><div class="t"><a href="' + escapeHtml(s.url||"#") +
+      '" target="_blank" rel="noopener noreferrer">' + escapeHtml(s.title) + '</a></div>' +
+      '<div class="meta">by <a class="author" href="https://www.reddit.com/user/' +
+      encodeURIComponent(s.author||"") + '" target="_blank" rel="noopener noreferrer">u/' +
+      escapeHtml(s.author) + '</a> · r/' + escapeHtml(s.subreddit||"?") +
+      ' · ~' + (s.words||"?") + ' words</div>' +
+      links + eta + '</div>';
+  });
+  host.innerHTML = html;
+}
+$("uname").addEventListener("keydown", e => { if (e.key === "Enter") searchUser(); });
+$("q").addEventListener("keydown", e => { if (e.key === "Enter") e.preventDefault(); });
+
+/* ---------- completed episodes ---------- */
+function completedHtml(e){
+  const num = e.number ? "Episode " + e.number : "Episode #" + e.index;
+  const when = e.published_at
+    ? new Date(e.published_at).toLocaleDateString(undefined,{dateStyle:"medium"})
+    : "";
+  const stories = (e.stories||[]).map(s =>
+  '<div class="story">' +
+    '<div class="t"><a href="' + escapeHtml(s.url||"#") + '" target="_blank" rel="noopener noreferrer">' +
+      escapeHtml(s.title) + '</a></div>' +
+    '<div class="meta">by <a class="author" href="https://www.reddit.com/user/' +
+      encodeURIComponent(s.author||"") + '" target="_blank" rel="noopener noreferrer">u/' +
+      escapeHtml(s.author) + '</a>' +
+    (s.subreddit ? ' <span class="dot">·</span> r/' + escapeHtml(s.subreddit) : "") + '</div></div>'
+  ).join("");
+  // Send a valid referrer so YouTube doesn't raise
+  // Error 153 (video player configuration error).
+  const params = "modestbranding=1&rel=0";
+  const thumb = e.youtube_id
+  ? '<iframe class="yt-thumb" src="https://www.youtube.com/embed/' +
+    encodeURIComponent(e.youtube_id) +
+    "?" + params + '" title="' + escapeHtml(e.title || "Episode " + e.number) +
+    '" referrerpolicy="strict-origin-when-cross-origin" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>'
+  : "";
+  return '<div class="ep">' +
+  '<div class="ep-head" type="button" tabindex="0">' +
+    '<span class="num">' + num + ' <span class="badge" style="color:var(--green);background:rgba(65,217,138,.1);border-color:rgba(65,217,138,.4)">released</span></span>' +
+    (when ? '<span class="eta" style="color:var(--muted)">' + when + '</span>' : "") +
+  '</div>' +
+  '<div class="ep-body">' +
+    '<div class="story" style="padding-bottom:8px">' +
+      '<div class="t"><a href="' + escapeHtml(e.youtube_url||"#") + '" target="_blank" rel="noopener noreferrer" style="color:var(--primary-hover)">Watch on YouTube: ' +
+        escapeHtml(e.title) + '</a></div>' +
+    '</div>' +
+    thumb +
+    stories +
+  '</div></div>';
+  }
+function renderCompleted(){
+  const host = $("completed-list");
+  // Prefer the live completed-episodes ledger; fall
+  // back to the queue payload's embedded copy when the
+  // ledger endpoint has not answered yet.
+  const list = (DONE && DONE.episodes) || (DATA && DATA.completed_episodes) || [];
+  if (!list.length){
+    host.innerHTML = '<div class="empty">No completed episodes in the ledger yet.</div>';
+    return;
+  }
+  host.innerHTML = list.map(completedHtml).join("");
+}
+
+/* ---------- live completed-episodes ledger ---------- */
+async function loadDone(){
+  try{
+    const r = await fetch(DONE_API + "?cb=" + Date.now());
+    if (!r.ok) throw new Error("http " + r.status);
+    DONE = await r.json();
+    renderCompleted();
+  }catch(e){
+    // Ledger endpoint unreachable - keep the queue's
+    // embedded copy rendering; retry on the next tick.
+  }
+}
+
+/* ---------- submit form ---------- */
+function toggleMulti(){
+  const multi = document.querySelector('input[name=multi]:checked').value === "yes";
+  $("single-link").hidden = multi;
+  $("multi-links").hidden = !multi;
+  if (multi && !$("link-list").children.length) addLink();
+}
+function addLink(){
+  const list = $("link-list");
+  const n = list.children.length + 1;
+  const row = document.createElement("div");
+  row.className = "link-row";
+  row.innerHTML =
+    '<input type="text" class="part-link" aria-label="Part ' + n + ' Reddit link" ' +
+      'placeholder="Part ' + n + ' link: https://www.reddit.com/r/nosleep/comments/xxxx/part_title/" autocomplete="off">' +
+    '<button type="button" class="icon-btn remove" title="Remove this part" aria-label="Remove part ' + n + '" onclick="this.parentElement.remove()">x</button>';
+  list.appendChild(row);
+  row.querySelector("input").focus();
+}
+function collectLinks(){
+  const multi = document.querySelector('input[name=multi]:checked').value === "yes";
+  if (!multi){
+    const v = ($("link-0").value || "").trim();
+    return v ? [v] : [];
+  }
+  return Array.from(document.querySelectorAll(".part-link"))
+    .map(i => i.value.trim()).filter(Boolean);
+}
+function validRedditUrl(u){
+  return /^https?:\/\/(www\.|old\.|new\.|amp\.)?(reddit\.com|redd\.it)\//i.test(u);
+}
+async function submitStory(){
+  const btn = $("submit-btn");
+  const res = $("submit-result");
+  res.className = "result"; res.textContent = "";
+  const links = collectLinks();
+  const user = ($("submitter").value || "").trim();
+  if (!links.length){ res.className = "result err show"; res.textContent = "Add at least one Reddit post link."; return; }
+  const bad = links.filter(u => !validRedditUrl(u));
+  if (bad.length){ res.className = "result err show"; res.textContent = "These are not Reddit links: " + bad.join(", "); return; }
+  btn.disabled = true; btn.textContent = "Submitting…";
+  try{
+    const r = await fetch(FN, {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({links, username: user})
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || j.error){
+      res.className = "result err show";
+      res.textContent = (j.reason || j.error || "Submission failed (http " + r.status + ").") +
+        (j.detail ? " " + j.detail : "");
+      return;
+    }
+    res.className = "result ok show";
+    res.textContent = j.message +
+      (j.submission_id ? " Reference: " + j.submission_id + "." : "") +
+      " The live queue updates shortly.";
+  }catch(e){
+    res.className = "result err show";
+    res.textContent = "Could not reach the submission server. Check your connection and try again.";
+  }finally{
+    btn.disabled = false; btn.textContent = "Submit to the queue";
+  }
+}
+
+load();
+loadDone();
+setInterval(load, 120000);
+setInterval(loadDone, 120000);
+</script>
+</body>
+</html>

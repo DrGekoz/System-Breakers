@@ -1,0 +1,19 @@
+{
+  "choice": {
+    "ref": "smug__hoodie.png",
+    "text": "DESIGN BEATS DEMO",
+    "background": "A dark studio backdrop where a glowing audio waveform dissolves into a blueprint-style schematic of a C++ engine, cool teal and amber light against black"
+  },
+  "ref": {
+    "file": "smug__hoodie.png",
+    "path": "F:\\aaaaaVIBECODING\\System Breakers\\DrGekoz Joe Thumbnail Refs\\refs_whitebg\\smug__hoodie.png",
+    "expression": "smug",
+    "outfit": "hoodie",
+    "pose": "straight",
+    "width": 1086,
+    "height": 1448,
+    "use_when": "Half-smile, knowing look - for 'everyone is wrong about this', insider knowledge. Pose: faces the camera, so the graphic can sit beside the head. Outfit: dark charcoal hoodie, hood down (hacker / late-night build)."
+  },
+  "side": "right",
+  "background": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\sauce\\thumbnails\\codex_backgrounds\\art_771cd19203ffd9d400bf.png"
+}

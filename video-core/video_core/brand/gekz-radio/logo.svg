@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" width="640" height="200">
+  <text x="0" y="128" font-family="Bahnschrift, Segoe UI, sans-serif" font-size="132"
+        font-weight="700" letter-spacing="-2" fill="#F5F3EE">GEKZ</text>
+  <rect x="6" y="146" width="196" height="12" rx="2" fill="#FF4A1C"/>
+  <text x="232" y="150" font-family="Consolas, monospace" font-size="34"
+        letter-spacing="4" fill="#8A8A96">GEKZ RADIO</text>
+</svg>

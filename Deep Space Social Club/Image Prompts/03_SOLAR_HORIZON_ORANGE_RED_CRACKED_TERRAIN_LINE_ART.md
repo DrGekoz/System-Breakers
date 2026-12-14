@@ -1,0 +1,14 @@
+A single, highly detailed, cinematic 16:9 retro line-art illustration serving as the hero image for a Deep Space Social Club episode titled "{{EPISODE_TITLE}}". The artwork must perfectly synthesize the title's energy with the visual language of an intensely glowing orange/red solar horizon over cracked, arid terrain.
+
+**CORE SUBJECT:** Exactly one faceless Club Operator, full body, using `club_operator_full_body.png` as the definitive identity and silhouette reference. The head is a floating sacred cosmic object/reliquary. Maintain premium retro-futurist headphones (walnut wood earcups, espresso leather, gunmetal hardware) and restrained cyan/violet/amber/magenta lighting accents, heavily dominated by deep orange/red hues.
+
+**SCENE DIRECTION:** Place the operator seated cross-legged on a cracked, textured ground plane, facing a vast, glowing orange horizon punctuated by two distinct cosmic spheres (one large, one smaller). The atmosphere should feel hot and ancient.
+
+**GRAPHIC LANGUAGE:** Entire image must be retro line-art: confident ink outlines, heavy halftone shading, screen-print texture, cel-shaded colour blocks, hand-drawn accents, subtle misregistration, CRT/VHS softness, controlled grain, and a late-1990s palette dominated by deep oranges, reds, and purples.
+
+**TITLE INTEGRATION & DETAILS:**
+1.  **Title Interpretation:** The scene must convey the title's theme (e.g., if "Solar Flare," emphasize the intense glow; if "Dust Echoes," show subtle heat distortion lines rising from the ground).
+2.  **Design Motifs:** Include era-authentic 90s details: visible barcode, scanlines across the horizon line, sticker shapes on the operator's robe/mat, technical labels referencing planetary data, geometric borders framing the sky, and angular arrows pointing toward the spheres.
+3.  **Sacred Geometry:** Integrate original fictional sacred insignia into the texture of the cracked ground or subtly within the cosmic sphere outlines.
+
+**COMPOSITION & LAYOUT:** 16:9 landscape. Operator is centered in the midground. The vast orange sky/horizon must dominate the background, creating a strong sense of scale. Ensure the operator and the two spheres are perfectly readable even when cropped for thumbnails. ------------------------------------ EACH OF THEM WHEN SENT TO THE LLM FOR IT TO DECIDE WHICH TEMPLATE TO USE SHOULD ONLY USE THE TEMPLATE NAME ITSELF, NOT THE ENTIRE PROMPT - BUT THE TEMPLATE NAME SHOULD BE COMPREHENSIVE ENOUGH FOR IT TO UNDERSTAND WHAT IT IS CHOOSING BETWEEN - CHANGE F:\aaaaaVIBECODING\System Breakers\Deep Space Social Club\hero_prompt_template.txt FILE NAME AND PIPING TO SOMETHING MORE ACCURATE AND FORMIDABLE FOR IT TO BE ABLE TO CHOOSE FROM AS WELL PLEASE ---- and put them ALL including the original hero_prompt_tempate.txt (renamed) into an 'Image Prompts' folder ------------------------------------------

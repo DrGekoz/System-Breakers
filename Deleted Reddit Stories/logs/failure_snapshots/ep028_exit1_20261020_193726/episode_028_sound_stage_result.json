@@ -1,0 +1,19 @@
+{
+  "cues": 35,
+  "cache_hits": 35,
+  "generated": 0,
+  "failed": 0,
+  "source_only_skips": 0,
+  "skipped_prompts": [],
+  "seconds": 0.1,
+  "generated_prompts": [],
+  "ambience_normalization": {
+    "method": "0 dBFS peak normalization in final render only",
+    "normalization_peak_dbfs": 0,
+    "target_mix_db": -18,
+    "target_duck_db": -20,
+    "source_files_modified": false,
+    "source_directory": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\cache\\sfx_library\\torrent-grab-retry\\Ghosthack x Boom Library - Sound FX & Foley Bundle"
+  },
+  "failures": []
+}

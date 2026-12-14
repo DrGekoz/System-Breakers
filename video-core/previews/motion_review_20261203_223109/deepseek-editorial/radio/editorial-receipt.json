@@ -1,0 +1,9 @@
+{
+  "model": "deepseek-v4.1-flash",
+  "target_words": 132,
+  "spoken_words": 134,
+  "retries": [],
+  "source_ids": [
+    "S01"
+  ]
+}

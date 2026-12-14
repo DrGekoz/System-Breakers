@@ -1,0 +1,15 @@
+[build]
+  publish = "web"
+  functions = "web/functions"
+  base = "Deleted Reddit Stories"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[redirects]]
+  from = "/"
+  to = "/index.html"
+  status = 200
+
+[context.production.environment]
+  GITHUB_TOKEN = "$GITHUB_TOKEN"

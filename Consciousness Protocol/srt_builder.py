@@ -48,6 +48,13 @@ def generate_srt_from_narration_map(narration_map, tts_dir, output, clip_starts=
     Path(output).write_text('\n'.join(lines),encoding='utf-8'); return output
 
 def upload_srt_to_youtube(srt_path, video_id, credentials):
+    # HARD RULE (Joe, 2026-12-05): never upload a caption track on any
+    # YouTube upload. YouTube's own auto-captions are the only captions.
+    print('  [captions] skipped: YouTube auto-captions are used')
+    return False
+
+
+def _upload_srt_to_youtube_legacy(srt_path, video_id, credentials):
     try:
         from googleapiclient.discovery import build
         from googleapiclient.http import MediaFileUpload

@@ -1,0 +1,54 @@
+{
+  "show": "radio",
+  "number": 0,
+  "slug": "editorial-smoke",
+  "root": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\deepseek-editorial\\radio",
+  "title": "",
+  "created": "2026-12-03T22:49:15",
+  "entries": [
+    {
+      "title": "Linux history",
+      "url": "https://en.wikipedia.org/wiki/History_of_Linux",
+      "summary": "Linus Torvalds started Linux as a personal project in 1991. It grew into a collaboratively developed kernel used in a wide variety of systems."
+    }
+  ],
+  "script": [
+    {
+      "kind": "cold_open",
+      "title": "Cold open",
+      "paragraphs": [
+        "The biggest thing in the record today: Linus Torvalds started Linux in 1991 as a personal project. That kernel is now developed collaboratively and used across a wide variety of systems."
+      ]
+    },
+    {
+      "kind": "item",
+      "source_id": "S01",
+      "url": "https://en.wikipedia.org/wiki/History_of_Linux",
+      "title": "Linux history",
+      "tier": null,
+      "paragraphs": [
+        "Linus Torvalds began Linux in 1991 as his own project. It became a kernel built by many contributors, and it now sits inside a wide variety of systems. The change worth noting is the model, not the date: one person's work turned into shared development, and that is what let it spread.",
+        "What's still unknown is scale. The source gives no user numbers, no device counts, no market share, so treat any figure you hear elsewhere as unverified. If you want to describe Linux's reach, describe the kinds of systems it runs in, not unit sales."
+      ]
+    },
+    {
+      "kind": "sign_off",
+      "title": "Sign off",
+      "paragraphs": [
+        "That's the run. This is GEKZ Radio."
+      ]
+    }
+  ],
+  "stages": {
+    "script": {
+      "name": "script",
+      "status": "done",
+      "detail": "134 validated words, ~0.9 min",
+      "seconds": 27.6
+    }
+  },
+  "video": "",
+  "thumbnail": "",
+  "duration_sec": 0.0,
+  "warnings": []
+}

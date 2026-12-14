@@ -1,0 +1,208 @@
+{
+  "subject": "DrGekoz (Joe Williams)",
+  "background": "pure white studio",
+  "count": 20,
+  "notes": "Select by the episode's emotional argument, not by keyword. Prefer a pointing pose when the thumbnail's graphic is to one side.",
+  "refs": [
+    {
+      "file": "angry__collared.png",
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\DrGekoz Joe Thumbnail Refs\\refs_whitebg\\angry__collared.png",
+      "expression": "angry",
+      "outfit": "collared",
+      "pose": "straight",
+      "width": 1086,
+      "height": 1448,
+      "use_when": "Furious, brows down, jaw tight - for outrage, rip-offs, betrayal, licence rug-pulls. Pose: faces the camera, so the graphic can sit beside the head. Outfit: light grey collared shirt (presenter / interview)."
+    },
+    {
+      "file": "angry__hoodie.png",
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\DrGekoz Joe Thumbnail Refs\\refs_whitebg\\angry__hoodie.png",
+      "expression": "angry",
+      "outfit": "hoodie",
+      "pose": "straight",
+      "width": 1086,
+      "height": 1448,
+      "use_when": "Furious, brows down, jaw tight - for outrage, rip-offs, betrayal, licence rug-pulls. Pose: faces the camera, so the graphic can sit beside the head. Outfit: dark charcoal hoodie, hood down (hacker / late-night build)."
+    },
+    {
+      "file": "angry__tee.png",
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\DrGekoz Joe Thumbnail Refs\\refs_whitebg\\angry__tee.png",
+      "expression": "angry",
+      "outfit": "tee",
+      "pose": "straight",
+      "width": 1086,
+      "height": 1448,
+      "use_when": "Furious, brows down, jaw tight - for outrage, rip-offs, betrayal, licence rug-pulls. Pose: faces the camera, so the graphic can sit beside the head. Outfit: plain black t-shirt (everyday)."
+    },
+    {
+      "file": "neutral__collared.png",
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\DrGekoz Joe Thumbnail Refs\\refs_whitebg\\neutral__collared.png",
+      "expression": "neutral",
+      "outfit": "collared",
+      "pose": "straight",
+      "width": 1086,
+      "height": 1448,
+      "use_when": "Calm and flat - for straight delivery, lists, or when the graphic carries the joke. Pose: faces the camera, so the graphic can sit beside the head. Outfit: light grey collared shirt (presenter / interview)."
+    },
+    {
+      "file": "neutral__hoodie.png",
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\DrGekoz Joe Thumbnail Refs\\refs_whitebg\\neutral__hoodie.png",
+      "expression": "neutral",
+      "outfit": "hoodie",
+      "pose": "straight",
+      "width": 1086,
+      "height": 1448,
+      "use_when": "Calm and flat - for straight delivery, lists, or when the graphic carries the joke. Pose: faces the camera, so the graphic can sit beside the head. Outfit: dark charcoal hoodie, hood down (hacker / late-night build)."
+    },
+    {
+      "file": "neutral__tee.png",
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\DrGekoz Joe Thumbnail Refs\\refs_whitebg\\neutral__tee.png",
+      "expression": "neutral",
+      "outfit": "tee",
+      "pose": "straight",
+      "width": 1086,
+      "height": 1448,
+      "use_when": "Calm and flat - for straight delivery, lists, or when the graphic carries the joke. Pose: faces the camera, so the graphic can sit beside the head. Outfit: plain black t-shirt (everyday)."
+    },
+    {
+      "file": "pointing_left__hoodie.png",
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\DrGekoz Joe Thumbnail Refs\\refs_whitebg\\pointing_left__hoodie.png",
+      "expression": "pointing_left",
+      "outfit": "hoodie",
+      "pose": "pointing_left",
+      "width": 1086,
+      "height": 1448,
+      "use_when": " Pose: points to the LEFT of frame, so the subject of the thumbnail sits on the left edge. Outfit: dark charcoal hoodie, hood down (hacker / late-night build)."
+    },
+    {
+      "file": "pointing_right__hoodie.png",
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\DrGekoz Joe Thumbnail Refs\\refs_whitebg\\pointing_right__hoodie.png",
+      "expression": "pointing_right",
+      "outfit": "hoodie",
+      "pose": "pointing_right",
+      "width": 1086,
+      "height": 1448,
+      "use_when": " Pose: points to the RIGHT of frame, so the subject of the thumbnail sits on the right edge. Outfit: dark charcoal hoodie, hood down (hacker / late-night build)."
+    },
+    {
+      "file": "smiling__collared.png",
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\DrGekoz Joe Thumbnail Refs\\refs_whitebg\\smiling__collared.png",
+      "expression": "smiling",
+      "outfit": "collared",
+      "pose": "straight",
+      "width": 1086,
+      "height": 1448,
+      "use_when": "Genuine warm smile - for a happy ending, a great tool, a win. Pose: faces the camera, so the graphic can sit beside the head. Outfit: light grey collared shirt (presenter / interview)."
+    },
+    {
+      "file": "smiling__hoodie.png",
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\DrGekoz Joe Thumbnail Refs\\refs_whitebg\\smiling__hoodie.png",
+      "expression": "smiling",
+      "outfit": "hoodie",
+      "pose": "straight",
+      "width": 1086,
+      "height": 1448,
+      "use_when": "Genuine warm smile - for a happy ending, a great tool, a win. Pose: faces the camera, so the graphic can sit beside the head. Outfit: dark charcoal hoodie, hood down (hacker / late-night build)."
+    },
+    {
+      "file": "smiling__tee.png",
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\DrGekoz Joe Thumbnail Refs\\refs_whitebg\\smiling__tee.png",
+      "expression": "smiling",
+      "outfit": "tee",
+      "pose": "straight",
+      "width": 1086,
+      "height": 1448,
+      "use_when": "Genuine warm smile - for a happy ending, a great tool, a win. Pose: faces the camera, so the graphic can sit beside the head. Outfit: plain black t-shirt (everyday)."
+    },
+    {
+      "file": "smug__collared.png",
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\DrGekoz Joe Thumbnail Refs\\refs_whitebg\\smug__collared.png",
+      "expression": "smug",
+      "outfit": "collared",
+      "pose": "straight",
+      "width": 1086,
+      "height": 1448,
+      "use_when": "Half-smile, knowing look - for 'everyone is wrong about this', insider knowledge. Pose: faces the camera, so the graphic can sit beside the head. Outfit: light grey collared shirt (presenter / interview)."
+    },
+    {
+      "file": "smug__hoodie.png",
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\DrGekoz Joe Thumbnail Refs\\refs_whitebg\\smug__hoodie.png",
+      "expression": "smug",
+      "outfit": "hoodie",
+      "pose": "straight",
+      "width": 1086,
+      "height": 1448,
+      "use_when": "Half-smile, knowing look - for 'everyone is wrong about this', insider knowledge. Pose: faces the camera, so the graphic can sit beside the head. Outfit: dark charcoal hoodie, hood down (hacker / late-night build)."
+    },
+    {
+      "file": "smug__tee.png",
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\DrGekoz Joe Thumbnail Refs\\refs_whitebg\\smug__tee.png",
+      "expression": "smug",
+      "outfit": "tee",
+      "pose": "straight",
+      "width": 1086,
+      "height": 1448,
+      "use_when": "Half-smile, knowing look - for 'everyone is wrong about this', insider knowledge. Pose: faces the camera, so the graphic can sit beside the head. Outfit: plain black t-shirt (everyday)."
+    },
+    {
+      "file": "surprised__collared.png",
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\DrGekoz Joe Thumbnail Refs\\refs_whitebg\\surprised__collared.png",
+      "expression": "surprised",
+      "outfit": "collared",
+      "pose": "straight",
+      "width": 1086,
+      "height": 1448,
+      "use_when": "Shocked, eyebrows up, mouth open - for a genuinely astonishing claim or number. Pose: faces the camera, so the graphic can sit beside the head. Outfit: light grey collared shirt (presenter / interview)."
+    },
+    {
+      "file": "surprised__hoodie.png",
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\DrGekoz Joe Thumbnail Refs\\refs_whitebg\\surprised__hoodie.png",
+      "expression": "surprised",
+      "outfit": "hoodie",
+      "pose": "straight",
+      "width": 1086,
+      "height": 1448,
+      "use_when": "Shocked, eyebrows up, mouth open - for a genuinely astonishing claim or number. Pose: faces the camera, so the graphic can sit beside the head. Outfit: dark charcoal hoodie, hood down (hacker / late-night build)."
+    },
+    {
+      "file": "surprised__tee.png",
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\DrGekoz Joe Thumbnail Refs\\refs_whitebg\\surprised__tee.png",
+      "expression": "surprised",
+      "outfit": "tee",
+      "pose": "straight",
+      "width": 1086,
+      "height": 1448,
+      "use_when": "Shocked, eyebrows up, mouth open - for a genuinely astonishing claim or number. Pose: faces the camera, so the graphic can sit beside the head. Outfit: plain black t-shirt (everyday)."
+    },
+    {
+      "file": "thinking__collared.png",
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\DrGekoz Joe Thumbnail Refs\\refs_whitebg\\thinking__collared.png",
+      "expression": "thinking",
+      "outfit": "collared",
+      "pose": "straight",
+      "width": 1086,
+      "height": 1448,
+      "use_when": "Brow furrowed, weighing it up - for a caveat, a trade-off, an open question. Pose: faces the camera, so the graphic can sit beside the head. Outfit: light grey collared shirt (presenter / interview)."
+    },
+    {
+      "file": "thinking__hoodie.png",
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\DrGekoz Joe Thumbnail Refs\\refs_whitebg\\thinking__hoodie.png",
+      "expression": "thinking",
+      "outfit": "hoodie",
+      "pose": "straight",
+      "width": 1086,
+      "height": 1448,
+      "use_when": "Brow furrowed, weighing it up - for a caveat, a trade-off, an open question. Pose: faces the camera, so the graphic can sit beside the head. Outfit: dark charcoal hoodie, hood down (hacker / late-night build)."
+    },
+    {
+      "file": "thinking__tee.png",
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\DrGekoz Joe Thumbnail Refs\\refs_whitebg\\thinking__tee.png",
+      "expression": "thinking",
+      "outfit": "tee",
+      "pose": "straight",
+      "width": 1086,
+      "height": 1448,
+      "use_when": "Brow furrowed, weighing it up - for a caveat, a trade-off, an open question. Pose: faces the camera, so the graphic can sit beside the head. Outfit: plain black t-shirt (everyday)."
+    }
+  ]
+}

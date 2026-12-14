@@ -1,0 +1,5 @@
+usage: run_queue.py [-h] [--from START] [--to END] [--episodes EPISODES]
+                    [--through {prep,gpu,upload}] [--prep-ahead PREP_AHEAD]
+                    [--upload-from UPLOAD_FROM] [--skip-shorts] [--status]
+                    [--plan]
+run_queue.py: error: argument --through: invalid choice: 'publish' (choose from 'prep', 'gpu', 'upload')

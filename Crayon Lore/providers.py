@@ -578,11 +578,21 @@ class Codex:
                         continue
                     if os.path.isfile(ap):
                         cands.append(ap)
-                if len(cands) == 1:
+                # A single /imagegen invocation can occasionally leave 2-3
+                # variants in its private generated_images directory.  Treating
+                # that as a failed/ambiguous call caused the caller to retry,
+                # producing even more differently-named files for one shot.
+                # Crayon Lore is strictly one visual asset per shot/card: claim
+                # the newest output from THIS isolated call, then cleanup removes
+                # the other variants.  Never retry merely because variants exist.
+                if cands:
+                    cands.sort(key=lambda p: os.path.getmtime(p), reverse=True)
                     with self._lock():
                         if cands[0] not in self._claimed:
                             src = cands[0]
                             self._claimed.add(src)
+                            if len(cands) > 1:
+                                print(f"  [CODEX] discarded {len(cands)-1} extra variant(s) from one call")
                             print("  [CODEX] deterministic new-uuid-dir fallback: "
                                   f"{os.path.basename(cands[0])}")
             except Exception as _fb:
@@ -674,14 +684,17 @@ def _ps_quote(s: str) -> str:
     return "'" + s.replace("'", "''") + "'"
 
 
-# Path to the standalone FaceUpDAT upscale script + the Python that can run it.
+# Path to the standalone upscale script + the Python that can run it.
 # We use ComfyUI's embedded Python because it has the CUDA torch + spandrel
-# needed to load 4xFaceUpDAT directly - NO ComfyUI server required.
+# needed to load the model directly - NO ComfyUI server required.
 _UPSCALE_SCRIPT = PROJECT_DIR / "faceupdat_upscale.py"
 _COMFY_PY = r"F:\ComfyUI_windows_portable\python_embeded\python.exe"
-# 2x upscaler - fast on the 8GB card, good at faces/eyes (Joe 2026-08-09).
-# FaceUpDAT (4x) is the fallback if the 2x model is missing.
-_UPSCALER_MODEL = r"F:\ComfyUI_windows_portable\ComfyUI\models\upscale_models\RealESRGAN_x2plus.pth"
+# DRS background-method upscaler (Joe: use the Reddit-image upscale
+# method). 4x_NMKD-Siax_200k - the same model synctoon/upscale_backgrounds.py
+# uses for the Deleted Reddit Stories background plates, with the same
+# feathered-seam tiling + unsharp/CAS sharpen chain. FaceUpDAT (4x) is
+# the fallback if the NMKD model is missing.
+_UPSCALER_MODEL = r"F:\ComfyUI_windows_portable\ComfyUI\models\upscale_models\4x_NMKD-Siax_200k.pth"
 _UPSCALER_MODEL_4X = r"F:\ComfyUI_windows_portable\ComfyUI\models\upscale_models\4xFaceUpDAT.safetensors"
 
 # Persistent FaceUpDAT daemon: the ~40s model load happens ONCE per run and
@@ -766,9 +779,10 @@ def _upscale_worker_loop():
 
 
 def _estimate_upscale_seconds(image_path: str) -> float:
-    """Rough per-image upscale time from source pixel count (2.6e-6 s/px on the
-    RealESRGAN x2 daemon, plus a daemon warm-up allowance on the first call) so
-    the progress bar has a plausible total that doesn't overrun. Clamped."""
+    """Rough per-image upscale time from source pixel count (2.6e-6 s/px on
+    the NMKD-Siax daemon, plus a daemon warm-up allowance on the first
+    call) so the progress bar has a plausible total that doesn't overrun.
+    Clamped."""
     try:
         from PIL import Image
         w, h = Image.open(image_path).size
@@ -808,7 +822,7 @@ def _enforce_resolution(image_path: str, width: int, height: int) -> bool:
     regardless of the prompt size hint, so it rarely matches the requested
     width x height. Resize to the EXACT requested size: downscale via PIL
     lanczos when larger (or wrong ratio), upscale via the neural upscaler
-    (RealESRGAN x2) when smaller. Returns True on success.
+    (NMKD-Siax 4x, DRS method) when smaller. Returns True on success.
     """
     from PIL import Image
     try:
@@ -830,7 +844,8 @@ def _enforce_resolution(image_path: str, width: int, height: int) -> bool:
 
 
 def _upscale_model_path() -> str:
-    """Return the 2x upscaler if present, else the 4x FaceUpDAT fallback."""
+    """Return the DRS-method upscaler (NMKD-Siax 4x) if present, else
+    the 4x FaceUpDAT fallback."""
     return (_UPSCALER_MODEL if os.path.isfile(_UPSCALER_MODEL)
             else _UPSCALER_MODEL_4X if os.path.isfile(_UPSCALER_MODEL_4X)
             else _UPSCALER_MODEL)
@@ -947,12 +962,14 @@ def _ensure_image_size(image_path: str, out_path: str,
                        timeout: int = 900) -> bool:
     """Ensure an image is at least `width`x`height`, upscaling only if smaller.
 
-    Uses the neural 2x upscaler (RealESRGAN x2plus) via the persistent daemon -
-    FAST on the 8GB card (~2-5s per 1280x720 shot) and good at faces/eyes. The
+    Uses the neural 4x upscaler (NMKD-Siax, DRS background method) via
+    the persistent daemon - feathered-seam tiling + unsharp/CAS sharpen,
+    the same chain the Deleted Reddit Stories background plates use. The
     daemon's tile-based mosaic covers the source at the model's scale then
-    cover-fits to the exact target, so 1080p/1440p/4K all come out correct.
-    Never downsizes; an already->=target source is left untouched. NO PIL
-    lanczos resize is used (Joe 2026-08-09 - PIL upscales were blurry).
+    cover-fits to the exact target, so 1080p/1440p/4K all come out
+    correct. Never downsizes; an already->=target source is left
+    untouched. NO PIL lanczos upscale is used (Joe 2026-08-09 - PIL
+    upscales were blurry).
     """
     from PIL import Image
     try:

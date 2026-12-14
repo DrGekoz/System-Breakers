@@ -165,6 +165,8 @@ class EpisodeRunner:
             self.ep = Episode(show=show_id, number=number, slug=f"ep{number:03d}", root=root)
 
         self.ep.root.mkdir(parents=True, exist_ok=True)
+        # Driver mode writes every LLM request here for the driving session to author.
+        os.environ["GEKZ_LLM_DIR"] = str(self.ep.root)
         self.llm = LLM()
         # Radio's research dossier, carried between the research and script stages.
         self.dossier = None
@@ -248,13 +250,21 @@ class EpisodeRunner:
         winner: dict = {}
         try:
             winner = radio.pick_article(pool, limit=12)
-        except Exception as exc:  # noqa: BLE001 - no YouTube creds must not stop the episode
-            self.ep.warnings.append(f"story scoring unavailable: {str(exc)[:120]}")
-            print(f"[discover] story scoring unavailable ({str(exc)[:120]}); using freshest candidate",
-                  flush=True)
+        except Exception as exc:  # noqa: BLE001 - a broken scorer must not invent a story
+            self._end("discover", started, f"scoring failed: {str(exc)[:100]}", "failed")
+            raise SystemExit(
+                f"story scoring failed ({str(exc)[:140]}); refusing to fall back to the freshest "
+                "candidate - only viral-ready stories run") from exc
         if not winner:
-            winner = dict(pool[0])
-            winner.setdefault("seo", {})
+            self._end("discover", started, "no winner", "failed")
+            raise SystemExit("story scoring returned no winner")
+        if winner.get("rejected"):
+            # Nothing tech/AI in the pool scraped. Skip, do not invent or downgrade to non-tech.
+            self._end("discover", started, winner.get("rejected", "no usable story"), "failed")
+            for row in (winner.get("candidates") or [])[:5]:
+                print(f"[discover]   {row.get('viral', 0):5.1f}  {row.get('title', '')[:70]}", flush=True)
+            raise SystemExit(
+                f"{winner.get('rejected', 'no usable story')}; not producing this episode")
 
         article = {k: winner.get(k) for k in ("title", "url", "summary", "published", "feed") if winner.get(k)}
         self.ep.entries = [article]
@@ -301,7 +311,11 @@ class EpisodeRunner:
         if stored.is_file() and not self.restart:
             try:
                 data = json.loads(stored.read_text(encoding="utf-8"))
-                if data.get("question") == article.get("title"):
+                # Only reuse a dossier that actually finished. A research.json with sources but no
+                # claims is a half-built file from an interrupted synthesis, and reusing it silently
+                # writes the script against an empty dossier.
+                if (data.get("question") == article.get("title")
+                        and data.get("claims") and len(data.get("sources") or []) >= 2):
                     loaded = radio.Dossier(**data)
                     self.dossier = loaded
                     self.ep.entries = [{"title": s["title"], "url": s["url"]} for s in loaded.sources]
@@ -325,7 +339,59 @@ class EpisodeRunner:
         self._end("research", started, detail)
         return dossier
 
-    def write_script(self) -> list[dict]:
+    @staticmethod
+    def _empty_items(data, plan) -> list:
+        """source_ids the model returned without usable narration, in plan order."""
+        wanted = [s.source_id for s in plan]
+        got = {}
+        for item in (data or {}).get('items') or []:
+            if isinstance(item, dict) and isinstance(item.get('source_id'), str):
+                paras = item.get('paragraphs')
+                if isinstance(paras, list) and any(
+                        isinstance(p, str) and len(p.split()) >= 8 for p in paras):
+                    got[item['source_id']] = item
+        return [sid for sid in wanted if sid not in got]
+
+    def _repair_items(self, data, missing, plan, target_words):
+        """Ask for the missing items only, with their real source data attached."""
+        from dataclasses import asdict
+        wanted = [s for s in plan if s.source_id in set(missing)]
+        listing = json.dumps([asdict(s) for s in wanted], ensure_ascii=False, indent=2)
+        each = max(90, int(target_words / max(1, len(plan))))
+        user = (
+            f"You previously wrote this script but these items came back with no narration: "
+            f"{', '.join(s.source_id for s in wanted)}. "
+            f"Write ONLY those items, about {each} words each, in 2-4 sentence paragraphs, "
+            f"using nothing but the source data below. Keep source IDs exactly. "
+            'Return JSON with an "items" array of source_id and paragraphs.\n'
+            f"Source data:\n{listing}"
+        )
+        reply = self.llm.json_call(self.spec.system_prompt, user, temperature=.5,
+                                   max_tokens=min(12000, max(1200, each * len(wanted) * 3 + 800)))
+        fixed = reply.get('items') if isinstance(reply, dict) else None
+        if not isinstance(fixed, list):
+            return data
+        rest = [i for i in ((data or {}).get('items') or [])
+                if isinstance(i, dict) and i.get('source_id') not in {s.source_id for s in wanted}]
+        merged = dict(data or {})
+        merged['items'] = rest + fixed
+        return merged
+
+    def _record_attempt(self, stage: str, attempt: int, data) -> None:
+        """Keep the raw model output for every attempt.
+
+        A gate failure used to leave nothing behind but a one-line error, so there was no way
+        to tell whether the model returned the wrong shape, ran out of tokens, or stubbed an
+        item. These files are small and turn a dead run into evidence.
+        """
+        try:
+            out = self.ep.root / f"{stage}-attempt-{attempt + 1}.json"
+            out.write_text(json.dumps(data, indent=2, ensure_ascii=False),
+                           encoding="utf-8", newline="")
+        except (OSError, TypeError):
+            pass
+
+    def write_script(self) -> None:
         started = self._begin("script")
         target_words = config.words_for_minutes(self.target_minutes, self.spec.register)
         if self.spec.id == "radio":
@@ -368,7 +434,22 @@ class EpisodeRunner:
                 data = self.llm.json_call(self.spec.system_prompt,user+feedback,
                                           temperature=.65 if not attempt else .4,
                                           max_tokens=min(16000,max(1500,target_words*3+1200)))
-                blocks,total = decode_script(data,plan,target_words,coverage,production=production)
+                self._record_attempt('script',attempt,data)
+                try:
+                    blocks,total = decode_script(data,plan,target_words,coverage,production=production)
+                except ValueError as exc:
+                    if 'needs narration paragraphs' not in str(exc):
+                        raise
+                    # Repair only the stubs. Asking for the whole script again uses the same
+                    # budget the same way and usually reproduces the same empty item.
+                    missing = self._empty_items(data,plan)
+                    if not missing:
+                        raise
+                    print(f"  Script repair: {len(missing)} item(s) returned no narration "
+                          f"({', '.join(missing[:6])})",flush=True)
+                    data = self._repair_items(data,missing,plan,target_words)
+                    self._record_attempt('script-repaired',attempt,data)
+                    blocks,total = decode_script(data,plan,target_words,coverage,production=production)
                 break
             except (ValueError,LLMError) as exc:
                 errors.append(str(exc)[:300])
@@ -429,10 +510,11 @@ class EpisodeRunner:
                 data = self.llm.json_call(radio.RADIO_SYSTEM, user + feedback,
                                           temperature=0.65 if not attempt else 0.45,
                                           max_tokens=min(16000, max(2000, target_words * 3 + 1500)))
-                # A section cites one source, so the number of sections bounds the coverage that
-                # can be honestly expected - asking for all of them with fewer sections only
-                # makes the writer fail the gate for arithmetic reasons.
-                coverage = min(1.0, sections / max(1, len(dossier.sources)))
+                self._record_attempt('script', attempt, data)
+                # GEKZ Radio does not require a source count (Joe, 2026-12-14). The research
+                # stage already spent its effort confirming one story across outlets; the writer
+                # cites whatever it actually used, and a single-source story still ships.
+                coverage = 0.0
                 blocks, total = radio.decode_story(data, dossier, target_words,
                                                    minimum_coverage=coverage)
                 break
@@ -621,12 +703,22 @@ class EpisodeRunner:
         return candidates
 
     def timeline(self, clips: list[Clip], visuals: list[VisualCandidate]) -> Timeline:
+        from .block_shots import build_block_timeline
         from .motion_first import build_motion_timeline
         started = self._begin('timeline')
-        tl = build_motion_timeline(self.spec.id,clips,visuals,self.ep.root/'motion_canvas')
+        # Picture (Joe, 2026-12-13): every shot is 2-4 HyperFrames registry blocks plus
+        # authored code, per the hyperframes-custom-code contract. The old Motion
+        # Director three-move rotation stays only as an explicit rollback:
+        #   SHOT_ENGINE_MOTION=1
+        if os.environ.get('SHOT_ENGINE_MOTION'):
+            tl = build_motion_timeline(self.spec.id,clips,visuals,self.ep.root/'motion_canvas')
+            engine = 'motion-director (rollback)'
+        else:
+            tl = build_block_timeline(self.spec.id,clips,visuals,self.ep.root/'block_shots')
+            engine = 'blocks+code'
         report = narration_gap_report(tl)
-        (self.ep.root/'timeline.json').write_text(json.dumps({'report':report,**tl.as_dict()},indent=2),encoding='utf-8')
-        self._end('timeline',started,f'{len(tl.shots)} motion canvases, {tl.duration_sec:.2f}s')
+        (self.ep.root/'timeline.json').write_text(json.dumps({'report':report,'engine':engine,**tl.as_dict()},indent=2),encoding='utf-8')
+        self._end('timeline',started,f'{len(tl.shots)} {engine} shots, {tl.duration_sec:.2f}s')
         return tl
 
     def render(self, tl: Timeline, overlays: list[MotionOverlay]) -> Path:
@@ -739,8 +831,19 @@ class EpisodeRunner:
     # -- orchestration ---------------------------------------------------
 
     def run(self) -> Episode:
+        # Enforced here rather than documented elsewhere: driver-mode LLM (Hermes authors every
+        # answer), FrameVelo for every shot, Higgs TTS up and on the card. A violation stops the
+        # run before a single word is written or rendered.
+        from .enforcement import check_contract
+        contract = check_contract()
+        # Written as its own receipt: Episode is a dataclass and save() serialises only declared
+        # fields, so an attribute set on the instance is silently dropped.
+        (self.ep.root / "contract.json").write_text(
+            __import__("json").dumps(contract.as_dict(), indent=2), encoding="utf-8")
         self.ep.save()
         print(f"=== {self.spec.name} {self.ep.slug} -> {self.ep.root}", flush=True)
+        print(f"    contract: {contract.llm} | {contract.renderer} | {contract.tts} "
+              f"| free VRAM {contract.free_vram_mib} MiB", flush=True)
 
         if not self.ep.entries:
             self.discover()
@@ -750,6 +853,14 @@ class EpisodeRunner:
             self.research()
         if not self.ep.script:
             self.write_script()
+
+        # Stage gate for cross-pipeline overlap: a script is LLM/network work that can be
+        # prepared for the next show while this one owns the GPU rendering shots. Splitting
+        # the run here is what lets the chain overlap the two without concurrent GPU use.
+        if getattr(self, "stop_after", None) == "script":
+            self.ep.save()
+            print("[stop-after] script ready; stopping before voice and shots", flush=True)
+            return self.ep
 
         from .inset_media import editorial_plan
         creative = self.plan_thumbnail()
@@ -878,10 +989,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--minutes", type=float, default=None)
     ap.add_argument("--episode", type=int, default=None)
     ap.add_argument("--restart", action="store_true")
+    ap.add_argument("--stop-after", choices=["script"], default=None,
+                    help="Stop after the named stage; used to prefetch a script off the GPU lane")
     args = ap.parse_args(argv)
 
     runner = EpisodeRunner(args.show, target_minutes=args.minutes,
                            episode_number=args.episode, restart=args.restart)
+    runner.stop_after = args.stop_after
     runner.run()
     return 0
 

@@ -1,0 +1,54 @@
+{
+  "show": "sauce",
+  "number": 0,
+  "slug": "editorial-smoke",
+  "root": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\deepseek-editorial\\sauce",
+  "title": "",
+  "created": "2026-12-03T22:49:15",
+  "entries": [
+    {
+      "title": "audio.cpp",
+      "url": "https://github.com/0xShug0/audio.cpp",
+      "summary": "A C++ inference project for audio models. Its README documents native inference and model support, including text-to-speech."
+    }
+  ],
+  "script": [
+    {
+      "kind": "cold_open",
+      "title": "Cold open",
+      "paragraphs": [
+        "audio.cpp is the one worth eight minutes: a C++ inference project for audio models where native inference and text-to-speech model support are documented in the README, not buried behind a demo."
+      ]
+    },
+    {
+      "kind": "item",
+      "source_id": "S01",
+      "url": "https://github.com/0xShug0/audio.cpp",
+      "title": "audio.cpp",
+      "tier": null,
+      "paragraphs": [
+        "audio.cpp is a C++ inference project for audio models, with native inference and documented model support including text-to-speech. It fits a workflow where you want audio model inference inside a C++ codebase; the README is where you check which models it actually supports. The different detail is that native inference is the pitch, not a wrapper.",
+        "It doesn't replace a hosted API or a finished app; the material only documents the project and its model support. Skip it if you won't build C++ or you need a turnkey product with a support contract. Otherwise read the README and treat the model list as the constraint."
+      ]
+    },
+    {
+      "kind": "sign_off",
+      "title": "Sign off",
+      "paragraphs": [
+        "That's The Sauce. Go read a README."
+      ]
+    }
+  ],
+  "stages": {
+    "script": {
+      "name": "script",
+      "status": "done",
+      "detail": "149 validated words, ~0.9 min",
+      "seconds": 69.6
+    }
+  },
+  "video": "",
+  "thumbnail": "",
+  "duration_sec": 0.0,
+  "warnings": []
+}

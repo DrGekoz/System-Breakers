@@ -33,6 +33,14 @@ from datetime import datetime, timedelta, timezone
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from pathlib import Path
 
+_PARENT = Path(__file__).resolve().parent.parent
+if str(_PARENT) not in sys.path:
+    sys.path.insert(0, str(_PARENT))
+from cross_channel_descriptions import (
+    description_for_pipeline,
+    full_length_description_for_pipeline,
+)
+
 # -- Config -------------------------------------------------------
 PORT = 8771
 SCHEDULE_FILE = Path(__file__).parent / ".schedule_jobs.json"
@@ -126,6 +134,12 @@ def _upload_video(token: str, video_path: str, title: str, description: str,
     immediately. publish_at is accepted for API compatibility but ignored.
     Returns video_id on success, None on failure.
     """
+    if is_short:
+        description = description_for_pipeline(description, "crayon-diet")
+    else:
+        description = full_length_description_for_pipeline(
+            description, "crayon-diet", tags=tags, context=title
+        )
     if not os.path.isfile(video_path):
         print(f"  [UPLOAD] File not found: {video_path}")
         return None

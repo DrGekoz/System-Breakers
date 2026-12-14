@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\drs_runtime.py", line 187, in acquire_session
+    msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+PermissionError: [Errno 13] Permission denied
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\run_episode.py", line 939, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\run_episode.py", line 867, in main
+    drs_runtime.acquire_session()
+  File "F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\drs_runtime.py", line 193, in acquire_session
+    raise RuntimeError("another DRS episode already owns the dynamic GPU runtime") from exc
+RuntimeError: another DRS episode already owns the dynamic GPU runtime

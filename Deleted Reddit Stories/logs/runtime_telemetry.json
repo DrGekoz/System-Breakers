@@ -1,0 +1,16 @@
+{
+  "episode": "episode_032",
+  "stage": "segments",
+  "stage_at": "7:00:24 PM",
+  "generating": false,
+  "generation_progress": 0,
+  "model": "HiggsTTS-2",
+  "model_state": "starting",
+  "generation_detail": "Gemma request failed",
+  "updated_at": "7:00:24 PM",
+  "last_llm_output_at": "4:11:14 AM",
+  "last_llm_output": "**Task Profile:** Word-Substitution Editor (Horror Narration)\n**Goal:** Minimal, surgical word substitution.\n**Flagged Word:** sex\n**Replacement:** intimacy\n**Source Sentence:** He would tell me ALL the time that he would love to marry me and that maybe in another life we could be together (and did i already mention that the sex was out of this world) it was like literal drugs.\n\n**Analysis:**\n1.  **Flagged Word:** `sex`\n2.  **Replacement:** `intimacy`\n3.  **Context:** `...that the sex was out of",
+  "llm_stream_active": false,
+  "llm_stream_started_at": "4:11:10 AM",
+  "llm_stream_text": ""
+}

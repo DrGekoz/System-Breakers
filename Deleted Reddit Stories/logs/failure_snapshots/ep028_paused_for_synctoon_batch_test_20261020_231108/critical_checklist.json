@@ -1,0 +1,306 @@
+{
+  "episode": 28,
+  "source_mode": "linked-real",
+  "checks": {
+    "growth_packaging_contract": true,
+    "tts_normalization": true,
+    "tts_engine": true,
+    "tts_delivery": true,
+    "tts_gap_tightening": true,
+    "background_plan": true,
+    "themed_intro_matches_type": true,
+    "background_intro_matches_outro": true,
+    "background_comments_match_transition": true,
+    "segment_backgrounds_follow_plan": true,
+    "intro_is_first_segment_no_warning_title": true,
+    "music_starts_at_intro": true,
+    "master_title_custom_rendered": true,
+    "title_cards_use_swoosh_not_typewriter": true,
+    "intro_four_keyword_blur_alignment": true,
+    "intro_keyword_swoosh_boom_four_pairs": true,
+    "intro_keyword_text_padded_clear_of_center": true,
+    "music_bed_minus13_ducked_minus14": true,
+    "ambience_bed_minus11_ducked_minus12_normalized": true,
+    "normal_sfx_minus9": true,
+    "audio_layer_contract": true,
+    "music_selection_plan": true,
+    "music_all_timeline_segments_assigned": true,
+    "music_crossfades_exactly_5s": true,
+    "music_source_bounds_verified": true,
+    "music_timeline_matches_episode": true,
+    "sound_design_plan": true,
+    "voice_actions_after_sfx": true,
+    "dialogue_fx_per_quote": true,
+    "dialogue_fx_isolated": false,
+    "dialogue_fx_tail_timeline": true,
+    "sfx_ambient_loop_classification": true,
+    "sfx_story_action_foley": true,
+    "sfx_hit_points": false,
+    "sfx_word_timing": false,
+    "sfx_track_mixed": false,
+    "intro_effects_before_assembly": true,
+    "story_titles_custom_rendered": true,
+    "comments_in_timeline": true,
+    "outro": true,
+    "outro_fade_to_black": false,
+    "title_voice_reference": true,
+    "title_audio_interval_lock": true,
+    "synctoon_intro_effects": true,
+    "synctoon_outro_effects": true,
+    "subscribe_cta_overlay": true,
+    "crayon_lore_compression": false,
+    "codex_thumbnail": true,
+    "comments_source_status": true,
+    "full_decode": false,
+    "manual_visual_check": false
+  },
+  "evidence": {
+    "voice_action_gate": {
+      "verified": false
+    },
+    "opening_order": "payoff-first cold-open, then the preserved full intro; warning cards retired",
+    "growth_packaging": {
+      "required": true,
+      "ok": true,
+      "cold_open_before_existing_intro": true,
+      "title_thumbnail_rule_present": true,
+      "recommendation_ledger_verified_or_explicitly_omitted": true,
+      "recommendation_title": "Shower Upside Down: 20 Reddit Stories End When Water Flows Wrong",
+      "recommendation_video_id": "CLC0QTiNhGk",
+      "recommendation_status": "selected_published_story"
+    },
+    "title_visual_contract": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\title_visual_contract.json",
+    "background_plan": {
+      "mode": "plan",
+      "selector": "adaptive",
+      "intro_plate": "haunted_room",
+      "story_plates": {
+        "1": "haunted_boiler_room",
+        "2": "haunted_chapel",
+        "3": "haunted_hospital_corridor",
+        "4": "alien_crash_site",
+        "5": "haunted_campsite"
+      },
+      "segments_checked": 11,
+      "segments": {
+        "intro": {
+          "used": "haunted_room",
+          "expected": "haunted_room"
+        },
+        "outro": {
+          "used": "haunted_room",
+          "expected": "haunted_room"
+        },
+        "story_01_comments": {
+          "used": "haunted_boiler_room",
+          "expected": "haunted_boiler_room"
+        },
+        "story_02_comments": {
+          "used": "haunted_chapel",
+          "expected": "haunted_chapel"
+        },
+        "story_03_comments": {
+          "used": "haunted_hospital_corridor",
+          "expected": "haunted_hospital_corridor"
+        },
+        "story_04_comments": {
+          "used": "alien_crash_site",
+          "expected": "alien_crash_site"
+        },
+        "story_05_comments": {
+          "used": "haunted_campsite",
+          "expected": "haunted_campsite"
+        },
+        "transition_01": {
+          "used": "haunted_boiler_room",
+          "expected": "haunted_boiler_room"
+        },
+        "transition_02": {
+          "used": "haunted_chapel",
+          "expected": "haunted_chapel"
+        },
+        "transition_03": {
+          "used": "haunted_hospital_corridor",
+          "expected": "haunted_hospital_corridor"
+        },
+        "transition_04": {
+          "used": "alien_crash_site",
+          "expected": "alien_crash_site"
+        }
+      },
+      "kept_mismatches": [],
+      "problems": []
+    },
+    "music_selection": {
+      "required_for_new_unpublished": true,
+      "ok": true,
+      "bed": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\music_timeline.m4a",
+      "actual_duration_seconds": 13304.032,
+      "expected_duration_seconds": 13304.032,
+      "timeline_fingerprint": "69b4030c350de31c60376615f0e64cb5ca30d6be1ee1e42680eabf9bc82a3094",
+      "cue_count": 263,
+      "unique_tracks": 33,
+      "categories": [
+        "comments",
+        "comments_plus_transition",
+        "intro",
+        "master_title",
+        "outro",
+        "story_body",
+        "story_title",
+        "transition"
+      ],
+      "all_timeline_segments_assigned": true,
+      "source_bounds_verified": true,
+      "crossfade_seconds": 5.0,
+      "analysis_fingerprint": "6be98c76354cff36a53d33a202156b52135b46141ea86e7bde6084a51f1d58ef"
+    },
+    "sound_design": {
+      "enabled": true,
+      "stories": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "plan": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\sound_design.json",
+      "ambient_library_ok": true,
+      "dialogue_coverage_fallbacks": [],
+      "dialogue_coverage_fallbacks_safe": true,
+      "ambient_library_checks": [
+        {
+          "prompt": "school ambience",
+          "key": "dac5010288fa",
+          "path": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\cache\\sfx_library\\torrent-grab-retry\\Ghosthack x Boom Library - Sound FX & Foley Bundle\\Sci-Fi Horror FX & Foley\\Alien Technology\\Ghosthack-SH_Alien Technology_Alarm Down The Hallway.wav",
+          "duration_s": 2.815,
+          "verified": true,
+          "mix_normalization": "0 dBFS peak in final FFmpeg graph",
+          "source_modified": false
+        },
+        {
+          "prompt": "wind",
+          "key": "1a5e7c8d0323",
+          "path": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\cache\\sfx_library\\torrent-grab-retry\\Ghosthack x Boom Library - Sound FX & Foley Bundle\\Xenon - Cinematic SFX\\Whooshes\\Ghosthack-X_Whoosh Big_Breeze Howling.wav",
+          "duration_s": 186.0,
+          "verified": true,
+          "mix_normalization": "0 dBFS peak in final FFmpeg graph",
+          "source_modified": false
+        },
+        {
+          "prompt": "rain",
+          "key": "7b645b06b7a5",
+          "path": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\web\\assets\\sfx\\rain-ambience.wav",
+          "duration_s": 29.342,
+          "verified": true,
+          "mix_normalization": "0 dBFS peak in final FFmpeg graph",
+          "source_modified": false
+        }
+      ],
+      "dialogue_tail_timeline": [
+        {
+          "story": 1,
+          "expected_tail_events": 65,
+          "manifest": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\tts_paragraphs\\story_01\\dialogue_fx_timeline\\dialogue_fx_timeline.json",
+          "verified": true,
+          "actual_tail_events": 65,
+          "tails_overlap_dry_narration": true,
+          "all_tails_played_to_completion": true,
+          "event_sample_proofs_ok": true
+        },
+        {
+          "story": 2,
+          "expected_tail_events": 71,
+          "manifest": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\tts_paragraphs\\story_02\\dialogue_fx_timeline\\dialogue_fx_timeline.json",
+          "verified": true,
+          "actual_tail_events": 71,
+          "tails_overlap_dry_narration": true,
+          "all_tails_played_to_completion": true,
+          "event_sample_proofs_ok": true
+        },
+        {
+          "story": 3,
+          "expected_tail_events": 136,
+          "manifest": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\tts_paragraphs\\story_03\\dialogue_fx_timeline\\dialogue_fx_timeline.json",
+          "verified": true,
+          "actual_tail_events": 136,
+          "tails_overlap_dry_narration": true,
+          "all_tails_played_to_completion": true,
+          "event_sample_proofs_ok": true
+        },
+        {
+          "story": 4,
+          "expected_tail_events": 73,
+          "manifest": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\tts_paragraphs\\story_04\\dialogue_fx_timeline\\dialogue_fx_timeline.json",
+          "verified": true,
+          "actual_tail_events": 73,
+          "tails_overlap_dry_narration": true,
+          "all_tails_played_to_completion": true,
+          "event_sample_proofs_ok": true
+        },
+        {
+          "story": 5,
+          "expected_tail_events": 256,
+          "manifest": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\tts_paragraphs\\story_05\\dialogue_fx_timeline\\dialogue_fx_timeline.json",
+          "verified": true,
+          "actual_tail_events": 256,
+          "tails_overlap_dry_narration": true,
+          "all_tails_played_to_completion": true,
+          "event_sample_proofs_ok": true
+        }
+      ],
+      "dialogue_tails_verified": true,
+      "story_action_foley_problems": [],
+      "intimacy_actions_suppressed_by_policy": [],
+      "story_action_foley_verified": true,
+      "cues_wanted": 35,
+      "plan_created": "2026-10-18 03:15:38",
+      "prompt_version": 18,
+      "dialogue_quote_problems": [],
+      "dialogue_fx_audio_verified": false,
+      "dialogue_quotes_verified": true,
+      "sfx_word_timing_verified": false,
+      "checked": null
+    },
+    "voice_actions": {
+      "ok": true,
+      "paragraphs": 251,
+      "tagged_paragraphs": 29,
+      "sequence": [
+        "author_bracketed_sfx_extract",
+        "sfx_cache_then_generate_misses",
+        "paragraph_voice_action_llm"
+      ],
+      "manifest": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\voice_actions_manifest.json"
+    }
+  },
+  "hard_critique": {
+    "voice_actions_after_sfx": true,
+    "static_title_fallback": false,
+    "comment_card_substitute": false,
+    "music_starts_at_intro": true,
+    "real_music_matches_content": true,
+    "music_every_timeline_segment": true,
+    "music_five_second_crossfades": true,
+    "music_source_offsets_in_bounds": true,
+    "music_timeline_exact_duration": true,
+    "warning_title_retired": true,
+    "growth_packaging_contract": true,
+    "intro_first": true,
+    "effects_before_assembly": true,
+    "outro_visible_and_five_second_fade": false,
+    "intro_outro_share_one_plate": true,
+    "comment_and_transition_share_one_plate": true
+  },
+  "publishable": false,
+  "failed_gates": [
+    "dialogue_fx_isolated",
+    "sfx_hit_points",
+    "sfx_word_timing",
+    "sfx_track_mixed",
+    "outro_fade_to_black",
+    "crayon_lore_compression",
+    "full_decode"
+  ],
+  "manual_visual_check_pending": true
+}

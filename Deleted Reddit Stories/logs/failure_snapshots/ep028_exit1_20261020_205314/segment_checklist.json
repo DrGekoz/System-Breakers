@@ -1,0 +1,45 @@
+{
+  "segment": "story_02_comments",
+  "transcript": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\story_02_comments_transcript.txt",
+  "authoritative_audio": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\story_02_comments_authoritative.wav",
+  "normalized_audio": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\synctoon\\story_02_comments\\story_02_comments_audio_0db.wav",
+  "audio_normalization": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\synctoon\\story_02_comments\\audio_normalization.json",
+  "background": "F:\\aaaaaVIBECODING\\System Breakers\\synctoon\\core\\images\\backgrounds\\haunted_chapel.mp4",
+  "background_plate": "haunted_chapel",
+  "background_info": {
+    "path": "F:\\aaaaaVIBECODING\\System Breakers\\synctoon\\core\\images\\backgrounds\\haunted_chapel.mp4",
+    "width": 2560,
+    "height": 1440,
+    "codec": "hevc",
+    "plate": "haunted_chapel"
+  },
+  "work_dir": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\synctoon\\story_02_comments\\synctoon_state",
+  "fresh_alignment": false,
+  "alignment_manifest": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\synctoon\\story_02_comments\\synctoon_state\\alignment_manifest.json",
+  "alignment_json": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\synctoon\\story_02_comments\\whisper.alignment.json",
+  "frame_timing_manifest": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\synctoon\\story_02_comments\\synctoon_state\\frame_timing_manifest.json",
+  "blink_enabled": true,
+  "blink_rows_inserted": 0,
+  "transparent_intermediate": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\synctoon\\story_02_comments\\story_02_comments_transparent.mov",
+  "background_composite": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\synctoon\\story_02_comments\\story_02_comments.mp4",
+  "remotion_effects": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\synctoon\\story_02_comments\\story_02_comments_final_remotion_effects.mp4",
+  "audio_mux_same_pass": true,
+  "independent_segment_directory": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\synctoon\\story_02_comments",
+  "verified": true,
+  "lipsync_engine": "rhubarb-lip-sync",
+  "mouth_shapes": {
+    "A_h": 388,
+    "B_h": 464,
+    "C_h": 163,
+    "D_h": 18,
+    "E_h": 58,
+    "F_h": 78,
+    "G_h": 28,
+    "H_h": 17
+  },
+  "mouth_emotions": {
+    "happy": 1214
+  },
+  "mouth_shapes_unexpected": [],
+  "idle_shape_frames": 0
+}

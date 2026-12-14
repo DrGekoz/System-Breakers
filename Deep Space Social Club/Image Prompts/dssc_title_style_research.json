@@ -1,0 +1,283 @@
+{
+  "version": 1,
+  "collection_method": "Public YouTube channel /videos playlists extracted with yt-dlp flat-playlist metadata and ranked by view_count.",
+  "snapshot_collected_at": "2026-08-27T20:12:16Z",
+  "sources": [
+    {
+      "key": "jungle_wizard",
+      "channel_name": "jungle wizard",
+      "channel_id": "UCYKIlOy5aLhhwONAArjCaZQ",
+      "channel_url": "https://www.youtube.com/@junglewizards/videos",
+      "video_url": "https://www.youtube.com/watch?v=aju_UB5VIf8",
+      "total_public_entries_seen": 84,
+      "entries_with_view_counts": 82,
+      "top_15_by_views": [
+        {
+          "rank": 1,
+          "video_id": "unhA-n8z9cQ",
+          "title": "2 Hour Low Poly Ethereal Intelligent DnB | Jungle | Break Mix for HARD CODING",
+          "views": 441000,
+          "duration_seconds": 8025,
+          "url": "https://www.youtube.com/watch?v=unhA-n8z9cQ"
+        },
+        {
+          "rank": 2,
+          "video_id": "aju_UB5VIf8",
+          "title": "90 Minute Low Poly Ethereal Intelligent DnB | Jungle | Breaks Mix for Focus & Study",
+          "views": 405000,
+          "duration_seconds": 5554,
+          "url": "https://www.youtube.com/watch?v=aju_UB5VIf8"
+        },
+        {
+          "rank": 3,
+          "video_id": "S7ZnZjJC4LE",
+          "title": "PS1 Style Atmospheric Drum & Bass | Intelligent DnB | Jungle Wizards",
+          "views": 291000,
+          "duration_seconds": 4663,
+          "url": "https://www.youtube.com/watch?v=S7ZnZjJC4LE"
+        },
+        {
+          "rank": 4,
+          "video_id": "zTTGxVjj1vY",
+          "title": "Hidden Gems 2 | Low Poly Ethereal Intelligent DnB | Jungle | Liquid | Break Mix for Chillout & Study",
+          "views": 132000,
+          "duration_seconds": 6078,
+          "url": "https://www.youtube.com/watch?v=zTTGxVjj1vY"
+        },
+        {
+          "rank": 5,
+          "video_id": "pYnWae9-054",
+          "title": "PS1 Ocean // Low Poly Ethereal Intelligent DnB | Jungle | Liquid | Break Mix For Chillout & Study",
+          "views": 87000,
+          "duration_seconds": 8288,
+          "url": "https://www.youtube.com/watch?v=pYnWae9-054"
+        },
+        {
+          "rank": 6,
+          "video_id": "vTrPyRG4V2U",
+          "title": "Rainfall (Visualizer) // Low Poly Intelligent DnB | Jungle | Liquid | Break Mix For Chillout & Study",
+          "views": 83000,
+          "duration_seconds": 5876,
+          "url": "https://www.youtube.com/watch?v=vTrPyRG4V2U"
+        },
+        {
+          "rank": 7,
+          "video_id": "4xxKnYQttf4",
+          "title": "Aphex Wizard | Low Poly Ethereal Intelligent DnB | Jungle | Chillout | Breaks Mix for Coding & Study",
+          "views": 62000,
+          "duration_seconds": 6666,
+          "url": "https://www.youtube.com/watch?v=4xxKnYQttf4"
+        },
+        {
+          "rank": 8,
+          "video_id": "94DlHT5QQ9k",
+          "title": "Hidden Gems | Low Poly Ethereal Intelligent DnB | Jungle | Breaks Mix for Coding & Study",
+          "views": 42000,
+          "duration_seconds": 9461,
+          "url": "https://www.youtube.com/watch?v=94DlHT5QQ9k"
+        },
+        {
+          "rank": 9,
+          "video_id": "oGy7IYXW_Sk",
+          "title": "100 Minutes of Low Poly Ethereal Intelligent DnB | Jungle | Breaks Mix for Coding & Study",
+          "views": 30000,
+          "duration_seconds": 6063,
+          "url": "https://www.youtube.com/watch?v=oGy7IYXW_Sk"
+        },
+        {
+          "rank": 10,
+          "video_id": "vRxZ-v8yL1s",
+          "title": "PS1 Oceans 2 (Visualizer) // Low Poly Ethereal Intelligent DnB | Jungle | Liquid | Drum and Bass Mix",
+          "views": 28000,
+          "duration_seconds": 5878,
+          "url": "https://www.youtube.com/watch?v=vRxZ-v8yL1s"
+        },
+        {
+          "rank": 11,
+          "video_id": "XxM9bku_wuk",
+          "title": "Hidden Gems 4 | Low Poly Ethereal Intelligent DnB | Jungle | Liquid | Break Mix for Chillout & Study",
+          "views": 28000,
+          "duration_seconds": 7781,
+          "url": "https://www.youtube.com/watch?v=XxM9bku_wuk"
+        },
+        {
+          "rank": 12,
+          "video_id": "vQiRkBaSwW8",
+          "title": "Wizards (Visualizer) // Low Poly Intelligent DnB | Jungle | Liquid | Break Mix for Chillout & Study",
+          "views": 27000,
+          "duration_seconds": 6040,
+          "url": "https://www.youtube.com/watch?v=vQiRkBaSwW8"
+        },
+        {
+          "rank": 13,
+          "video_id": "0721cYbq1Fw",
+          "title": "Hidden Gems 3 | Low Poly Ethereal Intelligent DnB | Jungle | Liquid | Break Mix for Chillout & Study",
+          "views": 26000,
+          "duration_seconds": 4096,
+          "url": "https://www.youtube.com/watch?v=0721cYbq1Fw"
+        },
+        {
+          "rank": 14,
+          "video_id": "99sNYyJmP3o",
+          "title": "Aphex World (Visualizer) // Low Poly Intelligent DnB | Jungle | Liquid | Break Mix For Study & Vibes",
+          "views": 25000,
+          "duration_seconds": 6312,
+          "url": "https://www.youtube.com/watch?v=99sNYyJmP3o"
+        },
+        {
+          "rank": 15,
+          "video_id": "qDQmCOcwkbs",
+          "title": "Twilight Zone Noir | Low Poly Ethereal Intelligent | Drum and Bass | Liquid | Jungle | Focus Mix",
+          "views": 23000,
+          "duration_seconds": 11371,
+          "url": "https://www.youtube.com/watch?v=qDQmCOcwkbs"
+        }
+      ]
+    },
+    {
+      "key": "the_funkyverse",
+      "channel_name": "The Funkyverse",
+      "channel_id": "UCjFLji2gx8iP-UBK-T6Nh6g",
+      "channel_url": "https://www.youtube.com/@thefunkyverse24/videos",
+      "total_public_entries_seen": 77,
+      "entries_with_view_counts": 56,
+      "top_15_by_views": [
+        {
+          "rank": 1,
+          "video_id": "Z0f1szlfFYk",
+          "title": "This playlist came from another timeline",
+          "views": 652000,
+          "duration_seconds": 3601,
+          "url": "https://www.youtube.com/watch?v=Z0f1szlfFYk"
+        },
+        {
+          "rank": 2,
+          "video_id": "447nE-1L_z0",
+          "title": "This will find you when you need it",
+          "views": 603000,
+          "duration_seconds": 3639,
+          "url": "https://www.youtube.com/watch?v=447nE-1L_z0"
+        },
+        {
+          "rank": 3,
+          "video_id": "BjAyV3KDqW0",
+          "title": "You didn’t find this playlist, it found you",
+          "views": 485000,
+          "duration_seconds": 3667,
+          "url": "https://www.youtube.com/watch?v=BjAyV3KDqW0"
+        },
+        {
+          "rank": 4,
+          "video_id": "jBtqgiiBnjk",
+          "title": "this is what 1999 felt like",
+          "views": 399000,
+          "duration_seconds": 3672,
+          "url": "https://www.youtube.com/watch?v=jBtqgiiBnjk"
+        },
+        {
+          "rank": 5,
+          "video_id": "J4SK1npNaJY",
+          "title": "You Were Meant To Hear This Playlist Today",
+          "views": 259000,
+          "duration_seconds": 3764,
+          "url": "https://www.youtube.com/watch?v=J4SK1npNaJY"
+        },
+        {
+          "rank": 6,
+          "video_id": "kriex4liGTM",
+          "title": "Your Subconscious Manifested This Album",
+          "views": 224000,
+          "duration_seconds": 3631,
+          "url": "https://www.youtube.com/watch?v=kriex4liGTM"
+        },
+        {
+          "rank": 7,
+          "video_id": "0DTjOdye6vM",
+          "title": "You didn’t search for this album, it found you",
+          "views": 107000,
+          "duration_seconds": 3657,
+          "url": "https://www.youtube.com/watch?v=0DTjOdye6vM"
+        },
+        {
+          "rank": 8,
+          "video_id": "qGTQqOkn2Gk",
+          "title": "This Deep Space Playlist Will Heal You",
+          "views": 100000,
+          "duration_seconds": 3646,
+          "url": "https://www.youtube.com/watch?v=qGTQqOkn2Gk"
+        },
+        {
+          "rank": 9,
+          "video_id": "wvVQvSzTuHo",
+          "title": "Music To Stop Doomscrolling To...",
+          "views": 69000,
+          "duration_seconds": 3516,
+          "url": "https://www.youtube.com/watch?v=wvVQvSzTuHo"
+        },
+        {
+          "rank": 10,
+          "video_id": "tdogOflFzpk",
+          "title": "Into The Void | Astral Depths – The Funkyverse",
+          "views": 67000,
+          "duration_seconds": 316,
+          "url": "https://www.youtube.com/watch?v=tdogOflFzpk"
+        },
+        {
+          "rank": 11,
+          "video_id": "Iz8px9kWnuQ",
+          "title": "This frequency will tune you into your next breakthrough",
+          "views": 61000,
+          "duration_seconds": 2693,
+          "url": "https://www.youtube.com/watch?v=Iz8px9kWnuQ"
+        },
+        {
+          "rank": 12,
+          "video_id": "fdIkRY_o8RI",
+          "title": "It’s Been a Long Journey, Space Cowboy…",
+          "views": 51000,
+          "duration_seconds": 13163,
+          "url": "https://www.youtube.com/watch?v=fdIkRY_o8RI"
+        },
+        {
+          "rank": 13,
+          "video_id": "CGguTBNTYS8",
+          "title": "You Found This at the Exact Moment You Needed — Take the Red Pill",
+          "views": 47000,
+          "duration_seconds": 469,
+          "url": "https://www.youtube.com/watch?v=CGguTBNTYS8"
+        },
+        {
+          "rank": 14,
+          "video_id": "53zsGGcUEQg",
+          "title": "Lunar Transmission: A Psychedelic Funk Voyage from Space",
+          "views": 47000,
+          "duration_seconds": 3601,
+          "url": "https://www.youtube.com/watch?v=53zsGGcUEQg"
+        },
+        {
+          "rank": 15,
+          "video_id": "cs5X3adOSYM",
+          "title": "The Pulse | Astral Depths – The Funkyverse",
+          "views": 46000,
+          "duration_seconds": 569,
+          "url": "https://www.youtube.com/watch?v=cs5X3adOSYM"
+        }
+      ]
+    }
+  ],
+  "analysis": {
+    "primary_high_view_pattern": "The Funkyverse wins with short, conversational, second-person curiosity titles that imply destiny, discovery, personal timing, alternate timelines, healing, subconscious meaning, nostalgia and a hidden message. The top titles usually avoid technical genre words and make the viewer feel personally addressed.",
+    "secondary_search_pattern": "jungle wizard wins search intent with duration plus a dense but readable sequence of visual/production descriptor, genre, adjacent genre and use-case. Repeated high-signal terms include Low Poly, Ethereal, Intelligent DnB, Jungle, Liquid, Break Mix, Coding, Focus, Study, Chillout and Visualizer, with PS1/low-poly nostalgia as a differentiator.",
+    "dssc_title_recipe": "Lead with one emotionally charged Funkyverse-style curiosity or direct-address idea, then add a concise searchable musical/visual tail inspired by jungle wizard. Keep the title original, avoid copying any exact reference title, make the title readable before the genre tail, and return the canonical genre separately for music planning.",
+    "virality_guardrails": [
+      "Use the references as structural inspiration, not as text to remix or copy.",
+      "Do not claim guaranteed virality or invent performance data beyond the captured public view counts.",
+      "Do not use channel names, artist names or existing song titles.",
+      "Do not repeat a contiguous phrase of five or more words from any reference title.",
+      "Keep the title specific to the proposed DSSC musical world and useful as a YouTube click decision."
+    ]
+  },
+  "refreshed_at": "2026-09-04T15:57:07Z",
+  "research_status": "live",
+  "refresh_errors": {}
+}

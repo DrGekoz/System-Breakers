@@ -1,0 +1,37 @@
+{
+  "updated": "2026-10-09 15:22:57",
+  "episodes": {
+    "25": {
+      "prep": "done",
+      "gpu": "done",
+      "upload": "done",
+      "error": "attempt 2/4 exit 1"
+    },
+    "26": {
+      "prep": "done",
+      "gpu": "failed",
+      "upload": "skipped_gpu_not_done",
+      "error": "exit 1"
+    },
+    "27": {
+      "prep": "done",
+      "gpu": "failed",
+      "upload": "skipped_gpu_not_done",
+      "error": "exit 1"
+    }
+  },
+  "indices": {
+    "prep": 3,
+    "gpu": 2,
+    "upload": 2
+  },
+  "events": [
+    "[15:19:55] ep026 gpu: running",
+    "[15:21:46] ep026 gpu: failed - exit 1",
+    "[15:21:46] ep027 gpu: running"
+  ],
+  "failures": [
+    "ep026/gpu: exit 1",
+    "ep027/gpu: exit 1"
+  ]
+}

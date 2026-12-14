@@ -1,0 +1,26 @@
+{
+  "name": "Iceberg Videos",
+  "domain": "gekz.tv/iceberg",
+  "handle": "@DrGekoz",
+  "tagline": "Eighteen layers down the tech rabbit hole.",
+  "headline": "Ninety-nine percent never get this deep.",
+  "colors": {
+    "ground": "#07070A",
+    "ink": "#F5F3EE",
+    "surface": "#12131A",
+    "muted": "#8A8A96",
+    "paper": "#EDE8DC",
+    "accent": "#22D3EE",
+    "accent2": "#8B9DFF"
+  },
+  "fonts": {
+    "display": "Bahnschrift",
+    "body": "Segoe UI",
+    "mono": "Consolas"
+  },
+  "logo": "logo.svg",
+  "mark": "mark.png",
+  "stats": [],
+  "screens": [],
+  "people": []
+}

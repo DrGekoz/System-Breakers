@@ -1,0 +1,237 @@
+"""Resumable, gated release for finished GEKZ episodes."""
+from __future__ import annotations
+
+import argparse
+from hashlib import sha256
+from io import BytesIO
+import json
+from pathlib import Path
+import re
+import subprocess
+import time
+
+from PIL import Image, ImageChops, ImageStat
+import requests
+
+from .compose import probe_video
+from .episode import Episode
+
+CHANNEL = 'UCttvR9fM-xSqfDTVJ_sBEpg'
+PLAYLISTS = {'radio': 'GEKZ Radio', 'sauce': 'The Sauce', 'iceberg': 'Iceberg Videos'}
+CREDENTIALS = Path.home() / '.youtube-upload-credentials-gekz.json'
+
+
+def connect():
+    from google.auth.transport.requests import Request
+    from google.oauth2.credentials import Credentials
+    from googleapiclient.discovery import build
+    credentials = Credentials.from_authorized_user_file(str(CREDENTIALS))
+    credentials.refresh(Request())
+    yt = build('youtube', 'v3', credentials=credentials, cache_discovery=False)
+    mine = yt.channels().list(mine=True, part='id,contentDetails').execute()['items']
+    if len(mine) != 1 or mine[0]['id'] != CHANNEL:
+        raise RuntimeError('Authenticated YouTube channel is not DrGekoz')
+    return yt, mine[0]['contentDetails']['relatedPlaylists']['uploads']
+
+
+def pages(method, **kw):
+    seen = set()
+    while True:
+        batch = method(maxResults=50, **kw).execute()
+        yield from batch['items']
+        token = batch.get('nextPageToken')
+        if not token:
+            return
+        if token in seen:
+            raise RuntimeError('YouTube repeated a page token')
+        seen.add(token)
+        kw['pageToken'] = token
+
+
+def _write(path, receipt):
+    tmp = path.with_suffix('.tmp')
+    tmp.write_text(json.dumps(receipt, ensure_ascii=False, indent=2), encoding='utf-8')
+    tmp.replace(path)
+
+
+def _upload(req, path, state):
+    if state.get('session_uri'):
+        req.resumable_uri = state['session_uri']
+        # On resume query YouTube for the actual committed range before reading the file.
+        req._in_error_state = True
+    for _ in range(10000):
+        try:
+            progress, data = req.next_chunk(num_retries=3)
+        except Exception:
+            if req.resumable_uri:
+                state['session_uri'] = req.resumable_uri
+                _write(path, state)
+            raise RuntimeError('Resumable upload interrupted; re-run to resume the saved session') from None
+        if data:
+            state['video_id'] = data['id']
+            state.pop('session_uri', None)
+            _write(path, state)
+            return data['id']
+        state['session_uri'] = req.resumable_uri
+        _write(path, state)
+        if progress is not None:
+            print(f'YouTube acknowledged {progress.resumable_progress:,}/{progress.total_size:,} bytes', flush=True)
+    raise RuntimeError('Upload chunk limit hit')
+
+
+def _media(ep):
+    if ep.number < 1 or ep.show not in PLAYLISTS:
+        raise RuntimeError('Only numbered production episodes may be published')
+    video, thumb = Path(ep.video), Path(ep.thumbnail)
+    srt = ep.root / 'captions.srt'
+    for path in (video, thumb, srt):
+        if not path.is_file() or not path.is_relative_to(ep.root):
+            raise RuntimeError('Missing episode artifact or artifact outside this episode')
+    v = probe_video(video)
+    if (v['width'],v['height'],v['video_codec'],v['audio_codec']) != (1920,1080,'hevc','aac') or abs(v['duration_sec']-ep.duration_sec) > .09:
+        raise RuntimeError('Video format/timing gate failed')
+    low, high = {'radio':(12,18),'sauce':(8,11),'iceberg':(18,25)}[ep.show]
+    if not low*60 <= v['duration_sec'] <= high*60:
+        raise RuntimeError(f"{ep.show} rendered {v['duration_sec']:.1f}s; expected {low}–{high} minutes. Not uploaded.")
+    subprocess.run(['ffmpeg','-nostdin','-v','error','-xerror','-i',str(video),'-f','null','-'],check=True)
+    with Image.open(thumb) as im:
+        if im.format != 'JPEG' or im.size != (1280,720) or thumb.stat().st_size >= 2_000_000:
+            raise RuntimeError('Thumbnail format gate failed')
+        im.verify()
+    if not re.search(r'\d{2}:\d{2}:\d{2},\d{3} --> ', srt.read_text(encoding='utf-8')):
+        raise RuntimeError('Captions are empty')
+    return video, thumb, srt
+
+
+def _thumb_matches(url, expected):
+    try:
+        r = requests.get(url, params={'check':time.time_ns()}, timeout=20)
+        r.raise_for_status()
+        with Image.open(BytesIO(r.content)) as a, Image.open(expected) as b:
+            def fit(im):
+                if im.width / im.height < 1.7:
+                    margin = (im.height - round(im.width * 9 / 16)) // 2
+                    im = im.crop((0, margin, im.width, im.height - margin))
+                return im.convert('RGB').resize((80,45), Image.Resampling.LANCZOS)
+            return max(ImageStat.Stat(ImageChops.difference(fit(a),fit(b))).mean) < 12
+    except (OSError, requests.RequestException):
+        return False
+
+
+def _verify_video(yt, vid, marker):
+    rows = yt.videos().list(part='snippet,status',id=vid).execute()['items']
+    if len(rows) != 1 or rows[0]['snippet']['channelId'] != CHANNEL or marker not in rows[0]['snippet']['description']:
+        raise RuntimeError('Video ID did not read back on the expected channel with its release marker')
+    return rows[0]
+
+
+def release(root, *, public=False):
+    from googleapiclient.http import MediaFileUpload
+    ep = Episode.load(root)
+    video, thumb, srt = _media(ep)
+    yt, uploads = connect()
+    meta = json.loads((ep.root / 'metadata.json').read_text(encoding='utf-8'))
+    marker = f'GEKZ release: {ep.show}/{ep.created[:10]}'
+    description = meta['description'].strip() + '\n\n' + marker
+    if len(description) > 5000:
+        raise RuntimeError('YouTube description exceeds its limit')
+    path = ep.root / 'publish-receipt.json'
+    s: dict = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {'marker':marker}
+    if s['marker'] != marker:
+        raise RuntimeError('Different release recorded in this episode directory')
+    vid = s.get('video_id')
+    if not vid:
+        matches = [p['contentDetails']['videoId'] for p in pages(yt.playlistItems().list, part='snippet,contentDetails',playlistId=uploads)
+                   if marker in p['snippet'].get('description','')]
+        if len(matches) > 1:
+            raise RuntimeError('Duplicate release markers already exist on YouTube')
+        if matches:
+            vid = s['video_id'] = matches[0]
+            s.pop('session_uri', None)
+            _write(path, s)
+    if not vid:
+        # Persist exact media identity so a retry cannot append a different file.
+        h = sha256()
+        with video.open('rb') as f:
+            for chunk in iter(lambda: f.read(2**20), b''):
+                h.update(chunk)
+        digest = h.hexdigest()
+        if s.setdefault('media_sha256',digest) != digest:
+            raise RuntimeError('Saved upload session belongs to a different MP4')
+        tags = meta.get('tags') or []
+        if isinstance(tags, str):
+            tags = [t.strip() for t in tags.split(',') if t.strip()]
+        req = yt.videos().insert(part='snippet,status',body={
+            'snippet':{'title':meta['title'][:100],'description':description,'categoryId':'28','tags':tags},
+            'status':{'privacyStatus':'unlisted','selfDeclaredMadeForKids':False}},
+            media_body=MediaFileUpload(str(video),mimetype='video/mp4',chunksize=8*2**20,resumable=True))
+        vid = _upload(req,path,s)
+    info = _verify_video(yt,vid,marker)
+    if info['status']['privacyStatus'] == 'public':
+        if not all(s.get(k) for k in ('thumbnail_verified','playlist_id','caption_id')):
+            raise RuntimeError('Existing public video will not be retrofitted')
+        s.update(privacy='public',watch_url='https://www.youtube.com/watch?v='+vid)
+        _write(path,s)
+        return s
+    if not s.get('thumbnail_verified'):
+        yt.thumbnails().set(videoId=vid,media_body=MediaFileUpload(str(thumb),mimetype='image/jpeg')).execute()
+        for _ in range(15):
+            info = _verify_video(yt,vid,marker)
+            thumbs = info['snippet'].get('thumbnails',{})
+            if any(_thumb_matches(thumbs[key]['url'],thumb) for key in ('maxres','standard','high') if key in thumbs):
+                s['thumbnail_verified'] = True
+                _write(path,s)
+                break
+            time.sleep(8)
+        else:
+            raise RuntimeError('Custom thumbnail not yet visible on YouTube; video remains unlisted')
+    wanted = PLAYLISTS[ep.show]
+    playlists = [x for x in pages(yt.playlists().list,part='snippet',mine=True) if x['snippet']['title'] == wanted]
+    if not playlists:
+        yt.playlists().insert(part='snippet,status',body={'snippet':{'title':wanted},'status':{'privacyStatus':'public'}}).execute()
+        playlists = [x for x in pages(yt.playlists().list,part='snippet',mine=True) if x['snippet']['title'] == wanted]
+    if len(playlists) != 1:
+        raise RuntimeError('Expected exactly one matching YouTube playlist')
+    pl = playlists[0]['id']
+    def membership():
+        return yt.playlistItems().list(part='id',playlistId=pl,videoId=vid).execute()['items']
+    if not membership():
+        yt.playlistItems().insert(part='snippet',body={'snippet':{'playlistId':pl,'resourceId':{'kind':'youtube#video','videoId':vid}}}).execute()
+    if len(membership()) != 1:
+        raise RuntimeError('Playlist membership not verified')
+    s['playlist_id'] = pl
+    def captions():
+        return [x for x in yt.captions().list(part='snippet',videoId=vid).execute()['items']
+                if x['snippet']['language']=='en' and x['snippet']['name']=='GEKZ English']
+    tracks = captions()
+    if not tracks:
+        yt.captions().insert(part='snippet',body={'snippet':{'videoId':vid,'language':'en','name':'GEKZ English','isDraft':False}},
+                            media_body=MediaFileUpload(str(srt),mimetype='application/octet-stream')).execute()
+    for _ in range(15):
+        tracks = captions()
+        if len(tracks)==1 and tracks[0]['snippet']['status']=='serving':
+            s['caption_id'] = tracks[0]['id']
+            break
+        if any(t['snippet']['status']=='failed' for t in tracks):
+            raise RuntimeError('YouTube rejected the caption track')
+        time.sleep(8)
+    else:
+        raise RuntimeError('Caption track not yet serving; video remains unlisted')
+    _write(path,s)
+    if public and info['status']['privacyStatus'] != 'public':
+        yt.videos().update(part='status',body={'id':vid,'status':{'privacyStatus':'public','selfDeclaredMadeForKids':False}}).execute()
+    actual = _verify_video(yt,vid,marker)
+    if public and actual['status']['privacyStatus'] != 'public':
+        raise RuntimeError('Public status was not verified')
+    s.update(privacy=actual['status']['privacyStatus'], watch_url='https://www.youtube.com/watch?v='+vid)
+    _write(path,s)
+    return s
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('episode',type=Path)
+    parser.add_argument('--public',action='store_true')
+    args=parser.parse_args()
+    result=release(args.episode.resolve(),public=args.public)
+    print(json.dumps({k:v for k,v in result.items() if k != 'session_uri'},indent=2))

@@ -1,0 +1,26 @@
+{
+  "name": "The Sauce",
+  "domain": "gekz.tv/sauce",
+  "handle": "@DrGekoz",
+  "tagline": "New open-source tools worth your attention.",
+  "headline": "The good stuff, before everyone else finds it.",
+  "colors": {
+    "ground": "#07070A",
+    "ink": "#F5F3EE",
+    "surface": "#12131A",
+    "muted": "#8A8A96",
+    "paper": "#EDE8DC",
+    "accent": "#FFB020",
+    "accent2": "#7DF9A6"
+  },
+  "fonts": {
+    "display": "Bahnschrift",
+    "body": "Segoe UI",
+    "mono": "Consolas"
+  },
+  "logo": "logo.svg",
+  "mark": "mark.png",
+  "stats": [],
+  "screens": [],
+  "people": []
+}

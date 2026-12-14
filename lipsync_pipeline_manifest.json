@@ -1,0 +1,383 @@
+{
+  "version": 2,
+  "audio": "F:\\aaaaaVIBECODING\\System Breakers\\voice_tests\\joe_pockettts_results\\joe_williams_personal_intro.wav",
+  "audio_sha256": "b950a214f1726a6223c1f83ce2f8789278c44e25cb9e1c09b96d161b80bde90c",
+  "audio_duration": 34.28,
+  "detector": {
+    "name": "allosaurus",
+    "model": "eng2102",
+    "cue_file": "F:\\aaaaaVIBECODING\\System Breakers\\.cache\\allosaurus\\2062d9580908a8aac1c277d0.json",
+    "cache_key": "2062d9580908a8aac1c277d0"
+  },
+  "film": {
+    "model": "F:\\aaaaaVIBECODING\\System Breakers\\film-pytorch-port\\models\\film_net_fp16.pt",
+    "sha256": "5d48a9c8f1032f046d7dfcbed40299d51e615b4bd8bbfbb36a83c9a49c76aca9",
+    "backend": "torchscript-pytorch",
+    "device": "cuda"
+  },
+  "output": {
+    "width": 2560,
+    "height": 1440,
+    "fps": 24,
+    "interpolation": "on-demand",
+    "grain": "post-FILM"
+  },
+  "assets": {
+    "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration lip sync": [
+      {
+        "state": "A",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration lip sync\\narration_lip_sync_A.png",
+        "sha256": "f693839197e996f04c81ec391a4d13a324b55619a57f02da88227ef1010f7ec6",
+        "bytes": 3882479
+      },
+      {
+        "state": "B",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration lip sync\\narration_lip_sync_B.png",
+        "sha256": "1b6a645fcc5f2e7ce5a06bac2c553e7061a2c48bb3169f221082d1ecd0ee7827",
+        "bytes": 3805651
+      },
+      {
+        "state": "C",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration lip sync\\narration_lip_sync_C.png",
+        "sha256": "e889a5134faa8f83233da0a62725cd2907cfee192bff0b74c927d5befd4670dc",
+        "bytes": 3862947
+      },
+      {
+        "state": "D",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration lip sync\\narration_lip_sync_D.png",
+        "sha256": "7400721a2e701f885d4479abd4cfbcb6706f35daa6a621a3cf6ecfc167d8ac30",
+        "bytes": 3736552
+      },
+      {
+        "state": "E",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration lip sync\\narration_lip_sync_E.png",
+        "sha256": "e39719ac20f33fbdeaef516c7fe3331681ba7c4fb1877a4531ca8c9076cf51c1",
+        "bytes": 3859427
+      },
+      {
+        "state": "F",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration lip sync\\narration_lip_sync_F.png",
+        "sha256": "d7408c8ca21abefc5624105e35b0550880c9fc14bcc4c56580715c0220775a28",
+        "bytes": 3782010
+      },
+      {
+        "state": "G",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration lip sync\\narration_lip_sync_G.png",
+        "sha256": "3dc4e3f6daa1a035325284439f45c5ad53553bd934451e3b6167bdf62cbac589",
+        "bytes": 3865878
+      },
+      {
+        "state": "H",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration lip sync\\narration_lip_sync_H.png",
+        "sha256": "bc673d581c44a8939631212343fba2820632c172fe48ca363ac13699de65dc78",
+        "bytes": 3850238
+      },
+      {
+        "state": "X",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration lip sync\\narration_lip_sync_X.png",
+        "sha256": "2c8d9ae5181f14a4455a6a8591ea44b22fad9cdd4e2c014057051a8a8676447a",
+        "bytes": 3862114
+      },
+      {
+        "state": "M_idle",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration lip sync\\narration_lip_sync_M_idle.png",
+        "sha256": "fd5e5d927df8106b8870d74ae718794b59459b36fccf3a04ccfcca8d3a54f543",
+        "bytes": 3842642
+      },
+      {
+        "state": "M_closed_pressed",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration lip sync\\narration_lip_sync_M_closed_pressed.png",
+        "sha256": "93d5af00987243c76d4d76770c3632afb0b92a01069543b04c212830acc648f7",
+        "bytes": 3788452
+      },
+      {
+        "state": "M_neutral_consonant",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration lip sync\\narration_lip_sync_M_neutral_consonant.png",
+        "sha256": "48a5f1fbf79aa48ce96b1c8f4788ae705adff0cb8d21a36be106ed55982ca182",
+        "bytes": 3797038
+      },
+      {
+        "state": "M_smile_ee",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration lip sync\\narration_lip_sync_M_smile_ee.png",
+        "sha256": "1ce71fff1503f9d0f9d47a725a636235c00f312282ec22e788636e4fe4e9b148",
+        "bytes": 3790114
+      },
+      {
+        "state": "M_small_open_eh",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration lip sync\\narration_lip_sync_M_small_open_eh.png",
+        "sha256": "3c360b9adedfd35f2ca7cb45d0673d4cca54ca9820307c8f7eeace67a7ab93ec",
+        "bytes": 3776787
+      },
+      {
+        "state": "M_wide_open_ae",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration lip sync\\narration_lip_sync_M_wide_open_ae.png",
+        "sha256": "caf25fe002c800e5c5cbaf30895ca68453a099ddff2d130fb10c08da8a8b1768",
+        "bytes": 3799993
+      },
+      {
+        "state": "M_wide_open_aa",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration lip sync\\narration_lip_sync_M_wide_open_aa.png",
+        "sha256": "4e0411393d4d93a4abaf68bee7374a8892840c455829a6148042cbf7424c24f2",
+        "bytes": 3768096
+      },
+      {
+        "state": "M_rounded_oh",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration lip sync\\narration_lip_sync_M_rounded_oh.png",
+        "sha256": "537559dfd0ba28814a8fd8b408d2c81e334f919f8e852f7c24fa12cbac2b1d37",
+        "bytes": 3797136
+      },
+      {
+        "state": "M_puckered_oo",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration lip sync\\narration_lip_sync_M_puckered_oo.png",
+        "sha256": "ee7e46aca010ba2114168148b4daba0b69a26270ef59eb2db7d02efaf86640bc",
+        "bytes": 3799592
+      },
+      {
+        "state": "M_fv",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration lip sync\\narration_lip_sync_M_fv.png",
+        "sha256": "07dc46367324046075c09d9a708a829ada94d84569d8a24814f0984517ba6b8a",
+        "bytes": 3781724
+      },
+      {
+        "state": "M_th_voiced",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration lip sync\\narration_lip_sync_M_th_voiced.png",
+        "sha256": "1937daa2bda1fb16758bf8aa2d2c8c225c434297019fad283d657e8f494e6a92",
+        "bytes": 3770059
+      },
+      {
+        "state": "M_th_unvoiced",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration lip sync\\narration_lip_sync_M_th_unvoiced.png",
+        "sha256": "8359df5414f2508a1e0d0f9d7425e03c12d5abb5528e9d77355abfd037a64fee",
+        "bytes": 3782382
+      },
+      {
+        "state": "M_sh",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration lip sync\\narration_lip_sync_M_sh.png",
+        "sha256": "a55d63fac6134a5f9169b762cab584e431427eb7700150fc3440cab553db9992",
+        "bytes": 3789934
+      },
+      {
+        "state": "M_ch",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration lip sync\\narration_lip_sync_M_ch.png",
+        "sha256": "4f948df3908dcf9f79fbd355054c3b772845f9974a7a35c601da4b246a509c7a",
+        "bytes": 3777512
+      },
+      {
+        "state": "M_l",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration lip sync\\narration_lip_sync_M_l.png",
+        "sha256": "8e7b5b21b597111762cac95206624008baf7d53de8bcd276d28c5ff94b4a1c77",
+        "bytes": 3746633
+      },
+      {
+        "state": "M_r",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration lip sync\\narration_lip_sync_M_r.png",
+        "sha256": "a3910f244b19407893f75325ea2dbed7665985d28ea3458934cb1c284263eecc",
+        "bytes": 3795725
+      },
+      {
+        "state": "M_nasal",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration lip sync\\narration_lip_sync_M_nasal.png",
+        "sha256": "2c1bda48e003488f83abf6a017c8688de2d0807d977340be73d236ca37a4e7a7",
+        "bytes": 3818998
+      },
+      {
+        "state": "M_back",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration lip sync\\narration_lip_sync_M_back.png",
+        "sha256": "ba8e943ab10d5bc1f09d23420344d6c174f569128304bce032dfe14b7913a38e",
+        "bytes": 3797056
+      },
+      {
+        "state": "M_teeth",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration lip sync\\narration_lip_sync_M_teeth.png",
+        "sha256": "f6996784b4517b949b529868803987815421fb1701bc5a01631e6c8e78d39fbd",
+        "bytes": 3800953
+      },
+      {
+        "state": "M_breath",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration lip sync\\narration_lip_sync_M_breath.png",
+        "sha256": "3f3a92a9b9370bca21756ffb869372b911539274ea4c500e02af4460b9868645",
+        "bytes": 3788975
+      }
+    ],
+    "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration quote lip sync": [
+      {
+        "state": "A",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration quote lip sync\\narration_quote_lip_sync_A.png",
+        "sha256": "e85cf8aad17b4a402ed10c3ab69a4e9268332ddda792d2895cdb1e0e474ac3be",
+        "bytes": 3434300
+      },
+      {
+        "state": "B",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration quote lip sync\\narration_quote_lip_sync_B.png",
+        "sha256": "68b57f00526d16044f01e5c8579bca59d2f78d52ca9cbec935526697ebc0994b",
+        "bytes": 3494228
+      },
+      {
+        "state": "C",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration quote lip sync\\narration_quote_lip_sync_C.png",
+        "sha256": "96bade74563e24eab9c79b89b604b79771f34365fe4250056dc2cdfe769d3913",
+        "bytes": 3497215
+      },
+      {
+        "state": "D",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration quote lip sync\\narration_quote_lip_sync_D.png",
+        "sha256": "141558e36f375a64c92f63f835b1d3afa939b1ff7248ef3c33f20bf2ce58d4c1",
+        "bytes": 3429130
+      },
+      {
+        "state": "E",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration quote lip sync\\narration_quote_lip_sync_E.png",
+        "sha256": "b06e49b60a5c2e4f768ce9fa540cff2c72918288c1e6b1550595bcb49181c267",
+        "bytes": 3433058
+      },
+      {
+        "state": "F",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration quote lip sync\\narration_quote_lip_sync_F.png",
+        "sha256": "a67e3835990aca86824e90e66f520871c3fce21f993a92dea5a22d1aee9007c2",
+        "bytes": 3440776
+      },
+      {
+        "state": "G",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration quote lip sync\\narration_quote_lip_sync_G.png",
+        "sha256": "f6fcf653d0e01afacaac93763d8858ff578c1423dd712aeeed7bf9bd1eb92f51",
+        "bytes": 3435755
+      },
+      {
+        "state": "H",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration quote lip sync\\narration_quote_lip_sync_H.png",
+        "sha256": "ce78b9056de11729ee10c5a9c8a9d4a571844da9239957d53303abeda5feeed4",
+        "bytes": 3436589
+      },
+      {
+        "state": "X",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration quote lip sync\\narration_quote_lip_sync_X.png",
+        "sha256": "314c84c8987e063eaab262441fab9715ccb0f73f5b1c267356f7bfe399612562",
+        "bytes": 3420672
+      },
+      {
+        "state": "M_idle",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration quote lip sync\\narration_quote_lip_sync_M_idle.png",
+        "sha256": "e28fc3e06115febfb81f9cfcbabd5142c1de54f68b5290c61d44956ee4e9d193",
+        "bytes": 3339113
+      },
+      {
+        "state": "M_closed_pressed",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration quote lip sync\\narration_quote_lip_sync_M_closed_pressed.png",
+        "sha256": "433fb49b270a9e33970a37c65f662ef66d1e5bf4f6dad4d27f229effea5f7cd5",
+        "bytes": 3339093
+      },
+      {
+        "state": "M_neutral_consonant",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration quote lip sync\\narration_quote_lip_sync_M_neutral_consonant.png",
+        "sha256": "9a4de4fc5b203b76b7c87a467d2e4a8f53871dafb0cc3885208f3f9604b470f7",
+        "bytes": 3344415
+      },
+      {
+        "state": "M_smile_ee",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration quote lip sync\\narration_quote_lip_sync_M_smile_ee.png",
+        "sha256": "5e5525e5c76ace3a5981ce32402db6778c4295e026628bcd2f420da29e6c0e46",
+        "bytes": 3373838
+      },
+      {
+        "state": "M_small_open_eh",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration quote lip sync\\narration_quote_lip_sync_M_small_open_eh.png",
+        "sha256": "364bfa98e70471da70c801e22bdc50d95620ac90bac5811565d5744ddbacfc1d",
+        "bytes": 3343170
+      },
+      {
+        "state": "M_wide_open_ae",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration quote lip sync\\narration_quote_lip_sync_M_wide_open_ae.png",
+        "sha256": "226a0d7816f27af5cce1383baa5bc3e3427007bffbc1b7a1044cfe1153b6b975",
+        "bytes": 3345378
+      },
+      {
+        "state": "M_wide_open_aa",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration quote lip sync\\narration_quote_lip_sync_M_wide_open_aa.png",
+        "sha256": "7510f6c1854b8569962fb9fa5001cb57ec1347addf021ba0328b8f770024abf6",
+        "bytes": 3336278
+      },
+      {
+        "state": "M_rounded_oh",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration quote lip sync\\narration_quote_lip_sync_M_rounded_oh.png",
+        "sha256": "a37a95a370d7ce68abd8b641ea50e42548964439ca335e90168d9ce262f8bfb8",
+        "bytes": 3345278
+      },
+      {
+        "state": "M_puckered_oo",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration quote lip sync\\narration_quote_lip_sync_M_puckered_oo.png",
+        "sha256": "a059a0c77d96dac711c925474470f9ac05a7d5cc0fabf23f778fd07cc96e79b6",
+        "bytes": 3331286
+      },
+      {
+        "state": "M_fv",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration quote lip sync\\narration_quote_lip_sync_M_fv.png",
+        "sha256": "cdcb0ba72ceeabf555c90f8edb7d97183af54de6e9c7936cd376017a69813558",
+        "bytes": 3358885
+      },
+      {
+        "state": "M_th_voiced",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration quote lip sync\\narration_quote_lip_sync_M_th_voiced.png",
+        "sha256": "58a5867b61bff69dee66cebeae36377793af04f102ad5c76106227581f8d3e72",
+        "bytes": 3312072
+      },
+      {
+        "state": "M_th_unvoiced",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration quote lip sync\\narration_quote_lip_sync_M_th_unvoiced.png",
+        "sha256": "b7126a04db1b07a494043018ad533bea7fe7a8c89b713dd0ee9246fd19efb796",
+        "bytes": 3361567
+      },
+      {
+        "state": "M_sh",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration quote lip sync\\narration_quote_lip_sync_M_sh.png",
+        "sha256": "4aa89c9bd201682f70b81b9eb3b26fe3a5b6d6dc40d06852fb11f9b056867802",
+        "bytes": 3360913
+      },
+      {
+        "state": "M_ch",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration quote lip sync\\narration_quote_lip_sync_M_ch.png",
+        "sha256": "15ecad291fcde47a04642c52b4caea01562d11054b817838e666e323677c22e4",
+        "bytes": 3377693
+      },
+      {
+        "state": "M_l",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration quote lip sync\\narration_quote_lip_sync_M_l.png",
+        "sha256": "78832e2e0a9b70a83e9c9a06ebbd11758d444eccb4c3e7d85c5cc31a0494580b",
+        "bytes": 3309849
+      },
+      {
+        "state": "M_r",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration quote lip sync\\narration_quote_lip_sync_M_r.png",
+        "sha256": "edcef22607c116af6cc622a22181368c27931b20ffe0e8c0cc4f3569cbef3166",
+        "bytes": 3356070
+      },
+      {
+        "state": "M_nasal",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration quote lip sync\\narration_quote_lip_sync_M_nasal.png",
+        "sha256": "08e7aa002395614e49251168cf5275c810bff3c12e1dbd956836298b90ae01e8",
+        "bytes": 3331267
+      },
+      {
+        "state": "M_back",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration quote lip sync\\narration_quote_lip_sync_M_back.png",
+        "sha256": "8f32a41ebf4bf091d06756b45f0f80702da30d6184529b560541393d25baa0ce",
+        "bytes": 3336941
+      },
+      {
+        "state": "M_teeth",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration quote lip sync\\narration_quote_lip_sync_M_teeth.png",
+        "sha256": "a92674254a3194490d279fda208100d03b13741f9b61ea2ac0083f808ae577fe",
+        "bytes": 3327502
+      },
+      {
+        "state": "M_breath",
+        "path": "F:\\aaaaaVIBECODING\\System Breakers\\rhubarb-lip-sync\\split node narrator lip sync refs\\narration quote lip sync\\narration_quote_lip_sync_M_breath.png",
+        "sha256": "bc7f8e2ee62bf1f33ed025eab78b4b366a09c18e5dbec18af4ae306dfad8f0b5",
+        "bytes": 3323661
+      }
+    ]
+  },
+  "cache": {
+    "allosaurus": "hit"
+  },
+  "preflight_seconds": 0.387
+}

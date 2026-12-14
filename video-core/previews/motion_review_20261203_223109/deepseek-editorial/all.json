@@ -1,0 +1,30 @@
+{
+  "radio": {
+    "model": "deepseek-v4.1-flash",
+    "target_words": 132,
+    "spoken_words": 134,
+    "retries": [],
+    "source_ids": [
+      "S01"
+    ]
+  },
+  "sauce": {
+    "model": "deepseek-v4.1-flash",
+    "target_words": 144,
+    "spoken_words": 149,
+    "retries": [],
+    "source_ids": [
+      "S01"
+    ]
+  },
+  "iceberg": {
+    "model": "deepseek-v4.1-flash",
+    "target_words": 100,
+    "spoken_words": 109,
+    "retries": [],
+    "source_ids": [
+      "S01",
+      "S02"
+    ]
+  }
+}

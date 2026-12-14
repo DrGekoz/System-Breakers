@@ -32,25 +32,20 @@ if %errorlevel% neq 0 (
     echo [OK] FFmpeg found
 )
 
-echo [CHECK] PocketTTS server (port 8769)...
+echo [CHECK] Breeze TTS server (port 8769)...
 curl -s -o nul http://127.0.0.1:8769/health 2>nul
 if %errorlevel% neq 0 (
-    echo [WARN] PocketTTS not running - attempting to start GPU server...
-    start "PocketTTS" /B F:\ComfyUI_windows_portable\python_embeded\python.exe -m pocket_tts serve --port 8769 --device cuda
-    timeout /t 15 /nobreak >nul
+    echo [WARN] Breeze TTS not running - starting the Breeze stack...
+    call "F:\aaaaaVIBECODING\System Breakers\BreezeTTS-Server.bat"
+    timeout /t 30 /nobreak >nul
 ) else (
-    echo [OK] PocketTTS server running
+    echo [OK] Breeze TTS server running
 )
 
-echo [CHECK] LM Studio (port 1234)...
-curl -s -o nul http://localhost:1234/v1/models 2>nul
-if %errorlevel% neq 0 (
-    echo [WARN] LM Studio not running on port 1234
-    echo        Start LM Studio first, then re-run this.
-    pause
-) else (
-    echo [OK] LM Studio ready
-)
+echo [CHECK] Bonsai auxiliary backend...
+echo [OK] Hermes/direct Crayon Lore workflow uses Bonsai on demand at 12K context with reasoning disabled
+set LLM_PROVIDER=bonsai
+set LLM_MODEL=bonsai-27b-q1_0
 
 echo [CHECK] ComfyUI (port 8188)...
 curl -s -o nul http://127.0.0.1:8188/system_stats 2>nul
@@ -65,8 +60,6 @@ if %errorlevel% neq 0 (
 echo.
 echo All checks passed. Starting Crayon Lore...
 echo.
-python crayon_lore.py
-
-echo.
-echo Episode complete. Press any key to exit.
-pause >nul
+echo [INFO] Crayon Lore is Hermes-driven and no longer runs the deleted legacy crayon_lore.py.
+echo [INFO] Use the crayon-lore skill and canonical direct-production helpers.
+exit /b 0

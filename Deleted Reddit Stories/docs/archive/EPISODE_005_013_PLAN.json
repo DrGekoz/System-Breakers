@@ -1,0 +1,331 @@
+{
+  "source_mode": "linked-real",
+  "voice": "F:/aaaaaVIBECODING/System Breakers/voice_refs/split_node_joe_williams.wav",
+  "planning_basis": "150 spoken words/minute; preserve multipart order and same-author clusters; comments scraped independently during each episode run",
+  "episodes": [
+    {
+      "episode": 5,
+      "label": "Call for a Good Time complete series",
+      "posts": [
+        {
+          "source_file": "17_1tv7s33_arctic.json",
+          "post_id": "1tv7s33",
+          "url": "https://www.reddit.com/r/Nonsleep/comments/1tv7s33",
+          "subreddit": "Nonsleep",
+          "author": "Flout0n",
+          "title": "Call for a Good Time",
+          "words": 1674
+        },
+        {
+          "source_file": "18_1u1hkx1_arctic.json",
+          "post_id": "1u1hkx1",
+          "url": "https://www.reddit.com/r/Nonsleep/comments/1u1hkx1",
+          "subreddit": "Nonsleep",
+          "author": "Flout0n",
+          "title": "Call for a good time UPDATE pt 2",
+          "words": 4741
+        },
+        {
+          "source_file": "19_1wqqsca_arctic.json",
+          "post_id": "1wqqsca",
+          "url": "https://www.reddit.com/r/Dreading/comments/1wqqsca",
+          "subreddit": "Dreading",
+          "author": "Flout0n",
+          "title": "Call for a good time PART 3 UPDATE",
+          "words": 2493
+        }
+      ],
+      "words": 8908,
+      "estimated_minutes": 59.4
+    },
+    {
+      "episode": 6,
+      "label": "The Withered Man of Heathom Hill complete series",
+      "posts": [
+        {
+          "source_file": "06_1wq5uam_arctic.json",
+          "post_id": "1wq5uam",
+          "url": "https://www.reddit.com/r/TalesFromTheCreeps/comments/1wq5uam",
+          "subreddit": "TalesFromTheCreeps",
+          "author": "SpookyMatMusic",
+          "title": "The Withered Man Of Heathom Hill [Part 1/2]",
+          "words": 7098
+        },
+        {
+          "source_file": "07_1wrpra7_arctic.json",
+          "post_id": "1wrpra7",
+          "url": "https://www.reddit.com/r/TalesFromTheCreeps/comments/1wrpra7",
+          "subreddit": "TalesFromTheCreeps",
+          "author": "SpookyMatMusic",
+          "title": "The Withered Man Of Heathom Hill [Part 2/2]",
+          "words": 5036
+        }
+      ],
+      "words": 12134,
+      "estimated_minutes": 80.9
+    },
+    {
+      "episode": 7,
+      "label": "LimeSkittleFanClub stories, ordered",
+      "posts": [
+        {
+          "source_file": "03_1wd4exh_arctic.json",
+          "post_id": "1wd4exh",
+          "url": "https://www.reddit.com/r/TalesFromTheCreeps/comments/1wd4exh",
+          "subreddit": "TalesFromTheCreeps",
+          "author": "LimeSkittleFanClub",
+          "title": "How Leggs Almost Got His Entire Family Murdered",
+          "words": 7694
+        },
+        {
+          "source_file": "01_1vett7p_arctic.json",
+          "post_id": "1vett7p",
+          "url": "https://www.reddit.com/r/creepypasta/comments/1vett7p",
+          "subreddit": "creepypasta",
+          "author": "TerraForgeHR",
+          "title": "Just a Twitch",
+          "words": 1783
+        }
+      ],
+      "words": 9477,
+      "estimated_minutes": 63.2
+    },
+    {
+      "episode": 8,
+      "label": "LimeSkittleFanClub story plus police interview",
+      "posts": [
+        {
+          "source_file": "04_1v3zwxk_arctic.json",
+          "post_id": "1v3zwxk",
+          "url": "https://www.reddit.com/r/TalesFromTheCreeps/comments/1v3zwxk",
+          "subreddit": "TalesFromTheCreeps",
+          "author": "LimeSkittleFanClub",
+          "title": "There's Something in the Cave at Steel-Side - July 2026 Submission",
+          "words": 7631
+        },
+        {
+          "source_file": "05_1vp24pl_arctic.json",
+          "post_id": "1vp24pl",
+          "url": "https://www.reddit.com/r/TheCrypticCompendium/comments/1vp24pl",
+          "subreddit": "TheCrypticCompendium",
+          "author": "M_Sterlin",
+          "title": "I Transcribe Police Interviews. There's Something Wrong With This One.",
+          "words": 1834
+        }
+      ],
+      "words": 9465,
+      "estimated_minutes": 63.1
+    },
+    {
+      "episode": 9,
+      "label": "MeticulousAnxiety pair plus related short cluster",
+      "posts": [
+        {
+          "source_file": "15_1vzusd0_arctic.json",
+          "post_id": "1vzusd0",
+          "url": "https://www.reddit.com/r/TalesFromTheCreeps/comments/1vzusd0",
+          "subreddit": "TalesFromTheCreeps",
+          "author": "MeticulousAnxiety",
+          "title": "G.O.D.S.E.Y.E.S",
+          "words": 2248
+        },
+        {
+          "source_file": "16_1wbet07_arctic.json",
+          "post_id": "1wbet07",
+          "url": "https://www.reddit.com/r/TalesFromTheCreeps/comments/1wbet07",
+          "subreddit": "TalesFromTheCreeps",
+          "author": "MeticulousAnxiety",
+          "title": "The House He Built",
+          "words": 1128
+        },
+        {
+          "source_file": "20_1r2cf79_arctic.json",
+          "post_id": "1r2cf79",
+          "url": "https://www.reddit.com/r/TheCrypticCompendium/comments/1r2cf79",
+          "subreddit": "TheCrypticCompendium",
+          "author": "The_Last_Something",
+          "title": "Last Call",
+          "words": 1924
+        },
+        {
+          "source_file": "21_1v9efdq_arctic.json",
+          "post_id": "1v9efdq",
+          "url": "https://www.reddit.com/r/TalesFromTheCreeps/comments/1v9efdq",
+          "subreddit": "TalesFromTheCreeps",
+          "author": "ResponsibleCellist69",
+          "title": "When The Rain Came",
+          "words": 1717
+        }
+      ],
+      "words": 7017,
+      "estimated_minutes": 46.8
+    },
+    {
+      "episode": 10,
+      "label": "LOWMAN11-38 cluster A",
+      "posts": [
+        {
+          "source_file": "22_1wrfyqy_arctic.json",
+          "post_id": "1wrfyqy",
+          "url": "https://www.reddit.com/r/u_LOWMAN11-38/comments/1wrfyqy",
+          "subreddit": "u_LOWMAN11-38",
+          "author": "LOWMAN11-38",
+          "title": "The Ripening Swell of Forbidden Fruit",
+          "words": 2705
+        },
+        {
+          "source_file": "23_1wndo8w_arctic.json",
+          "post_id": "1wndo8w",
+          "url": "https://www.reddit.com/r/u_LOWMAN11-38/comments/1wndo8w",
+          "subreddit": "u_LOWMAN11-38",
+          "author": "LOWMAN11-38",
+          "title": "Don't Steal This Horse",
+          "words": 3162
+        },
+        {
+          "source_file": "24_1wioom7_arctic.json",
+          "post_id": "1wioom7",
+          "url": "https://www.reddit.com/r/u_LOWMAN11-38/comments/1wioom7",
+          "subreddit": "u_LOWMAN11-38",
+          "author": "LOWMAN11-38",
+          "title": "Eating",
+          "words": 1536
+        }
+      ],
+      "words": 7403,
+      "estimated_minutes": 49.4
+    },
+    {
+      "episode": 11,
+      "label": "LOWMAN11-38 cluster B",
+      "posts": [
+        {
+          "source_file": "25_1wchjqa_arctic.json",
+          "post_id": "1wchjqa",
+          "url": "https://www.reddit.com/r/joinmeatthecampfire/comments/1wchjqa",
+          "subreddit": "joinmeatthecampfire",
+          "author": "LOWMAN11-38",
+          "title": "Dread Man",
+          "words": 3108
+        },
+        {
+          "source_file": "26_1wd0h5d_arctic.json",
+          "post_id": "1wd0h5d",
+          "url": "https://www.reddit.com/r/anxietypilled/comments/1wd0h5d",
+          "subreddit": "anxietypilled",
+          "author": "LOWMAN11-38",
+          "title": "Time Traveling",
+          "words": 5777
+        },
+        {
+          "source_file": "27_1wi8gnb_arctic.json",
+          "post_id": "1wi8gnb",
+          "url": "https://www.reddit.com/r/BloodcurdlingTales/comments/1wi8gnb",
+          "subreddit": "BloodcurdlingTales",
+          "author": "LOWMAN11-38",
+          "title": "Boxcutters",
+          "words": 1971
+        },
+        {
+          "source_file": "28_1wh5xm5_arctic.json",
+          "post_id": "1wh5xm5",
+          "url": "https://www.reddit.com/r/libraryofshadows/comments/1wh5xm5",
+          "subreddit": "libraryofshadows",
+          "author": "LOWMAN11-38",
+          "title": "V D",
+          "words": 2772
+        }
+      ],
+      "words": 13628,
+      "estimated_minutes": 90.9
+    },
+    {
+      "episode": 12,
+      "label": "Flaming20 plus six shortstory1 posts",
+      "posts": [
+        {
+          "source_file": "02_1w7kudv_arctic.json",
+          "post_id": "1w7kudv",
+          "url": "https://www.reddit.com/r/TalesFromTheCreeps/comments/1w7kudv",
+          "subreddit": "TalesFromTheCreeps",
+          "author": "Flaming20",
+          "title": "Our Flesh is Her Alter (1/2)",
+          "words": 3986
+        },
+        {
+          "source_file": "08_1wqpuv7_arctic.json",
+          "post_id": "1wqpuv7",
+          "url": "https://www.reddit.com/r/horrorstories/comments/1wqpuv7",
+          "subreddit": "horrorstories",
+          "author": "shortstory1",
+          "title": "I'm 70 years old and I have never cooked a meal in my life",
+          "words": 241
+        },
+        {
+          "source_file": "09_1wpxts6_arctic.json",
+          "post_id": "1wpxts6",
+          "url": "https://www.reddit.com/r/creepypasta/comments/1wpxts6",
+          "subreddit": "creepypasta",
+          "author": "shortstory1",
+          "title": "The human race has decided that all of the rich billionaires and millionares, the rulers, the politicians and all of the royalty will have to fight their own war now, in the coming great war!",
+          "words": 245
+        },
+        {
+          "source_file": "10_1wp1y0m_arctic.json",
+          "post_id": "1wp1y0m",
+          "url": "https://www.reddit.com/r/creepypasta/comments/1wp1y0m",
+          "subreddit": "creepypasta",
+          "author": "shortstory1",
+          "title": "I can't afford the travel and commute to work!",
+          "words": 241
+        },
+        {
+          "source_file": "11_1woicjl_arctic.json",
+          "post_id": "1woicjl",
+          "url": "https://www.reddit.com/r/creepypasta/comments/1woicjl",
+          "subreddit": "creepypasta",
+          "author": "shortstory1",
+          "title": "Drama is the most important and useful subject in school",
+          "words": 247
+        },
+        {
+          "source_file": "12_1wms0ne_arctic.json",
+          "post_id": "1wms0ne",
+          "url": "https://www.reddit.com/r/creepypasta/comments/1wms0ne",
+          "subreddit": "creepypasta",
+          "author": "shortstory1",
+          "title": "I have an incel son who is unemployed. I made a museum out of him where people pay to go into his room.",
+          "words": 238
+        },
+        {
+          "source_file": "13_1wll6qf_arctic.json",
+          "post_id": "1wll6qf",
+          "url": "https://www.reddit.com/r/creepypasta/comments/1wll6qf",
+          "subreddit": "creepypasta",
+          "author": "shortstory1",
+          "title": "I took a job where I have to forever mourn for some rich dead guy",
+          "words": 241
+        }
+      ],
+      "words": 5439,
+      "estimated_minutes": 36.3
+    },
+    {
+      "episode": 13,
+      "label": "Remaining shortstory1 plus one short story",
+      "posts": [
+        {
+          "source_file": "14_1wjgd9q_arctic.json",
+          "post_id": "1wjgd9q",
+          "url": "https://www.reddit.com/r/horrorstories/comments/1wjgd9q",
+          "subreddit": "horrorstories",
+          "author": "shortstory1",
+          "title": "Every woman has given birth to me!",
+          "words": 240
+        }
+      ],
+      "words": 240,
+      "estimated_minutes": 1.6
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+[
+  {
+    "video_id": "FT5u9HZGeuE",
+    "sources": 13,
+    "final_story": "I am now being classed as a terrorist for making cars run on water and curing all diseases",
+    "before": "Time Doesn't Exist? 13 Eerie Reddit Stories Revealed",
+    "after": "Arrested For Water Fuel: 13 Reddit Stories End With A Terrorist!",
+    "score": 45.0,
+    "scores": {
+      "click": 9.0,
+      "horror": 7.0,
+      "curiosity": 10.0,
+      "search": 9.0,
+      "fit": 10.0
+    },
+    "reason": "Leads with the concrete detail (Water Fuel), uses the exact count (13), opens a loop ('...changed everything'), and sounds like a threat/impossible fact.",
+    "status": "dry-run"
+  },
+  {
+    "video_id": "N1rmN2pl6xA",
+    "sources": 1,
+    "final_story": "My Name Is Natalie",
+    "before": "What Happened To Natalie? Reddit Stories",
+    "after": "Hardy Boys book's secret changed everything | Reddit Stories",
+    "score": 46.0,
+    "scores": {
+      "click": 9.0,
+      "horror": 8.0,
+      "curiosity": 10.0,
+      "search": 9.0,
+      "fit": 10.0
+    },
+    "reason": "Leads with the specific object (Hardy Boys book) and a strong outcome ('changed everything'). High curiosity factor as to *what* was inside. Good searchability.",
+    "status": "dry-run"
+  }
+]

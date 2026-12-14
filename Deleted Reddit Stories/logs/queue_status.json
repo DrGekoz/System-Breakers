@@ -1,0 +1,20 @@
+{
+  "updated": "2026-12-09 09:13:01",
+  "episodes": {
+    "33": {
+      "prep": "done",
+      "gpu": "done",
+      "upload": "done",
+      "error": ""
+    }
+  },
+  "indices": {
+    "prep": 1,
+    "gpu": 1,
+    "upload": 0
+  },
+  "events": [
+    "[tracker repaired] ep033 marked prep/gpu/upload = done - published https://youtu.be/c2O7L2gf58M, shorts complete, Discord receipts 2/2"
+  ],
+  "failures": []
+}

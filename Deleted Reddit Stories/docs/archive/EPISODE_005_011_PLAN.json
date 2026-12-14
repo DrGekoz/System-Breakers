@@ -1,0 +1,266 @@
+{
+  "source_mode": "linked-real",
+  "voice": "F:/aaaaaVIBECODING/System Breakers/voice_refs/split_node_joe_williams.wav",
+  "planning_basis": "150 spoken words/minute; ordered multipart series stay together; same-author clusters preferred; final episode duration is measured after exact-source TTS",
+  "pasted_story_note": "The pasted ContactCultural2850 story has no supplied Reddit URL and is not included in linked-real episodes until its source/permission is identified.",
+  "episodes": [
+    {
+      "episode": 5,
+      "label": "Call for a Good Time complete series",
+      "posts": [
+        {
+          "post_id": "1tv7s33",
+          "author": "Flout0n",
+          "title": "Call for a Good Time",
+          "words": 1674,
+          "source_file": "17_1tv7s33_arctic.json"
+        },
+        {
+          "post_id": "1u1hkx1",
+          "author": "Flout0n",
+          "title": "Call for a good time UPDATE pt 2",
+          "words": 4741,
+          "source_file": "18_1u1hkx1_arctic.json"
+        },
+        {
+          "post_id": "1wqqsca",
+          "author": "Flout0n",
+          "title": "Call for a good time PART 3 UPDATE",
+          "words": 2493,
+          "source_file": "19_1wqqsca_arctic.json"
+        }
+      ],
+      "words": 8908,
+      "estimated_minutes": 59.4
+    },
+    {
+      "episode": 6,
+      "label": "The Withered Man of Heathom Hill complete series",
+      "posts": [
+        {
+          "post_id": "1wq5uam",
+          "author": "SpookyMatMusic",
+          "title": "The Withered Man Of Heathom Hill [Part 1/2]",
+          "words": 7098,
+          "source_file": "06_1wq5uam_arctic.json"
+        },
+        {
+          "post_id": "1wrpra7",
+          "author": "SpookyMatMusic",
+          "title": "The Withered Man Of Heathom Hill [Part 2/2]",
+          "words": 5036,
+          "source_file": "07_1wrpra7_arctic.json"
+        }
+      ],
+      "words": 12134,
+      "estimated_minutes": 80.9
+    },
+    {
+      "episode": 7,
+      "label": "LimeSkittleFanClub stories, ordered",
+      "posts": [
+        {
+          "post_id": "1wd4exh",
+          "author": "LimeSkittleFanClub",
+          "title": "How Leggs Almost Got His Entire Family Murdered",
+          "words": 7694,
+          "source_file": "03_1wd4exh_arctic.json"
+        },
+        {
+          "post_id": "1vett7p",
+          "author": "TerraForgeHR",
+          "title": "Just a Twitch",
+          "words": 1783,
+          "source_file": "01_1vett7p_arctic.json"
+        }
+      ],
+      "words": 9477,
+      "estimated_minutes": 63.2
+    },
+    {
+      "episode": 8,
+      "label": "LimeSkittleFanClub story plus police interview",
+      "posts": [
+        {
+          "post_id": "1v3zwxk",
+          "author": "LimeSkittleFanClub",
+          "title": "There's Something in the Cave at Steel-Side - July 2026 Submission",
+          "words": 7631,
+          "source_file": "04_1v3zwxk_arctic.json"
+        },
+        {
+          "post_id": "1vp24pl",
+          "author": "M_Sterlin",
+          "title": "I Transcribe Police Interviews. There's Something Wrong With This One.",
+          "words": 1834,
+          "source_file": "05_1vp24pl_arctic.json"
+        }
+      ],
+      "words": 9465,
+      "estimated_minutes": 63.1
+    },
+    {
+      "episode": 9,
+      "label": "MeticulousAnxiety pair, Last Call, When the Rain Came, and shortstory1 micro-stories",
+      "posts": [
+        {
+          "post_id": "1vzusd0",
+          "author": "MeticulousAnxiety",
+          "title": "G.O.D.S.E.Y.E.S",
+          "words": 2248,
+          "source_file": "15_1vzusd0_arctic.json"
+        },
+        {
+          "post_id": "1wbet07",
+          "author": "MeticulousAnxiety",
+          "title": "The House He Built",
+          "words": 1128,
+          "source_file": "16_1wbet07_arctic.json"
+        },
+        {
+          "post_id": "1r2cf79",
+          "author": "The_Last_Something",
+          "title": "Last Call",
+          "words": 1924,
+          "source_file": "20_1r2cf79_arctic.json"
+        },
+        {
+          "post_id": "1v9efdq",
+          "author": "ResponsibleCellist69",
+          "title": "When The Rain Came",
+          "words": 1717,
+          "source_file": "21_1v9efdq_arctic.json"
+        },
+        {
+          "post_id": "1wqpuv7",
+          "author": "shortstory1",
+          "title": "I'm 70 years old and I have never cooked a meal in my life",
+          "words": 241,
+          "source_file": "08_1wqpuv7_arctic.json"
+        },
+        {
+          "post_id": "1wpxts6",
+          "author": "shortstory1",
+          "title": "The human race has decided that all of the rich billionaires and millionares, the rulers, the politicians and all of the royalty will have to fight their own war now, in the coming great war!",
+          "words": 245,
+          "source_file": "09_1wpxts6_arctic.json"
+        },
+        {
+          "post_id": "1wp1y0m",
+          "author": "shortstory1",
+          "title": "I can't afford the travel and commute to work!",
+          "words": 241,
+          "source_file": "10_1wp1y0m_arctic.json"
+        },
+        {
+          "post_id": "1woicjl",
+          "author": "shortstory1",
+          "title": "Drama is the most important and useful subject in school",
+          "words": 247,
+          "source_file": "11_1woicjl_arctic.json"
+        },
+        {
+          "post_id": "1wioom7",
+          "author": "LOWMAN11-38",
+          "title": "Eating",
+          "words": 1536,
+          "source_file": "24_1wioom7_arctic.json"
+        }
+      ],
+      "words": 9527,
+      "estimated_minutes": 63.5
+    },
+    {
+      "episode": 10,
+      "label": "LOWMAN11-38 cluster A plus remaining shortstory1 micro-stories",
+      "posts": [
+        {
+          "post_id": "1w7kudv",
+          "author": "Flaming20",
+          "title": "Our Flesh is Her Alter (1/2)",
+          "words": 3986,
+          "source_file": "02_1w7kudv_arctic.json"
+        },
+        {
+          "post_id": "1wrfyqy",
+          "author": "LOWMAN11-38",
+          "title": "The Ripening Swell of Forbidden Fruit",
+          "words": 2705,
+          "source_file": "22_1wrfyqy_arctic.json"
+        },
+        {
+          "post_id": "1wndo8w",
+          "author": "LOWMAN11-38",
+          "title": "Don't Steal This Horse",
+          "words": 3162,
+          "source_file": "23_1wndo8w_arctic.json"
+        },
+        {
+          "post_id": "1wms0ne",
+          "author": "shortstory1",
+          "title": "I have an incel son who is unemployed. I made a museum out of him where people pay to go into his room.",
+          "words": 238,
+          "source_file": "12_1wms0ne_arctic.json"
+        },
+        {
+          "post_id": "1wll6qf",
+          "author": "shortstory1",
+          "title": "I took a job where I have to forever mourn for some rich dead guy",
+          "words": 241,
+          "source_file": "13_1wll6qf_arctic.json"
+        },
+        {
+          "post_id": "1wjgd9q",
+          "author": "shortstory1",
+          "title": "Every woman has given birth to me!",
+          "words": 240,
+          "source_file": "14_1wjgd9q_arctic.json"
+        }
+      ],
+      "words": 10572,
+      "estimated_minutes": 70.5
+    },
+    {
+      "episode": 11,
+      "label": "LOWMAN11-38 cluster B",
+      "posts": [
+        {
+          "post_id": "1wchjqa",
+          "author": "LOWMAN11-38",
+          "title": "Dread Man",
+          "words": 3108,
+          "source_file": "25_1wchjqa_arctic.json"
+        },
+        {
+          "post_id": "1wd0h5d",
+          "author": "LOWMAN11-38",
+          "title": "Time Traveling",
+          "words": 5777,
+          "source_file": "26_1wd0h5d_arctic.json"
+        },
+        {
+          "post_id": "1wi8gnb",
+          "author": "LOWMAN11-38",
+          "title": "Boxcutters",
+          "words": 1971,
+          "source_file": "27_1wi8gnb_arctic.json"
+        },
+        {
+          "post_id": "1wh5xm5",
+          "author": "LOWMAN11-38",
+          "title": "V D",
+          "words": 2772,
+          "source_file": "28_1wh5xm5_arctic.json"
+        }
+      ],
+      "words": 13628,
+      "estimated_minutes": 90.9
+    }
+  ],
+  "coverage": {
+    "planned_posts": 28,
+    "unique_posts": 28,
+    "source_posts": 28,
+    "unplanned": []
+  }
+}

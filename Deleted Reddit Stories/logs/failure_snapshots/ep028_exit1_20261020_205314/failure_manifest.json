@@ -1,0 +1,48 @@
+{
+  "time": "2026-10-20T20:53:14.151509",
+  "error": "story_02_comments: no selected-comment cards found",
+  "comment_cards_dir": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\cards\\story_02\\comments",
+  "cards_present": [],
+  "copied": [
+    [
+      "ep028_queue.log",
+      7623695
+    ],
+    [
+      "queue_status.json",
+      372
+    ],
+    [
+      "start_menu_20261020_194653.log",
+      118552
+    ],
+    [
+      "master_pipeline_state.json",
+      49453
+    ],
+    [
+      "master_pipeline_progress.json",
+      246
+    ],
+    [
+      "episode_kind.json",
+      42
+    ],
+    [
+      "description_meta.json",
+      3455
+    ],
+    [
+      "story_02_comments_transcript.txt",
+      643
+    ],
+    [
+      "story_02_comments_authoritative.wav",
+      4853838
+    ],
+    [
+      "segment_checklist.json",
+      2862
+    ]
+  ]
+}

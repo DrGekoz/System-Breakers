@@ -23,25 +23,20 @@ if %errorlevel% neq 0 (
     echo [OK] Python found
 )
 
-echo [CHECK] PocketTTS server (port 8769)...
+echo [CHECK] Breeze TTS server (port 8769)...
 curl -s -o nul http://127.0.0.1:8769/health 2>nul
 if %errorlevel% neq 0 (
-    echo [WARN] PocketTTS not running - attempting to start...
-    start "PocketTTS" /B pocket-tts serve --port 8769
-    timeout /t 15 /nobreak >nul
+    echo [WARN] Breeze TTS not running - starting the Breeze stack...
+    call "F:\aaaaaVIBECODING\System Breakers\BreezeTTS-Server.bat"
+    timeout /t 30 /nobreak >nul
 ) else (
-    echo [OK] PocketTTS server running
+    echo [OK] Breeze TTS server running
 )
 
-echo [CHECK] LM Studio (port 1234)...
-curl -s -o nul http://localhost:1234/v1/models 2>nul
-if %errorlevel% neq 0 (
-    echo [WARN] LM Studio not running on port 1234
-    echo        Start LM Studio first, then re-run this.
-    pause
-) else (
-    echo [OK] LM Studio ready
-)
+echo [CHECK] Bonsai pipeline backend...
+echo [OK] Bonsai will start on demand at 12K context with reasoning disabled
+set LLM_PROVIDER=bonsai
+set LLM_MODEL=bonsai-27b-q1_0
 
 echo.
 echo All checks passed! Starting The Crayon Diet...

@@ -1,0 +1,42 @@
+{
+  "report": {
+    "total_sec": 11.36,
+    "voice_sec": 11.36,
+    "held_sec": 0,
+    "held_shots": 0,
+    "clip_music_shots": 0,
+    "shots": 2
+  },
+  "duration_sec": 11.36,
+  "narration_seconds": 11.36,
+  "shots": [
+    {
+      "index": 0,
+      "kind": "narration",
+      "start_sec": 0.0,
+      "duration_sec": 5.68,
+      "visual": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\iceberg\\motion_canvas\\canvas_e5374646bf98c8d8.mp4",
+      "motion": "none",
+      "narration": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\iceberg\\voice\\n000.wav",
+      "narration_text": "An audio codec can turn speech into a stream of compact tokens. Here is the part worth paying attention to. The design matters more than the demo.",
+      "asset_audio": null,
+      "music": "ours",
+      "voice": "over",
+      "label": "iceberg-reveal"
+    },
+    {
+      "index": 1,
+      "kind": "narration",
+      "start_sec": 5.68,
+      "duration_sec": 5.68,
+      "visual": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\iceberg\\motion_canvas\\canvas_22e3aaea4e4a540c.mp4",
+      "motion": "none",
+      "narration": null,
+      "narration_text": "",
+      "asset_audio": null,
+      "music": "ours",
+      "voice": "over",
+      "label": "typewriter"
+    }
+  ]
+}

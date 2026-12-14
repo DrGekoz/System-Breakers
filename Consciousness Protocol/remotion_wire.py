@@ -254,7 +254,7 @@ def _build_timeline(manifest: dict, episode_dir, width: int, height: int,
     tl_dir = Path(str(episode_dir)) / "video"
     tl_dir.mkdir(parents=True, exist_ok=True)
     tl = tl_dir / "timeline.mp4"
-    if tl.is_file() and tl.stat().st_size > 1000:
+    if os.environ.get("REGEN_PARALLAX", "0").strip().lower() not in ("1", "yes", "y", "true") and os.environ.get("REGEN_VIDEO", "0").strip().lower() not in ("1", "yes", "y", "true") and tl.is_file() and tl.stat().st_size > 1000:
         return str(tl)
 
     list_file = _tf.NamedTemporaryFile("w", suffix=".txt", delete=False, encoding="utf-8")
@@ -334,8 +334,9 @@ def render_video(shots, events, audio_mix, out_path, width=2560, height=1440,
                    "--out-dir", str(_parallax_dir),
                    "--fps", str(fps), "--width", str(width),
                    "--height", str(height),
-                   "--model", os.environ.get("REMOTION_PARALLAX_MODEL", "large"),
-                   "--skip-existing"]
+                   "--model", os.environ.get("REMOTION_PARALLAX_MODEL", "large")]
+            if os.environ.get("REGEN_PARALLAX", "0").strip().lower() not in ("1", "yes", "y", "true"):
+                cmd.append("--skip-existing")
             print(f"[PARALLAX] {' '.join(cmd)}")
             try:
                 r = subprocess.run(cmd, capture_output=True, text=True, timeout=7200)
@@ -366,7 +367,7 @@ def render_video(shots, events, audio_mix, out_path, width=2560, height=1440,
                     continue
                 cnum = ev.get("chapterNum", 0)
                 out = _chap_dir / f"chap_{cnum:02d}.mp4"
-                if out.is_file() and out.stat().st_size > 2000:
+                if os.environ.get("REGEN_PARALLAX", "0").strip().lower() not in ("1", "yes", "y", "true") and out.is_file() and out.stat().st_size > 2000:
                     continue
                 dur = max((ev.get("end") or ev.get("start", 0) + 5) - ev.get("start", 0), 2.0)
                 ccmd = [r"F:/ComfyUI_windows_portable/python_embeded/python.exe", str(REMOTION_DIR / "depthflow_render.py"), src,

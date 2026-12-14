@@ -1,0 +1,60 @@
+[QUEUE] launch accepted; checking DRS model config and Python sources
+[QUEUE] source preflight clean (246 modules, 212 advisory notes)
+[QUEUE] preflight complete; starting selected episode stages
+queue: 30..30 (1 episodes), through=upload, prep_ahead=2
+[QUEUE] resumed from queue_status.json: 1 episode records, prep@1 gpu@0 upload@0
+[09:13:26] ep030 gpu: running
+[WEB-QUEUE] live production status synced to GitHub for Netlify
+[WEB-QUEUE] live production status synced to GitHub for Netlify
+[RESUME CACHE] sound: cache miss; running stage (sound cache audit error: ValueError: style manifest source hash mismatch: ('story_01_comments', 1))
+[GPU] reaped stale lock: pid=26160 alive=False age=136s
+[GPU] acquired by lm (pid 28656) for sound:episode_030 stages=['package', 'scrape', 'sound', 'thumbnail']
+[DRS-RUNTIME] PID 21812 is already gone; nothing to stop
+[DRS-RUNTIME] PID 18828 is already gone; nothing to stop
+[DRS-RUNTIME] unloaded DRS Breeze stack and launcher
+[DRS-RUNTIME] GPU free 6600 MiB; llm needs >= 5600 MiB
+[DRS-RUNTIME] loading Gemma 4 via custom llama.cpp server (16K, PID 22144)
+[DRS-RUNTIME] Gemma 4 ready on :8083
+
+===== [narrative-transcripts] C:\Users\josep\AppData\Local\Programs\Python\Python311\python.exe F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\prepare_narrative_assets.py --episode F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\episodes\episode_030 --text-only
+[TEXT ONLY] Narrative transcripts ready for style planning: intro, outro, transition_01
+[STAGE LOG] F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\logs\stage_narrative-transcripts_1792966522.log
+
+===== [real-music-analysis] C:\Users\josep\AppData\Local\Programs\Python\Python311\python.exe F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\analyze_real_music.py
+[AudioMuse] relaunching analysis with isolated CPU-only Python 3.12
+{
+  "complete": true,
+  "tracks": 33,
+  "groups": 17,
+  "total_minutes": 94.6,
+  "shortest_seconds": 90.0,
+  "longest_seconds": 269.173,
+  "analysis": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\cache\\music\\real_music_analysis.json",
+  "report": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\cache\\music\\real_music_analysis.md",
+  "csv": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\cache\\music\\real_music_analysis.csv"
+}
+[STAGE LOG] F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\logs\stage_real-music-analysis_1792966522.log
+
+===== [sound] C:\Users\josep\AppData\Local\Programs\Python\Python311\python.exe F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\sound_stage.py --episode F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\episodes\episode_030
+[sound] plan current for stories [1, 2]
+[sfx] reuse sfx 'paper rustling' from bucket entry 58d3fd69cb84 (requested key 1e5f5dfab4de) - existing asset never regenerated
+[sfx] reuse sfx 'gunshot' from bucket entry c7a6411530ad (requested key 58a6a8423115) - existing asset never regenerated
+[sfx] reuse sfx 'siren' from bucket entry 78c22c0ed85b (requested key 7f8288911a07) - existing asset never regenerated
+[sfx] reuse sfx 'breathing' from bucket entry 633f411a777b (requested key 39425bd644e8) - existing asset never regenerated
+[sfx] reuse sfx 'water drop' from bucket entry 95456e3d1055 (requested key 8ed64c4d0954) - existing asset never regenerated
+[sfx] reuse sfx 'footsteps' from bucket entry e6b59c31733b (requested key 19975277b446) - existing asset never regenerated
+[sfx] reuse sfx 'door slam' from bucket entry 91b8380ceb4c (requested key e71467a362b5) - existing asset never regenerated
+[sfx] reuse sfx 'door open' from bucket entry 90dd5421dcae (requested key 0702e2b98e78) - existing asset never regenerated
+[sfx] reuse sfx 'running footsteps' from bucket entry d0f352f80b4b (requested key 782647d4dd60) - existing asset never regenerated
+[sfx] reuse sfx 'chair scrape' from bucket entry 056bd76c891e (requested key af42eb14069a) - existing asset never regenerated
+[sfx] reuse sfx 'branch snap' from bucket entry 8b4e6f90bf9d (requested key 7eef2e14023f) - existing asset never regenerated
+[sfx] reuse sfx 'digging' from bucket entry 94a625f0c058 (requested key 733488afdbfb) - existing asset never regenerated
+[sfx] reuse sfx 'sawing' from bucket entry 3fee23244097 (requested key 42babdc94d3f) - existing asset never regenerated
+[sfx] reuse sfx 'electricity buzz' from bucket entry bc2c9d887452 (requested key 9f5879e971d2) - existing asset never regenerated
+[sfx] reuse sfx 'leaves rustle' from bucket entry 558593bfadf5 (requested key e911a2a3b4ca) - existing asset never regenerated
+[sfx] reuse sfx 'splash' from bucket entry 95456e3d1055 (requested key 735cb5503988) - existing asset never regenerated
+[sfx] reuse sfx 'intimacy' from bucket entry 87497bec279c (requested key f40dc6ab9d70) - existing asset never regenerated
+[sound] 20 cue(s): 20 cached, 0 generated, 0 failed (0 not in approved source folder) (0.5s)
+[STAGE LOG] F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\logs\stage_sound_1792966526.log
+
+===== [voice-actions] C:\Users\josep\AppData\Local\Programs\Python\Python311\python.exe F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\..\tools\tag_voice_actions.py --episode F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\episodes\episode_030

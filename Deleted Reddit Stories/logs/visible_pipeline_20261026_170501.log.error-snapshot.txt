@@ -1,0 +1,19 @@
+[QUEUE] clearing stale lock (pid 26804)
+[QUEUE] launch accepted; checking DRS model config and Python sources
+[QUEUE] FATAL: undefined names in the pipeline sources:
+   F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\background_planner.py:416:12: undefined name 'secrets'
+   F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\background_planner.py:428:12: undefined name 'secrets'
+   F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\master_episode_pipeline.py:2572:18: undefined name 'pub'
+   F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\master_episode_pipeline.py:2572:47: undefined name 'pub'
+   F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\master_episode_pipeline.py:2578:16: undefined name 'pub'
+   F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\master_episode_pipeline.py:2584:19: undefined name 'pub'
+   F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\master_episode_pipeline.py:2596:14: undefined name 'pub'
+   F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\master_episode_pipeline.py:2661:9: undefined name 'batch_jobs'
+   F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\master_episode_pipeline.py:2662:44: undefined name 'public_root'
+   F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\master_episode_pipeline.py:2664:8: undefined name 'batch_jobs'
+   F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\master_episode_pipeline.py:2666:42: undefined name 'batch_jobs'
+   F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\master_episode_pipeline.py:2685:20: undefined name 'batch_jobs'
+   F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\master_episode_pipeline.py:2718:19: undefined name 'public_root'
+   F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\run_episode.py:393:31: undefined name 'shutil'
+   F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\run_episode.py:396:31: undefined name 'shutil'
+   F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\run_episode.py:399:33: undefined name 'shutil'

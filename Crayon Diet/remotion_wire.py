@@ -131,7 +131,13 @@ def build_manifest(shots: list, events: list, audio_mix: str,
             else max(float(s.get("tts_duration") or s.get("duration") or 2.0)
                      + float(s.get("gap_after") or 0.3), 0.4)
         )
-        ent = {"image": img, "duration": round(dur, 3), "motion": s.get("motion")}
+        # Chapter cards are real timeline shots, not overlays that may replace
+        # the shot occupying the same timestamp. Keep their identity in the
+        # manifest so the fast timeline path can splice only the card's own
+        # segment.
+        ent = {"image": img, "duration": round(dur, 3), "motion": s.get("motion"),
+               "isChapter": bool(s.get("is_chapter") or s.get("isChapter")),
+               "chapterNum": s.get("chapter_num") or s.get("chapterNum")}
         if parallax_dir is not None:
             clip = parallax_dir / f"shot_{i:03d}.mp4"
             if clip.is_file() and clip.stat().st_size > 1000:
@@ -169,9 +175,14 @@ def build_manifest(shots: list, events: list, audio_mix: str,
                     "end": float(w.get("end") or start + 1.2),
                 })
             if not words:
+                # Never pin every word to the phrase start.  Older manifests
+                # may omit Whisper timings, so spread the phrase defensively.
                 base_end = float(ev.get("end") or start + 1.2)
-                for w in str(ev.get("text") or "").split():
-                    words.append({"text": w, "start": start, "end": base_end})
+                raw = str(ev.get("text") or "").split()
+                step = max((base_end - start) / max(len(raw), 1), 0.2)
+                for n, w in enumerate(raw):
+                    ws = start + n * step
+                    words.append({"text": w, "start": ws, "end": min(ws + step, base_end)})
             m_events.append({
                 "kind": "keyword",
                 "words": words,
@@ -184,9 +195,15 @@ def build_manifest(shots: list, events: list, audio_mix: str,
                 "start": start, "file": ev.get("file"), "volume": ev.get("volume"),
             })
 
+    audio_duration = round(_audio_duration(audio_mix), 3) if audio_mix else 0.0
+    shot_total = sum(float(x.get("duration") or 0.0) for x in m_shots)
+    if m_shots and audio_duration > shot_total:
+        m_shots[-1]["duration"] = round(float(m_shots[-1].get("duration") or 0.0) + audio_duration - shot_total, 3)
+
     return {
         "width": width, "height": height, "fps": fps,
         "audioMix": audio_mix,
+        "audioDuration": round(_audio_duration(audio_mix), 3) if audio_mix else 0.0,
         "shots": m_shots, "events": m_events,
     }
 
@@ -203,20 +220,30 @@ def _run_remotion(manifest: dict, out_path: str, cwd: Path,
         return True
     props_path = cwd / "manifest_input.json"
     props_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    total_frames = int(round(float(manifest.get("audioDuration") or 0.0) * float(manifest.get("fps") or 24)))
+    if total_frames:
+        print(f"[REMOTION FRAMES] total={total_frames} rendered=0")
     cmd = [NPX, "remotion", "render", composition, str(out_path),
            "--props", str(props_path)]
     if transparent:
         cmd += ["--codec", "vp8", "--pixel-format", "yuva420p", "--muted"]
     try:
-        r = subprocess.run(cmd, cwd=str(cwd), capture_output=True, text=True,
-                           timeout=7200)
+        print(f"[REMOTION AUDIO] duration={manifest.get('audioDuration', 0)}s fps={manifest.get('fps', 24)}")
+        r = subprocess.Popen(cmd, cwd=str(cwd), stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                             text=True, bufsize=1)
+        for line in r.stdout:
+            line = line.strip()
+            if line:
+                print(f"[REMOTION] {line}", flush=True)
+                pm = re.search(r"(?:rendered|frame)\s+(\d+)\s*/\s*(\d+)", line, re.I)
+                if pm:
+                    print(f"[REMOTION FRAMES] total={pm.group(2)} rendered={pm.group(1)}", flush=True)
+        rc = r.wait(timeout=7200)
     except Exception as e:
         print(f"[REMOTION] launch failed: {e}")
         return False
-    if r.returncode != 0:
-        print(f"[REMOTION] FAILED rc={r.returncode}")
-        print(r.stdout[-1500:])
-        print(r.stderr[-1000:])
+    if rc != 0:
+        print(f"[REMOTION] FAILED rc={rc}")
         return False
     return os.path.isfile(out_path) and os.path.getsize(out_path) > 1000
 
@@ -235,16 +262,21 @@ def _build_timeline(manifest: dict, episode_dir, width: int, height: int,
     t = 0.0
     for s in shots:
         if s.get("video"):
-            clips.append((t, s["video"], s.get("duration", 2.0)))
+            clips.append((t, s["video"], s.get("duration", 2.0),
+                          bool(s.get("isChapter")), s.get("chapterNum")))
         t += s.get("duration", 2.0)
 
-    # splice chapter parallax clips at their event times
+    # Replace only the chapter shot's own segment. Never replace whichever
+    # ordinary shot happens to be under the chapter event timestamp: chapter
+    # cards/TTS are injected into the shot list, so all other shots must remain
+    # present and naturally move later in the timeline.
     for ev in manifest.get("events") or []:
         if ev.get("kind") == "chapter" and ev.get("parallax_video"):
             cstart = float(ev.get("start") or 0.0)
-            for idx, (st, clip, dur) in enumerate(clips):
-                if st <= cstart < st + dur:
-                    clips[idx] = (st, ev["parallax_video"], min(dur, 6.0))
+            cnum = ev.get("chapterNum")
+            for idx, (st, clip, dur, is_chapter, shot_cnum) in enumerate(clips):
+                if is_chapter and (shot_cnum is None or int(shot_cnum) == int(cnum)):
+                    clips[idx] = (st, ev["parallax_video"], dur, is_chapter, shot_cnum)
                     break
 
     if not clips:
@@ -254,12 +286,12 @@ def _build_timeline(manifest: dict, episode_dir, width: int, height: int,
     tl_dir = Path(str(episode_dir)) / "video"
     tl_dir.mkdir(parents=True, exist_ok=True)
     tl = tl_dir / "timeline.mp4"
-    if tl.is_file() and tl.stat().st_size > 1000:
+    if os.environ.get("REGEN_PARALLAX", "0").strip().lower() not in ("1", "yes", "y", "true") and os.environ.get("REGEN_VIDEO", "0").strip().lower() not in ("1", "yes", "y", "true") and tl.is_file() and tl.stat().st_size > 1000:
         return str(tl)
 
     list_file = _tf.NamedTemporaryFile("w", suffix=".txt", delete=False, encoding="utf-8")
     try:
-        for st, clip, dur in clips:
+        for st, clip, dur, _is_chapter, _chapter_num in clips:
             safe = str(clip).replace("'", "'\\''")
             list_file.write(f"file '{safe}'\n")
         list_file.close()
@@ -320,8 +352,26 @@ def render_video(shots, events, audio_mix, out_path, width=2560, height=1440,
     print(f"[REMOTION] {len(manifest.get('shots', []))} shots, "
           f"{len(manifest.get('events', []))} events, {pipeline}")
 
+    # Persist the resolved timeline, including measured chapter start/end
+    # times. The upload/description stage can consume this instead of
+    # recalculating against the pre-injection shot list.
+    if episode_dir:
+        try:
+            timeline_meta = {
+                "audioDuration": manifest.get("audioDuration", 0),
+                "shots": [{"index": i, "start": round(sum(float(x.get("duration") or 0) for x in manifest["shots"][:i]), 3),
+                           "duration": x.get("duration", 0), "isChapter": x.get("isChapter", False),
+                           "chapterNum": x.get("chapterNum")} for i, x in enumerate(manifest.get("shots", []))],
+                "chapters": [e for e in manifest.get("events", []) if e.get("kind") == "chapter"],
+            }
+            Path(episode_dir, "remotion_timeline.json").write_text(
+                json.dumps(timeline_meta, indent=2), encoding="utf-8")
+            print(f"[REMOTION] saved resolved chapter timecodes: {Path(episode_dir, 'remotion_timeline.json')}")
+        except Exception as e:
+            print(f"[REMOTION] warning: could not save timeline metadata: {e}")
+
     # 2) optional parallax pre-render (default ON; REMOTION_PARALLAX=0 disables)
-    if parallax and os.environ.get("REMOTION_PARALLAX", "1") != "0" and episode_dir:
+    if parallax and episode_dir:
         _parallax_dir = Path(episode_dir) / "parallax"
         _parallax_dir.mkdir(parents=True, exist_ok=True)
         shots_json = REMOTION_DIR / "manifest_shots.json"
@@ -334,8 +384,9 @@ def render_video(shots, events, audio_mix, out_path, width=2560, height=1440,
                    "--out-dir", str(_parallax_dir),
                    "--fps", str(fps), "--width", str(width),
                    "--height", str(height),
-                   "--model", os.environ.get("REMOTION_PARALLAX_MODEL", "large"),
-                   "--skip-existing"]
+                   "--model", os.environ.get("REMOTION_PARALLAX_MODEL", "large")]
+            if os.environ.get("REGEN_PARALLAX", "0").strip().lower() not in ("1", "yes", "y", "true"):
+                cmd.append("--skip-existing")
             print(f"[PARALLAX] {' '.join(cmd)}")
             try:
                 r = subprocess.run(cmd, capture_output=True, text=True, timeout=7200)
@@ -366,7 +417,7 @@ def render_video(shots, events, audio_mix, out_path, width=2560, height=1440,
                     continue
                 cnum = ev.get("chapterNum", 0)
                 out = _chap_dir / f"chap_{cnum:02d}.mp4"
-                if out.is_file() and out.stat().st_size > 2000:
+                if os.environ.get("REGEN_PARALLAX", "0").strip().lower() not in ("1", "yes", "y", "true") and out.is_file() and out.stat().st_size > 2000:
                     continue
                 dur = max((ev.get("end") or ev.get("start", 0) + 5) - ev.get("start", 0), 2.0)
                 ccmd = [r"F:/ComfyUI_windows_portable/python_embeded/python.exe", str(REMOTION_DIR / "depthflow_render.py"), src,
@@ -450,8 +501,20 @@ def render_video(shots, events, audio_mix, out_path, width=2560, height=1440,
     print(f"[REMOTION] assets staged in {public_dir}")
 
     # 4) render
-    ok = _run_remotion(manifest, out_path, REMOTION_DIR,
-                       composition=composition)
+    # Remotion is the required renderer. Retry once with a fresh props file
+    # before allowing an explicitly supplied legacy fallback to run.
+    ok = False
+    for attempt in (1, 2):
+        print(f"[REMOTION] render attempt {attempt}/2")
+        ok = _run_remotion(manifest, out_path, REMOTION_DIR,
+                           composition=composition)
+        if ok:
+            break
+        if attempt == 1:
+            try:
+                Path(out_path).unlink(missing_ok=True)
+            except Exception:
+                pass
     if ok:
         return (True, out_path)
 

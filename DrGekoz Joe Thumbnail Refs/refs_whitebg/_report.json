@@ -1,0 +1,202 @@
+[
+  {
+    "name": "angry__collared",
+    "expression": "angry",
+    "outfit": "collared",
+    "pose": "",
+    "aspect": "portrait",
+    "ok": true,
+    "detail": "skipped (valid: ok 1086x1448 bg=252)",
+    "seconds": 0.0
+  },
+  {
+    "name": "angry__hoodie",
+    "expression": "angry",
+    "outfit": "hoodie",
+    "pose": "",
+    "aspect": "portrait",
+    "ok": true,
+    "detail": "skipped (valid: ok 1086x1448 bg=253)",
+    "seconds": 0.0
+  },
+  {
+    "name": "angry__tee",
+    "expression": "angry",
+    "outfit": "tee",
+    "pose": "",
+    "aspect": "portrait",
+    "ok": true,
+    "detail": "skipped (valid: ok 1086x1448 bg=251)",
+    "seconds": 0.0
+  },
+  {
+    "name": "neutral__collared",
+    "expression": "neutral",
+    "outfit": "collared",
+    "pose": "",
+    "aspect": "portrait",
+    "ok": true,
+    "detail": "skipped (valid: ok 1086x1448 bg=252)",
+    "seconds": 0.0
+  },
+  {
+    "name": "neutral__hoodie",
+    "expression": "neutral",
+    "outfit": "hoodie",
+    "pose": "",
+    "aspect": "portrait",
+    "ok": true,
+    "detail": "skipped (valid: ok 1086x1448 bg=252)",
+    "seconds": 0.0
+  },
+  {
+    "name": "neutral__tee",
+    "expression": "neutral",
+    "outfit": "tee",
+    "pose": "",
+    "aspect": "portrait",
+    "ok": true,
+    "detail": "skipped (valid: ok 1086x1448 bg=251)",
+    "seconds": 0.0
+  },
+  {
+    "name": "pointing_left__hoodie",
+    "expression": "neutral",
+    "outfit": "hoodie",
+    "pose": "pointing_left",
+    "aspect": "portrait",
+    "ok": true,
+    "detail": "skipped (valid: ok 1086x1448 bg=254)",
+    "seconds": 0.0
+  },
+  {
+    "name": "pointing_right__hoodie",
+    "expression": "neutral",
+    "outfit": "hoodie",
+    "pose": "pointing_right",
+    "aspect": "portrait",
+    "ok": true,
+    "detail": "skipped (valid: ok 1086x1448 bg=239)",
+    "seconds": 0.0
+  },
+  {
+    "name": "smiling__collared",
+    "expression": "smiling",
+    "outfit": "collared",
+    "pose": "",
+    "aspect": "portrait",
+    "ok": true,
+    "detail": "skipped (valid: ok 1086x1448 bg=254)",
+    "seconds": 0.0
+  },
+  {
+    "name": "smiling__hoodie",
+    "expression": "smiling",
+    "outfit": "hoodie",
+    "pose": "",
+    "aspect": "portrait",
+    "ok": true,
+    "detail": "skipped (valid: ok 1086x1448 bg=251)",
+    "seconds": 0.0
+  },
+  {
+    "name": "smiling__tee",
+    "expression": "smiling",
+    "outfit": "tee",
+    "pose": "",
+    "aspect": "portrait",
+    "ok": true,
+    "detail": "skipped (valid: ok 1086x1448 bg=254)",
+    "seconds": 0.0
+  },
+  {
+    "name": "smug__collared",
+    "expression": "smug",
+    "outfit": "collared",
+    "pose": "",
+    "aspect": "portrait",
+    "ok": true,
+    "detail": "skipped (valid: ok 1086x1448 bg=254)",
+    "seconds": 0.0
+  },
+  {
+    "name": "smug__hoodie",
+    "expression": "smug",
+    "outfit": "hoodie",
+    "pose": "",
+    "aspect": "portrait",
+    "ok": true,
+    "detail": "skipped (valid: ok 1086x1448 bg=248)",
+    "seconds": 0.0
+  },
+  {
+    "name": "smug__tee",
+    "expression": "smug",
+    "outfit": "tee",
+    "pose": "",
+    "aspect": "portrait",
+    "ok": true,
+    "detail": "skipped (valid: ok 1086x1448 bg=245)",
+    "seconds": 0.0
+  },
+  {
+    "name": "surprised__collared",
+    "expression": "surprised",
+    "outfit": "collared",
+    "pose": "",
+    "aspect": "portrait",
+    "ok": true,
+    "detail": "skipped (valid: ok 1086x1448 bg=254)",
+    "seconds": 0.0
+  },
+  {
+    "name": "surprised__hoodie",
+    "expression": "surprised",
+    "outfit": "hoodie",
+    "pose": "",
+    "aspect": "portrait",
+    "ok": true,
+    "detail": "skipped (valid: ok 1086x1448 bg=250)",
+    "seconds": 0.0
+  },
+  {
+    "name": "surprised__tee",
+    "expression": "surprised",
+    "outfit": "tee",
+    "pose": "",
+    "aspect": "portrait",
+    "ok": true,
+    "detail": "skipped (valid: ok 1086x1448 bg=253)",
+    "seconds": 0.0
+  },
+  {
+    "name": "thinking__collared",
+    "expression": "thinking",
+    "outfit": "collared",
+    "pose": "",
+    "aspect": "portrait",
+    "ok": true,
+    "detail": "skipped (valid: ok 1086x1448 bg=251)",
+    "seconds": 0.0
+  },
+  {
+    "name": "thinking__hoodie",
+    "expression": "thinking",
+    "outfit": "hoodie",
+    "pose": "",
+    "aspect": "portrait",
+    "ok": true,
+    "detail": "skipped (valid: ok 1086x1448 bg=246)",
+    "seconds": 0.0
+  },
+  {
+    "name": "thinking__tee",
+    "expression": "thinking",
+    "outfit": "tee",
+    "pose": "",
+    "aspect": "portrait",
+    "ok": true,
+    "detail": "skipped (valid: ok 1086x1448 bg=252)",
+    "seconds": 0.0
+  }
+]

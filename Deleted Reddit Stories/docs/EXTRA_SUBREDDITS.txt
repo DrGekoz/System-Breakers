@@ -1,0 +1,9 @@
+# Subreddits that do not yet appear in any episode's story_*.json.
+# cache_subreddit_icons.py merges this list with every episode's subreddit.
+# HARD RULE: every entry here must have a real PNG in
+# cache/reddit_subreddit_icons/ before its episode is rendered - the Reddit
+# header on the text cards has no fallback.
+
+# EP16 - reddit user shortstory1
+horrorstories
+creepypasta

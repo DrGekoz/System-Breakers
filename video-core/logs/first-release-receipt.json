@@ -1,0 +1,11 @@
+{
+  "sauce": {
+    "error": "Command '['C:\\\\Users\\\\josep\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python311\\\\python.exe', '-u', '-m', 'video_core.episode', '--show', 'sauce', '--episode', '1']' returned non-zero exit status 1."
+  },
+  "iceberg": {
+    "error": "Command '['C:\\\\Users\\\\josep\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python311\\\\python.exe', '-u', '-m', 'video_core.episode', '--show', 'iceberg', '--episode', '1']' returned non-zero exit status 1."
+  },
+  "radio": {
+    "error": "Command '['C:\\\\Users\\\\josep\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python311\\\\python.exe', '-u', '-m', 'video_core.episode', '--show', 'radio', '--episode', '2']' returned non-zero exit status 1."
+  }
+}

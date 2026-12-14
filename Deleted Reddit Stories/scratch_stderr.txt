@@ -1,0 +1,51 @@
+[16:42:17] fetching owner comment history
+[16:42:18] owner: 96 comments
+[16:42:24] 9 story megathreads: ['1wqwp80', '1wrdfqj', '1wrhpkw', '1wrhrkp', '1wrhsgs', '1wrht46', '1wrhtrj', '1wrhukg', '1wrhuty']
+[16:42:24] trees needed: 11 (megathreads + delivery threads)
+[16:42:27] tree 1wk6xwi: 1 comments
+[16:42:32] tree 1wlj6ni: 4 comments
+[16:42:37] tree 1wqwp80: 7 comments
+[16:42:42] tree 1wrdfqj: 46 comments
+[16:42:50] tree 1wrhpkw: 13 comments
+[16:42:56] tree 1wrhrkp: 11 comments
+[16:43:01] tree 1wrhsgs: 5 comments
+[16:43:06] tree 1wrht46: 25 comments
+[16:43:11] tree 1wrhtrj: 16 comments
+[16:43:16] tree 1wrhukg: 37 comments
+[16:43:21] tree 1wrhuty: 6 comments
+[16:43:23] deliveries resolved: 26 (26 attributed)
+[16:43:29] shipped stories: 156
+[16:43:36] queue source bodies loaded: 88/88
+[16:43:36] unnotified authors: ['LimeSkittleFanClub', 'MeticulousAnxiety', 'TerraForgeHR', 'Titanicjoyrider', 'defygypsi']
+[16:43:36] permission-reply authors: ['ContactCultural2850', 'Finnzyy', 'Flout0n', 'Hopeful-Indication-3', 'Hot-Competition4797', 'LOWMAN11-38', 'ResponsibleCellist69', 'Rocket_SixtyNine', 'The_Last_Something', 'Which_Republic4558', 'faeriequeenRK']
+  [retry 1] HTTP Error 422: Unprocessable Entity
+[16:43:45] profile The_Last_Something: 48 posts -> 3 new candidates
+[16:43:47] profile faeriequeenRK: 12 posts -> 0 new candidates
+  [retry 1] HTTP Error 422: Unprocessable Entity
+[16:43:58] profile ContactCultural2850: 39 posts -> 0 new candidates
+[16:44:03] profile Finnzyy: 100 posts -> 1 new candidates
+[16:44:08] profile Flout0n: 29 posts -> 0 new candidates
+[16:44:13] profile Hopeful-Indication-3: 100 posts -> 0 new candidates
+[16:44:18] profile Hot-Competition4797: 43 posts -> 0 new candidates
+[16:44:28] profile LOWMAN11-38: 100 posts -> 1 new candidates
+[16:44:34] profile ResponsibleCellist69: 68 posts -> 0 new candidates
+  [retry 1] HTTP Error 422: Unprocessable Entity
+[16:44:44] profile Rocket_SixtyNine: 100 posts -> 0 new candidates
+[16:44:46] profile Which_Republic4558: 100 posts -> 0 new candidates
+[16:44:54] profile LimeSkittleFanClub: 51 posts -> 4 new candidates
+[16:45:38] profile MeticulousAnxiety: 100 posts -> 10 new candidates
+[16:45:49] profile TerraForgeHR: 67 posts -> 10 new candidates
+[16:46:26] profile Titanicjoyrider: 39 posts -> 1 new candidates
+[16:46:28] submission comments: 88
+[16:46:50] new stories after body-level duplicate screen: 27; skipped 3 crossposts
+[16:46:50] new stories to queue: The_Last_Something "Survival Instinct" [profile:The_Last_Something]; The_Last_Something "Mandragora" [profile:The_Last_Something]; The_Last_Something "We Took the Long Way Home - Part 4" [profile:The_Last_Something]; LOWMAN11-38 "The Fangs of Dracula IV" [profile:LOWMAN11-38]; LimeSkittleFanClub "[HR] 800 Grit [Part 3/3]" [profile:LimeSkittleFanClub]; LimeSkittleFanClub "[HR] 800 Grit [Part 2/3]" [profile:LimeSkittleFanClub]; LimeSkittleFanClub "[HR] 800 Grit [Part 1/3]" [profile:LimeSkittleFanClub]; MeticulousAnxiety "Any Way The Wind Blows" [profile:MeticulousAnxiety]; MeticulousAnxiety "My Girlfriend Keeps Calling To Me From T" [profile:MeticulousAnxiety]; MeticulousAnxiety "A Ballad of Two Beanstalks" [profile:MeticulousAnxiety]; MeticulousAnxiety "I Haven't Seen My Dad In 10 Years. Now H" [profile:MeticulousAnxiety]; MeticulousAnxiety "Ode to the Creeps: SHOUTOUT" [profile:MeticulousAnxiety]; MeticulousAnxiety "Brain Strike In The Imagination Void" [profile:MeticulousAnxiety]; MeticulousAnxiety "Terror & Starvation" [profile:MeticulousAnxiety]; MeticulousAnxiety "You make me want to shout... out" [profile:MeticulousAnxiety]; MeticulousAnxiety "Campfire Tales: Colby & Maria" [profile:MeticulousAnxiety]; MeticulousAnxiety "Campfire Tales: Benny & Ronald" [profile:MeticulousAnxiety]; TerraForgeHR "In Memoriam" [profile:TerraForgeHR]; TerraForgeHR "A walk with Pop-Pop" [profile:TerraForgeHR]; TerraForgeHR "State Licensed Sin" [profile:TerraForgeHR]; TerraForgeHR "Anthology ending." [profile:TerraForgeHR]; TerraForgeHR "I'm Right Here!" [profile:TerraForgeHR]; TerraForgeHR "The Incubator" [profile:TerraForgeHR]; TerraForgeHR "Anything Once" [profile:TerraForgeHR]; TerraForgeHR "Wheel of Terror" [profile:TerraForgeHR]; TerraForgeHR "Still." [profile:TerraForgeHR]; Titanicjoyrider "A Fare Price: From the personal archive " [profile:Titanicjoyrider]
+[16:46:50] adding EP32: ['1lg2pra', '1l9aho5', '1ipgzzm', '1x18cav', '1pq9jsu', '1ppi5ve', '1ponrsf', '1w3mvmv', '1vnnqwo', '1vn0z23', '1vm2e8h', '1vgzg5f', '1vcmj2m', '1v98dnj', '1v2filp', '1uzrybx', '1uzrxjc', '1vihm4y', '1v7kyt0', '1v3kwc0', '1ug9f3a', '1tnv8e1', '1t451vt', '1sygvbe', '1swr87j', '1sa4pz3', '1wtp642']
+[16:46:57] ForgeHR - Still.
+     https://www.reddit.com/r/FictionWriting/comments/1sa4pz3/
+     442 words -> 2m 57s
+  27. Titanicjoyrider - A Fare Price: From the personal archive of DI Thorne
+     https://www.reddit.com/r/Odd_directions/comments/1wtp642/
+     6,907 words -> 46m 03s
+
+APPLIED. backup -> Episode Queue.txt.bak_pre_add_ep32_20261009
+queue now holds: EP25, EP26, EP27, EP28, EP29, EP30, EP31, EP32

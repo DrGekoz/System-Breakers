@@ -1,0 +1,56 @@
+{
+  "report": {
+    "total_sec": 12.64,
+    "voice_sec": 12.64,
+    "held_sec": 0,
+    "held_shots": 0,
+    "clip_music_shots": 0,
+    "shots": 3
+  },
+  "duration_sec": 12.64,
+  "narration_seconds": 12.64,
+  "shots": [
+    {
+      "index": 0,
+      "kind": "narration",
+      "start_sec": 0.0,
+      "duration_sec": 4.213,
+      "visual": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\sauce\\motion_canvas\\canvas_9b4cf664666462b4.mp4",
+      "motion": "none",
+      "narration": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\sauce\\voice\\n000.wav",
+      "narration_text": "Audio dot C P P runs speech models in a native C plus plus engine. Here is the part worth paying attention to. The design matters more than the demo.",
+      "asset_audio": null,
+      "music": "ours",
+      "voice": "over",
+      "label": "index-card-flip"
+    },
+    {
+      "index": 1,
+      "kind": "narration",
+      "start_sec": 4.213,
+      "duration_sec": 4.213,
+      "visual": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\sauce\\motion_canvas\\canvas_a33c22875c34ed09.mp4",
+      "motion": "none",
+      "narration": null,
+      "narration_text": "",
+      "asset_audio": null,
+      "music": "ours",
+      "voice": "over",
+      "label": "typewriter"
+    },
+    {
+      "index": 2,
+      "kind": "narration",
+      "start_sec": 8.426,
+      "duration_sec": 4.214,
+      "visual": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\sauce\\motion_canvas\\canvas_ca42812193a826b1.mp4",
+      "motion": "none",
+      "narration": null,
+      "narration_text": "",
+      "asset_audio": null,
+      "music": "ours",
+      "voice": "over",
+      "label": "index-card-flip"
+    }
+  ]
+}

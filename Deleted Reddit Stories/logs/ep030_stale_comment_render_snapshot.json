@@ -1,0 +1,192 @@
+{
+  "created_at": 1792969962.8340795,
+  "episode": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030",
+  "reason": "detected final render timeline referencing pre-fix comment Synctoon output; stopped before publishing",
+  "manifest_comment_rows": [
+    {
+      "order": 47,
+      "kind": "comments",
+      "video": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\synctoon\\story_01_comments.before_emoji_tts_fix.bak\\story_01_comments_cards_composited.mp4",
+      "audio": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\story_01_comments_authoritative.wav",
+      "duration": 16.08,
+      "verified": true,
+      "story": 1,
+      "final_card_held": true,
+      "effects_verified": true,
+      "background": "F:\\aaaaaVIBECODING\\System Breakers\\synctoon\\core\\images\\backgrounds\\haunted_motel_room.mp4",
+      "background_plate": "haunted_motel_room",
+      "adaptive_frame_cache": {
+        "verified": true,
+        "schema": "drs-synctoon-adaptive-frame-cache/1",
+        "renderer_version": "geko-composer-2026-10-20-v1",
+        "unique_frames": 70,
+        "timeline_frames": 386,
+        "hits": 59,
+        "misses": 11,
+        "cache_root": "F:\\aaaaaVIBECODING\\System Breakers\\synctoon\\core\\images\\characters\\geko\\frame_cache"
+      },
+      "synctoon_stage_timing_seconds": {
+        "audio_normalization": 0.164,
+        "audio_duration_probe": 0.044,
+        "synctoon_alignment_and_frame_generation": 415.279,
+        "frame_map_and_numbered_png_staging": 0.824,
+        "ffmpeg_transparent_qtrle_encode": 4.031,
+        "ffmpeg_background_audio_composite": 6.562,
+        "ffmpeg_cached_effect_pass": 50.709
+      }
+    }
+  ],
+  "master_pipeline_comment_state": {
+    "segment_dir": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\synctoon\\story_01_comments",
+    "audio": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\story_01_comments_authoritative.wav",
+    "final": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\synctoon\\story_01_comments\\story_01_comments_cards_composited.mp4",
+    "video": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\synctoon\\story_01_comments\\story_01_comments_cards_composited.mp4",
+    "background": "F:\\aaaaaVIBECODING\\System Breakers\\synctoon\\core\\images\\backgrounds\\haunted_motel_room.mp4",
+    "background_plate": "haunted_motel_room",
+    "checklist": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\synctoon\\story_01_comments\\segment_checklist.json",
+    "synctoon": true,
+    "effects_verified": true,
+    "effects_backend": "ffmpeg_cached_loop",
+    "effects_receipt": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\synctoon\\story_01_comments\\story_01_comments_final_remotion_effects.mp4.effects.json",
+    "audio_probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "pcm_s16le",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "channels": 1,
+          "r_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "duration": "16.080000",
+        "size": "1543758"
+      }
+    },
+    "final_probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "hevc",
+          "codec_type": "video",
+          "width": 2560,
+          "height": 1440,
+          "r_frame_rate": "30/1"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "channels": 2,
+          "r_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "duration": "16.080000",
+        "size": "4309713"
+      }
+    },
+    "status": "verified"
+  },
+  "comment_segment_files": [
+    {
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\synctoon\\story_01_comments\\audio_normalization.json",
+      "bytes": 427,
+      "mtime": 1792967444.2388797
+    },
+    {
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\synctoon\\story_01_comments\\segment_checklist.json",
+      "bytes": 4199,
+      "mtime": 1792968094.1240866
+    },
+    {
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\synctoon\\story_01_comments\\segment_timing.json",
+      "bytes": 1681,
+      "mtime": 1792968094.125112
+    },
+    {
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\synctoon\\story_01_comments\\story_01_comments.mp4",
+      "bytes": 13387362,
+      "mtime": 1792968032.6299825
+    },
+    {
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\synctoon\\story_01_comments\\story_01_comments_audio_0db.wav",
+      "bytes": 1850958,
+      "mtime": 1792967444.1688921
+    },
+    {
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\synctoon\\story_01_comments\\story_01_comments_final_remotion_effects.mp4",
+      "bytes": 28253020,
+      "mtime": 1792968091.2986925
+    },
+    {
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\synctoon\\story_01_comments\\story_01_comments_final_remotion_effects.mp4.effects.json",
+      "bytes": 1080,
+      "mtime": 1792968094.0473256
+    },
+    {
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\synctoon\\story_01_comments\\story_01_comments_transparent.mov",
+      "bytes": 154972532,
+      "mtime": 1792968023.076377
+    },
+    {
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\synctoon\\story_01_comments\\whisper.alignment.json",
+      "bytes": 7527,
+      "mtime": 1792967543.1480598
+    },
+    {
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\synctoon\\story_01_comments.before_emoji_tts_fix.bak\\audio_normalization.json",
+      "bytes": 427,
+      "mtime": 1792923916.8258927
+    },
+    {
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\synctoon\\story_01_comments.before_emoji_tts_fix.bak\\segment_checklist.json",
+      "bytes": 4201,
+      "mtime": 1792924394.492139
+    },
+    {
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\synctoon\\story_01_comments.before_emoji_tts_fix.bak\\segment_timing.json",
+      "bytes": 1683,
+      "mtime": 1792924394.493219
+    },
+    {
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\synctoon\\story_01_comments.before_emoji_tts_fix.bak\\story_01_comments.mp4",
+      "bytes": 11335779,
+      "mtime": 1792924343.5978403
+    },
+    {
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\synctoon\\story_01_comments.before_emoji_tts_fix.bak\\story_01_comments_audio_0db.wav",
+      "bytes": 1543758,
+      "mtime": 1792923916.7685578
+    },
+    {
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\synctoon\\story_01_comments.before_emoji_tts_fix.bak\\story_01_comments_cards_composited.mp4",
+      "bytes": 4309713,
+      "mtime": 1792924397.3997471
+    },
+    {
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\synctoon\\story_01_comments.before_emoji_tts_fix.bak\\story_01_comments_final_remotion_effects.mp4",
+      "bytes": 23403917,
+      "mtime": 1792924392.8706086
+    },
+    {
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\synctoon\\story_01_comments.before_emoji_tts_fix.bak\\story_01_comments_final_remotion_effects.mp4.effects.json",
+      "bytes": 1079,
+      "mtime": 1792924394.4354517
+    },
+    {
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\synctoon\\story_01_comments.before_emoji_tts_fix.bak\\story_01_comments_transparent.mov",
+      "bytes": 132516572,
+      "mtime": 1792924337.1244054
+    },
+    {
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\synctoon\\story_01_comments.before_emoji_tts_fix.bak\\whisper.alignment.json",
+      "bytes": 6780,
+      "mtime": 1792923930.1215773
+    }
+  ],
+  "log_tail": "vc_nvenc -preset p7 -rc vbr -cq 28 -b:v 0 -pix_fmt yuv420p -r 30000/1001 -video_track_timescale 30000 -c:a aac -b:a 96k -ar 48000 -ac 2 -shortest F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\render_chunks\\asset_00041.mp4\n[PROGRESS] 26.6% assembly: asset_00041.mp4 0.0/0.8 min\n[PROGRESS] 27.1% assembly: asset_00041.mp4 0.6/0.8 min\n[RUN] C:\\Users\\josep\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-8.1.1-full_build\\bin\\ffmpeg.exe -y -v error -hwaccel cuda -stream_loop -1 -i F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\assets\\backgrounds\\asylum patient standing creepy dolly forward glitching vcr effect.mp4 -loop 1 -i F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\cards\\story_01\\group_0020.png -i F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\tts_paragraphs\\story_01\\0040.wav -filter_complex [0:v]scale=2560:1440:force_original_aspect_ratio=increase,crop=2560:1440,format=yuv420p[bg];[1:v]format=rgba[card];[bg][card]overlay=0:0:shortest=1,trim=duration=54.720000,setpts=PTS-STARTPTS,fps=30000/1001[v] -map [v] -map 2:a:0 -t 54.720000 -c:v hevc_nvenc -preset p7 -rc vbr -cq 28 -b:v 0 -pix_fmt yuv420p -r 30000/1001 -video_track_timescale 30000 -c:a aac -b:a 96k -ar 48000 -ac 2 -shortest F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\render_chunks\\asset_00042.mp4\n[PROGRESS] 27.3% assembly: asset_00042.mp4 0.0/0.9 min\n[PROGRESS] 27.8% assembly: asset_00042.mp4 0.6/0.9 min\n[RUN] C:\\Users\\josep\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-8.1.1-full_build\\bin\\ffmpeg.exe -y -v error -hwaccel cuda -stream_loop -1 -i F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\assets\\backgrounds\\asylum patient standing creepy dolly forward glitching vcr effect.mp4 -loop 1 -i F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\cards\\story_01\\group_0021.png -i F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\tts_paragraphs\\story_01\\0041.wav -filter_complex [0:v]scale=2560:1440:force_original_aspect_ratio=increase,crop=2560:1440,format=yuv420p[bg];[1:v]format=rgba[card];[bg][card]overlay=0:0:shortest=1,trim=duration=48.560000,setpts=PTS-STARTPTS,fps=30000/1001[v] -map [v] -map 2:a:0 -t 48.560000 -c:v hevc_nvenc -preset p7 -rc vbr -cq 28 -b:v 0 -pix_fmt yuv420p -r 30000/1001 -video_track_timescale 30000 -c:a aac -b:a 96k -ar 48000 -ac 2 -shortest F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\render_chunks\\asset_00043.mp4\n[PROGRESS] 28.0% assembly: asset_00043.mp4 0.0/0.8 min\n[PROGRESS] 28.5% assembly: asset_00043.mp4 0.6/0.8 min\n[RUN] C:\\Users\\josep\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-8.1.1-full_build\\bin\\ffmpeg.exe -y -v error -hwaccel cuda -stream_loop -1 -i F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\assets\\backgrounds\\asylum patient standing creepy dolly forward glitching vcr effect.mp4 -loop 1 -i F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\cards\\story_01\\group_0021.png -i F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\tts_paragraphs\\story_01\\0042.wav -filter_complex [0:v]scale=2560:1440:force_original_aspect_ratio=increase,crop=2560:1440,format=yuv420p[bg];[1:v]format=rgba[card];[bg][card]overlay=0:0:shortest=1,trim=duration=53.120000,setpts=PTS-STARTPTS,fps=30000/1001[v] -map [v] -map 2:a:0 -t 53.120000 -c:v hevc_nvenc -preset p7 -rc vbr -cq 28 -b:v 0 -pix_fmt yuv420p -r 30000/1001 -video_track_timescale 30000 -c:a aac -b:a 96k -ar 48000 -ac 2 -shortest F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\render_chunks\\asset_00044.mp4\n[PROGRESS] 28.7% assembly: asset_00044.mp4 0.0/0.9 min\n[PROGRESS] 29.2% assembly: asset_00044.mp4 0.6/0.9 min\n[RUN] C:\\Users\\josep\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-8.1.1-full_build\\bin\\ffmpeg.exe -y -v error -hwaccel cuda -stream_loop -1 -i F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\assets\\backgrounds\\asylum patient standing creepy dolly forward glitching vcr effect.mp4 -loop 1 -i F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\cards\\story_01\\group_0021.png -i F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\tts_paragraphs\\story_01\\0043.wav -filter_complex [0:v]scale=2560:1440:force_original_aspect_ratio=increase,crop=2560:1440,format=yuv420p[bg];[1:v]format=rgba[card];[bg][card]overlay=0:0:shortest=1,trim=duration=23.840000,setpts=PTS-STARTPTS,fps=30000/1001[v] -map [v] -map 2:a:0 -t 23.840000 -c:v hevc_nvenc -preset p7 -rc vbr -cq 28 -b:v 0 -pix_fmt yuv420p -r 30000/1001 -video_track_timescale 30000 -c:a aac -b:a 96k -ar 48000 -ac 2 -shortest F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\render_chunks\\asset_00045.mp4\n[PROGRESS] 29.4% assembly: asset_00045.mp4 0.0/0.4 min\n[RUN] C:\\Users\\josep\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-8.1.1-full_build\\bin\\ffmpeg.exe -y -v error -i F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\synctoon\\story_01_comments.before_emoji_tts_fix.bak\\story_01_comments_cards_composited.mp4 -vf format=yuv420p,fps=30000/1001 -af loudnorm=I=-16:LRA=7:TP=-1:print_format=json -c:v hevc_nvenc -preset p7 -rc vbr -cq 28 -b:v 0 -pix_fmt yuv420p -r 30000/1001 -video_track_timescale 30000 -c:a aac -b:a 96k -ar 48000 -ac 2 -movflags +faststart F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\render_chunks\\asset_00046.mp4\n[PROGRESS] 29.7% assembly: asset_00046.mp4 0.0/0.3 min\n[RUN] C:\\Users\\josep\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-8.1.1-full_build\\bin\\ffmpeg.exe -y -v error -i F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\synctoon\\transition_01\\transition_01_final_remotion_effects.mp4 -vf format=yuv420p,fps=30000/1001 -af loudnorm=I=-16:LRA=7:TP=-1:print_format=json -c:v hevc_nvenc -preset p7 -rc vbr -cq 28 -b:v 0 -pix_fmt yuv420p -r 30000/1001 -video_track_timescale 30000 -c:a aac -b:a 96k -ar 48000 -ac 2 -movflags +faststart F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\render_chunks\\asset_00047.mp4\n[PROGRESS] 29.9% assembly: asset_00047.mp4 0.0/2.2 min\n[PROGRESS] 30.4% assembly: asset_00047.mp4 0.6/2.2 min\n[PROGRESS] 30.9% assembly: asset_00047.mp4 1.2/2.2 min\n[PROGRESS] 31.4% assembly: asset_00047.mp4 1.9/2.2 min\n[RUN] C:\\Users\\josep\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-8.1.1-full_build\\bin\\ffmpeg.exe -y -v error -i F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\title_renders\\title_02_final.mp4 -vf format=yuv420p,fps=30000/1001 -c:v hevc_nvenc -preset p7 -rc vbr -cq 28 -b:v 0 -pix_fmt yuv420p -r 30000/1001 -video_track_timescale 30000 -c:a aac -b:a 96k -ar 48000 -ac 2 -movflags +faststart F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\render_chunks\\asset_00048.mp4\n[PROGRESS] 31.7% assembly: asset_00048.mp4 0.0/0.2 min\n[RUN] C:\\Users\\josep\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-8.1.1-full_build\\bin\\ffmpeg.exe -y -v error -hwaccel cuda -stream_loop -1 -i F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\assets\\backgrounds\\cabin in the woods.mp4 -loop 1 -i F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\cards\\story_02\\group_0001.png -i F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\tts_paragraphs\\story_02\\0001.wav -filter_complex [0:v]scale=2560:1440:force_original_aspect_ratio=increase,crop=2560:1440,format=yuv420p[bg];[1:v]format=rgba[card];[bg][card]overlay=0:0:shortest=1,trim=duration=50.640000,setpts=PTS-STARTPTS,fps=30000/1001[v] -map [v] -map 2:a:0 -t 50.640000 -c:v hevc_nvenc -preset p7 -rc vbr -cq 28 -b:v 0 -pix_fmt yuv420p -r 30000/1001 -video_track_timescale 30000 -c:a aac -b:a 96k -ar 48000 -ac 2 -shortest F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\render_chunks\\asset_00049.mp4\n[PROGRESS] 31.9% assembly: asset_00049.mp4 0.0/0.8 min\n[PROGRESS] 32.4% assembly: asset_00049.mp4 0.6/0.8 min\n[RUN] C:\\Users\\josep\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-8.1.1-full_build\\bin\\ffmpeg.exe -y -v error -hwaccel cuda -stream_loop -1 -i F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\assets\\backgrounds\\cabin in the woods.mp4 -loop 1 -i F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\cards\\story_02\\group_0001.png -i F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\tts_paragraphs\\story_02\\0002.wav -filter_complex [0:v]scale=2560:1440:force_original_aspect_ratio=increase,crop=2560:1440,format=yuv420p[bg];[1:v]format=rgba[card];[bg][card]overlay=0:0:shortest=1,trim=duration=54.320000,setpts=PTS-STARTPTS,fps=30000/1001[v] -map [v] -map 2:a:0 -t 54.320000 -c:v hevc_nvenc -preset p7 -rc vbr -cq 28 -b:v 0 -pix_fmt yuv420p -r 30000/1001 -video_track_timescale 30000 -c:a aac -b:a 96k -ar 48000 -ac 2 -shortest F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\render_chunks\\asset_00050.mp4\n[PROGRESS] 32.5% assembly: asset_00050.mp4 0.0/0.9 min\n[PROGRESS] 33.0% assembly: asset_00050.mp4 0.6/0.9 min\n[RUN] C:\\Users\\josep\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-8.1.1-full_build\\bin\\ffmpeg.exe -y -v error -hwaccel cuda -stream_loop -1 -i F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\assets\\backgrounds\\cabin in the woods.mp4 -loop 1 -i F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\cards\\story_02\\group_0002.png -i F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\tts_paragraphs\\story_02\\0003.wav -filter_complex [0:v]scale=2560:1440:force_original_aspect_ratio=increase,crop=2560:1440,format=yuv420p[bg];[1:v]format=rgba[card];[bg][card]overlay=0:0:shortest=1,trim=duration=49.440000,setpts=PTS-STARTPTS,fps=30000/1001[v] -map [v] -map 2:a:0 -t 49.440000 -c:v hevc_nvenc -preset p7 -rc vbr -cq 28 -b:v 0 -pix_fmt yuv420p -r 30000/1001 -video_track_timescale 30000 -c:a aac -b:a 96k -ar 48000 -ac 2 -shortest F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\render_chunks\\asset_00051.mp4\n[PROGRESS] 33.3% assembly: asset_00051.mp4 0.0/0.8 min\n[PROGRESS] 33.8% assembly: asset_00051.mp4 0.6/0.8 min\n[RUN] C:\\Users\\josep\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-8.1.1-full_build\\bin\\ffmpeg.exe -y -v error -hwaccel cuda -stream_loop -1 -i F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\assets\\backgrounds\\cabin in the woods.mp4 -loop 1 -i F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\cards\\story_02\\group_0002.png -i F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\tts_paragraphs\\story_02\\0004.wav -filter_complex [0:v]scale=2560:1440:force_original_aspect_ratio=increase,crop=2560:1440,format=yuv420p[bg];[1:v]format=rgba[card];[bg][card]overlay=0:0:shortest=1,trim=duration=46.560000,setpts=PTS-STARTPTS,fps=30000/1001[v] -map [v] -map 2:a:0 -t 46.560000 -c:v hevc_nvenc -preset p7 -rc vbr -cq 28 -b:v 0 -pix_fmt yuv420p -r 30000/1001 -video_track_timescale 30000 -c:a aac -b:a 96k -ar 48000 -ac 2 -shortest F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030\\render_chunks\\asset_00052.mp4\n[PROGRESS] 33.9% assembly: asset_00052.mp4 0.0/0.8 min\n"
+}

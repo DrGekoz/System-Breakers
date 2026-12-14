@@ -1,0 +1,70 @@
+{
+  "show": "iceberg",
+  "number": 0,
+  "slug": "editorial-smoke",
+  "root": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\deepseek-editorial\\iceberg",
+  "title": "",
+  "created": "2026-12-03T22:49:15",
+  "entries": [
+    {
+      "title": "Opus",
+      "url": "https://opus-codec.org/",
+      "tier": 1,
+      "summary": "Opus is an open audio codec for interactive speech and music over the internet."
+    },
+    {
+      "title": "Codec2",
+      "url": "https://github.com/drowe67/codec2",
+      "tier": 3,
+      "summary": "Codec2 is a low-bit-rate speech codec designed for communications, including use over radio. It models speech so it can send fewer bits."
+    }
+  ],
+  "script": [
+    {
+      "kind": "cold_open",
+      "title": "Cold open",
+      "paragraphs": [
+        "This is an iceberg about audio codecs, descending from the codec you use without noticing to speech squeezed through radio. Most people never get past the top."
+      ]
+    },
+    {
+      "kind": "item",
+      "source_id": "S01",
+      "url": "https://opus-codec.org/",
+      "title": "Opus",
+      "tier": 1,
+      "paragraphs": [
+        "Tier one: Opus. Opus is an open audio codec for interactive speech and music over the internet. It is the familiar surface: the codec under calls and streaming, doing its work without you noticing."
+      ]
+    },
+    {
+      "kind": "item",
+      "source_id": "S02",
+      "url": "https://github.com/drowe67/codec2",
+      "title": "Codec2",
+      "tier": 3,
+      "paragraphs": [
+        "Tier three: Codec2. Codec2 is a low-bit-rate speech codec designed for communications, including use over radio. It models speech so it can send fewer bits, which matters where bandwidth is tight. That is the documented design; the deeper implications are inferred."
+      ]
+    },
+    {
+      "kind": "sign_off",
+      "title": "Sign off",
+      "paragraphs": [
+        "This has been Iceberg Videos."
+      ]
+    }
+  ],
+  "stages": {
+    "script": {
+      "name": "script",
+      "status": "done",
+      "detail": "109 validated words, ~1.0 min",
+      "seconds": 106.2
+    }
+  },
+  "video": "",
+  "thumbnail": "",
+  "duration_sec": 0.0,
+  "warnings": []
+}

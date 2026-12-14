@@ -1,0 +1,350 @@
+"""GEKZ Radio: one article, chosen by YouTube demand vs competition, then researched properly.
+
+Three stages, each independently re-runnable and each fail-open where a failure should not cost the
+episode:
+
+  1. **pick**     fresh RSS -> candidate articles -> deterministic YouTube SEO score -> one winner.
+                  No editorial opinion is involved; the numbers decide.
+  2. **research** the winner is decomposed into sub-queries, searched, extracted, gap-checked, and
+                  synthesised into a dossier where every claim carries the source it came from.
+  3. **brief**    the dossier becomes the script writer's context, and the claim->source map becomes
+                  ``citations.json`` for on-screen chips and the description.
+
+The research loop is a headless port of hermes-deep-research: a cron at 3 am must not depend on a
+gateway plugin being loaded.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import urllib.parse
+import urllib.request
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from .llm import LLM, LLMError
+
+UA = {"User-Agent": "Mozilla/5.0 (compatible; GEKZ-pipeline/1.1)"}
+YT_API = "https://www.googleapis.com/youtube/v3/"
+SEARCH_TIMEOUT = 25
+
+
+# --------------------------------------------------------------------------- youtube scoring
+
+
+def _yt_get(token: str, endpoint: str, params: dict) -> dict:
+    url = f"{YT_API}{endpoint}?{urllib.parse.urlencode(params)}"
+    req = urllib.request.Request(url, headers={**UA, "Authorization": f"Bearer {token}"})
+    with urllib.request.urlopen(req, timeout=SEARCH_TIMEOUT) as resp:
+        return json.loads(resp.read().decode("utf-8", "replace"))
+
+
+def _token() -> str:
+    """Reuse the publishing token: the same channel reads and uploads."""
+    from . import publish  # noqa: PLC0415 - avoid a circular import at module load
+
+    credentials = publish.CREDENTIALS
+    if not credentials.is_file():
+        raise RuntimeError(f"no GEKZ YouTube credentials at {credentials}")
+    from google.auth.transport.requests import Request  # noqa: PLC0415
+    from google.oauth2.credentials import Credentials  # noqa: PLC0415
+
+    creds = Credentials.from_authorized_user_file(str(credentials))
+    if creds.expired and creds.refresh_token:
+        creds.refresh(Request())
+    return creds.token
+
+
+def key_phrase(title: str, limit: int = 6) -> str:
+    """A searchable phrase from a headline: drop filler, keep the substance."""
+    words = re.findall(r"[A-Za-z0-9][A-Za-z0-9'\-\.]*", title or "")
+    stop = {"the", "a", "an", "and", "or", "of", "to", "in", "for", "on", "with", "is", "are", "was",
+            "were", "this", "that", "it", "its", "as", "at", "by", "from", "has", "have", "had",
+            "new", "says", "said", "after", "over", "into", "about", "will", "can", "could", "why",
+            "how", "what", "when", "who", "you", "your", "we", "they", "their", "not", "but"}
+    kept = [w for w in words if w.lower() not in stop]
+    return " ".join(kept[:limit]) or (words[0] if words else "")
+
+
+def score_candidate(token: str, article: dict, now_iso: str | None = None) -> dict:
+    """Demand (how much the topic is watched) vs room to rank (who already owns it)."""
+    phrase = key_phrase(article.get("title", ""))
+    if not phrase:
+        return {"phrase": "", "demand": 0.0, "room": 0.0, "score": 0.0, "results": 0}
+    try:
+        search = _yt_get(token, "search", {
+            "part": "snippet", "q": phrase, "type": "video", "maxResults": 25,
+            "order": "viewCount", "publishedAfter": "2024-01-01T00:00:00Z",
+        })
+    except Exception as exc:  # noqa: BLE001 - a failed lookup must not kill discovery
+        return {"phrase": phrase, "demand": 0.0, "room": 0.0, "score": 0.0, "results": 0,
+                "error": str(exc)[:120]}
+
+    ids = [item["id"]["videoId"] for item in search.get("items", []) if item.get("id", {}).get("videoId")]
+    if not ids:
+        return {"phrase": phrase, "demand": 0.0, "room": 1.0, "score": 0.0, "results": 0}
+
+    try:
+        stats = _yt_get(token, "videos", {"part": "statistics,snippet", "id": ",".join(ids)})
+    except Exception:  # noqa: BLE001
+        stats = {"items": []}
+
+    views = []
+    ages_days = []
+    big_channels = 0
+    for item in stats.get("items", []):
+        try:
+            value = int(item.get("statistics", {}).get("viewCount", 0))
+        except ValueError:
+            value = 0
+        views.append(value)
+        published = (item.get("snippet", {}).get("publishedAt") or "")[:10]
+        age = _days_since(published)
+        if age is not None:
+            ages_days.append(age)
+        channel_id = item.get("snippet", {}).get("channelId")
+        if channel_id and value > 1_000_000:
+            big_channels += 1
+
+    views.sort()
+    median_views = views[len(views) // 2] if views else 0
+    demand = min(1.0, (sum(views) / max(1, len(views))) / 2_000_000)
+    # room to rank: quiet recent topics with few big channels in them
+    freshness = 1.0 - min(1.0, (sorted(ages_days)[len(ages_days) // 2] / 365) if ages_days else 1.0)
+    smallness = 1.0 - (big_channels / max(1, len(views)))
+    room = 0.5 * smallness + 0.5 * freshness
+    score = 0.6 * demand + 0.4 * room
+    return {
+        "phrase": phrase,
+        "demand": round(demand, 4),
+        "room": round(room, 4),
+        "score": round(score, 4),
+        "results": len(views),
+        "median_views": median_views,
+        "big_channels": big_channels,
+    }
+
+
+def _days_since(iso_date: str) -> float | None:
+    import datetime as dt
+
+    try:
+        then = dt.date.fromisoformat(iso_date)
+    except (TypeError, ValueError):
+        return None
+    return max(0.0, (dt.date.today() - then).days)
+
+
+def pick_article(entries: list[dict], token: str | None = None, limit: int = 12) -> dict:
+    """Score the freshest candidates and return the winner with its scores attached."""
+    token = token or _token()
+    scored = []
+    for article in entries[:max(1, limit)]:
+        result = score_candidate(token, article)
+        scored.append({**article, "seo": result})
+    scored.sort(key=lambda a: (-a["seo"].get("score", 0.0), a.get("published", "")))
+    winner = scored[0] if scored else {}
+    if winner:
+        winner["candidates"] = [
+            {"title": a.get("title", ""), "url": a.get("url", ""), "score": a["seo"].get("score", 0.0),
+             "demand": a["seo"].get("demand", 0.0), "room": a["seo"].get("room", 0.0)}
+            for a in scored
+        ]
+    return winner
+
+
+# --------------------------------------------------------------------------- research
+
+
+@dataclass
+class Dossier:
+    question: str
+    claims: list[dict] = field(default_factory=list)
+    timeline: list[dict] = field(default_factory=list)
+    numbers: list[dict] = field(default_factory=list)
+    quotes: list[dict] = field(default_factory=list)
+    sources: list[dict] = field(default_factory=list)
+    gaps: list[str] = field(default_factory=list)
+
+    def as_dict(self) -> dict:
+        return {
+            "question": self.question,
+            "claims": self.claims,
+            "timeline": self.timeline,
+            "numbers": self.numbers,
+            "quotes": self.quotes,
+            "sources": self.sources,
+            "gaps": self.gaps,
+        }
+
+
+def _web_search(query: str, limit: int = 8) -> list[dict]:
+    """DuckDuckGo HTML endpoint — no key, no account, fine at one article a night."""
+    url = "https://html.duckduckgo.com/html/?" + urllib.parse.urlencode({"q": query})
+    try:
+        req = urllib.request.Request(url, headers=UA)
+        with urllib.request.urlopen(req, timeout=SEARCH_TIMEOUT) as resp:
+            html = resp.read().decode("utf-8", "replace")
+    except Exception:  # noqa: BLE001
+        return []
+    results = []
+    for match in re.finditer(
+        r'<a[^>]+class="result__a"[^>]+href="([^"]+)"[^>]*>(.*?)</a>', html, re.S
+    ):
+        href, title = match.group(1), re.sub(r"<[^>]+>", "", match.group(2))
+        href = urllib.parse.unquote(href)
+        if "duckduckgo.com/l/?uddg=" in href:
+            href = urllib.parse.unquote(href.split("uddg=", 1)[1].split("&", 1)[0])
+        if href.startswith("http"):
+            results.append({"url": href, "title": " ".join(title.split())})
+        if len(results) >= limit:
+            break
+    return results
+
+
+def _extract(url: str, limit: int = 4000) -> str:
+    try:
+        req = urllib.request.Request(url, headers=UA)
+        with urllib.request.urlopen(req, timeout=SEARCH_TIMEOUT) as resp:
+            raw = resp.read(600_000).decode("utf-8", "replace")
+    except Exception:  # noqa: BLE001
+        return ""
+    from bs4 import BeautifulSoup  # noqa: PLC0415
+
+    soup = BeautifulSoup(raw, "html.parser")
+    for tag in soup(["script", "style", "nav", "footer", "header", "aside", "form", "iframe"]):
+        tag.decompose()
+    paragraphs = [p.get_text(" ", strip=True) for p in soup.find_all("p")]
+    text = " ".join(p for p in paragraphs if len(p) > 60)
+    return " ".join(text.split())[:limit]
+
+
+def research(article: dict, llm: LLM, llm_subqueries: int = 5, gap_rounds: int = 2,
+             target_sources: int = 15) -> Dossier:
+    """Iterative research: decompose, search, read, find the gaps, repeat, then synthesise."""
+    question = article.get("title") or ""
+    seed_url = article.get("url") or ""
+    dossier = Dossier(question=question)
+    seen: set[str] = set()
+    corpus: list[dict] = []
+
+    def add_source(url: str, title: str, text: str) -> None:
+        if not url or url in seen or not text:
+            return
+        seen.add(url)
+        corpus.append({"url": url, "title": title or url, "text": text})
+
+    if seed_url:
+        add_source(seed_url, question, _extract(seed_url))
+    summary = (article.get("summary") or "")[:1500]
+
+    queries: list[str] = []
+    try:
+        plan = llm.json_call(
+            "You plan research. Reply with JSON only.",
+            f"Article headline: {question}\nSummary: {summary}\n\n"
+            f"Return JSON: {{\"queries\": [\"<{llm_subqueries} specific search queries>\"]}} "
+            "Each query should target a different angle: primary reporting, numbers, timeline, "
+            "the company or people involved, and criticism or counter-claims.",
+            temperature=0.4, max_tokens=600,
+        )
+        queries = [str(q) for q in (plan.get("queries") or []) if str(q).strip()][:llm_subqueries]
+    except (LLMError, ValueError):
+        queries = [question]
+
+    for round_no in range(gap_rounds + 1):
+        for query in queries:
+            for hit in _web_search(query, limit=6):
+                if hit["url"] in seen or len(corpus) >= target_sources:
+                    continue
+                add_source(hit["url"], hit["title"], _extract(hit["url"]))
+        if round_no == gap_rounds or len(corpus) >= target_sources:
+            break
+        try:
+            gap = llm.json_call(
+                "You audit research coverage. Reply with JSON only.",
+                "Question: " + question + "\n\nSources so far:\n"
+                + "\n".join(f"- {s['title']} :: {s['text'][:220]}" for s in corpus[:20])
+                + "\n\nReturn JSON: {\"gaps\":[\"<what is still missing>\"],"
+                  "\"queries\":[\"<searches to fill them>\"]}",
+                temperature=0.4, max_tokens=700,
+            )
+            dossier.gaps = [str(g) for g in (gap.get("gaps") or [])][:6]
+            queries = [str(q) for q in (gap.get("queries") or [])][:4] or queries
+        except (LLMError, ValueError):
+            break
+
+    for i, source in enumerate(corpus):
+        source["id"] = f"S{i + 1}"
+    dossier.sources = [{"id": s["id"], "url": s["url"], "title": s["title"]} for s in corpus]
+
+    if not corpus:
+        return dossier
+
+    try:
+        synthesis = llm.json_call(
+            "You are a fact-checked research assistant. Reply with JSON only. "
+            "Never state anything the sources do not support, and never invent a source id.",
+            "Question: " + question + "\n\nSources:\n"
+            + "\n\n".join(f"[{s['id']}] {s['title']}\n{s['text'][:1200]}" for s in corpus)
+            + "\n\nReturn JSON: {\"claims\":[{\"text\":\"<one factual sentence>\","
+              "\"source_id\":\"<S number>\"}],\"timeline\":[{\"when\":\"<date or phase>\","
+              "\"what\":\"<event>\"}],\"numbers\":[{\"label\":\"<what it measures>\","
+              "\"value\":<number>,\"unit\":\"<%|USD|...>\",\"source_id\":\"<S number>\"}],"
+              "\"quotes\":[{\"text\":\"<verbatim quote>\",\"who\":\"<speaker>\","
+              "\"source_id\":\"<S number>\"}]}",
+            temperature=0.3, max_tokens=4000,
+        )
+    except (LLMError, ValueError):
+        return dossier
+
+    valid_ids = {s["id"] for s in corpus}
+    for claim in synthesis.get("claims") or []:
+        if str(claim.get("source_id")) not in valid_ids:
+            continue
+        dossier.claims.append({"text": str(claim.get("text", ""))[:400],
+                               "source_id": claim["source_id"]})
+    for row in synthesis.get("numbers") or []:
+        if str(row.get("source_id")) not in valid_ids:
+            continue
+        dossier.numbers.append(row)
+    dossier.timeline = synthesis.get("timeline") or []
+    dossier.quotes = [q for q in (synthesis.get("quotes") or [])
+                      if str(q.get("source_id")) in valid_ids]
+    return dossier
+
+
+def write_dossier(dossier: Dossier, root: Path) -> Path:
+    root.mkdir(parents=True, exist_ok=True)
+    path = root / "research.json"
+    path.write_text(json.dumps(dossier.as_dict(), indent=1, ensure_ascii=False), encoding="utf-8")
+    (root / "citations.json").write_text(json.dumps({
+        "question": dossier.question,
+        "sources": dossier.sources,
+        "claims": dossier.claims,
+    }, indent=1, ensure_ascii=False), encoding="utf-8")
+    return path
+
+
+def script_context(dossier: Dossier, article: dict, limit_claims: int = 60) -> str:
+    """What the writer is given: claims it may use, each with the id it must cite."""
+    lines = [f"Single story: {article.get('title','')}",
+             f"Primary source: {article.get('url','')}",
+             f"Other coverage: {len(dossier.sources)} sources"]
+    if dossier.timeline:
+        lines.append("Timeline: " + "; ".join(
+            f"{row.get('when','')} {row.get('what','')}" for row in dossier.timeline[:8]))
+    if dossier.numbers:
+        lines.append("Verified numbers: " + "; ".join(
+            f"{n.get('label','')} {n.get('value','')}{n.get('unit','')}" for n in dossier.numbers[:10]))
+    lines.append("Claims (cite the id when you use one):")
+    for claim in dossier.claims[:limit_claims]:
+        lines.append(f"- [{claim['source_id']}] {claim['text']}")
+    return "\n".join(lines)
+
+
+def description_sources(dossier: Dossier) -> str:
+    if not dossier.sources:
+        return ""
+    return "Sources:\n" + "\n".join(f"- {s['title']} {s['url']}" for s in dossier.sources[:20])

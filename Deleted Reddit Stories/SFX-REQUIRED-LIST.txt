@@ -1,0 +1,629 @@
+SFX REQUIRED LIST - Deleted Reddit Stories
+========================================================================
+generated 2026-10-10 01:13 | 187 sound concepts
+
+Source of truth: python/sfx_concepts.py (the pipeline's own lexicon).
+'fired' = occurrences across the story text of episodes 001-025 (24 of the 25
+have transcripts; ep003 predates the format). 174 of 187 concepts fire.
+
+HOW TO USE WITH THE TORRENT: match the ALIASES line against filenames.
+Grab 3 variants per concept where the pack has them - the pipeline picks one
+per cue and normalises level itself. Prefer SHORT DRY one-shots; anything that
+is a sustained environment (rain, crowd, forest, bar, school...) is used as a
+LOOP and is tagged [LOOP] below.
+
+
+### ANIMALS (9)
+------------------------------------------------------------------------
+wild animal   fired 70x in 14 eps
+    aliases: wild animal, wolf, wolves, bear, coyote, fox, owl, deer, elk, moose, cougar, bobcat, raccoon, possum, opossum, badger
+    search : wild animal
+dog bark   fired 67x in 14 eps
+    aliases: dog bark, bark, growl, howl, snarl, whine, dog, dogs, puppy
+    search : dog barking
+cat   fired 60x in 12 eps
+    aliases: cat, meow, purr, hiss, cats, kitten
+    search : cat meowing
+insects   fired 43x in 15 eps
+    aliases: insects, buzz, crickets, bugs, mosquito, flies, buzzing, locust
+    search : crickets insects
+horse   fired 39x in 5 eps
+    aliases: horse, gallop, neigh, horses, hooves, trotted, canter
+    search : horse hooves
+livestock   fired 32x in 14 eps
+    aliases: livestock, cow, cattle, sheep, goat, pig, pigs, chickens, rooster, donkey, llama
+    search : farm animals
+bird   fired 21x in 9 eps
+    aliases: bird, chirp, flap, caw, birds, sparrow, robin, wings, crow, magpie, pigeon, seagull
+    search : birds chirping
+rat   fired 13x in 5 eps
+    aliases: rat, scurry, rats, mouse, mice, scratching, walls, rodent
+    search : rat scurrying
+snake   fired 7x in 6 eps
+    aliases: snake, rattle, hiss, serpent
+    search : snake hiss
+
+### BODY (15)
+------------------------------------------------------------------------
+scream   fired 184x in 24 eps
+    aliases: scream, screams, shriek, screech, yelp, wailed
+    search : screaming
+breathing   fired 179x in 22 eps
+    aliases: breathing, breath, exhal, inhal, hyperventilat, gasp, sigh, panted
+    search : breathing
+laughter   fired 161x in 23 eps
+    aliases: laughter, laughs, giggl, chuckl, snort, laugh, howled
+    search : laughter
+crying   fired 141x in 19 eps
+    aliases: crying, sob, whimper, cried, wept, weeping, tears, bawled
+    search : crying sobbing
+shout   fired 100x in 22 eps
+    aliases: shout, yell, holler, barked, called, out, roared
+    search : shouting
+whisper   fired 91x in 17 eps
+    aliases: whisper, whispers, murmur, mutter, under, breath
+    search : whispering
+swallow drink   fired 70x in 18 eps
+    aliases: swallow drink, swallow, gulp, drank, drinking, sipped, chugged
+    search : drinking gulp
+intimacy   fired 59x in 18 eps
+    aliases: intimacy, moan, grunt, undress, bedroom, intimate, clothes, came, off
+    search : intimacy
+kiss   fired 45x in 12 eps
+    aliases: kiss, peck, cheek, making, out
+    search : kiss
+vomit   fired 38x in 14 eps
+    aliases: vomit, puk, retch, threw, throwing, nauseous
+    search : vomiting
+cough   fired 26x in 12 eps
+    aliases: cough, wheez, cleared, throat, choked, gagged
+    search : coughing
+heartbeat   fired 21x in 14 eps
+    aliases: heartbeat, heart, pound, rac, thump, hammer, pulse
+    search : heartbeat
+knuckles crack   fired 8x in 7 eps
+    aliases: knuckles crack, neck, back, knuckles, cracked, stretched
+    search : knuckles cracking
+sneeze   fired 3x in 2 eps
+    aliases: sneeze, sniff
+    search : sneezing
+finger snap   fired 1x in 1 eps
+    aliases: finger snap, snapped, fingers, snap, clapped, hands
+    search : finger snap
+
+### HOUSE (19)
+------------------------------------------------------------------------
+window   fired 91x in 16 eps
+    aliases: window, shutters, windowpane, pane, shutter, sash, slid, opened, shut
+    search : window opening
+lock click   fired 82x in 20 eps
+    aliases: lock click, locks, latch, lock, deadbolt, bolt, slid, tumblers, turned, key
+    search : door lock
+door open   fired 40x in 14 eps
+    aliases: door open, opens, door, front, back, screen, gate, opened, swung, open, creaked, slid, eased, pushed, pulled, forced
+    search : door opening
+clock tick   fired 28x in 7 eps
+    aliases: clock tick, clock, ticking, tick, tock, mantel, grandfather, wall
+    search : clock ticking
+keys   fired 27x in 14 eps
+    aliases: keys, jingled, keychain, keyring, key, ring, jingle, fob
+    search : keys jingling
+drawer   fired 26x in 10 eps
+    aliases: drawer, drawers, cabinet, cupboard, hutch, kitchen, nightstand
+    search : drawer opening
+clock chime   fired 23x in 6 eps
+    aliases: clock chime, one, two, three, four, five, six, seven, eight, nine, ten, eleven, twelve, chimed, chime, struck
+    search : clock chime bells
+knock   fired 20x in 9 eps
+    aliases: knock, knocks, raps, pound, hammer, tapp, door, window, wall, glass, wood, frame, rap
+    search : knocking on door
+alarm beep   fired 19x in 11 eps
+    aliases: alarm beep, beeps, alarm, clock, beep, woke, buzzed
+    search : alarm clock
+fridge   fired 13x in 8 eps
+    aliases: fridge, refrigerator, freezer, icebox
+    search : fridge hum
+door close   fired 12x in 7 eps
+    aliases: door close, clos, shut, door, front, back, screen, gate, closed, clicked, banged, pulled, eased
+    search : door closing
+blinds   fired 10x in 5 eps
+    aliases: blinds, curtains, drapes, drew, pulled, venetian
+    search : blinds curtains
+zipper   fired 10x in 4 eps
+    aliases: zipper, zips, zip, unzipped, zipped
+    search : zipper
+appliance beep   fired 10x in 4 eps
+    aliases: appliance beep, microwave, kettle, washing, machine, dryer, dishwasher, oven, toaster
+    search : microwave beep
+doorbell cctv   fired 9x in 3 eps
+    aliases: doorbell cctv, keypad, security, system, cctv, alarm, panel, code, pad
+    search : security keypad beep
+gate creak   fired 8x in 4 eps
+    aliases: gate creak, gate, garden, iron, field
+    search : gate creaking
+doorbell   fired 6x in 4 eps
+    aliases: doorbell, door, bell, buzzer, intercom, rang
+    search : doorbell
+door slam   fired 5x in 4 eps
+    aliases: door slam, slams, bangs, kick, door, gate, slammed, banged, smashed, slam, bang
+    search : door slamming
+light switch   fired 3x in 3 eps
+    aliases: light switch, switch, off, came, went, light, flipped, turned, hit, lights
+    search : light switch
+
+### MEDICAL (4)
+------------------------------------------------------------------------
+medical tools   fired 7x in 7 eps
+    aliases: medical tools, scalpel, syringe, needle, surgical, instruments, drip, pump, stethoscope
+    search : medical instruments
+heart monitor   fired 6x in 5 eps
+    aliases: heart monitor, heart, monitor, beeping, machine, vitals
+    search : hospital monitor beep
+gurney   fired 4x in 4 eps
+    aliases: gurney, stretcher, wheelchair, hospital
+    search : gurney wheels
+flatline   fired 2x in 2 eps
+    aliases: flatline, resuscitat, code, blue, defibrillator, paddles
+    search : flatline defibrillator
+
+### MISC (12)
+------------------------------------------------------------------------
+child   fired 399x in 24 eps
+    aliases: child, kid, kids, toddler, boy, girl, playground
+    search : children playing
+shoes   fired 38x in 16 eps
+    aliases: shoes, boots, heels, sneakers, slippers, laces, sandals
+    search : shoes boots
+baby cry   fired 34x in 8 eps
+    aliases: baby cry, baby, infant, newborn, cried, like
+    search : baby crying
+bed sheets   fired 34x in 13 eps
+    aliases: bed sheets, sheets, pillow, duvet, comforter, blanket
+    search : bed sheets
+toy   fired 31x in 12 eps
+    aliases: toy, toys, lego, blocks, dolls, action, figure
+    search : toys
+button   fired 19x in 8 eps
+    aliases: button, buttons, zip, unbuttoned
+    search : button
+belt buckle   fired 15x in 8 eps
+    aliases: belt buckle, belt, unbuckled, buckle, buckled
+    search : belt buckle
+cupboard   fired 13x in 8 eps
+    aliases: cupboard, pantry, shelf, shelves
+    search : cupboard
+cutlery   fired 9x in 3 eps
+    aliases: cutlery, fork, knife, spoon
+    search : cutlery
+newspaper   fired 6x in 5 eps
+    aliases: newspaper, headline, classifieds, paperboy
+    search : newspaper
+laundry   fired 6x in 3 eps
+    aliases: laundry, washing, machine, dryer, hamper
+    search : laundry machine
+mailbox  [RARE]   fired 0x in 0 eps
+    aliases: mailbox, mail, slot, letterbox, drop
+    search : mailbox
+
+### MOVEMENT (18)
+------------------------------------------------------------------------
+footsteps   fired 436x in 24 eps
+    aliases: footsteps, walked, walking, walks, walk, steps, stepped, stepping, strode, crept, creeping, tiptoed, tiptoes, wandered, marching, marched
+    search : footsteps
+running footsteps   fired 218x in 24 eps
+    aliases: running footsteps, ran, running, sprinted, sprint, rushed, rushing, dashed, bolted, fled, jogged, chased, charging, charged
+    search : running footsteps
+cloth rustle   fired 160x in 21 eps
+    aliases: cloth rustle, rustle, rustl, fabric, clothes, clothing, sheets, blanket, duvet, jacket
+    search : cloth rustling
+camera shutter   fired 156x in 18 eps
+    aliases: camera shutter, photo, picture, camera, snapped, shutter, filmed, recorded, selfie
+    search : camera shutter
+paper rustle   fired 134x in 19 eps
+    aliases: paper rustle, crinkle, shuffle, paper, letter, note, envelope, pages, unfolded, papers
+    search : paper rustling
+stairs   fired 90x in 18 eps
+    aliases: stairs, staircase, stairwell, upstairs, downstairs, newel
+    search : stairs footsteps
+page turn   fired 86x in 18 eps
+    aliases: page turn, turned, page, flipped, through, book, journal, diary, notebook, magazine, novel, reading
+    search : page turning
+writing   fired 69x in 17 eps
+    aliases: writing, scribble, wrote, pen, pencil, signed, scratched, out, notepad
+    search : writing on paper
+creak   fired 46x in 18 eps
+    aliases: creak, creaks, groan, squeak, moan, hinge, floorboard, floorboards, settling
+    search : creaking
+footsteps on leaves   fired 39x in 16 eps
+    aliases: footsteps on leaves, snapped, crunch, brush, leaves, foliage, undergrowth, twigs, bushes, through
+    search : leaves footsteps
+typing   fired 22x in 7 eps
+    aliases: typing, clatter, typed, keyboard, laptop, texted, keys
+    search : keyboard typing
+mud squelch   fired 20x in 9 eps
+    aliases: mud squelch, squelch, mud, muddy, sloshed, through, sank
+    search : mud walking
+match strike   fired 17x in 7 eps
+    aliases: match strike, cigarette, joint, candle, match, matches, struck, lighter, lit, flicked
+    search : match striking
+candle blow   fired 14x in 7 eps
+    aliases: candle blow, owing, flicker, candle, candlelight, out, wax
+    search : blowing out candle
+snow footsteps   fired 13x in 5 eps
+    aliases: snow footsteps, crunch, snow, snowy, slush
+    search : snow footsteps
+footsteps on gravel   fired 7x in 6 eps
+    aliases: footsteps on gravel, crunch, gravel, driveway, pebbles, crunching, underfoot
+    search : gravel footsteps
+chair scrape   fired 6x in 1 eps
+    aliases: chair scrape, chair, stool, scraped, scraping, slid, sliding, dragged, pulled, out
+    search : chair scraping
+bed creak   fired 6x in 3 eps
+    aliases: bed creak, creak, spring, squeak, mattress, bedsprings, lay, down, crawled, sat
+    search : bed creaking
+
+### MUSIC (8)
+------------------------------------------------------------------------
+singing   fired 32x in 12 eps
+    aliases: singing, hum, sang, song, melody, choir
+    search : singing humming
+bell   fired 24x in 8 eps
+    aliases: bell, bells, ding, dinged
+    search : bell
+whistle   fired 9x in 4 eps
+    aliases: whistle, whistl, referee
+    search : whistle
+violin   fired 6x in 6 eps
+    aliases: violin, fiddle, strings
+    search : violin
+guitar   fired 5x in 3 eps
+    aliases: guitar, strum, chords, acoustic
+    search : guitar
+drums   fired 1x in 1 eps
+    aliases: drums, drumming, drum, beat, drummer
+    search : drums
+piano  [RARE]   fired 0x in 0 eps
+    aliases: piano, keys, pianist
+    search : piano
+music box  [RARE]   fired 0x in 0 eps
+    aliases: music box, music, box, wind-up, toy, carousel, played
+    search : music box
+
+### NATURE (10)
+------------------------------------------------------------------------
+forest ambience  [LOOP]   fired 159x in 18 eps
+    aliases: forest ambience, forest, woods, woodland, trees, pines, thicket, grove
+    search : forest ambience
+fire  [LOOP]   fired 131x in 22 eps
+    aliases: fire, burns, flames, burn, fireplace, bonfire, campfire, wildfire, smoke
+    search : fire crackling
+ocean waves  [LOOP]   fired 110x in 16 eps
+    aliases: ocean waves, ocean, sea, waves, shore, beach, surf, tide, lake, waterfront
+    search : ocean waves
+rocks fall  [LOOP]   fired 36x in 14 eps
+    aliases: rocks fall, rocks, fell, hit, skittered, stones, boulders, pebbles, gravel, rock
+    search : rocks falling
+stream water  [LOOP]   fired 31x in 9 eps
+    aliases: stream water, river, creek, stream, brook, rapids, waterfall
+    search : stream creek
+flood  [LOOP]   fired 17x in 8 eps
+    aliases: flood, rising, water, rushed, torrent
+    search : flood water
+tornado  [LOOP]   fired 5x in 4 eps
+    aliases: tornado, twister, funnel, cloud, cyclone, hurricane
+    search : tornado wind
+earthquake  [LOOP]   fired 2x in 2 eps
+    aliases: earthquake, shook, rumbled, vibrated, tremor, ground, aftershock
+    search : earthquake rumble
+tree fall  [RARE][LOOP]   fired 0x in 0 eps
+    aliases: tree fall, crash, branch, snapped, broke, cracked, tree, fell, toppled, timber, limb
+    search : tree falling
+avalanche  [RARE][LOOP]   fired 0x in 0 eps
+    aliases: avalanche, rockslide, mudslide, landslide
+    search : avalanche rockslide
+
+### OBJECTS (15)
+------------------------------------------------------------------------
+bottle   fired 610x in 23 eps
+    aliases: bottle, bottles, can, beer, soda, flask, thermos, jar
+    search : bottle
+coins   fired 107x in 23 eps
+    aliases: coins, jangled, change, quarters, pennies, jangle, cash, register, till, money
+    search : coins
+dishes clatter   fired 61x in 14 eps
+    aliases: dishes clatter, clatter, dishes, plates, bowls, cutlery, silverware, utensils, pots, pans, cupboard, doors
+    search : dishes clattering
+chain rattle   fired 21x in 11 eps
+    aliases: chain rattle, shackled, chains, chained, padlock, shackle
+    search : chain rattling
+ball bounce   fired 19x in 9 eps
+    aliases: ball bounce, dribbl, ball, basketball, football, soccer, bounced
+    search : ball bouncing
+cup set down   fired 16x in 9 eps
+    aliases: cup set down, cup, mug, glass, down, coffee, set, placed
+    search : cup set down
+toolbox clank   fired 14x in 9 eps
+    aliases: toolbox clank, wrench, hammer, tool, clank, toolbox, tools, spanner, dropped
+    search : tools clanking
+glass clink   fired 10x in 8 eps
+    aliases: glass clink, clink, toast, clanked, glasses, cheers, raised, glass
+    search : glass clinking
+handcuffs   fired 9x in 5 eps
+    aliases: handcuffs, cuffed, zip, ties, restraints, shackled, arrested, him
+    search : handcuffs
+swing   fired 9x in 5 eps
+    aliases: swing, swingset, set, chain
+    search : swing set
+glass break   fired 8x in 7 eps
+    aliases: glass break, glass, window, mirror, vase, jar, windshield, shatter, bottle, broke, smashed, exploded, shards
+    search : glass breaking
+rope strain   fired 7x in 6 eps
+    aliases: rope strain, creak, rope, strained, against, tied, knot, harness
+    search : rope
+balloon pop   fired 3x in 1 eps
+    aliases: balloon pop, balloon, balloons
+    search : balloon pop
+metal clang   fired 1x in 1 eps
+    aliases: metal clang, clang, clunk, hit, struck, bang, against, metal, bars, pipe, radiator, banged
+    search : metal clang
+board game   fired 1x in 1 eps
+    aliases: board game, roll, board, game, dice, shuffled, cards, dealt, deck, poker, checkers, chess
+    search : board game dice
+
+### PARANORMAL (7)
+------------------------------------------------------------------------
+silence   fired 141x in 22 eps
+    aliases: silence, quiet, silent, dead, not, sound, hush, than
+    search : silence
+scare sting   fired 96x in 22 eps
+    aliases: scare sting, suddenly, out, nowhere, without, warning, startled, jumped, flinched, spun, around, heart, skipped
+    search : scare sting
+ghost whisper   fired 83x in 18 eps
+    aliases: ghost whisper, possess, haunt, ghost, spirits, entity, entities, paranormal, apparition, shadow, figure, phantom
+    search : ghost whisper
+tension riser   fired 38x in 16 eps
+    aliases: tension riser, tension, dread, ominous, sense, something, wrong, silence, fell, air, changed
+    search : tension riser
+demonic growl   fired 16x in 7 eps
+    aliases: demonic growl, exorcism, growl, behind, demon, demonic, devil, exorcise, inhuman, unholy
+    search : demonic growl
+static interference   fired 2x in 2 eps
+    aliases: static interference, interference, white, noise, static, burst, signal, cut, dead, air
+    search : static interference
+ringing ears   fired 2x in 2 eps
+    aliases: ringing ears, ears, rang, ringing, tinnitus
+    search : ringing ears tinnitus
+
+### PUBLIC (17)
+------------------------------------------------------------------------
+crowd murmur  [LOOP]   fired 407x in 24 eps
+    aliases: crowd murmur, voices, crowd, people, murmur, chatter, audience, spectators, busy, street, commuters
+    search : crowd murmur
+school ambience  [LOOP]   fired 190x in 20 eps
+    aliases: school ambience, school, classroom, students, lockers, hallway, campus, lecture
+    search : school ambience
+bar ambience  [LOOP]   fired 74x in 15 eps
+    aliases: bar ambience, bar, pub, restaurant, diner, tavern, nightclub, club, lounge
+    search : bar ambience
+train station  [LOOP]   fired 57x in 13 eps
+    aliases: train station, station, platform, announcement, system, intercom, departure
+    search : train station
+gym  [LOOP]   fired 55x in 16 eps
+    aliases: gym, weights, dumbbells, treadmill, boxing, punching, bag
+    search : gym
+farm  [LOOP]   fired 51x in 13 eps
+    aliases: farm, barn, tractor, silo, fields, orchard
+    search : farm
+office ambience  [LOOP]   fired 46x in 9 eps
+    aliases: office ambience, office, cubicle, printer, photocopier, conference, room, workplace, meeting
+    search : office ambience
+factory  [LOOP]   fired 46x in 7 eps
+    aliases: factory, machinery, conveyor, industrial, warehouse
+    search : factory
+church ambience  [LOOP]   fired 43x in 12 eps
+    aliases: church ambience, church, chapel, cathedral, pews, hymns, prayer, funeral, mass
+    search : church ambience
+pool swim  [LOOP]   fired 41x in 15 eps
+    aliases: pool swim, pool, swimming, swam, diving, board, hot, tub, jacuzzi
+    search : swimming pool
+camping  [LOOP]   fired 38x in 7 eps
+    aliases: camping, camp, tent, sleeping, bag, trail
+    search : camping
+elevator  [LOOP]   fired 25x in 8 eps
+    aliases: elevator, ding, lift
+    search : elevator
+supermarket  [LOOP]   fired 17x in 8 eps
+    aliases: supermarket, grocery, checkout, aisle, shopping, cart, scanner, beep
+    search : supermarket
+construction  [LOOP]   fired 10x in 4 eps
+    aliases: construction, jackhammer, drilling, building, site, scaffold, crane
+    search : construction site
+applause  [LOOP]   fired 9x in 6 eps
+    aliases: applause, clap, cheers, cheer, standing, ovation
+    search : applause
+airport  [LOOP]   fired 4x in 3 eps
+    aliases: airport, terminal, boarding, gate, announcement, check-in
+    search : airport
+casino  [LOOP]   fired 3x in 1 eps
+    aliases: casino, slot, machine, poker, chips, gambling, roulette
+    search : casino
+
+### TECH (9)
+------------------------------------------------------------------------
+tv static   fired 103x in 21 eps
+    aliases: tv static, television, radio, static, broadcast, news, report, channel, infomercial, commercial
+    search : tv radio static
+computer   fired 25x in 10 eps
+    aliases: computer, hum, laptop, monitor, hard, drive, server, machine, desktop
+    search : computer
+vhs tape   fired 21x in 5 eps
+    aliases: vhs tape, video, tape, cassette, rewind, deck, recorder
+    search : vhs tape
+phone vibrate   fired 14x in 9 eps
+    aliases: phone vibrate, vibrat, buzz, pocket, notification, text, tone
+    search : phone vibrating
+electricity buzz   fired 10x in 9 eps
+    aliases: electricity buzz, electric, lights, wires, wiring, fuse, sparks, buzzing, flickering
+    search : electrical buzz
+phone ring   fired 6x in 4 eps
+    aliases: phone ring, rang, ringing, buzzed, ring, phone, telephone, mobile, cell, landline, ringtone
+    search : phone ringing
+drone   fired 5x in 3 eps
+    aliases: drone, quadcopter
+    search : drone
+projector   fired 2x in 2 eps
+    aliases: projector, film, reel, slide, overhead
+    search : projector
+typewriter  [RARE]   fired 0x in 0 eps
+    aliases: typewriter, clack, keys
+    search : typewriter
+
+### TOOLS (9)
+------------------------------------------------------------------------
+saw   fired 269x in 24 eps
+    aliases: saw, handsaw, hacksaw, jigsaw
+    search : sawing
+digging   fired 47x in 14 eps
+    aliases: digging, shovel, dug, spade, buried, grave, dirt, hit
+    search : digging shovel
+hammer   fired 17x in 9 eps
+    aliases: hammer, nailed, nail, gun, mallet
+    search : hammering
+broom   fired 12x in 8 eps
+    aliases: broom, mop, vacuum, swept, sweeping, hoover
+    search : broom sweeping
+drill   fired 3x in 3 eps
+    aliases: drill, power, screwed, screwdriver
+    search : drilling
+axe   fired 3x in 3 eps
+    aliases: axe, chopp, hatchet, wood, splitting, logs
+    search : axe chopping
+welding   fired 1x in 1 eps
+    aliases: welding, weld, angle, grinder, torch, cutting
+    search : welding
+lawnmower  [RARE]   fired 0x in 0 eps
+    aliases: lawnmower, mow, lawn, mower, leaf, blower, hedge, trimmer
+    search : lawnmower
+sewing  [RARE]   fired 0x in 0 eps
+    aliases: sewing, sew, machine, needle, thread
+    search : sewing machine
+
+### VEHICLES (14)
+------------------------------------------------------------------------
+train   fired 108x in 14 eps
+    aliases: train, railway, railroad, locomotive, subway, metro, tracks, crossing, platform
+    search : train
+car driving   fired 67x in 16 eps
+    aliases: car driving, accelerat, driveway, parking, drove, driving, pulled, away, out, backed, highway, freeway, road, trip
+    search : car driving
+car crash   fired 22x in 14 eps
+    aliases: car crash, crash, car, tree, pole, wreck, crashed, collision, hit, impact
+    search : car crash
+plane   fired 21x in 7 eps
+    aliases: plane, aircraft, flight, airport, jet, helicopter, runway, turbine
+    search : airplane
+engine start   fired 18x in 5 eps
+    aliases: engine start, car, truck, van, engine, ignition, started, revved, turned, key, motor
+    search : car engine starting
+siren   fired 12x in 7 eps
+    aliases: siren, sirens, police, car, ambulance, fire, truck, flashing, lights, cruiser
+    search : police siren
+bus   fired 10x in 4 eps
+    aliases: bus, school, coach, shuttle
+    search : bus
+boat   fired 9x in 2 eps
+    aliases: boat, ferry, canoe, kayak, rowing, oars, hull, dock, pier, sail
+    search : boat on water
+bicycle   fired 7x in 3 eps
+    aliases: bicycle, pedall, bike, cycling, chain, rattle, spokes
+    search : bicycle
+car door   fired 6x in 2 eps
+    aliases: car door, car, truck, van, door, slammed
+    search : car door
+car horn   fired 2x in 2 eps
+    aliases: car horn, honk, horn, beeped
+    search : car horn
+tyres screech   fired 1x in 1 eps
+    aliases: tyres screech, tyres, tires, screech, squeal, skid, slammed, brakes, skidded
+    search : tyres screeching
+motorcycle  [RARE]   fired 0x in 0 eps
+    aliases: motorcycle, motorbike, harley, dirt, bike, quad, scooter
+    search : motorcycle
+skateboard  [RARE]   fired 0x in 0 eps
+    aliases: skateboard, skated, roller, blades, scooter
+    search : skateboard
+
+### VIOLENCE (2)
+------------------------------------------------------------------------
+struggle   fired 54x in 18 eps
+    aliases: struggle, wrestle, shove, him, back, scuffle, tussle, pinned, grabbed, threw, fought
+    search : struggle scuffle
+punch slap   fired 39x in 19 eps
+    aliases: punch slap, him, slapped, punched, smacked, backhanded, decked, hit, struck, kneed, headbutt
+    search : punch slap
+
+### WATER (7)
+------------------------------------------------------------------------
+pour   fired 105x in 19 eps
+    aliases: pour, pours, whiskey, opened, uncorked, filled, glass, kettle, boiled, beer, coffee, tea, wine, bottle, cracked, open
+    search : pouring liquid
+toilet flush   fired 78x in 16 eps
+    aliases: toilet flush, toilet, flushed, bathroom, urinal
+    search : toilet flush
+water drop   fired 54x in 19 eps
+    aliases: water drop, drips, leaks, trickle, running, dripping, drip, drop, water, leak, faucet, tap, plumbing
+    search : water dripping
+shower   fired 51x in 13 eps
+    aliases: shower, fill, bathtub, tub, took, bath, hot, water
+    search : shower running
+splash   fired 15x in 7 eps
+    aliases: splash, slosh, pool, lake, water, waded, puddle, kicked, jumped
+    search : water splash
+pipe knock   fired 8x in 7 eps
+    aliases: pipe knock, walls, pipes, plumbing, radiator, water, heater, boiler, banged
+    search : plumbing pipes
+furnace   fired 4x in 4 eps
+    aliases: furnace, heater, air, conditioner, blower
+    search : furnace room
+
+### WEAPONS (8)
+------------------------------------------------------------------------
+knife   fired 110x in 22 eps
+    aliases: knife, stab, slash, blade, switchblade, machete, kitchen
+    search : knife
+gunshot   fired 41x in 16 eps
+    aliases: gunshot, fired, rang, out, gun, shot, pistol, rifle, him, them, bang, revolver, handgun, shotgun
+    search : gunshot
+bat hit   fired 31x in 7 eps
+    aliases: bat hit, baseball, bat, crowbar, pipe, clubbed, whacked, swung
+    search : bat hitting
+explosion   fired 12x in 6 eps
+    aliases: explosion, explod, blew, blast, grenade, dynamite, fireworks, firecracker
+    search : explosion
+gun cock   fired 5x in 2 eps
+    aliases: gun cock, gun, hammer, chamber, clicked, flipped, reload, pistol, cocked, racked, slide, round, safety, magazine
+    search : gun cocking
+taser   fired 2x in 1 eps
+    aliases: taser, zapp, tased, electric, shock, stun, gun, baton
+    search : taser zap
+chainsaw  [RARE]   fired 0x in 0 eps
+    aliases: chainsaw, circular, saw, power
+    search : chainsaw
+shell casing  [RARE]   fired 0x in 0 eps
+    aliases: shell casing, hit, clinked, shell, casing, casings, brass, ejected
+    search : shell casing
+
+### WEATHER (4)
+------------------------------------------------------------------------
+wind  [LOOP]   fired 233x in 19 eps
+    aliases: wind, gusts, howl, gust, breeze, blew, draft
+    search : wind
+rain  [LOOP]   fired 115x in 18 eps
+    aliases: rain, rains, downpour, drizzle, shower, monsoon
+    search : rain
+thunder  [LOOP]   fired 43x in 14 eps
+    aliases: thunder, lightning, thunderclap, storms, storm
+    search : thunder
+hail  [RARE][LOOP]   fired 0x in 0 eps
+    aliases: hail, hailstones, sleet
+    search : hail

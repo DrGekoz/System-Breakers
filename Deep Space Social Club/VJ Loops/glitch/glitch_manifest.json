@@ -1,0 +1,65 @@
+{
+  "count": 5,
+  "clips": [
+    {
+      "source": "pixabay",
+      "query": "glitch abstract video 1",
+      "url": "https://cdn.pixabay.com/video/2018/02/27/14556-258207702_large.mp4",
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\Deep Space Social Club\\VJ Loops\\glitch\\glitch_01.mp4",
+      "width": 3840,
+      "height": 2160,
+      "aspect_ratio": "16:9",
+      "duration": 22.233333,
+      "attempts": 1,
+      "index": 1
+    },
+    {
+      "source": "pixabay",
+      "query": "glitch abstract video 2",
+      "url": "https://cdn.pixabay.com/video/2018/02/27/14556-258207702_large.mp4",
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\Deep Space Social Club\\VJ Loops\\glitch\\glitch_02.mp4",
+      "width": 3840,
+      "height": 2160,
+      "aspect_ratio": "16:9",
+      "duration": 22.233333,
+      "attempts": 1,
+      "index": 2
+    },
+    {
+      "source": "pixabay",
+      "query": "glitch abstract video 3",
+      "url": "https://cdn.pixabay.com/video/2019/08/13/26011-353916142_large.mp4",
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\Deep Space Social Club\\VJ Loops\\glitch\\glitch_03.mp4",
+      "width": 3840,
+      "height": 2160,
+      "aspect_ratio": "16:9",
+      "duration": 7.033333,
+      "attempts": 1,
+      "index": 3
+    },
+    {
+      "source": "pixabay",
+      "query": "glitch abstract video 4",
+      "url": "https://cdn.pixabay.com/video/2025/09/06/302122_large.mp4",
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\Deep Space Social Club\\VJ Loops\\glitch\\glitch_04.mp4",
+      "width": 3840,
+      "height": 2160,
+      "aspect_ratio": "16:9",
+      "duration": 16.06605,
+      "attempts": 1,
+      "index": 4
+    },
+    {
+      "source": "pixabay",
+      "query": "glitch abstract video 5",
+      "url": "https://cdn.pixabay.com/video/2018/02/27/14556-258207702_large.mp4",
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\Deep Space Social Club\\VJ Loops\\glitch\\glitch_05.mp4",
+      "width": 3840,
+      "height": 2160,
+      "aspect_ratio": "16:9",
+      "duration": 22.233333,
+      "attempts": 1,
+      "index": 5
+    }
+  ]
+}

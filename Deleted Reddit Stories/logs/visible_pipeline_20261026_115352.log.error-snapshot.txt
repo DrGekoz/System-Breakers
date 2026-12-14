@@ -1,0 +1,100 @@
+[ASSET CACHE] asset_00066.mp4 validated from render receipt
+[ASSET CACHE] asset_00067.mp4 validated from render receipt
+[ASSET CACHE] asset_00068.mp4 validated from render receipt
+[ASSET CACHE] asset_00069.mp4 validated from render receipt
+[ASSET CACHE] asset_00070.mp4 validated from render receipt
+[ASSET CACHE] asset_00071.mp4 validated from render receipt
+[ASSET CACHE] asset_00072.mp4 validated from render receipt
+[ASSET CACHE] asset_00073.mp4 validated from render receipt
+[ASSET CACHE] asset_00074.mp4 validated from render receipt
+[ASSET CACHE] asset_00075.mp4 validated from render receipt
+[ASSET CACHE] asset_00076.mp4 validated from render receipt
+[ASSET CACHE] asset_00077.mp4 validated from render receipt
+[ASSET CACHE] asset_00078.mp4 validated from render receipt
+[ASSET CACHE] asset_00079.mp4 validated from render receipt
+[ASSET CACHE] asset_00080.mp4 validated from render receipt
+[ASSET CACHE] asset_00081.mp4 validated from render receipt
+[ASSET CACHE] asset_00082.mp4 validated from render receipt
+[ASSET CACHE] asset_00083.mp4 validated from render receipt
+[ASSET CACHE] asset_00084.mp4 validated from render receipt
+[ASSET CACHE] asset_00085.mp4 validated from render receipt
+[ASSET CACHE] asset_00086.mp4 validated from render receipt
+[ASSET CACHE] asset_00087.mp4 validated from render receipt
+[ASSET CACHE] asset_00088.mp4 validated from render receipt
+[ASSET CACHE] asset_00089.mp4 validated from render receipt
+[ASSET CACHE] asset_00090.mp4 validated from render receipt
+[ASSET CACHE] asset_00091.mp4 validated from render receipt
+[ASSET CACHE] asset_00092.mp4 validated from render receipt
+[ASSET CACHE] asset_00093.mp4 validated from render receipt
+[ASSET CACHE] asset_00094.mp4 validated from render receipt
+[ASSET CACHE] asset_00095.mp4 validated from render receipt
+[ASSET CACHE] asset_00096.mp4 validated from render receipt
+[ASSET CACHE] asset_00097.mp4 validated from render receipt
+[ASSET CACHE] asset_00098.mp4 validated from render receipt
+[ASSET CACHE] asset_00099.mp4 validated from render receipt
+[ASSET CACHE] asset_00100.mp4 validated from render receipt
+[ASSET CACHE] asset_00101.mp4 validated from render receipt
+[ASSET CACHE] asset_00102.mp4 validated from render receipt
+[ASSET CACHE] asset_00103.mp4 validated from render receipt
+[ASSET CACHE] asset_00104.mp4 validated from render receipt
+[ASSET CACHE] asset_00105.mp4 validated from render receipt
+[ASSET CACHE] asset_00106.mp4 validated from render receipt
+[TIMELINE] assembled 5218.94s vs manifest 5219.10s (ok)
+[AMBIENCE] DialogueFX lift intervals: 0 (+2.0 dB, smooth ramps)
+[SFX] plan audit: 29 approved one-shot, 0 approved ambience, 0 exact reanchors, 0 omitted; source/timing gate passed
+[CLAP] Prepared 7 cue prompts; newly embedded 0 on CPU
+[SFX] measured pre-roll correction 1/2: 20 cue(s); rebuilding and rechecking
+[SFX] hit-point analysis: 28/29 within 120ms | OFF TARGET ['shouting']
+Traceback (most recent call last):
+  File "F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\render_episode_chunked.py", line 1439, in <module>
+    main()
+  File "F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\render_episode_chunked.py", line 1259, in main
+    raise RuntimeError(
+RuntimeError: hit-point analysis failed - these effects do not land on their spoken anchor: [{'prompt': 'shouting', 'type': 'sfx', 'start_s': 493.593, 'anchor': 'Some prisoners catcalled', 'anchor_word_time_s': 0.0, 'anchor_target_s': 493.593, 'pre_roll_s': 0.0, 'hit_s': 493.74, 'hit_offset_ms': 147, 'lead_trim_s': 0.1536, 'peak_dbfs': -0.9}]
+Traceback (most recent call last):
+  File "F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\master_episode_pipeline.py", line 5222, in <module>
+    if __name__ == "__main__": main()
+                               ^^^^^^
+  File "F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\master_episode_pipeline.py", line 5208, in main
+    assemble_episode(ep,state); progress(ep,"assembly","complete",100,state.get("final_video",""))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\master_episode_pipeline.py", line 4453, in assemble_episode
+    run([sys.executable,renderer,"--episode",ep])
+  File "F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\master_episode_pipeline.py", line 325, in run
+    subprocess.run([str(x) for x in cmd], cwd=cwd, check=True)
+  File "C:\Users\josep\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['C:\\Users\\josep\\AppData\\Local\\Programs\\Python\\Python311\\python.exe', 'F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\python\\render_episode_chunked.py', '--episode', 'F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_030']' returned non-zero exit status 1.
+[STAGE LOG] F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\logs\stage_segments_1792976412.log
+[GPU] released by breeze (pid 9624)
+[DRS-RUNTIME] PID 13104 is already gone; nothing to stop
+[DRS-RUNTIME] PID 26456 is already gone; nothing to stop
+[DRS-RUNTIME] unloaded DRS Breeze stack and launcher
+Traceback (most recent call last):
+  File "F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\run_episode.py", line 945, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\run_episode.py", line 927, in main
+    run_with_recovery(ep, stage, _run_locked_stage,
+  File "F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\drs_self_repair.py", line 320, in run_with_recovery
+    return run_stage()
+           ^^^^^^^^^^^
+  File "F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\run_episode.py", line 920, in _run_locked_stage
+    return handlers[stage_name]()
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\run_episode.py", line 843, in <lambda>
+    "segments": lambda: stage_segments(ep),
+                        ^^^^^^^^^^^^^^^^^^
+  File "F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\run_episode.py", line 414, in stage_segments
+    run(py("master_episode_pipeline.py", *args), "segments")
+  File "F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\run_episode.py", line 106, in run
+    raise StageCommandError(label, command, returncode, "".join(tail))
+StageCommandError: [segments] failed with exit code 1: C:\Users\josep\AppData\Local\Programs\Python\Python311\python.exe F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\master_episode_pipeline.py --episode F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\episodes\episode_030 --resume --titles-json F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\episodes\episode_030\titles.json --prepare-cards --assemble --warning-text WARNING: Viewer discretion is advised. These stories contain mature themes. --segment intro=F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\episodes\episode_030\intro_transcript.txt,F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\episodes\episode_030\intro_authoritative.wav --segment outro=F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\episodes\episode_030\outro_transcript.txt,F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\episodes\episode_030\outro_authoritative.wav --segment title_01=F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\episodes\episode_030\title_tts\title_01.txt,F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\episodes\episode_030\title_01_authoritative.wav --segment title_02=F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\episodes\episode_030\title_tts\title_02.txt,F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\episodes\episode_030\title_02_authoritative.wav --segment transition_01=F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\episodes\episode_030\transitions\transition_01_transcript.txt,F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\episodes\episode_030\transitions\transition_01_authoritative.wav --segment story_01=F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\episodes\episode_030\story_01_transcript.txt,F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\episodes\episode_030\story_01_authoritative.wav --segment story_01_comments=F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\episodes\episode_030\story_01_comments_transcript.txt,F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\episodes\episode_030\story_01_comments_authoritative.wav --segment story_02=F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\episodes\episode_030\story_02_transcript.txt,F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\episodes\episode_030\story_02_authoritative.wav --segment title_01=F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\episodes\episode_030\title_tts\title_01.txt,F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\episodes\episode_030\title_01_authoritative.wav --segment title_02=F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\episodes\episode_030\title_tts\title_02.txt,F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\episodes\episode_030\title_02_authoritative.wav
+[QUEUE] run_episode.py rc=1 elapsed=3.7m
+[12:03:00] ep030 gpu: failed - exit 1
+
+===== queue summary =====
+ep030  prep=done               gpu=failed             upload=skipped_gpu_not_done  exit 1
+
+FAILURES:
+  ep030/gpu: exit 1

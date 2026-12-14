@@ -1,0 +1,53 @@
+[
+  {
+    "start": 0.0,
+    "duration": 4.213,
+    "move": "index-card-flip",
+    "vars": {
+      "question": "Audio dot C P P runs speech models in a native C plus plus engine.",
+      "answer": "THE SAUCE",
+      "side": "left"
+    },
+    "base": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\sauce\\motion_canvas\\md_5879b7f64d2a3b52.mp4",
+    "canvas": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\sauce\\motion_canvas\\canvas_9b4cf664666462b4.mp4",
+    "inset": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\sauce\\motion_canvas\\editorial_art\\art_cbb014587a168e83cfb6.png",
+    "inset_type": "readme",
+    "inset_note": "AI ENHANCED IMAGE",
+    "source_url": "https://raw.githubusercontent.com/0xShug0/audio.cpp/HEAD/assets/figure/parity_test_flow.png",
+    "source_page": "https://github.com/0xShug0/audio.cpp#readme"
+  },
+  {
+    "start": 4.213,
+    "duration": 4.213,
+    "move": "typewriter",
+    "vars": {
+      "line": "Here is the part worth paying",
+      "pre": "TOOL NOTES",
+      "centre": "yes"
+    },
+    "base": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\sauce\\motion_canvas\\md_c27e951ef5072201.mp4",
+    "canvas": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\sauce\\motion_canvas\\canvas_a33c22875c34ed09.mp4",
+    "inset": null,
+    "inset_type": null,
+    "inset_note": null,
+    "source_url": "",
+    "source_page": ""
+  },
+  {
+    "start": 8.426,
+    "duration": 4.214,
+    "move": "index-card-flip",
+    "vars": {
+      "question": "The design matters more than the demo.",
+      "answer": "THE SAUCE",
+      "side": "left"
+    },
+    "base": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\sauce\\motion_canvas\\md_6144014b32ac78fe.mp4",
+    "canvas": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\sauce\\motion_canvas\\canvas_ca42812193a826b1.mp4",
+    "inset": null,
+    "inset_type": null,
+    "inset_note": null,
+    "source_url": "",
+    "source_page": ""
+  }
+]

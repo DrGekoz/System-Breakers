@@ -1,0 +1,13 @@
+{
+  "asset": "r/SplitNode_Horror subreddit profile picture (icon)",
+  "prompt": "2D vector illustration icon of the Reddit Snoo mascot reimagined as a horror character, for a horror subreddit avatar. Pale grey skin with dark stitched seams, glowing red eyes, wide unsettling jagged grin, black hoodie hood up, three thin claws raised. Bold clean outlines, flat vector shading, high contrast, limited palette of black, bone white, blood red and cold blue rim light, subtle grunge texture, centered symmetrical head-and-shoulders composition filling the frame, designed to read clearly at tiny circular avatar size. Strictly no text, no letters, no numbers, no watermark, no logos, no UI elements.",
+  "model": "higgsfield recraft_v4_1 (standard, 1k, 1:1)",
+  "job_id": "74481051-9979-43a2-93b1-837a065b9302",
+  "created": "2026-10-09",
+  "files": {
+    "master": "splitnode_horror_pfp_1024.png (1024x1024)",
+    "reddit_icon_png": "splitnode_horror_pfp_256.png (256x256)",
+    "reddit_icon_jpg": "splitnode_horror_pfp_256.jpg (256x256)"
+  },
+  "notes": "No text by design. Upload the 256x256 PNG (or JPG) in Mod Tools > Community Appearance > Icon. Needs min 256x256, max 5MB."
+}

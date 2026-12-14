@@ -1,0 +1,270 @@
+67 groups covering 142 stories
+
+--- group 1: 2 copies | words 248-429 | signal=retelling
+      EP13#6 248w [1w060ic] The winning lottery numbers are 44, 1, 19, 35, 39- 12, 10 (lucky stars) and if you play them on
+      EP31#13 429w [1w05vvl] The winning lottery numbers are 44, 1, 19, 35, 39- 12, 10 (lucky stars)
+      metrics: title_jac=0.58 body_jac=0.77 title_prefix_eq=True len_ratio=1.73
+--- group 2: 2 copies | words 239-439 | signal=retelling
+      EP13#11 439w [1u3b9bf] My daughter had her first periods in shark infested waters!
+      EP27#15 239w [1whmldt] My daughter had her first period while in shark infested Beach waters
+      metrics: title_jac=0.69 body_jac=0.65 title_prefix_eq=False len_ratio=1.84
+--- group 3: 2 copies | words 452-452 | signal=identical
+      EP13#13 452w [1t5lx9g] I am now being classed as a terrorist for making cars run on water and curing all diseases
+      EP19#3 452w [1t5ly9s] I am now being classed as a terrorist for making cars run on water and for curing all diseases
+      metrics: title_jac=1.00 body_jac=1.00 title_prefix_eq=True len_ratio=1.00
+--- group 4: 2 copies | words 431-431 | signal=identical
+      EP16#2 431w [1s40z99] Spice up your relationship by sleeping together in the middle of no man's land in world war 3
+      EP18#9 431w [1s40zui] Spice up your relationship by sleeping together in no man's land in world war 3
+      metrics: title_jac=0.83 body_jac=1.00 title_prefix_eq=True len_ratio=1.00
+--- group 5: 2 copies | words 237-369 | signal=identical
+      EP17#3 369w [1wdi2xe] If one more person calls me broke I'm just gonna send them cages full of cash and driverless Fe
+      EP36#3 237w [1wdi6ev] If one more person calls me broke then I'm just gonna send them cages full cash, driverless Fer
+      metrics: title_jac=0.86 body_jac=0.73 title_prefix_eq=True len_ratio=1.56
+--- group 6: 2 copies | words 236-415 | signal=retelling
+      EP17#4 236w [1way1ts] To make your chin harder, all you need to do is let you chin keep getting hit!
+      EP18#1 415w [1waxub5] To make the chin harder, all you have to do is keep on hitting it!
+      metrics: title_jac=0.47 body_jac=0.74 title_prefix_eq=False len_ratio=1.76
+--- group 7: 2 copies | words 416-416 | signal=identical
+      EP17#10 416w [1rzqocq] I'm a police officer and I let go of a guy speeding because he is trying to go back in time
+      EP20#4 416w [1rzqq12] I'm a police officer and I let off a guy for speeding as he is trying to go back in time
+      metrics: title_jac=0.77 body_jac=1.00 title_prefix_eq=True len_ratio=1.00
+--- group 8: 2 copies | words 424-424 | signal=identical
+      EP18#6 424w [1t8avq4] We are all going through this fast moving aeroplane propeller
+      EP19#2 424w [1t8aw59] I am going through this very fast aeroplane propeller
+      metrics: title_jac=0.46 body_jac=1.00 title_prefix_eq=False len_ratio=1.00
+--- group 9: 2 copies | words 223-420 | signal=identical
+      EP18#10 420w [1wiju8y] I am a 5 star Michelin chef, people love my food after 5 days of starvation!
+      EP36#20 223w [1wijyvx] I am a 5 star Michelin chef and everyone loves my food after 5 days of starvation
+      metrics: title_jac=0.72 body_jac=0.66 title_prefix_eq=True len_ratio=1.88
+--- group 10: 2 copies | words 236-443 | signal=retelling
+      EP18#12 236w [1wfec1p] Hey guys I'm getting adverts interrupting my dreams when I am sleeping?
+      EP31#12 443w [1wf8xtb] Hey guys I've been getting adverts interrupting my dreams?
+      metrics: title_jac=0.57 body_jac=0.62 title_prefix_eq=False len_ratio=1.88
+--- group 11: 2 copies | words 462-462 | signal=identical
+      EP18#21 462w [1sw6ydf] I'm a doctor and a patient wouldn't listen to me because i can't beat him in a fight
+      EP37#11 462w [1sw6zc2] I'm a doctor and my patient wouldn't listen to me because I can't beat him in a fight
+      metrics: title_jac=0.94 body_jac=1.00 title_prefix_eq=False len_ratio=1.00
+--- group 12: 2 copies | words 470-470 | signal=identical
+      EP19#6 470w [1s79t77] Don't ask old people what they want to be when they grow up!
+      EP20#20 470w [1s79s6t] Don't ask old people what they want to be when they are older!
+      metrics: title_jac=0.73 body_jac=1.00 title_prefix_eq=True len_ratio=1.00
+--- group 13: 2 copies | words 228-416 | signal=retelling
+      EP19#9 228w [1w44jxg] I have been cheating on my universe with 2 other universes!
+      EP29#15 416w [1w44gtm] I have been cheating on my universe with 3 other universes!
+      metrics: title_jac=0.83 body_jac=0.61 title_prefix_eq=True len_ratio=1.82
+--- group 14: 3 copies | words 424-424 | signal=identical
+      EP19#17 424w [1tnnjk9] I found out what would happen if a man with peanut allergy was burned alive or shredded in a bl
+      EP21#15 424w [1tnnl87] I found out what would happen to a man with peanut allergy if he was burned alive or shredded t
+      EP25#9 424w [1tnnke2] I found out what would happen if a man with peanut allergy was burned alive or shredded to bits
+--- group 15: 2 copies | words 476-476 | signal=identical
+      EP19#20 476w [1sqwd8l] It is now illegal for employers to fire their employees
+      EP34#15 476w [1sqwc24] It is now illegal for employers to fire somebody
+      metrics: title_jac=0.73 body_jac=1.00 title_prefix_eq=True len_ratio=1.00
+--- group 16: 2 copies | words 470-470 | signal=identical
+      EP20#2 470w [1sg4lj2] An unethical but legal way to make money!
+      EP23#18 470w [1sg4my6] The unethical but legal way to make money!
+      metrics: title_jac=0.78 body_jac=1.00 title_prefix_eq=False len_ratio=1.00
+--- group 17: 2 copies | words 97-413 | signal=retelling
+      EP20#9 97w [1vg39ak] The pirates used 3 pregnant women as cannonballs to steal our goods!
+      EP21#10 413w [1vg34wy] The pirates used the 3 pregnant women as cannonballs to steal our goods!
+      metrics: title_jac=1.00 body_jac=0.28 title_prefix_eq=False len_ratio=4.26
+--- group 18: 3 copies | words 421-421 | signal=identical
+      EP20#19 421w [1sncay7] When my child is crying, I randomly call out a name whichis jessica, but then Jessica replies b
+      EP23#17 421w [1sncchh] Whenever my child is having a tantrum, I randomly call out a name called Jessica, but then Jess
+      EP24#16 421w [1sncbog] Whenever my child is having a tantrum, I randomly call out a name which is Jessica, but then Je
+--- group 19: 2 copies | words 414-414 | signal=identical
+      EP21#2 414w [1sk8vze] It's been months and mikey is still doing CPR on the guy
+      EP36#16 414w [1sk8x00] It's been months and mikey is still doing CPR on the collapsed guy
+      metrics: title_jac=0.93 body_jac=1.00 title_prefix_eq=True len_ratio=1.00
+--- group 20: 2 copies | words 232-418 | signal=retelling
+      EP21#6 418w [1w4an7n] You have to say something sexist to a woman everyday, or they will suddenly end up in a suit ca
+      EP26#2 232w [1w4ashu] Men now have to say something sexist to women by 12pm, or the women in their lives will be put 
+      metrics: title_jac=0.31 body_jac=0.71 title_prefix_eq=False len_ratio=1.80
+--- group 21: 2 copies | words 227-437 | signal=retelling
+      EP21#7 227w [1w39d1t] When a person is nearly 30 feet from me they will be charged 10 pounds
+      EP29#16 437w [1w398nm] If anyone is within 30 feet from me, they will be automatically charged 10 pounds
+      metrics: title_jac=0.58 body_jac=0.52 title_prefix_eq=False len_ratio=1.93
+--- group 22: 3 copies | words 446-446 | signal=identical
+      EP21#16 446w [1tda3wy] Hey guys Netflix are gonna feature me in a documentary. Only 99% of it is true, the rest is bul
+      EP22#13 446w [1tda2bz] Hey guys Netflix are gonna feature me in a documentary, 99% of it is bullshit and the rest is t
+      EP23#12 446w [1tda15y] Hey guys Netflix are gonna feature me in a documentary, only 99% of it true. The rest is bullsh
+--- group 23: 2 copies | words 431-431 | signal=identical
+      EP21#18 431w [1sy41gf] There are now 1 billion nice people left on the earth
+      EP22#16 431w [1sy40h1] There are now 1 billion nice people left in the world
+      metrics: title_jac=0.69 body_jac=1.00 title_prefix_eq=True len_ratio=1.00
+--- group 24: 2 copies | words 547-547 | signal=identical
+      EP21#19 547w [1svd0x3] My CEO boss of a multi billion dollar company, doesn't know how to read the time and so I taugh
+      EP22#17 547w [1svczjd] My CEO boss of a multi billion dolla company, doesn't know how to read the time and so I taught
+      metrics: title_jac=0.91 body_jac=1.00 title_prefix_eq=True len_ratio=1.00
+--- group 25: 2 copies | words 421-421 | signal=identical
+      EP22#3 421w [1sn364e] I want a witches to be burned because she doesn't want to curse me
+      EP25#12 421w [1sn35lr] I want a witch to be burned because she doesn't want to curse me
+      metrics: title_jac=0.86 body_jac=1.00 title_prefix_eq=False len_ratio=1.00
+--- group 26: 2 copies | words 120-414 | signal=retelling
+      EP22#8 120w [1v3fafz] If I I beat you in a fight, then I get to eat the very first house you lived in
+      EP29#19 414w [1v3f6zs] If i beat you in a fight, then I get to eat the first house you ever lived in
+      metrics: title_jac=0.88 body_jac=0.30 title_prefix_eq=False len_ratio=3.45
+--- group 27: 3 copies | words 419-419 | signal=identical
+      EP23#1 419w [1s1rp9o] Any time I forget to put money into the energy meter, the whole world falls into darkness !
+      EP24#1 419w [1s1rofl] Anytime I forget to pay into the energy meter, the whole world falls into darkness !
+      EP24#19 419w [1s1rnkq] Every time I don't pat into the energy meter, the whole world falls into darkness
+--- group 28: 2 copies | words 456-456 | signal=identical
+      EP23#7 456w [1v8w1eh] The giant
+      EP25#19 456w [1wi80ta] The male giant that uses humans to be it's sexual organ
+      metrics: title_jac=0.17 body_jac=1.00 title_prefix_eq=False len_ratio=1.00
+--- group 29: 2 copies | words 427-427 | signal=identical
+      EP23#16 427w [1sp3lf3] The swat police team broke into my home and now they are dancing
+      EP24#15 427w [1sp3kmo] The swat police team broke into my home and they started to dance
+      metrics: title_jac=0.62 body_jac=1.00 title_prefix_eq=True len_ratio=1.00
+--- group 30: 2 copies | words 432-432 | signal=identical
+      EP23#19 432w [1s34fvd] I gave my body a low rating online to give it a health boost!
+      EP24#18 432w [1s34f1r] I gave my body a low rating online to boost my health!
+      metrics: title_jac=0.85 body_jac=1.00 title_prefix_eq=True len_ratio=1.00
+--- group 31: 2 copies | words 226-431 | signal=retelling
+      EP24#3 226w [1w58ij8] I have only been feeding my son a new kind of cereal called potential! And specifically the pot
+      EP25#2 431w [1w53hqt] I only fed my son a cereal brand called potential, especially the cereal box with the 'potentia
+      metrics: title_jac=0.41 body_jac=0.63 title_prefix_eq=False len_ratio=1.91
+--- group 32: 2 copies | words 412-412 | signal=identical
+      EP24#17 412w [1s9rime] Being worshipped is so overrated!
+      EP25#13 412w [1s9rhtb] Being worshipped is so over rated!
+      metrics: title_jac=0.57 body_jac=1.00 title_prefix_eq=False len_ratio=1.00
+--- group 33: 2 copies | words 441-441 | signal=identical
+      EP25#15 441w [1ructvn] Me and this guy have been killing each other as we both love the feeling of grief
+      EP26#15 441w [1rucuzl] Me and this guy love killing each other as we both love the feeling of grief
+      metrics: title_jac=0.88 body_jac=1.00 title_prefix_eq=False len_ratio=1.00
+--- group 34: 2 copies | words 228-472 | signal=retelling
+      EP26#1 472w [1wclbdk] I hired method actors to be customers in my shop!
+      EP33#6 228w [1wcorlz] I hired method actors to be crazy customers in my shop !
+      metrics: title_jac=0.91 body_jac=0.59 title_prefix_eq=True len_ratio=2.07
+--- group 35: 2 copies | words 424-424 | signal=identical
+      EP26#5 424w [1v75681] There are so many people out there that don't know who exist!
+      EP30#18 424w [1v757zz] There are so many people out there that I don't know who exist!
+      metrics: title_jac=0.92 body_jac=1.00 title_prefix_eq=True len_ratio=1.00
+--- group 36: 2 copies | words 448-448 | signal=identical
+      EP26#6 448w [1txvpkf] Human cctv camera
+      EP28#5 448w [1txvprv] Human cctv cameras
+      metrics: title_jac=0.50 body_jac=1.00 title_prefix_eq=False len_ratio=1.00
+--- group 37: 2 copies | words 465-465 | signal=identical
+      EP26#8 465w [1tinmdz] What I truly think about robots taking over jobs
+      EP27#5 465w [1tinmx5] What I truly think about robots taking over our jobs
+      metrics: title_jac=0.90 body_jac=1.00 title_prefix_eq=True len_ratio=1.00
+--- group 38: 2 copies | words 423-423 | signal=identical
+      EP26#12 423w [1scc2af] I love standing in long queue's
+      EP27#10 423w [1scc1ya] I love standing in long queues!
+      metrics: title_jac=0.62 body_jac=1.00 title_prefix_eq=False len_ratio=1.00
+--- group 39: 2 copies | words 420-420 | signal=identical
+      EP26#13 420w [1rx6tr7] I love creating fake virus put breaks!
+      EP36#19 420w [1rx6u5x] I love creating fake virus outbreaks!
+      metrics: title_jac=0.62 body_jac=1.00 title_prefix_eq=False len_ratio=1.00
+--- group 40: 2 copies | words 240-425 | signal=identical
+      EP26#19 425w [1vyvwy0] Hagglers love a good cheap price!
+      EP35#4 240w [1vyw1ve] Hagglers love a good cheap deal
+      metrics: title_jac=0.71 body_jac=0.69 title_prefix_eq=False len_ratio=1.77
+--- group 41: 3 copies | words 430-430 | signal=identical
+      EP26#20 430w [1sa53xf] Our teacher demanded that we have to write with pen with no ink inside them
+      EP35#18 430w [1sa554i] The teacher demanded that we have to write with pens with no ink inside them?
+      EP37#14 430w [1sa54mn] Our teacher demanded that we have to write with pens with no ink inside them?
+--- group 42: 2 copies | words 102-425 | signal=retelling
+      EP27#2 102w [1v3wi13] Two muscular obese guys have been shrunken down to size, so that they can be my new cartilages 
+      EP27#19 425w [1v3weiw] Two muscular obese guys have been reduced in size to act as my cartilage in my knees
+      metrics: title_jac=0.40 body_jac=0.35 title_prefix_eq=True len_ratio=4.17
+--- group 43: 2 copies | words 102-447 | signal=retelling
+      EP27#3 447w [1uvmwa6] You are not allowed to have sex dreams about Victoria Abigail
+      EP32#12 102w [1uvn0ya] You are not allowed to have sex dreams about high class woman Abigail Victoria
+      metrics: title_jac=0.79 body_jac=0.20 title_prefix_eq=True len_ratio=4.38
+--- group 44: 2 copies | words 487-487 | signal=identical
+      EP27#4 487w [1tlydvv] I'm trying to sleep during the night shift, but there is this guy that keeps dancing in front o
+      EP28#6 487w [1tlyeba] I'm trying to sleep during the night shift, but there is this guy that dances in front of the r
+      metrics: title_jac=0.86 body_jac=1.00 title_prefix_eq=True len_ratio=1.00
+--- group 45: 2 copies | words 429-429 | signal=identical
+      EP27#7 429w [1supc9w] As I soldier I have to fight for every country
+      EP34#14 429w [1supd3o] As a soldier I have to fight for every country
+      metrics: title_jac=0.90 body_jac=1.00 title_prefix_eq=False len_ratio=1.00
+--- group 46: 2 copies | words 473-473 | signal=identical
+      EP27#8 473w [1so2i9t] Susan is taking her husbands employer to court for domestic violence
+      EP28#8 473w [1so2j6p] Susan is going to take her husbands employer to court for domestic violence
+      metrics: title_jac=0.77 body_jac=1.00 title_prefix_eq=False len_ratio=1.00
+--- group 47: 3 copies | words 457-457 | signal=identical
+      EP27#11 457w [1rygh71] I am a dodgy sin eater that puke out the food afterwards
+      EP28#10 457w [1rygho5] I am a dodgy sin eater that pukes out the food afterwards
+      EP29#10 457w [1rygi5e] I am a dodgy sin eat that pukes out the food afterwards!
+--- group 48: 2 copies | words 420-420 | signal=identical
+      EP29#3 420w [1t4nzj3] I own a restaurant and I reviewed my own food online, and I told the viewers online that it was
+      EP35#15 420w [1t4nxsa] I own a restaurant and I reviewed my own food online, and i told the viewers that it was disgus
+      metrics: title_jac=1.00 body_jac=1.00 title_prefix_eq=True len_ratio=1.00
+--- group 49: 2 copies | words 222-465 | signal=retelling
+      EP29#13 222w [1w65ll0] I have had a rebirth and I have been reborn as a baby boy and into a super wealthy family, The 
+      EP29#14 465w [1w65grm] I have had a rebirth and I have been reborn as a baby boy and into a super wealthy family, but 
+      metrics: title_jac=0.57 body_jac=0.63 title_prefix_eq=True len_ratio=2.09
+--- group 50: 2 copies | words 430-430 | signal=identical
+      EP30#7 430w [1s450p4] If you are not wet after walking in the rain, you need to worry!
+      EP31#8 430w [1s4500c] If you are not wet after walking in the rain, you should worry
+      metrics: title_jac=0.79 body_jac=1.00 title_prefix_eq=True len_ratio=1.00
+--- group 51: 2 copies | words 449-449 | signal=identical
+      EP30#8 449w [1s38y1v] Who is going to the rip up and throw away your degree event, on 31st of march Tuesday?
+      EP37#15 449w [1s38xff] Who is going to the rip up and throw away your degree day event, on 31st of march Tuesday
+      metrics: title_jac=0.95 body_jac=1.00 title_prefix_eq=True len_ratio=1.00
+--- group 52: 2 copies | words 92-414 | signal=retelling
+      EP31#3 414w [1uuc58e] My wife is trying to kill me to increase my testosterone levels
+      EP35#8 92w [1uucjwp] My wife is trying to increase my testosterone
+      metrics: title_jac=0.70 body_jac=0.16 title_prefix_eq=False len_ratio=4.50
+--- group 53: 2 copies | words 463-463 | signal=identical
+      EP31#6 463w [1shez4h] Jad loved his cat until it turned into a human
+      EP35#16 463w [1sheyn8] Jad use to love his cat until it turned into a man
+      metrics: title_jac=0.57 body_jac=1.00 title_prefix_eq=False len_ratio=1.00
+--- group 54: 3 copies | words 511-511 | signal=identical
+      EP31#7 511w [1seudwc] I self published my book on Amazon for 5 million pounds, all I need is 1 buyer!
+      EP32#5 511w [1seudd9] I self published my book on amazing for 5 million pounds, all I need is 1 buyer!
+      EP32#19 511w [1seucwm] I self published my book on Amazon for 5 million pounds, all I need is one buyer!
+--- group 55: 2 copies | words 236-469 | signal=retelling
+      EP31#10 469w [1whox8v] Is anyone going for a long drive on their own? I am more than happy to be a passenger to keep y
+      EP37#1 236w [1whp15b] Is anyone going for a long drive on their own? I am great at keeping drivers awake
+      metrics: title_jac=0.52 body_jac=0.62 title_prefix_eq=True len_ratio=1.99
+--- group 56: 2 copies | words 417-417 | signal=identical
+      EP31#14 417w [1vo7cqj] I'm a teacher that went against the school curriculum. Now my students know how to read, write,
+      EP32#10 417w [1vo7b49] I'm a teach that went against the school curriculum. Now my students know how to read, write, c
+      metrics: title_jac=0.92 body_jac=1.00 title_prefix_eq=False len_ratio=1.00
+--- group 57: 2 copies | words 474-474 | signal=identical
+      EP32#1 474w [1tjtulr] I wonder where my sons classroom is going to be next?
+      EP32#15 474w [1tjtu6h] I wonder where my son's classroom is going to be next?
+      metrics: title_jac=0.77 body_jac=1.00 title_prefix_eq=False len_ratio=1.00
+--- group 58: 2 copies | words 449-449 | signal=identical
+      EP32#6 449w [1s4y16s] One of the light bulbs went out and so I called the police
+      EP33#4 449w [1s4y0y3] One of the light bulbs went out and so I had to call the police
+      metrics: title_jac=0.73 body_jac=1.00 title_prefix_eq=True len_ratio=1.00
+--- group 59: 2 copies | words 239-424 | signal=identical
+      EP32#8 239w [1wdwg27] The environment 50 years from now is so bad, that it is affecting the environment that has alre
+      EP37#20 424w [1wdx8cc] The environment 50 years from now is so bad, that it is affecting environment that has already 
+      metrics: title_jac=1.00 body_jac=0.64 title_prefix_eq=True len_ratio=1.77
+--- group 60: 3 copies | words 410-410 | signal=identical
+      EP33#1 410w [1s90tto] I was saved by an angel, but it was Lucifer but before he turned evil!
+      EP33#20 410w [1s90tau] An angel saved me, but it was Lucifer but before he turned evil!
+      EP35#1 410w [1s90su2] An angel saved, but it was Lucifer but before he turned evil!
+--- group 61: 2 copies | words 469-469 | signal=identical
+      EP33#2 469w [1s7o2j4] Where is Christine? Her customer service was amazing!
+      EP34#1 469w [1s7o25q] What happened to Christine? Her customer service was amazing!
+      metrics: title_jac=0.55 body_jac=1.00 title_prefix_eq=False len_ratio=1.00
+--- group 62: 2 copies | words 489-489 | signal=identical
+      EP33#3 489w [1s510g0] I am employed to kill people that don't know how to cook!
+      EP34#2 489w [1s50zyh] I am employed to kill people who don't know how to cook
+      metrics: title_jac=0.85 body_jac=1.00 title_prefix_eq=True len_ratio=1.00
+--- group 63: 2 copies | words 239-416 | signal=retelling
+      EP33#7 239w [1w75vnn] Kasiblog the toothless tiktokker who dresses like a woman from the Philippines, had confessed t
+      EP37#2 416w [1w75rp5] Kasiblog the toothless tiktoker from the Philippines who dresses like a woman, confessed their 
+      metrics: title_jac=0.88 body_jac=0.73 title_prefix_eq=False len_ratio=1.74
+--- group 64: 2 copies | words 433-433 | signal=identical
+      EP33#15 433w [1tit2ea] My parents got sent to prison for a crime that I had committed at 15 years of age
+      EP35#20 433w [1tit2x1] My parents got sent to prison for a crime that I committed at 15 years of age
+      metrics: title_jac=0.94 body_jac=1.00 title_prefix_eq=True len_ratio=1.00
+--- group 65: 2 copies | words 449-449 | signal=identical
+      EP34#13 449w [1th1ihz] Why Miriam took off her hijab today at 3pm
+      EP36#13 449w [1th1i51] Why Miriam took off her hijab at 3pm today
+      metrics: title_jac=1.00 body_jac=1.00 title_prefix_eq=True len_ratio=1.00
+--- group 66: 2 copies | words 458-458 | signal=identical
+      EP34#16 458w [1shrvls] I love opening other people's letters!
+      EP36#17 458w [1shrum7] I love opening up other people's letters!
+      metrics: title_jac=0.88 body_jac=1.00 title_prefix_eq=False len_ratio=1.00
+--- group 67: 2 copies | words 469-469 | signal=identical
+      EP35#2 469w [1s0kqkt] How to have a shower upside down
+      EP36#18 469w [1s0kpqj] Do you know how to have a shower upside down?
+      metrics: title_jac=0.70 body_jac=1.00 title_prefix_eq=False len_ratio=1.00

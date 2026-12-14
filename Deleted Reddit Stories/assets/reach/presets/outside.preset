@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Preset Version="1.6.6">
+  <Content Processor="Interface">
+    <Control type="ScriptButton" id="onPresetLoad" value="0.0"/>
+    <Control type="ScriptButton" id="button_quickTheme" value="0.0"/>
+    <Control type="ScriptSlider" id="knob_gain_knb" value="0.0"/>
+    <Control type="ScriptSlider" id="knob_reverb_space" value="0.7099999785423279"/>
+    <Control type="ScriptSlider" id="knob_reverb_diffusion" value="1.0"/>
+    <Control type="ScriptSlider" id="knob_reverb_damping" value="0.0"/>
+    <Control type="ScriptSlider" id="knob_reverb_mix" value="0.6499999761581421"/>
+    <Control type="ScriptSlider" id="knob_reverb_time" value="7.069999694824219"/>
+    <Control type="ScriptSlider" id="knob_cleanup_ducking" value="0.0"/>
+    <Control type="ScriptSlider" id="knob_cleanup_preDelay" value="0.0"/>
+    <Control type="ScriptSlider" id="knob_cleanup_preDelay_tempo" value="5.0"/>
+    <Control type="ScriptSlider" id="knob_modulation_depth" value="0.05999999865889549"/>
+    <Control type="ScriptSlider" id="knob_modulation_frequency" value="0.8700000047683716"/>
+    <Control type="ScriptButton" id="button_degrade_bypass" value="1.0"/>
+    <Control type="ScriptSlider" id="knob_effects_degrade" value="0.0"/>
+    <Control type="ScriptButton" id="button_flanger_bypass" value="1.0"/>
+    <Control type="ScriptSlider" id="knob_effects_flair" value="0.2800000011920929"/>
+    <Control type="ScriptButton" id="button_chorus_bypass" value="1.0"/>
+    <Control type="ScriptSlider" id="knob_effects_chorus" value="0.07000000029802322"/>
+    <Control type="ScriptButton" id="button_distort_bypass" value="1.0"/>
+    <Control type="ScriptSlider" id="knob_effects_distortion" value="0.0"/>
+    <Control type="ScriptSlider" id="knob_wet_knb" value="2.700000286102295"/>
+    <Control type="ScriptSlider" id="knob_io_out" value="0.6800000071525574"/>
+    <Control type="ScriptButton" id="button_not_activated" value="0.0"/>
+    <Control type="ScriptSlider" id="displayKnob_reverb_feedback" value="0.0"/>
+    <Control type="ScriptSlider" id="displayKnob_reverb_hfgain" value="0.7300000190734863"/>
+    <Control type="ScriptSlider" id="displayKnob_reverb_highcrossover" value="3392.0"/>
+    <Control type="ScriptSlider" id="displayKnob_reverb_lowGain" value="0.0"/>
+    <Control type="ScriptSlider" id="displayKnob_reverb_lowcrossover" value="523.0"/>
+    <Control type="ScriptSlider" id="displayKnob_reverb_midgain" value="1.0"/>
+    <Control type="ScriptButton" id="displayButton_reverb_panic" value="0.0"/>
+    <Control type="ScriptSlider" id="displayKnob_reverb_delaymix" value="1.0"/>
+    <Control type="ScriptSlider" id="displayKnob_reverb_delayHighpass" value="20.0"/>
+    <Control type="ScriptSlider" id="displayKnob_reverb_delayLowpass" value="20000.0"/>
+    <Control type="ScriptButton" id="delay_useTempo" value="1.0"/>
+    <Control type="ScriptButton" id="displayButton_reverb_bypass" value="1.0"/>
+    <Control type="ScriptComboBox" id="degrade_selector" value="1.0"/>
+    <Control type="ScriptSlider" id="displayKnob_degrade_highcut" value="14914.0"/>
+    <Control type="ScriptSlider" id="displayKnob_degrade_lowcut" value="22.0"/>
+    <Control type="ScriptSlider" id="displayKnob_degrade_depth" value="0.8299999833106995"/>
+    <Control type="ScriptSlider" id="displayKnob_degrade_frequency" value="0.6100000143051147"/>
+    <Control type="ScriptSlider" id="displayKnob_degrade_amount" value="7.599999904632568"/>
+    <Control type="ScriptSlider" id="displayKnob_degrade_crushAmount" value="6.0"/>
+    <Control type="ScriptButton" id="displayButton_degrade_bypass" value="1.0"/>
+    <Control type="ScriptSlider" id="displayKnob_flanger_speed" value="1.289999961853027"/>
+    <Control type="ScriptSlider" id="displayKnob_flanger_depth" value="0.5400000214576721"/>
+    <Control type="ScriptSlider" id="displayKnob_flanger_feedback" value="-0.5199999809265137"/>
+    <Control type="ScriptSlider" id="displayKnob_flanger_delay" value="20.0"/>
+    <Control type="ScriptSlider" id="displayKnob_flanger_offset" value="19.0"/>
+    <Control type="ScriptButton" id="displayButton_flanger_bypass" value="1.0"/>
+    <Control type="ScriptComboBox" id="distort_selector" value="2.0"/>
+    <Control type="ScriptSlider" id="displayKnob_distort_lowPass" value="9959.0"/>
+    <Control type="ScriptSlider" id="displayKnob_distort_highpass" value="140.0"/>
+    <Control type="ScriptSlider" id="displayKnob_distort_amount" value="0.2999999821186066"/>
+    <Control type="ScriptSlider" id="displayKnob_distort_postlowcut" value="13365.0"/>
+    <Control type="ScriptSlider" id="displayKnob_distort_posthighcut" value="140.0"/>
+    <Control type="ScriptButton" id="displayButton_distort_bypass" value="1.0"/>
+    <Control type="ScriptSlider" id="displayKnob_chorus_Delay" value="9.0"/>
+    <Control type="ScriptSlider" id="displayKnob_chorus_depth" value="0.2200000137090683"/>
+    <Control type="ScriptSlider" id="displayKnob_chorus_feedback" value="-0.6200000047683716"/>
+    <Control type="ScriptSlider" id="displayKnob_chorus_rate" value="0.0"/>
+    <Control type="ScriptButton" id="displayButton_chorus_bypass" value="1.0"/>
+    <Control type="ScriptButton" id="button_floatingLock" value="0.0"/>
+  </Content>
+  <Modules>
+    <Processor Type="CurveEq" ID="preFilter" Bypassed="0" NumFilters="1" Band0="4.531467437744141"
+               Band1="146.9694671630859" Band2="1.0" Band3="1.0" Band4="1.0"
+               FFTEnabled="1">
+      <ChildProcessors/>
+      <RoutingMatrix NumSourceChannels="4" Channel0="0" Send0="-1" Channel1="1" Send1="-1"
+                     Channel2="-1" Send2="-1" Channel3="-1" Send3="-1"/>
+    </Processor>
+    <Processor Type="CurveEq" ID="postFilter" Bypassed="0" NumFilters="5" Band0="-3.35483980178833"
+               Band1="248.6706695556641" Band2="0.7692307829856873" Band3="1.0"
+               Band4="4.0" Band5="-4.129032611846924" Band6="6860.7724609375"
+               Band7="1.299999952316284" Band8="1.0" Band9="4.0" Band10="-14.96774291992188"
+               Band11="19573.767578125" Band12="0.5917159914970398" Band13="1.0"
+               Band14="3.0" Band15="-11.09677505493164" Band16="31.8957405090332"
+               Band17="1.0" Band18="1.0" Band19="4.0" Band20="-3.612903356552124"
+               Band21="1353.914794921875" Band22="2.447192192077637" Band23="1.0"
+               Band24="4.0" FFTEnabled="1">
+      <ChildProcessors/>
+      <RoutingMatrix NumSourceChannels="4" Channel0="-1" Send0="-1" Channel1="-1"
+                     Send1="-1" Channel2="2" Send2="-1" Channel3="3" Send3="-1"/>
+    </Processor>
+    <Processor Type="SlotFX" ID="Effect Slot1" Bypassed="0">
+      <ChildProcessors>
+        <Processor Type="Hardcoded Master FX" ID="Effect Slot1_Hardcoded Master FX"
+                   Bypassed="0" Network="Reverb" Reverb="1.0" Damping="0.0" Diffusion="1.0"
+                   HFGain="0.7300000190734863" HighCrossover="3392.0" LFGain="0.0"
+                   LowCrossover="523.0" MidGain="1.0" ModDepth="0.05999999865889549"
+                   ModFrequency="0.8700000047683716" ReverbTime="7.069999694824219"
+                   Size="0.7099999785423279" Mix="0.6499999761581421" preDelay="0.0"
+                   Feedback="0.0" Smoothing="0.0" DelayMix="1.0" DelayUseTempo="0.0"
+                   DelayTempo="5.0" DelayHighpass="20.0" DelayLowpass="20000.0">
+          <EditorStates BodyShown="1" Visible="1" Solo="0"/>
+          <ChildProcessors/>
+          <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
+        </Processor>
+      </ChildProcessors>
+      <RoutingMatrix NumSourceChannels="4" Channel0="-1" Send0="-1" Channel1="-1"
+                     Send1="-1" Channel2="2" Send2="-1" Channel3="3" Send3="-1"/>
+    </Processor>
+    <Processor Type="SlotFX" ID="Effect Slot2" Bypassed="0">
+      <ChildProcessors>
+        <Processor Type="Hardcoded Master FX" ID="Effect Slot2_Hardcoded Master FX"
+                   Bypassed="0" Network="Waveshaper" Distort="1.0" Mix="0.0" Amount="0.2999999821186066"
+                   Gain="1.0" lp="9959.0" hp="140.0" postlp="13365.0" posthp="140.0"
+                   Mode="1.0">
+          <EditorStates BodyShown="1" Visible="1" Solo="0"/>
+          <ChildProcessors/>
+          <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
+        </Processor>
+      </ChildProcessors>
+      <RoutingMatrix NumSourceChannels="4" Channel0="-1" Send0="-1" Channel1="-1"
+                     Send1="-1" Channel2="2" Send2="-1" Channel3="3" Send3="-1"/>
+    </Processor>
+    <Processor Type="SlotFX" ID="Effect Slot3" Bypassed="0">
+      <ChildProcessors>
+        <Processor Type="Hardcoded Master FX" ID="Effect Slot3_Hardcoded Master FX"
+                   Bypassed="0" Network="Degrade" Degrade="1.0" Mix="0.0" HighCut="14914.0"
+                   LowCut="22.0" ModulationDepth="0.8299999833106995" ModulationSpeed="0.6100000143051147"
+                   Amount="7.599999904632568" CrushMode="0.0" BitDepth="6.0" BitcrushMode="0.0">
+          <EditorStates BodyShown="1" Visible="1" Solo="0"/>
+          <ChildProcessors/>
+          <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
+        </Processor>
+      </ChildProcessors>
+      <RoutingMatrix NumSourceChannels="4" Channel0="-1" Send0="-1" Channel1="-1"
+                     Send1="-1" Channel2="2" Send2="-1" Channel3="3" Send3="-1"/>
+    </Processor>
+    <Processor Type="SlotFX" ID="Effect Slot4" Bypassed="0">
+      <ChildProcessors>
+        <Processor Type="Hardcoded Master FX" ID="Effect Slot4_Hardcoded Master FX"
+                   Bypassed="0" Network="Flair" Flanger="1.0" Speed="1.289999961853027"
+                   Depth="0.5400000214576721" Feedback="-0.5199999809265137" Delay="20.0"
+                   Offset="19.0" Mix="0.2800000011920929">
+          <EditorStates BodyShown="1" Visible="1" Solo="0"/>
+          <ChildProcessors/>
+          <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
+        </Processor>
+      </ChildProcessors>
+      <RoutingMatrix NumSourceChannels="4" Channel0="-1" Send0="-1" Channel1="-1"
+                     Send1="-1" Channel2="2" Send2="-1" Channel3="3" Send3="-1"/>
+    </Processor>
+    <Processor Type="SlotFX" ID="Effect Slot5" Bypassed="0">
+      <ChildProcessors>
+        <Processor Type="Hardcoded Master FX" ID="Effect Slot5_Hardcoded Master FX"
+                   Bypassed="0" Network="Chorus2" Chorus="1.0" CentreDelay="9.0"
+                   Depth="0.2199999988079071" Feedback="-0.6200000047683716" Rate="0.0"
+                   Mix="0.07000000029802322">
+          <EditorStates BodyShown="1" Visible="1" Solo="0"/>
+          <ChildProcessors/>
+          <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
+        </Processor>
+      </ChildProcessors>
+      <RoutingMatrix NumSourceChannels="4" Channel0="-1" Send0="-1" Channel1="-1"
+                     Send1="-1" Channel2="2" Send2="-1" Channel3="3" Send3="-1"/>
+    </Processor>
+  </Modules>
+  <MidiAutomation/>
+  <MPEData Enabled="0"/>
+</Preset>

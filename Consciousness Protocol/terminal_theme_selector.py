@@ -70,6 +70,9 @@ def pick_terminal_theme(preferred: str | None = None) -> str:
     names = list(themes.keys())
 
     if preferred:
+        # Friendly alias used by CP setup: "pink" is the canonical
+        # magenta-pink palette in the shared theme catalog.
+        preferred = {"pink": "magenta-pink"}.get(preferred.lower(), preferred.lower())
         if preferred in themes:
             return preferred
         print(f"[warn] unknown theme '{preferred}', showing picker")

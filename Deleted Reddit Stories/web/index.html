@@ -228,7 +228,7 @@ main, header, aside, section, footer{ max-width: 100vw; }
       <p class="text-bone-dim text-sm sm:text-base max-w-2xl leading-relaxed mb-6 font-mono">Monitoring pending Reddit horror story narrations, master tracking recordings, script timing estimates, and author attribution clearance in real time.</p>
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-left pt-2">
         <div class="bg-terminal-card/80 border border-terminal-border p-3 rounded"><span class="text-xs text-bone-faint block uppercase">In Queue</span><span class="font-pixel text-3xl text-bone-light" id="m-queue">—</span></div>
-        <div class="bg-terminal-card/80 border border-terminal-border p-3 rounded"><span class="text-xs text-bone-faint block uppercase">Words Queued</span><span class="font-pixel text-3xl text-blood-glow" id="m-words">—</span></div>
+        <div class="bg-terminal-card/80 border border-terminal-border p-3 rounded"><span class="text-xs text-bone-faint block uppercase">Words Queued (incl. Synctoon estimate)</span><span class="font-pixel text-3xl text-blood-glow" id="m-words">—</span><span class="text-[10px] text-bone-faint block" id="m-words-note">Includes estimated Synctoon intro, transitions, outro & comments</span></div>
         <div class="bg-terminal-card/80 border border-terminal-border p-3 rounded"><span class="text-xs text-bone-faint block uppercase">Next Drop</span><span class="font-pixel text-3xl text-status-amber" id="m-next">—</span></div>
         <div class="bg-terminal-card/80 border border-terminal-border p-3 rounded"><span class="text-xs text-bone-faint block uppercase">Building Now</span><span class="font-pixel text-3xl text-status-crimson" id="m-building">—</span></div>
       </div>
@@ -570,6 +570,8 @@ main, header, aside, section, footer{ max-width: 100vw; }
 }());
 </script>
 
+<!-- GSAP core: pinned version; ScrollTrigger is intentionally not needed here. -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
 <script>
 /* ================= API ================= */
 const API = "https://splitnode.netlify.app/.netlify/functions/queue";
@@ -1015,10 +1017,13 @@ function refreshMetrics(){
   if(!DATA) return;
   const eps = DATA.episodes || [];
   const words = eps.reduce((s,e)=>s+(e.total_words||e.word_count||0),0);
+  const synctoonWords = eps.reduce((s,e)=>s+(e.synctoon_estimated_words||0),0);
   const building = eps.filter(e=>e.build_state==="building");
   const queued = eps.filter(e=>e.build_state!=="building");
   $("m-queue").textContent = String(queued.length).padStart(2,"0") + " EPS";
   $("m-words").textContent = words.toLocaleString();
+  const wordNote = $("m-words-note");
+  if(wordNote) wordNote.textContent = "Story words + ~" + synctoonWords.toLocaleString() + " estimated Synctoon words (incl. comments)";
   $("m-building").textContent = building.length ? building[0].number : "—";
   const next = eps.filter(e=>e.build_state!=="building").sort((a,b)=>(a.eta_ts||0)-(b.eta_ts||0))[0];
   $("m-next").textContent = next ? new Date(next.eta_ts * 1000).toLocaleDateString(undefined,{month:"short",day:"numeric"}).toUpperCase() : "—";
@@ -1279,17 +1284,21 @@ function completedCard(e){
   return '<article class="bg-terminal-card border border-terminal-border rounded-xl p-6 shadow-terminal card-in">'
     + '<div class="flex flex-wrap items-center justify-between gap-4 mb-4">'
     + '<div><span class="px-2 py-0.5 rounded bg-status-emeraldBg border border-status-emerald text-status-emerald text-xs font-bold uppercase tracking-wider">RELEASED BROADCAST</span>'
-    + '<h2 class="text-2xl sm:text-3xl font-pixel text-bone-light mt-1">EP #'+e.number+': "'+escapeHtml(e.title)+'"</h2></div>'
+    + '<h2 class="text-2xl sm:text-3xl font-pixel text-bone-light mt-1">'+escapeHtml(e.title||"Untitled video")+'</h2></div>'
     + '<div class="text-xs font-mono text-right"><span class="text-bone-faint block uppercase">PREMIERED</span><span class="text-bone-light font-semibold">'+escapeHtml(e.date||"")+(e.duration_s?"  ·  "+fmtDur(e.duration_s):"")+'</span></div></div>'
     + '<div class="mb-4">'+yt+'</div>'
     + (e.youtube_id ? '<div class="mb-4"><a class="px-4 py-2 bg-terminal-surface hover:bg-terminal-border text-bone-light border border-terminal-border hover:border-blood rounded text-xs font-mono transition-colors" href="https://www.youtube.com/watch?v='+encodeURIComponent(e.youtube_id)+'" rel="noopener noreferrer" target="_blank">▶ WATCH ON YOUTUBE</a></div>' : "")
     + '<div class="space-y-2"><span class="text-xs uppercase font-mono text-bone-faint tracking-wider">NARRATED IN THIS BROADCAST:</span>'
     + '<ul class="text-xs font-mono divide-y divide-terminal-border/50 text-bone-dim">'
-    + stories.map(s => '<li class="py-2 flex flex-wrap justify-between gap-2"><span>'+escapeHtml(s.title)+'</span><a class="text-bone-light hover:text-blood underline" href="https://www.reddit.com/user/'+encodeURIComponent(s.author||"")+'/" rel="noopener noreferrer" target="_blank">u/'+escapeHtml(s.author||"unknown")+'</a>'+(s.subreddit?'<span class="text-bone-faint">r/'+escapeHtml(s.subreddit)+'</span>':"")+'</li>').join("")
+    + stories.map(s => { const sourceUrl = ((s.url||"").startsWith("https://")||(s.url||"").startsWith("http://")) ? s.url : ""; const title = escapeHtml(s.title||"Untitled story"); const titleHtml = sourceUrl ? '<a class="text-bone-light hover:text-blood underline" href="'+escapeHtml(sourceUrl)+'" rel="noopener noreferrer" target="_blank">'+title+'</a>' : title; const author = escapeHtml(s.author||"unknown"); const credit = s.post_id ? 'u/'+author : author; return '<li class="py-2 flex flex-wrap justify-between gap-2"><span>'+titleHtml+'</span><span>'+credit+'</span>'+(s.subreddit?'<span class="text-bone-faint">r/'+escapeHtml(s.subreddit)+'</span>':"")+'</li>'; }).join("")
     + '</ul></div></article>';
 }
 function renderArchive(){
-  const list = DONE && DONE.completed_episodes ? DONE.completed_episodes : (DATA && (DATA.completed_episodes || DATA.episodes)) || [];
+  const source = DONE && DONE.completed_episodes ? DONE.completed_episodes : (DATA && (DATA.completed_episodes || DATA.episodes)) || [];
+  const list = [...source].sort((a,b)=>{
+    const time = e => Date.parse(e.published_at || e.date || "") || Number(e.published_ts || 0) || 0;
+    return time(b)-time(a) || Number(b.number||0)-Number(a.number||0);
+  });
   const host = $("archive-list");
   host.innerHTML = list.map(completedCard).join("");
   $("archive-empty").classList.toggle("hidden", list.length > 0);
@@ -1326,7 +1335,7 @@ async function submitStory(ev){
   if(!urls.length){ showMsg("err","NO REDDIT URL PROVIDED — paste at least one Reddit post link."); return false; }
   showMsg("ok","TRANSMITTING… verifying against Reddit / Arctic Shift.");
   try{
-    const res = await fetch(FN, { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({ reddit_urls: urls, username: username || undefined }) });
+    const res = await fetch(FN, { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({ links: urls, username: username || undefined }) });
     const out = await res.json().catch(()=>({}));
     if(!res.ok){ showMsg("err", (out.error||("SUBMISSION REJECTED (HTTP "+res.status+")"))); return false; }
     showMsg("ok", (out.message||"STORY TRANSMISSION RECEIVED. ADDED TO EDITORIAL REVIEW STACK.") + (out.detected_author ? " Author: u/"+out.detected_author : ""));
@@ -1378,6 +1387,36 @@ function wireYoutubeDucking(){
   });
 }
 
+/* ================= GSAP OPENING SEQUENCE =================
+   The splash ENTER click is already the audio-unlock gesture.
+   GSAP adds a CRT-iris reveal and a single staggered hero handoff;
+   the existing CSS transition remains the fallback. */
+function playGsapIntro(splash){
+  if(!window.gsap || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+  const gsap = window.gsap;
+  gsap.set(splash, { clipPath: "circle(100% at 50% 50%)" });
+  const tl = gsap.timeline();
+  tl.to(splash, { clipPath: "circle(0% at 50% 50%)", duration: 0.82, ease: "power4.inOut" }, 0)
+    .fromTo("#hero-title",
+      { y: 62, scale: 0.94, opacity: 0, filter: "blur(8px)" },
+      { y: 0, scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.92, ease: "back.out(1.45)" }, 0.48)
+    .fromTo("header .max-w-7xl > div:first-child > p",
+      { y: 18, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.56, stagger: 0.1, ease: "power3.out" }, 0.72)
+    .fromTo("header .grid.grid-cols-2 > div",
+      { y: 24, scale: 0.92, opacity: 0 },
+      { y: 0, scale: 1, opacity: 1, duration: 0.58, stagger: 0.09, ease: "back.out(1.7)" }, 0.92)
+    .fromTo(".pipeline-stage",
+      { y: 10, scale: 0.88, opacity: 0.65 },
+      { y: 0, scale: 1, opacity: 1, duration: 0.46, stagger: 0.12, ease: "back.out(2.2)" }, 1.08)
+    .set(splash, { visibility: "hidden", pointerEvents: "none" });
+  gsap.to("#hero-title", {
+    textShadow: "-2px 0 #d8402f, 2px 0 #20b2aa, 0 0 26px rgba(255,71,51,.78)",
+    duration: 1.35, repeat: -1, yoyo: true, ease: "sine.inOut", delay: 2.1
+  });
+  return true;
+}
+
 /* ================= BOOT ================= */
 load(); loadDone();
 setInterval(load, 120000);
@@ -1391,6 +1430,7 @@ setInterval(loadDone, 120000);
   btn.addEventListener("click", () => {
     ac(); if(AC && AC.state === "suspended") AC.resume();
     startAllSfx();
+    playGsapIntro(splash);
     splash.classList.add("splash-gone");
     btn.blur();
   });

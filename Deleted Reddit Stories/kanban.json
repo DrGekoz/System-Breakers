@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "board": "Deleted Reddit Stories - episode production (Breeze TTS 2)",
+  "updated": "2026-10-08",
+  "cards": [
+    {
+      "id": "drs-description-format",
+      "title": "Canonical description format module + MD reference",
+      "status": "done",
+      "detail": "python/description_builder.py builds SOURCE STORIES / CHAPTERS / Tags / other channels / Discord. docs/DESCRIPTION-FORMAT.md caches the format (same layout as eps 6-12).",
+      "evidence": "canonical module + docs/DESCRIPTION-FORMAT.md"
+    },
+    {
+      "id": "drs-title-generator",
+      "title": "Episode title generator (5 candidates, scored, deduped)",
+      "status": "done",
+      "detail": "python/make_episode_title.py. Count in the title is validated against the real story count. ep013 picked 'Time Doesn't Exist? 13 Eerie Reddit Stories Revealed' (44/50, 13 validated).",
+      "evidence": "episodes/episode_013/title_candidates.json + description_meta.json"
+    },
+    {
+      "id": "drs-upload-announce",
+      "title": "Canonical upload + Discord announce (same format as ep12)",
+      "status": "done",
+      "detail": "python/upload_episode_canonical.py (resumable, thumbnail JPEG <2MB, captions, read-back verify) and python/announce_discord.py (Split Node bot, Split Node channels, description minus link/tag blocks + video URL).",
+      "evidence": "python/upload_episode_canonical.py + announce_discord.py"
+    },
+    {
+      "id": "drs-queue-runner",
+      "title": "Queue-driven production: episode_queue.py + run_queue.py (prep / gpu / upload lanes)",
+      "status": "done",
+      "detail": "cache/Episode Queue.txt is read through python/episode_queue.py. python/run_queue.py runs the episodes held in cache/Episode Queue.txt as three lanes that wait only on the lane upstream: prep (scrape, package, thumbnail — network/LM Studio/Rygel Codex), gpu (segments: narrative TTS, titles, story+comment TTS, story manifest+cards, Synctoon, assembly), upload (description, YouTube, Discord). --prep-ahead 2 stops the LM Studio calls fighting the TTS for an 8GB card; --upload-from releases publishing; logs/queue.lock makes duplicate launches harmless.",
+      "evidence": "run_queue.py --from 13 --to 37 --upload-from 14 running; prep 13/14/15/16 done; gpu lane on ep013; logs/queue_status.json"
+    },
+    {
+      "id": "drs-insta-prep-order",
+      "title": "Fix asset-preparation order (narrative before TTS, story manifest+cards after)",
+      "status": "done",
+      "detail": "_prepare_episode_assets runs narrative asset preparation before the main TTS batch and story manifest+cards after. Receipt-verified intro/outro/transitions/personal-thought audio is reused under its original TTS profile; it is excluded from the main TTS worklist, which keeps story bodies and missing comments eligible. Prepared assets require exact transcript/profile/normalized-audio receipts plus current style-manifest, sentence-cache, paragraph-cache, and final-audio checksums. Invalid prepared narrative artifacts fail closed; only the dedicated preparation stage or explicit --force-lipsync may regenerate. Per-episode tts_batch_plan.json records the reusable and main work lists.",
+      "evidence": "EP028 prepare_episode_assets --skip-cards reused intro/outro + transition_01..04 with no change to 125 captured audio/transcript/style artifact files; main TTS selector excludes those six and retains story_01..05 plus story_01_comments..05_comments; regression tests cover reuse, stale text/style, corruption, explicit force, and missing prepared inputs."
+    },
+    {
+      "id": "drs-rygel-thumbnails",
+      "title": "Rygel remote Codex as the thumbnail backend",
+      "status": "done",
+      "detail": "providers.py gained a first-class 'rygel' image backend (SSH to the SF box, isolated CODEX_HOME per call, download + local PIL verify, server copy deleted only after verification). thumbnail_codex.py and master's --codex-thumbnail default to it; DRS_THUMBNAIL_BACKEND=codex restores the local CLI when quota resets. Also fixed the 400 that killed EP14: thumbnail_analysis posted the WHOLE story to LM Studio, so _lm_story_window() now caps it at 6000 chars (40% head / 60% tail) with a deterministic phrase fallback.",
+      "evidence": "ep013 thumbnail 1672x941 phrase 'water cures all'; ep014 thumbnail generated via rygel"
+    },
+    {
+      "id": "drs-runner-resilience",
+      "title": "Runner survive + restart: lock, title reuse, watchdog, launchers",
+      "status": "done",
+      "detail": "logs/queue.lock singletons the runner. render_title_assets reuses a rendered {name}_final.mp4 when the props hash in {name}.props.sha256 still matches, so a restart no longer re-renders 13 titles + warning. drs_queue_watchdog.py (cron ed64f2b11c30, every 20m, no_agent) relaunches via WMI and stays silent when healthy. Launch paths: Start Menu shortcut, 'Run Queue.bat', 'Register DRS Queue Task.bat' (one admin double-click — schtasks is blocked without elevation), tools/run_queue_service.bat.",
+      "evidence": "lock + props.sha256 reuse live; watchdog verified against the live runner; cron ed64f2b11c30 created (fires only while the Hermes gateway runs)"
+    },
+    {
+      "id": "drs-ep005-012",
+      "title": "Episodes 5-12 — published (reference set for format/gates)",
+      "status": "done",
+      "detail": "ep005 AjsVEUFTYd0 / ep006 FaAOrDOlWps / ep007 _jALX2i4X7M / ep008 PE-OAz9Ab4w / ep009 tBsJlGIm2Yo / ep010 jERXzpmEGHA / ep011 Pu2MxJ32m9Q / ep012 GyRvTg9Szyc. Episodes 001-012 keep the audio they were rendered with; the Breeze TTS 2 boundary applies from 013 on.",
+      "evidence": "kanban history + youtube_upload_result.json per episode"
+    },
+    {
+      "id": "drs-ep013",
+      "title": "Episode 13 — 13-story short story cluster (7,918 words, 60.25 min) — RENDERED, held for manual review",
+      "status": "in-progress",
+      "detail": "COMPLETE RENDER 12:06:26. pipeline complete from Arctic Shift scrape through assembled episode. Timeline guard passed: assembled 3615.26s vs manifest 3615.36s. Critical checklist: only manual_visual_check outstanding (codex_thumbnail, full_decode and crayon_lore_compression all verified true). Held from publishing as the first 13-story episode.",
+      "evidence": "All 14 cards re-rendered as RedditTitleCard v2 (warning_final.mp4 15.722667s = 10.64s narration + 5s fade; story cards 9.984-19.115s); every story WAV merged (story_01=17 story_02=11 story_03=9 story_04=2 story_05=4 story_06=2 story_07=2 story_07_comments=1 story_08..13=4 each + story_11_comments); thumbnail_codex.png 1672x941; tts_batch complete 'all segment audio verified'; prepare_cards complete; synctoon segments 8/29 with 0 tracebacks - intro_final_remotion_effects.mp4 18.858667s hevc 2560x1440 30fps + aac 48k stereo over plate haunted_motel_room"
+    },
+    {
+      "id": "drs-ep014",
+      "title": "Episode 14 — custom: The Children I Murdered as a Teenager Have Come Back for Their Revenge",
+      "status": "queued",
+      "detail": "sammie_eve69, displayed r/TalesFromTheCreeps, 13,904 words (~92m), extended personal-thoughts outro. Prep done. GPU lane opens when ep013 finishes.",
+      "evidence": "episodes/episode_014 has story_01.json, titles.json, narrative_config.json, warning.txt, thumbnail_codex.png"
+    },
+    {
+      "id": "drs-ep015",
+      "title": "Episode 15 — custom: My Name Is Natalie",
+      "status": "queued",
+      "detail": "Rocket_SixtyNine, displayed r/BloodcurdlingTales, 8,878 words (~59m), extended outro; ordinals (19th/20th/23rd/31st) handled by the ordinal_dates rule in tts_sentence_utils. Prep done.",
+      "evidence": "docs/queue_episode_overrides.json + episode_015 prep done"
+    },
+    {
+      "id": "drs-runner-hardening-2",
+      "title": "Lane-progress persistence + resilient thumbnail chain",
+      "status": "done",
+      "detail": "QueueRunner._restore() resumes each lane from logs/queue_status.json, skipping episodes already done, so a restart no longer re-walks from ep13 and re-assembles a finished episode (~25 min of ffmpeg). Verified: '[QUEUE] resumed ... prep@4 gpu@1 upload@0' then straight into ep14 with title cards reused. thumbnail_codex.py now walks rygel -> fal -> codex -> local with two attempts each (DRS_THUMBNAIL_FALLBACKS to override) and stops retrying a prompt that was rejected on policy grounds; stage_thumbnail warns instead of raising so a thumbnail failure can no longer mark a rendered episode skipped_prep_failed, and stage_publish retries a missing thumbnail before upload. Verified in production on ep17: rygel returned http 400 twice (OpenAI safety rejection of that prompt), fal returned 'User is locked. Reason: TOP_UP.', local codex rendered it - ep017 thumbnail 1672x941.",
+      "evidence": "ep13-19 all have thumbnails (17 via the codex fallback); prep lane at 6 ahead completed ep17/18/19 during ep14's TTS"
+    },
+    {
+      "id": "drs-eps16-refactor",
+      "title": "EPS 16+ STOPPED AND DELETED — being refactored",
+      "status": "done",
+      "detail": "Joe is refactoring episodes 16 onwards. episodes/episode_016..021 (the prepped folders; 022-037 never existed) were deleted on 2026-09-30 17:44 and the runner was capped while the queue was rebuilt. REFACTOR LANDED: cache/Episode Queue.txt is now EP13-EP33 (EP13-15 frozen, 16+ deduped and re-packed), and on Joe's instruction the launchers were widened to episodes 16-33 - 'Run Queue (eps 16-33).bat' (renamed from eps 13-15), tools/run_queue_service.bat, the watchdog hint text, and all three shortcuts (Start Menu x2 + Startup, one of which was pointing at a deleted 'Run Queue (eps 13-37).bat'). Range: --from 16 --to 33 --upload-from 16. The 13-15 run in flight at the time was left running undisturbed; the watchdog picks up 16-33 once it exits.",
+      "evidence": "episodes/ now contains 001-015 only; launchers show --to 15 | widened launchers verified: grep for the old 'eps 13-15' name is clean, run_queue.py --from 16 --to 33 --upload-from 16 --status prints the status file, shortcut targets all resolve to 'Run Queue (eps 16-33).bat'"
+    },
+    {
+      "id": "drs-music-bed-rebuild",
+      "title": "Music bed rebuilt without the two banned tracks",
+      "status": "done",
+      "detail": "Identified the two flagged bed regions by waveform correlation against the source pool: 20:50-22:19 was soulfuljamtracks-dark-space-ambient-495569.mp3 (r=+0.983, occupies 20:51-22:22) and 29:30-34:59 was Suspense11.mp3 (r=+0.994, occupies 29:28-35:01). New python/build_music_bed.py joins the pool with 2s acrossfades into music_cycle.mp3 then repeats it to exactly 120 minutes as music_bed_2h.mp3 (164.8 MB, 15 tracks). The old bed and sequence are archived in cache/music/archive/. Ban list lives in cache/music/music_bed_exclude.json and is enforced in BOTH the builder and _select_music_bed(), so a stale bed cannot reintroduce a banned track.",
+      "evidence": "music_bed_2h.mp3 120.00 min; sources json lists 15 tracks, both exclusions absent; _select_music_bed() returns music_bed_2h.mp3"
+    },
+    {
+      "id": "drs-ep016-037",
+      "title": "Episodes 16-33 - 18 episodes straight from the rebuilt queue",
+      "status": "queued",
+      "detail": "Read from cache/Episode Queue.txt by run_queue.py, numeric order, one at a time on the GPU lane. 11-20 stories per episode, ~55 min narration / ~67 min estimated total. The prep lane runs two episodes ahead so scraping, packaging and thumbnails always overlap with synthesis. Range is 16-33 after the duplicate rebuild (340 stories from 16 on; 76 duplicate copies removed).",
+      "evidence": "cache/episode_plan.json: EP016 5 stories ... EP037 20 stories"
+    },
+    {
+      "id": "drs-skill-1.2.0",
+      "title": "deleted-reddit-stories skill 1.2.0 + checklist doc corrections",
+      "status": "done",
+      "detail": "Added the queue-driven production section and references/queue-and-runner.md; moved the Synctoon segment-pipeline and episode-assembly sections into their existing references (body 100.4K -> 84.4K, back under the limit). docs/CRITICAL-WORKFLOW-CHECKLIST.md carried stale FFmpeg-drawtext title gates — replaced with the Remotion RedditTitleCard requirements.",
+      "evidence": "SKILL.md 84,431 chars; references/queue-and-runner.md; docs/CRITICAL-WORKFLOW-CHECKLIST.md"
+    },
+    {
+      "id": "drs-background-registry",
+      "title": "Synctoon background plate registry + per-episode plan + gates",
+      "status": "done",
+      "detail": "background_registry.py probes every plate; python/background_planner.py picks a random intro plate (outro = intro) and one LM-chosen plate per story shared by that story's comment section and transition; critical_checklist + render_manifest + per-segment segment_checklist carry the provenance.",
+      "evidence": "episode_013/background_plan.json (intro/outro haunted_motel_room, 13 story plates); 8/8 plates usable"
+    },
+    {
+      "id": "drs-queue-fullversion-dedupe",
+      "title": "Queue refactor: full versions + no repeated stories (episodes 16+)",
+      "status": "done",
+      "detail": "Joe asked for a comment check ('Read the full story here' => use the full version) and then to remove every dupe. Scanned the comments of all 416 queued EP16+ stories via Arctic Shift (99 posts carry comments, 217 comments read): two notes found (EP30 #18, a 169w micro teaser of 'The divorce' whose 4,507w full version was already queued; EP35 #5, already carrying its full text). The dedupe then exposed the real problem - shortstory1 retitles AND rewrites each cross-post per subreddit, so 67 groups covering 142 stories were queued two or three times (identical copies, truncated prefixes, condensed retellings), including pairs inside one episode. Rebuilt episodes 16+ with python/rebuild_queue_dedupe.py: 76 duplicate copies removed, 11 slots upgraded in place to the full version, 1 content-verified micro teaser removed (193w -> the 4,507w 'The divorce'), re-packed balanced to ~55 min narration per episode -> EP16-EP33, 340 stories from 16 on (355 with the frozen 13-15). EP13-15 verified byte-identical. The audit and rebuild share one detector (pair_relation/group_duplicates) so they cannot disagree, and the report tooling was hardened for set-valued internals.",
+      "evidence": "cache/Episode Queue.txt (EP13-15 byte-identical, CRLF preserved); backups .bak_pre_fullstory_refactor + .bak_pre_dedupe_refactor; cache/queue_dupe_groups_pre_rebuild.md (all 67 groups + the signal that matched); cache/queue_refactor_report.json; cache/queue_dedupe_plan.json/.md (live queue audit = 0); cache/fullstory_refactor_report.json; tools python/scan_comment_fullstory.py, python/find_fullstory_notes.py, python/audit_queue_duplicates.py, python/rebuild_queue_dedupe.py, python/refactor_queue_fullstory.py; independent re-check of EP13-33 = 0 duplicate groups and every previously-repeated story now a single copy"
+    },
+    {
+      "id": "57d8d7",
+      "title": "DRS audit: episode generator, queue, scraper, shared rules",
+      "description": "Audit current Deleted Reddit Stories code, episode schemas, packaging, render stages, queue, and cron scripts. Map requested features to existing implementation and specific gaps. Preserve published episodes and existing work. Audit verified: master_episode_pipeline.py fetches Reddit posts/comments via Arctic Shift and emits per-story comment segments, but extracts only up to three flat comments, with no reply tree/conversational flow. make_episode_packaging.py still has brief generic horror intro/outro and no author-aware/part-aware transitions. episode_queue.py is curated static queue, not a discovery scraper. Existing queue currently contains other DRS queued work; leave untouched.",
+      "status": "done",
+      "priority": "high"
+    },
+    {
+      "id": "95af15",
+      "title": "Reddit confessions discovery + deduplicated 2-hour queue",
+      "description": "Build daily r/confessions discovery prioritizing newer, long posts; keyword/trigger screening; durable seen-ID deduplication; target enough eligible material for ~2-hour episode; resumable queue and rate-limit/backoff. Verify fixtures and dry-run only.",
+      "status": "in-progress",
+      "priority": "high"
+    },
+    {
+      "id": "2a13c2",
+      "title": "Thread selection, reply-flow capture, and empathic interstitial narration",
+      "description": "Add comment-thread eligibility/scoring for coherent top-level comment/reply conversations, fetch full selected flows, order/narrate comments with brief interstitial thoughts. Use compassionate tone for vulnerable confessions and moral nuance/disdain only for harmful conduct. Preserve attribution and source links.",
+      "status": "backlog",
+      "priority": "high"
+    },
+    {
+      "id": "d0d57f",
+      "title": "Shared DRS story sequencing and author attribution",
+      "description": "Across all DRS episodes, identify repeat authors and multipart stories; generate same-author/part transitions; deduplicated author shoutouts in outro with follow/upvote support invitation. Confession episodes get a longer warm compassionate outro.",
+      "status": "backlog",
+      "priority": "high"
+    },
+    {
+      "id": "62d11a",
+      "title": "Shared DRS intro template, timed keywords, confession variant",
+      "description": "Implement requested intro for all stories with duration, category, varied negative-word/exclamation slots, four distinct timed keywords and subscriber-goal data; adapt confession intro to “most disturbing confessions.” Preserve word timings for synced keyword titles. Add validation/tests.",
+      "status": "backlog",
+      "priority": "high"
+    },
+    {
+      "id": "9c9ae8",
+      "title": "Episode manifests, metadata, and hard production checklist",
+      "description": "Update episode JSON/schema/docs and per-episode checklist for scraper provenance, deduplication, thread transcripts, comment timing, author/part sequencing, intro/outro variants, timed keywords, and content-tone review. Fail closed; forward-only.",
+      "status": "backlog",
+      "priority": "high"
+    },
+    {
+      "id": "38853f",
+      "title": "Daily 6pm discovery cron and operational dry-run",
+      "description": "Create/configure daily 6pm Australia/Melbourne cron to collect eligible new confessions, enough for one 2h episode, avoid duplicates, log counts/reasons, recover safely. Verify scheduler config and run non-publishing dry-run.",
+      "status": "backlog",
+      "priority": "high"
+    },
+    {
+      "id": "3fb472",
+      "title": "End-to-end regression, skill updates, rollout audit",
+      "description": "Add automated tests and isolated non-published fixture episode validating complete flow. Update deleted-reddit-stories skill with mandatory rules/checklist. Verify published artifacts untouched; document rollout and dependencies.",
+      "status": "backlog",
+      "priority": "high"
+    },
+    {
+      "id": "a7c219",
+      "title": "No-warning intro opening + Master/story title visuals and timed keywords",
+      "description": "Use Crimson CRT + Morgus for the Remotion Master title and story titles. Opening timeline starts with the intro itself; remove standalone warning title/audio. Music starts at intro zero. Preserve slide-up/fade + swoosh title reveal. Four Whisper-aligned intro cues: first three top/middle/bottom, fourth centered, with synchronized blur/fade. Require real render/checklist evidence; do not alter published episodes.",
+      "status": "in-progress",
+      "priority": "high"
+    },
+    {
+      "id": "drs-queue-unified",
+      "title": "ONE episode queue: derived artifacts + queue_admin.py (2026-10-08)",
+      "status": "done",
+      "detail": "cache/Episode Queue.txt is the only episode queue. run_queue.py with no --from/--to/--episodes runs the whole queue (the range is an override, never the default), so no launcher can go stale. python/queue_admin.py is the one admin tool: 'status' audits every representation (queued-but-published, status-file drift, a stale Episode Queue.txt.new, a launcher/task carrying a hardcoded range), 'sync' GENERATES docs/published_episodes.md from per-episode receipts and trims logs/queue_status.json to the queue, 'purge-published' removes published episodes with a byte-for-byte serialiser round-trip guard and a CRLF check, 'add-episode' appends one measured block. Consolidation in the same pass: EP21-EP24 removed from the queue after their receipts were verified (r0HlrAUtpVE / njAcIAD78Es / tux4WkOKmIA / Yy3qWVSF9B4, all public, thumbnails set, both Discord receipts ok); retired the range-carrying launchers ('Run Queue (eps 16-33).bat', tools/drs_master_queue_18_33.bat) for Run Queue.bat + tools/run_queue_service.bat; run_queue_task.xml and the Start Menu / Startup shortcuts repointed and stripped of episode lists; deleted the stale cache/Episode Queue.txt.new; archived the Sep-28 plan docs to docs/archive/. queue_admin.py status now reports no drift.",
+      "evidence": "python/queue_admin.py status -> queue empty (EP21-24 published), published log generated with 21 episodes, status file trimmed to 0 records, 'no drift found'; python/run_queue.py --plan exits 'no episodes selected - cache/Episode Queue.txt is empty'; docs/published_episodes.md; cache/Episode Queue.txt.bak_pre_purge_published_20261008"
+    }
+  ]
+}

@@ -1,0 +1,3048 @@
+{
+  "detector": "allosaurus",
+  "model": "eng2102",
+  "language": "eng",
+  "audio": "F:/aaaaaVIBECODING/System Breakers/voice_tests/joe_pockettts_results/joe_williams_personal_intro.wav",
+  "mouthCues": [
+    {
+      "start": 0.06,
+      "end": 0.08499999999999999,
+      "state": "M_breath",
+      "phones": [
+        "h"
+      ]
+    },
+    {
+      "start": 0.13,
+      "end": 0.165,
+      "state": "M_neutral_consonant",
+      "phones": [
+        "a",
+        "j"
+      ]
+    },
+    {
+      "start": 0.49,
+      "end": 0.515,
+      "state": "M_nasal",
+      "phones": [
+        "n"
+      ]
+    },
+    {
+      "start": 0.6,
+      "end": 0.625,
+      "state": "M_ch",
+      "phones": [
+        "d͡ʒ"
+      ]
+    },
+    {
+      "start": 0.66,
+      "end": 0.685,
+      "state": "M_rounded_oh",
+      "phones": [
+        "o"
+      ]
+    },
+    {
+      "start": 0.67,
+      "end": 0.6950000000000001,
+      "state": "M_puckered_oo",
+      "phones": [
+        "w"
+      ]
+    },
+    {
+      "start": 1.0,
+      "end": 1.025,
+      "state": "M_rounded_oh",
+      "phones": [
+        "ɔ"
+      ]
+    },
+    {
+      "start": 1.11,
+      "end": 1.135,
+      "state": "M_l",
+      "phones": [
+        "l"
+      ]
+    },
+    {
+      "start": 1.17,
+      "end": 1.1949999999999998,
+      "state": "M_teeth",
+      "phones": [
+        "s"
+      ]
+    },
+    {
+      "start": 1.2,
+      "end": 1.2249999999999999,
+      "state": "M_rounded_oh",
+      "phones": [
+        "o"
+      ]
+    },
+    {
+      "start": 1.22,
+      "end": 1.2449999999999999,
+      "state": "M_puckered_oo",
+      "phones": [
+        "w"
+      ]
+    },
+    {
+      "start": 1.34,
+      "end": 1.365,
+      "state": "M_nasal",
+      "phones": [
+        "n"
+      ]
+    },
+    {
+      "start": 1.36,
+      "end": 1.385,
+      "state": "M_rounded_oh",
+      "phones": [
+        "o"
+      ]
+    },
+    {
+      "start": 1.37,
+      "end": 1.395,
+      "state": "M_puckered_oo",
+      "phones": [
+        "w"
+      ]
+    },
+    {
+      "start": 1.49,
+      "end": 1.515,
+      "state": "M_nasal",
+      "phones": [
+        "n"
+      ]
+    },
+    {
+      "start": 1.6,
+      "end": 1.625,
+      "state": "M_rounded_oh",
+      "phones": [
+        "ɔ"
+      ]
+    },
+    {
+      "start": 1.69,
+      "end": 1.7149999999999999,
+      "state": "M_nasal",
+      "phones": [
+        "n"
+      ]
+    },
+    {
+      "start": 1.78,
+      "end": 1.805,
+      "state": "M_l",
+      "phones": [
+        "l"
+      ]
+    },
+    {
+      "start": 1.83,
+      "end": 1.865,
+      "state": "M_neutral_consonant",
+      "phones": [
+        "a",
+        "j"
+      ]
+    },
+    {
+      "start": 2.06,
+      "end": 2.085,
+      "state": "M_nasal",
+      "phones": [
+        "n"
+      ]
+    },
+    {
+      "start": 2.19,
+      "end": 2.215,
+      "state": "M_closed_pressed",
+      "phones": [
+        "b"
+      ]
+    },
+    {
+      "start": 2.28,
+      "end": 2.315,
+      "state": "M_neutral_consonant",
+      "phones": [
+        "a",
+        "j"
+      ]
+    },
+    {
+      "start": 2.43,
+      "end": 2.455,
+      "state": "M_closed_pressed",
+      "phones": [
+        "m"
+      ]
+    },
+    {
+      "start": 2.5,
+      "end": 2.5349999999999997,
+      "state": "M_neutral_consonant",
+      "phones": [
+        "a",
+        "j"
+      ]
+    },
+    {
+      "start": 2.67,
+      "end": 2.695,
+      "state": "M_teeth",
+      "phones": [
+        "d"
+      ]
+    },
+    {
+      "start": 2.7,
+      "end": 2.725,
+      "state": "M_smile_ee",
+      "phones": [
+        "ɪ"
+      ]
+    },
+    {
+      "start": 2.76,
+      "end": 2.7849999999999997,
+      "state": "M_fv",
+      "phones": [
+        "v"
+      ]
+    },
+    {
+      "start": 2.8,
+      "end": 2.8249999999999997,
+      "state": "M_small_open_eh",
+      "phones": [
+        "ɛ"
+      ]
+    },
+    {
+      "start": 2.9,
+      "end": 2.925,
+      "state": "M_l",
+      "phones": [
+        "l"
+      ]
+    },
+    {
+      "start": 2.93,
+      "end": 2.955,
+      "state": "M_small_open_eh",
+      "phones": [
+        "ə"
+      ]
+    },
+    {
+      "start": 2.99,
+      "end": 3.015,
+      "state": "M_closed_pressed",
+      "phones": [
+        "p"
+      ]
+    },
+    {
+      "start": 3.04,
+      "end": 3.065,
+      "state": "M_neutral_consonant",
+      "phones": [
+        "ɹ̩"
+      ]
+    },
+    {
+      "start": 3.13,
+      "end": 3.155,
+      "state": "M_nasal",
+      "phones": [
+        "n"
+      ]
+    },
+    {
+      "start": 3.16,
+      "end": 3.185,
+      "state": "M_smile_ee",
+      "phones": [
+        "e"
+      ]
+    },
+    {
+      "start": 3.17,
+      "end": 3.195,
+      "state": "M_neutral_consonant",
+      "phones": [
+        "j"
+      ]
+    },
+    {
+      "start": 3.35,
+      "end": 3.375,
+      "state": "M_closed_pressed",
+      "phones": [
+        "m"
+      ]
+    },
+    {
+      "start": 3.74,
+      "end": 3.765,
+      "state": "M_teeth",
+      "phones": [
+        "d"
+      ]
+    },
+    {
+      "start": 3.8,
+      "end": 3.8249999999999997,
+      "state": "M_small_open_eh",
+      "phones": [
+        "ʌ"
+      ]
+    },
+    {
+      "start": 3.91,
+      "end": 3.935,
+      "state": "M_back",
+      "phones": [
+        "k"
+      ]
+    },
+    {
+      "start": 3.98,
+      "end": 4.005,
+      "state": "M_teeth",
+      "phones": [
+        "t"
+      ]
+    },
+    {
+      "start": 4.02,
+      "end": 4.045,
+      "state": "M_small_open_eh",
+      "phones": [
+        "ə"
+      ]
+    },
+    {
+      "start": 4.14,
+      "end": 4.165,
+      "state": "M_back",
+      "phones": [
+        "ɡ"
+      ]
+    },
+    {
+      "start": 4.18,
+      "end": 4.205,
+      "state": "M_small_open_eh",
+      "phones": [
+        "ɛ"
+      ]
+    },
+    {
+      "start": 4.3,
+      "end": 4.325,
+      "state": "M_back",
+      "phones": [
+        "k"
+      ]
+    },
+    {
+      "start": 4.34,
+      "end": 4.365,
+      "state": "M_rounded_oh",
+      "phones": [
+        "o"
+      ]
+    },
+    {
+      "start": 4.35,
+      "end": 4.375,
+      "state": "M_puckered_oo",
+      "phones": [
+        "w"
+      ]
+    },
+    {
+      "start": 4.55,
+      "end": 4.575,
+      "state": "M_teeth",
+      "phones": [
+        "s"
+      ]
+    },
+    {
+      "start": 5.04,
+      "end": 5.065,
+      "state": "M_small_open_eh",
+      "phones": [
+        "ə"
+      ]
+    },
+    {
+      "start": 5.18,
+      "end": 5.205,
+      "state": "M_nasal",
+      "phones": [
+        "n"
+      ]
+    },
+    {
+      "start": 5.34,
+      "end": 5.365,
+      "state": "M_back",
+      "phones": [
+        "k"
+      ]
+    },
+    {
+      "start": 5.41,
+      "end": 5.4350000000000005,
+      "state": "M_r",
+      "phones": [
+        "ɹ"
+      ]
+    },
+    {
+      "start": 5.46,
+      "end": 5.485,
+      "state": "M_small_open_eh",
+      "phones": [
+        "ɛ"
+      ]
+    },
+    {
+      "start": 5.59,
+      "end": 5.615,
+      "state": "M_teeth",
+      "phones": [
+        "t"
+      ]
+    },
+    {
+      "start": 5.63,
+      "end": 5.655,
+      "state": "M_neutral_consonant",
+      "phones": [
+        "ɹ̩"
+      ]
+    },
+    {
+      "start": 5.75,
+      "end": 5.775,
+      "state": "M_small_open_eh",
+      "phones": [
+        "ʌ"
+      ]
+    },
+    {
+      "start": 5.8,
+      "end": 5.825,
+      "state": "M_fv",
+      "phones": [
+        "v"
+      ]
+    },
+    {
+      "start": 5.85,
+      "end": 5.875,
+      "state": "M_teeth",
+      "phones": [
+        "s"
+      ]
+    },
+    {
+      "start": 5.93,
+      "end": 5.955,
+      "state": "M_closed_pressed",
+      "phones": [
+        "p"
+      ]
+    },
+    {
+      "start": 5.98,
+      "end": 6.005000000000001,
+      "state": "M_l",
+      "phones": [
+        "l"
+      ]
+    },
+    {
+      "start": 6.01,
+      "end": 6.035,
+      "state": "M_smile_ee",
+      "phones": [
+        "ɪ"
+      ]
+    },
+    {
+      "start": 6.1,
+      "end": 6.125,
+      "state": "M_teeth",
+      "phones": [
+        "t"
+      ]
+    },
+    {
+      "start": 6.17,
+      "end": 6.195,
+      "state": "M_nasal",
+      "phones": [
+        "n"
+      ]
+    },
+    {
+      "start": 6.2,
+      "end": 6.2250000000000005,
+      "state": "M_rounded_oh",
+      "phones": [
+        "o"
+      ]
+    },
+    {
+      "start": 6.21,
+      "end": 6.235,
+      "state": "M_puckered_oo",
+      "phones": [
+        "w"
+      ]
+    },
+    {
+      "start": 6.47,
+      "end": 6.495,
+      "state": "M_teeth",
+      "phones": [
+        "d"
+      ]
+    },
+    {
+      "start": 6.78,
+      "end": 6.805000000000001,
+      "state": "M_back",
+      "phones": [
+        "k"
+      ]
+    },
+    {
+      "start": 6.86,
+      "end": 6.885000000000001,
+      "state": "M_r",
+      "phones": [
+        "ɹ"
+      ]
+    },
+    {
+      "start": 6.91,
+      "end": 6.945,
+      "state": "M_neutral_consonant",
+      "phones": [
+        "a",
+        "j"
+      ]
+    },
+    {
+      "start": 7.08,
+      "end": 7.105,
+      "state": "M_nasal",
+      "phones": [
+        "n"
+      ]
+    },
+    {
+      "start": 7.18,
+      "end": 7.205,
+      "state": "M_teeth",
+      "phones": [
+        "d"
+      ]
+    },
+    {
+      "start": 7.24,
+      "end": 7.275,
+      "state": "M_neutral_consonant",
+      "phones": [
+        "a",
+        "j"
+      ]
+    },
+    {
+      "start": 7.45,
+      "end": 7.4750000000000005,
+      "state": "M_small_open_eh",
+      "phones": [
+        "ə"
+      ]
+    },
+    {
+      "start": 7.54,
+      "end": 7.565,
+      "state": "M_teeth",
+      "phones": [
+        "t"
+      ]
+    },
+    {
+      "start": 7.71,
+      "end": 7.735,
+      "state": "M_breath",
+      "phones": [
+        "h"
+      ]
+    },
+    {
+      "start": 7.74,
+      "end": 7.765000000000001,
+      "state": "M_small_open_eh",
+      "phones": [
+        "ʌ"
+      ]
+    },
+    {
+      "start": 7.84,
+      "end": 7.865,
+      "state": "M_nasal",
+      "phones": [
+        "n"
+      ]
+    },
+    {
+      "start": 7.91,
+      "end": 7.9350000000000005,
+      "state": "M_neutral_consonant",
+      "phones": [
+        "t͡ʃ"
+      ]
+    },
+    {
+      "start": 7.96,
+      "end": 7.985,
+      "state": "M_smile_ee",
+      "phones": [
+        "ɪ"
+      ]
+    },
+    {
+      "start": 8.05,
+      "end": 8.075000000000001,
+      "state": "M_teeth",
+      "phones": [
+        "s"
+      ]
+    },
+    {
+      "start": 8.15,
+      "end": 8.175,
+      "state": "M_nasal",
+      "phones": [
+        "n"
+      ]
+    },
+    {
+      "start": 8.18,
+      "end": 8.205,
+      "state": "M_small_open_eh",
+      "phones": [
+        "ə"
+      ]
+    },
+    {
+      "start": 8.28,
+      "end": 8.305,
+      "state": "M_teeth",
+      "phones": [
+        "s"
+      ]
+    },
+    {
+      "start": 8.95,
+      "end": 8.975,
+      "state": "M_wide_open_ae",
+      "phones": [
+        "æ"
+      ]
+    },
+    {
+      "start": 8.99,
+      "end": 9.015,
+      "state": "M_nasal",
+      "phones": [
+        "n"
+      ]
+    },
+    {
+      "start": 9.03,
+      "end": 9.055,
+      "state": "M_teeth",
+      "phones": [
+        "d"
+      ]
+    },
+    {
+      "start": 9.19,
+      "end": 9.215,
+      "state": "M_smile_ee",
+      "phones": [
+        "i"
+      ]
+    },
+    {
+      "start": 9.32,
+      "end": 9.345,
+      "state": "M_closed_pressed",
+      "phones": [
+        "p"
+      ]
+    },
+    {
+      "start": 9.4,
+      "end": 9.425,
+      "state": "M_teeth",
+      "phones": [
+        "s"
+      ]
+    },
+    {
+      "start": 9.47,
+      "end": 9.495000000000001,
+      "state": "M_closed_pressed",
+      "phones": [
+        "p"
+      ]
+    },
+    {
+      "start": 9.51,
+      "end": 9.535,
+      "state": "M_smile_ee",
+      "phones": [
+        "e"
+      ]
+    },
+    {
+      "start": 9.52,
+      "end": 9.545,
+      "state": "M_neutral_consonant",
+      "phones": [
+        "j"
+      ]
+    },
+    {
+      "start": 9.63,
+      "end": 9.655000000000001,
+      "state": "M_teeth",
+      "phones": [
+        "s"
+      ]
+    },
+    {
+      "start": 9.72,
+      "end": 9.745000000000001,
+      "state": "M_rounded_oh",
+      "phones": [
+        "o"
+      ]
+    },
+    {
+      "start": 9.73,
+      "end": 9.755,
+      "state": "M_puckered_oo",
+      "phones": [
+        "w"
+      ]
+    },
+    {
+      "start": 9.86,
+      "end": 9.885,
+      "state": "M_sh",
+      "phones": [
+        "ʃ"
+      ]
+    },
+    {
+      "start": 9.91,
+      "end": 9.935,
+      "state": "M_small_open_eh",
+      "phones": [
+        "ə"
+      ]
+    },
+    {
+      "start": 9.94,
+      "end": 9.965,
+      "state": "M_l",
+      "phones": [
+        "l"
+      ]
+    },
+    {
+      "start": 10.0,
+      "end": 10.025,
+      "state": "M_back",
+      "phones": [
+        "k"
+      ]
+    },
+    {
+      "start": 10.03,
+      "end": 10.055,
+      "state": "M_l",
+      "phones": [
+        "l"
+      ]
+    },
+    {
+      "start": 10.06,
+      "end": 10.085,
+      "state": "M_small_open_eh",
+      "phones": [
+        "ʌ"
+      ]
+    },
+    {
+      "start": 10.19,
+      "end": 10.215,
+      "state": "M_closed_pressed",
+      "phones": [
+        "b"
+      ]
+    },
+    {
+      "start": 10.24,
+      "end": 10.265,
+      "state": "M_breath",
+      "phones": [
+        "h"
+      ]
+    },
+    {
+      "start": 10.26,
+      "end": 10.285,
+      "state": "M_smile_ee",
+      "phones": [
+        "ɪ"
+      ]
+    },
+    {
+      "start": 10.4,
+      "end": 10.425,
+      "state": "M_r",
+      "phones": [
+        "ɹ"
+      ]
+    },
+    {
+      "start": 10.46,
+      "end": 10.485000000000001,
+      "state": "M_wide_open_aa",
+      "phones": [
+        "ɑ"
+      ]
+    },
+    {
+      "start": 10.52,
+      "end": 10.545,
+      "state": "M_nasal",
+      "phones": [
+        "n"
+      ]
+    },
+    {
+      "start": 10.57,
+      "end": 10.595,
+      "state": "M_neutral_consonant",
+      "phones": [
+        "j"
+      ]
+    },
+    {
+      "start": 10.6,
+      "end": 10.625,
+      "state": "M_puckered_oo",
+      "phones": [
+        "u"
+      ]
+    },
+    {
+      "start": 10.74,
+      "end": 10.765,
+      "state": "M_teeth",
+      "phones": [
+        "t"
+      ]
+    },
+    {
+      "start": 10.8,
+      "end": 10.825000000000001,
+      "state": "M_puckered_oo",
+      "phones": [
+        "u"
+      ]
+    },
+    {
+      "start": 10.97,
+      "end": 10.995000000000001,
+      "state": "M_closed_pressed",
+      "phones": [
+        "b"
+      ]
+    },
+    {
+      "start": 11.38,
+      "end": 11.415000000000001,
+      "state": "M_neutral_consonant",
+      "phones": [
+        "a",
+        "j"
+      ]
+    },
+    {
+      "start": 11.5,
+      "end": 11.525,
+      "state": "M_puckered_oo",
+      "phones": [
+        "w"
+      ]
+    },
+    {
+      "start": 11.53,
+      "end": 11.555,
+      "state": "M_wide_open_aa",
+      "phones": [
+        "ɑ"
+      ]
+    },
+    {
+      "start": 11.59,
+      "end": 11.615,
+      "state": "M_nasal",
+      "phones": [
+        "n"
+      ]
+    },
+    {
+      "start": 11.62,
+      "end": 11.645,
+      "state": "M_teeth",
+      "phones": [
+        "t"
+      ]
+    },
+    {
+      "start": 11.64,
+      "end": 11.665000000000001,
+      "state": "M_small_open_eh",
+      "phones": [
+        "ə"
+      ]
+    },
+    {
+      "start": 11.69,
+      "end": 11.745000000000001,
+      "state": "M_teeth",
+      "phones": [
+        "d",
+        "t"
+      ]
+    },
+    {
+      "start": 11.76,
+      "end": 11.785,
+      "state": "M_small_open_eh",
+      "phones": [
+        "ə"
+      ]
+    },
+    {
+      "start": 11.82,
+      "end": 11.845,
+      "state": "M_teeth",
+      "phones": [
+        "t"
+      ]
+    },
+    {
+      "start": 11.88,
+      "end": 11.905000000000001,
+      "state": "M_r",
+      "phones": [
+        "ɹ"
+      ]
+    },
+    {
+      "start": 11.94,
+      "end": 11.975,
+      "state": "M_neutral_consonant",
+      "phones": [
+        "a",
+        "j"
+      ]
+    },
+    {
+      "start": 12.11,
+      "end": 12.135,
+      "state": "M_wide_open_ae",
+      "phones": [
+        "æ"
+      ]
+    },
+    {
+      "start": 12.15,
+      "end": 12.175,
+      "state": "M_teeth",
+      "phones": [
+        "t"
+      ]
+    },
+    {
+      "start": 12.21,
+      "end": 12.235000000000001,
+      "state": "M_fv",
+      "phones": [
+        "f"
+      ]
+    },
+    {
+      "start": 12.28,
+      "end": 12.305,
+      "state": "M_rounded_oh",
+      "phones": [
+        "ɔ"
+      ]
+    },
+    {
+      "start": 12.37,
+      "end": 12.395,
+      "state": "M_r",
+      "phones": [
+        "ɹ"
+      ]
+    },
+    {
+      "start": 12.42,
+      "end": 12.445,
+      "state": "M_closed_pressed",
+      "phones": [
+        "m"
+      ]
+    },
+    {
+      "start": 12.46,
+      "end": 12.485000000000001,
+      "state": "M_wide_open_ae",
+      "phones": [
+        "æ"
+      ]
+    },
+    {
+      "start": 12.6,
+      "end": 12.625,
+      "state": "M_teeth",
+      "phones": [
+        "t"
+      ]
+    },
+    {
+      "start": 12.64,
+      "end": 12.665000000000001,
+      "state": "M_th_voiced",
+      "phones": [
+        "ð"
+      ]
+    },
+    {
+      "start": 12.67,
+      "end": 12.695,
+      "state": "M_wide_open_ae",
+      "phones": [
+        "æ"
+      ]
+    },
+    {
+      "start": 12.75,
+      "end": 12.835,
+      "state": "M_teeth",
+      "phones": [
+        "t",
+        "s"
+      ]
+    },
+    {
+      "start": 12.88,
+      "end": 12.905000000000001,
+      "state": "M_smile_ee",
+      "phones": [
+        "i"
+      ]
+    },
+    {
+      "start": 12.97,
+      "end": 12.995000000000001,
+      "state": "M_closed_pressed",
+      "phones": [
+        "m"
+      ]
+    },
+    {
+      "start": 13.06,
+      "end": 13.085,
+      "state": "M_teeth",
+      "phones": [
+        "z"
+      ]
+    },
+    {
+      "start": 13.15,
+      "end": 13.175,
+      "state": "M_closed_pressed",
+      "phones": [
+        "m"
+      ]
+    },
+    {
+      "start": 13.2,
+      "end": 13.225,
+      "state": "M_rounded_oh",
+      "phones": [
+        "ɔ"
+      ]
+    },
+    {
+      "start": 13.27,
+      "end": 13.295,
+      "state": "M_r",
+      "phones": [
+        "ɹ"
+      ]
+    },
+    {
+      "start": 13.33,
+      "end": 13.355,
+      "state": "M_closed_pressed",
+      "phones": [
+        "p"
+      ]
+    },
+    {
+      "start": 13.39,
+      "end": 13.415000000000001,
+      "state": "M_neutral_consonant",
+      "phones": [
+        "ɹ̩"
+      ]
+    },
+    {
+      "start": 13.56,
+      "end": 13.585,
+      "state": "M_teeth",
+      "phones": [
+        "s"
+      ]
+    },
+    {
+      "start": 13.63,
+      "end": 13.655000000000001,
+      "state": "M_small_open_eh",
+      "phones": [
+        "ə"
+      ]
+    },
+    {
+      "start": 13.64,
+      "end": 13.665000000000001,
+      "state": "M_nasal",
+      "phones": [
+        "n"
+      ]
+    },
+    {
+      "start": 13.71,
+      "end": 13.735000000000001,
+      "state": "M_small_open_eh",
+      "phones": [
+        "ə"
+      ]
+    },
+    {
+      "start": 13.8,
+      "end": 13.825000000000001,
+      "state": "M_l",
+      "phones": [
+        "l"
+      ]
+    },
+    {
+      "start": 14.31,
+      "end": 14.335,
+      "state": "M_puckered_oo",
+      "phones": [
+        "w"
+      ]
+    },
+    {
+      "start": 14.35,
+      "end": 14.375,
+      "state": "M_small_open_eh",
+      "phones": [
+        "ʌ"
+      ]
+    },
+    {
+      "start": 14.48,
+      "end": 14.505,
+      "state": "M_teeth",
+      "phones": [
+        "t"
+      ]
+    },
+    {
+      "start": 14.52,
+      "end": 14.545,
+      "state": "M_neutral_consonant",
+      "phones": [
+        "j"
+      ]
+    },
+    {
+      "start": 14.54,
+      "end": 14.565,
+      "state": "M_puckered_oo",
+      "phones": [
+        "u"
+      ]
+    },
+    {
+      "start": 14.64,
+      "end": 14.665000000000001,
+      "state": "M_r",
+      "phones": [
+        "ɹ"
+      ]
+    },
+    {
+      "start": 14.69,
+      "end": 14.715,
+      "state": "M_l",
+      "phones": [
+        "l"
+      ]
+    },
+    {
+      "start": 14.71,
+      "end": 14.735000000000001,
+      "state": "M_puckered_oo",
+      "phones": [
+        "ʊ"
+      ]
+    },
+    {
+      "start": 14.79,
+      "end": 14.815,
+      "state": "M_back",
+      "phones": [
+        "k"
+      ]
+    },
+    {
+      "start": 14.84,
+      "end": 14.865,
+      "state": "M_smile_ee",
+      "phones": [
+        "ɪ"
+      ]
+    },
+    {
+      "start": 14.88,
+      "end": 14.905000000000001,
+      "state": "M_nasal",
+      "phones": [
+        "ŋ"
+      ]
+    },
+    {
+      "start": 14.94,
+      "end": 14.965,
+      "state": "M_wide_open_ae",
+      "phones": [
+        "æ"
+      ]
+    },
+    {
+      "start": 15.04,
+      "end": 15.065,
+      "state": "M_teeth",
+      "phones": [
+        "t"
+      ]
+    },
+    {
+      "start": 15.09,
+      "end": 15.115,
+      "state": "M_nasal",
+      "phones": [
+        "n"
+      ]
+    },
+    {
+      "start": 15.11,
+      "end": 15.135,
+      "state": "M_neutral_consonant",
+      "phones": [
+        "a"
+      ]
+    },
+    {
+      "start": 15.12,
+      "end": 15.145,
+      "state": "M_puckered_oo",
+      "phones": [
+        "w"
+      ]
+    },
+    {
+      "start": 15.49,
+      "end": 15.515,
+      "state": "M_smile_ee",
+      "phones": [
+        "ɪ"
+      ]
+    },
+    {
+      "start": 15.59,
+      "end": 15.615,
+      "state": "M_teeth",
+      "phones": [
+        "z"
+      ]
+    },
+    {
+      "start": 15.69,
+      "end": 15.715,
+      "state": "M_small_open_eh",
+      "phones": [
+        "ə"
+      ]
+    },
+    {
+      "start": 15.97,
+      "end": 15.995000000000001,
+      "state": "M_teeth",
+      "phones": [
+        "t"
+      ]
+    },
+    {
+      "start": 16.03,
+      "end": 16.055,
+      "state": "M_puckered_oo",
+      "phones": [
+        "u"
+      ]
+    },
+    {
+      "start": 16.18,
+      "end": 16.205,
+      "state": "M_teeth",
+      "phones": [
+        "d"
+      ]
+    },
+    {
+      "start": 16.21,
+      "end": 16.235,
+      "state": "M_smile_ee",
+      "phones": [
+        "i"
+      ]
+    },
+    {
+      "start": 16.32,
+      "end": 16.345,
+      "state": "M_wide_open_ae",
+      "phones": [
+        "æ"
+      ]
+    },
+    {
+      "start": 16.4,
+      "end": 16.424999999999997,
+      "state": "M_nasal",
+      "phones": [
+        "n"
+      ]
+    },
+    {
+      "start": 16.45,
+      "end": 16.474999999999998,
+      "state": "M_small_open_eh",
+      "phones": [
+        "ə"
+      ]
+    },
+    {
+      "start": 16.51,
+      "end": 16.535,
+      "state": "M_closed_pressed",
+      "phones": [
+        "m"
+      ]
+    },
+    {
+      "start": 16.54,
+      "end": 16.564999999999998,
+      "state": "M_smile_ee",
+      "phones": [
+        "e"
+      ]
+    },
+    {
+      "start": 16.55,
+      "end": 16.575,
+      "state": "M_neutral_consonant",
+      "phones": [
+        "j"
+      ]
+    },
+    {
+      "start": 16.7,
+      "end": 16.724999999999998,
+      "state": "M_sh",
+      "phones": [
+        "ʃ"
+      ]
+    },
+    {
+      "start": 16.76,
+      "end": 16.785,
+      "state": "M_small_open_eh",
+      "phones": [
+        "ə"
+      ]
+    },
+    {
+      "start": 16.81,
+      "end": 16.834999999999997,
+      "state": "M_nasal",
+      "phones": [
+        "n"
+      ]
+    },
+    {
+      "start": 16.93,
+      "end": 16.955,
+      "state": "M_closed_pressed",
+      "phones": [
+        "b"
+      ]
+    },
+    {
+      "start": 16.97,
+      "end": 16.994999999999997,
+      "state": "M_smile_ee",
+      "phones": [
+        "e"
+      ]
+    },
+    {
+      "start": 16.98,
+      "end": 17.005,
+      "state": "M_neutral_consonant",
+      "phones": [
+        "j"
+      ]
+    },
+    {
+      "start": 17.13,
+      "end": 17.235,
+      "state": "M_teeth",
+      "phones": [
+        "s",
+        "t"
+      ]
+    },
+    {
+      "start": 17.25,
+      "end": 17.275,
+      "state": "M_wide_open_aa",
+      "phones": [
+        "ɑ"
+      ]
+    },
+    {
+      "start": 17.32,
+      "end": 17.345,
+      "state": "M_nasal",
+      "phones": [
+        "n"
+      ]
+    },
+    {
+      "start": 17.37,
+      "end": 17.395,
+      "state": "M_th_voiced",
+      "phones": [
+        "ð"
+      ]
+    },
+    {
+      "start": 17.4,
+      "end": 17.424999999999997,
+      "state": "M_small_open_eh",
+      "phones": [
+        "ə"
+      ]
+    },
+    {
+      "start": 17.49,
+      "end": 17.514999999999997,
+      "state": "M_r",
+      "phones": [
+        "ɹ"
+      ]
+    },
+    {
+      "start": 17.53,
+      "end": 17.555,
+      "state": "M_smile_ee",
+      "phones": [
+        "i"
+      ]
+    },
+    {
+      "start": 17.66,
+      "end": 17.685,
+      "state": "M_l",
+      "phones": [
+        "l"
+      ]
+    },
+    {
+      "start": 17.74,
+      "end": 17.764999999999997,
+      "state": "M_closed_pressed",
+      "phones": [
+        "m"
+      ]
+    },
+    {
+      "start": 17.77,
+      "end": 17.794999999999998,
+      "state": "M_smile_ee",
+      "phones": [
+        "i"
+      ]
+    },
+    {
+      "start": 18.69,
+      "end": 18.715,
+      "state": "M_smile_ee",
+      "phones": [
+        "ɪ"
+      ]
+    },
+    {
+      "start": 18.77,
+      "end": 18.794999999999998,
+      "state": "M_fv",
+      "phones": [
+        "f"
+      ]
+    },
+    {
+      "start": 18.82,
+      "end": 18.845,
+      "state": "M_neutral_consonant",
+      "phones": [
+        "j"
+      ]
+    },
+    {
+      "start": 18.84,
+      "end": 18.865,
+      "state": "M_puckered_oo",
+      "phones": [
+        "u"
+      ]
+    },
+    {
+      "start": 18.97,
+      "end": 18.994999999999997,
+      "state": "M_l",
+      "phones": [
+        "l"
+      ]
+    },
+    {
+      "start": 19.01,
+      "end": 19.044999999999998,
+      "state": "M_neutral_consonant",
+      "phones": [
+        "a",
+        "j"
+      ]
+    },
+    {
+      "start": 19.14,
+      "end": 19.165,
+      "state": "M_back",
+      "phones": [
+        "k"
+      ]
+    },
+    {
+      "start": 19.17,
+      "end": 19.195,
+      "state": "M_th_voiced",
+      "phones": [
+        "ð"
+      ]
+    },
+    {
+      "start": 19.2,
+      "end": 19.224999999999998,
+      "state": "M_smile_ee",
+      "phones": [
+        "ɪ"
+      ]
+    },
+    {
+      "start": 19.3,
+      "end": 19.325,
+      "state": "M_teeth",
+      "phones": [
+        "s"
+      ]
+    },
+    {
+      "start": 19.44,
+      "end": 19.465,
+      "state": "M_teeth",
+      "phones": [
+        "t"
+      ]
+    },
+    {
+      "start": 19.48,
+      "end": 19.514999999999997,
+      "state": "M_neutral_consonant",
+      "phones": [
+        "a",
+        "j"
+      ]
+    },
+    {
+      "start": 19.76,
+      "end": 19.785,
+      "state": "M_l",
+      "phones": [
+        "l"
+      ]
+    },
+    {
+      "start": 19.88,
+      "end": 19.904999999999998,
+      "state": "M_wide_open_ae",
+      "phones": [
+        "æ"
+      ]
+    },
+    {
+      "start": 19.95,
+      "end": 19.974999999999998,
+      "state": "M_nasal",
+      "phones": [
+        "n"
+      ]
+    },
+    {
+      "start": 19.99,
+      "end": 20.014999999999997,
+      "state": "M_teeth",
+      "phones": [
+        "d"
+      ]
+    },
+    {
+      "start": 20.06,
+      "end": 20.084999999999997,
+      "state": "M_th_unvoiced",
+      "phones": [
+        "θ"
+      ]
+    },
+    {
+      "start": 20.12,
+      "end": 20.145,
+      "state": "M_smile_ee",
+      "phones": [
+        "ɪ"
+      ]
+    },
+    {
+      "start": 20.2,
+      "end": 20.224999999999998,
+      "state": "M_nasal",
+      "phones": [
+        "ŋ"
+      ]
+    },
+    {
+      "start": 20.25,
+      "end": 20.275,
+      "state": "M_back",
+      "phones": [
+        "k"
+      ]
+    },
+    {
+      "start": 20.3,
+      "end": 20.325,
+      "state": "M_th_voiced",
+      "phones": [
+        "ð"
+      ]
+    },
+    {
+      "start": 20.33,
+      "end": 20.354999999999997,
+      "state": "M_wide_open_ae",
+      "phones": [
+        "æ"
+      ]
+    },
+    {
+      "start": 20.44,
+      "end": 20.465,
+      "state": "M_teeth",
+      "phones": [
+        "t"
+      ]
+    },
+    {
+      "start": 20.52,
+      "end": 20.544999999999998,
+      "state": "M_rounded_oh",
+      "phones": [
+        "ɔ"
+      ]
+    },
+    {
+      "start": 20.7,
+      "end": 20.724999999999998,
+      "state": "M_l",
+      "phones": [
+        "l"
+      ]
+    },
+    {
+      "start": 20.79,
+      "end": 20.814999999999998,
+      "state": "M_fv",
+      "phones": [
+        "f"
+      ]
+    },
+    {
+      "start": 20.84,
+      "end": 20.865,
+      "state": "M_neutral_consonant",
+      "phones": [
+        "j"
+      ]
+    },
+    {
+      "start": 20.86,
+      "end": 20.884999999999998,
+      "state": "M_puckered_oo",
+      "phones": [
+        "u"
+      ]
+    },
+    {
+      "start": 21.0,
+      "end": 21.075,
+      "state": "M_neutral_consonant",
+      "phones": [
+        "t͡ʃ",
+        "ɹ̩"
+      ]
+    },
+    {
+      "start": 21.14,
+      "end": 21.165,
+      "state": "M_teeth",
+      "phones": [
+        "s"
+      ]
+    },
+    {
+      "start": 21.23,
+      "end": 21.255,
+      "state": "M_closed_pressed",
+      "phones": [
+        "p"
+      ]
+    },
+    {
+      "start": 21.27,
+      "end": 21.294999999999998,
+      "state": "M_l",
+      "phones": [
+        "l"
+      ]
+    },
+    {
+      "start": 21.3,
+      "end": 21.325,
+      "state": "M_smile_ee",
+      "phones": [
+        "ɪ"
+      ]
+    },
+    {
+      "start": 21.37,
+      "end": 21.395,
+      "state": "M_teeth",
+      "phones": [
+        "t"
+      ]
+    },
+    {
+      "start": 21.43,
+      "end": 21.455,
+      "state": "M_nasal",
+      "phones": [
+        "n"
+      ]
+    },
+    {
+      "start": 21.46,
+      "end": 21.485,
+      "state": "M_rounded_oh",
+      "phones": [
+        "o"
+      ]
+    },
+    {
+      "start": 21.47,
+      "end": 21.494999999999997,
+      "state": "M_puckered_oo",
+      "phones": [
+        "w"
+      ]
+    },
+    {
+      "start": 21.68,
+      "end": 21.705,
+      "state": "M_teeth",
+      "phones": [
+        "d"
+      ]
+    },
+    {
+      "start": 21.72,
+      "end": 21.744999999999997,
+      "state": "M_wide_open_aa",
+      "phones": [
+        "ɑ"
+      ]
+    },
+    {
+      "start": 21.84,
+      "end": 21.865,
+      "state": "M_back",
+      "phones": [
+        "k"
+      ]
+    },
+    {
+      "start": 21.86,
+      "end": 21.884999999999998,
+      "state": "M_neutral_consonant",
+      "phones": [
+        "j"
+      ]
+    },
+    {
+      "start": 21.88,
+      "end": 21.904999999999998,
+      "state": "M_small_open_eh",
+      "phones": [
+        "ə"
+      ]
+    },
+    {
+      "start": 21.97,
+      "end": 21.994999999999997,
+      "state": "M_closed_pressed",
+      "phones": [
+        "m"
+      ]
+    },
+    {
+      "start": 22.0,
+      "end": 22.025,
+      "state": "M_small_open_eh",
+      "phones": [
+        "ɛ"
+      ]
+    },
+    {
+      "start": 22.05,
+      "end": 22.075,
+      "state": "M_nasal",
+      "phones": [
+        "n"
+      ]
+    },
+    {
+      "start": 22.11,
+      "end": 22.134999999999998,
+      "state": "M_teeth",
+      "phones": [
+        "t"
+      ]
+    },
+    {
+      "start": 22.16,
+      "end": 22.185,
+      "state": "M_neutral_consonant",
+      "phones": [
+        "ɹ̩"
+      ]
+    },
+    {
+      "start": 22.19,
+      "end": 22.215,
+      "state": "M_smile_ee",
+      "phones": [
+        "i"
+      ]
+    },
+    {
+      "start": 22.32,
+      "end": 22.345,
+      "state": "M_sh",
+      "phones": [
+        "ʃ"
+      ]
+    },
+    {
+      "start": 22.38,
+      "end": 22.404999999999998,
+      "state": "M_puckered_oo",
+      "phones": [
+        "ʊ"
+      ]
+    },
+    {
+      "start": 22.46,
+      "end": 22.485,
+      "state": "M_teeth",
+      "phones": [
+        "d"
+      ]
+    },
+    {
+      "start": 22.49,
+      "end": 22.514999999999997,
+      "state": "M_neutral_consonant",
+      "phones": [
+        "j"
+      ]
+    },
+    {
+      "start": 22.5,
+      "end": 22.525,
+      "state": "M_puckered_oo",
+      "phones": [
+        "u"
+      ]
+    },
+    {
+      "start": 22.65,
+      "end": 22.674999999999997,
+      "state": "M_teeth",
+      "phones": [
+        "s"
+      ]
+    },
+    {
+      "start": 22.7,
+      "end": 22.724999999999998,
+      "state": "M_smile_ee",
+      "phones": [
+        "ɪ"
+      ]
+    },
+    {
+      "start": 22.82,
+      "end": 22.845,
+      "state": "M_teeth",
+      "phones": [
+        "t"
+      ]
+    },
+    {
+      "start": 22.88,
+      "end": 22.904999999999998,
+      "state": "M_closed_pressed",
+      "phones": [
+        "p"
+      ]
+    },
+    {
+      "start": 22.95,
+      "end": 22.974999999999998,
+      "state": "M_l",
+      "phones": [
+        "l"
+      ]
+    },
+    {
+      "start": 22.98,
+      "end": 23.005,
+      "state": "M_smile_ee",
+      "phones": [
+        "i"
+      ]
+    },
+    {
+      "start": 23.1,
+      "end": 23.125,
+      "state": "M_teeth",
+      "phones": [
+        "z"
+      ]
+    },
+    {
+      "start": 23.18,
+      "end": 23.205,
+      "state": "M_l",
+      "phones": [
+        "l"
+      ]
+    },
+    {
+      "start": 23.22,
+      "end": 23.244999999999997,
+      "state": "M_smile_ee",
+      "phones": [
+        "i"
+      ]
+    },
+    {
+      "start": 23.33,
+      "end": 23.354999999999997,
+      "state": "M_fv",
+      "phones": [
+        "v"
+      ]
+    },
+    {
+      "start": 23.36,
+      "end": 23.384999999999998,
+      "state": "M_small_open_eh",
+      "phones": [
+        "ə"
+      ]
+    },
+    {
+      "start": 23.44,
+      "end": 23.465,
+      "state": "M_back",
+      "phones": [
+        "k"
+      ]
+    },
+    {
+      "start": 23.49,
+      "end": 23.514999999999997,
+      "state": "M_wide_open_aa",
+      "phones": [
+        "ɑ"
+      ]
+    },
+    {
+      "start": 23.61,
+      "end": 23.634999999999998,
+      "state": "M_closed_pressed",
+      "phones": [
+        "m"
+      ]
+    },
+    {
+      "start": 23.64,
+      "end": 23.665,
+      "state": "M_small_open_eh",
+      "phones": [
+        "ə"
+      ]
+    },
+    {
+      "start": 23.68,
+      "end": 23.705,
+      "state": "M_nasal",
+      "phones": [
+        "n"
+      ]
+    },
+    {
+      "start": 23.77,
+      "end": 23.794999999999998,
+      "state": "M_wide_open_aa",
+      "phones": [
+        "ɑ"
+      ]
+    },
+    {
+      "start": 23.82,
+      "end": 23.845,
+      "state": "M_nasal",
+      "phones": [
+        "n"
+      ]
+    },
+    {
+      "start": 23.89,
+      "end": 23.915,
+      "state": "M_th_voiced",
+      "phones": [
+        "ð"
+      ]
+    },
+    {
+      "start": 23.91,
+      "end": 23.935,
+      "state": "M_smile_ee",
+      "phones": [
+        "ɪ"
+      ]
+    },
+    {
+      "start": 23.97,
+      "end": 23.994999999999997,
+      "state": "M_teeth",
+      "phones": [
+        "s"
+      ]
+    },
+    {
+      "start": 24.04,
+      "end": 24.064999999999998,
+      "state": "M_fv",
+      "phones": [
+        "v"
+      ]
+    },
+    {
+      "start": 24.08,
+      "end": 24.104999999999997,
+      "state": "M_smile_ee",
+      "phones": [
+        "ɪ"
+      ]
+    },
+    {
+      "start": 24.15,
+      "end": 24.174999999999997,
+      "state": "M_teeth",
+      "phones": [
+        "d"
+      ]
+    },
+    {
+      "start": 24.18,
+      "end": 24.205,
+      "state": "M_smile_ee",
+      "phones": [
+        "i"
+      ]
+    },
+    {
+      "start": 24.24,
+      "end": 24.264999999999997,
+      "state": "M_rounded_oh",
+      "phones": [
+        "o"
+      ]
+    },
+    {
+      "start": 24.25,
+      "end": 24.275,
+      "state": "M_puckered_oo",
+      "phones": [
+        "w"
+      ]
+    },
+    {
+      "start": 25.43,
+      "end": 25.455,
+      "state": "M_wide_open_ae",
+      "phones": [
+        "æ"
+      ]
+    },
+    {
+      "start": 25.52,
+      "end": 25.544999999999998,
+      "state": "M_nasal",
+      "phones": [
+        "n"
+      ]
+    },
+    {
+      "start": 25.56,
+      "end": 25.584999999999997,
+      "state": "M_teeth",
+      "phones": [
+        "d"
+      ]
+    },
+    {
+      "start": 25.6,
+      "end": 25.625,
+      "state": "M_l",
+      "phones": [
+        "l"
+      ]
+    },
+    {
+      "start": 25.62,
+      "end": 25.645,
+      "state": "M_small_open_eh",
+      "phones": [
+        "ɛ"
+      ]
+    },
+    {
+      "start": 25.7,
+      "end": 25.724999999999998,
+      "state": "M_teeth",
+      "phones": [
+        "t"
+      ]
+    },
+    {
+      "start": 25.74,
+      "end": 25.764999999999997,
+      "state": "M_closed_pressed",
+      "phones": [
+        "m"
+      ]
+    },
+    {
+      "start": 25.77,
+      "end": 25.794999999999998,
+      "state": "M_smile_ee",
+      "phones": [
+        "i"
+      ]
+    },
+    {
+      "start": 25.85,
+      "end": 25.875,
+      "state": "M_nasal",
+      "phones": [
+        "n"
+      ]
+    },
+    {
+      "start": 25.87,
+      "end": 25.895,
+      "state": "M_rounded_oh",
+      "phones": [
+        "o"
+      ]
+    },
+    {
+      "start": 25.88,
+      "end": 25.904999999999998,
+      "state": "M_puckered_oo",
+      "phones": [
+        "w"
+      ]
+    },
+    {
+      "start": 26.57,
+      "end": 26.595,
+      "state": "M_th_voiced",
+      "phones": [
+        "ð"
+      ]
+    },
+    {
+      "start": 26.6,
+      "end": 26.625,
+      "state": "M_small_open_eh",
+      "phones": [
+        "ə"
+      ]
+    },
+    {
+      "start": 26.68,
+      "end": 26.705,
+      "state": "M_fv",
+      "phones": [
+        "v"
+      ]
+    },
+    {
+      "start": 26.72,
+      "end": 26.744999999999997,
+      "state": "M_rounded_oh",
+      "phones": [
+        "o"
+      ]
+    },
+    {
+      "start": 26.81,
+      "end": 26.834999999999997,
+      "state": "M_neutral_consonant",
+      "phones": [
+        "j"
+      ]
+    },
+    {
+      "start": 26.89,
+      "end": 26.915,
+      "state": "M_teeth",
+      "phones": [
+        "s"
+      ]
+    },
+    {
+      "start": 26.94,
+      "end": 26.965,
+      "state": "M_neutral_consonant",
+      "phones": [
+        "j"
+      ]
+    },
+    {
+      "start": 26.96,
+      "end": 26.985,
+      "state": "M_puckered_oo",
+      "phones": [
+        "u"
+      ]
+    },
+    {
+      "start": 27.09,
+      "end": 27.115,
+      "state": "M_breath",
+      "phones": [
+        "h"
+      ]
+    },
+    {
+      "start": 27.12,
+      "end": 27.145,
+      "state": "M_smile_ee",
+      "phones": [
+        "ɪ"
+      ]
+    },
+    {
+      "start": 27.24,
+      "end": 27.264999999999997,
+      "state": "M_r",
+      "phones": [
+        "ɹ"
+      ]
+    },
+    {
+      "start": 27.3,
+      "end": 27.325,
+      "state": "M_smile_ee",
+      "phones": [
+        "ɪ"
+      ]
+    },
+    {
+      "start": 27.37,
+      "end": 27.395,
+      "state": "M_nasal",
+      "phones": [
+        "ŋ"
+      ]
+    },
+    {
+      "start": 27.6,
+      "end": 27.625,
+      "state": "M_smile_ee",
+      "phones": [
+        "ɪ"
+      ]
+    },
+    {
+      "start": 27.71,
+      "end": 27.735,
+      "state": "M_teeth",
+      "phones": [
+        "z"
+      ]
+    },
+    {
+      "start": 27.82,
+      "end": 27.845,
+      "state": "M_rounded_oh",
+      "phones": [
+        "ɔ"
+      ]
+    },
+    {
+      "start": 27.93,
+      "end": 27.955,
+      "state": "M_l",
+      "phones": [
+        "l"
+      ]
+    },
+    {
+      "start": 27.99,
+      "end": 28.014999999999997,
+      "state": "M_teeth",
+      "phones": [
+        "s"
+      ]
+    },
+    {
+      "start": 28.04,
+      "end": 28.064999999999998,
+      "state": "M_rounded_oh",
+      "phones": [
+        "o"
+      ]
+    },
+    {
+      "start": 28.05,
+      "end": 28.075,
+      "state": "M_puckered_oo",
+      "phones": [
+        "w"
+      ]
+    },
+    {
+      "start": 28.22,
+      "end": 28.244999999999997,
+      "state": "M_small_open_eh",
+      "phones": [
+        "ə"
+      ]
+    },
+    {
+      "start": 28.3,
+      "end": 28.325,
+      "state": "M_fv",
+      "phones": [
+        "v"
+      ]
+    },
+    {
+      "start": 28.35,
+      "end": 28.375,
+      "state": "M_rounded_oh",
+      "phones": [
+        "o"
+      ]
+    },
+    {
+      "start": 28.42,
+      "end": 28.445,
+      "state": "M_neutral_consonant",
+      "phones": [
+        "j"
+      ]
+    },
+    {
+      "start": 28.5,
+      "end": 28.525,
+      "state": "M_teeth",
+      "phones": [
+        "s"
+      ]
+    },
+    {
+      "start": 28.58,
+      "end": 28.604999999999997,
+      "state": "M_back",
+      "phones": [
+        "k"
+      ]
+    },
+    {
+      "start": 28.64,
+      "end": 28.665,
+      "state": "M_l",
+      "phones": [
+        "l"
+      ]
+    },
+    {
+      "start": 28.66,
+      "end": 28.685,
+      "state": "M_rounded_oh",
+      "phones": [
+        "o"
+      ]
+    },
+    {
+      "start": 28.67,
+      "end": 28.695,
+      "state": "M_puckered_oo",
+      "phones": [
+        "w"
+      ]
+    },
+    {
+      "start": 28.79,
+      "end": 28.814999999999998,
+      "state": "M_nasal",
+      "phones": [
+        "n"
+      ]
+    },
+    {
+      "start": 28.87,
+      "end": 28.895,
+      "state": "M_closed_pressed",
+      "phones": [
+        "b"
+      ]
+    },
+    {
+      "start": 28.91,
+      "end": 28.935,
+      "state": "M_smile_ee",
+      "phones": [
+        "e"
+      ]
+    },
+    {
+      "start": 28.92,
+      "end": 28.945,
+      "state": "M_neutral_consonant",
+      "phones": [
+        "j"
+      ]
+    },
+    {
+      "start": 29.06,
+      "end": 29.134999999999998,
+      "state": "M_teeth",
+      "phones": [
+        "s",
+        "t"
+      ]
+    },
+    {
+      "start": 29.15,
+      "end": 29.174999999999997,
+      "state": "M_wide_open_aa",
+      "phones": [
+        "ɑ"
+      ]
+    },
+    {
+      "start": 29.21,
+      "end": 29.235,
+      "state": "M_nasal",
+      "phones": [
+        "n"
+      ]
+    },
+    {
+      "start": 29.27,
+      "end": 29.294999999999998,
+      "state": "M_closed_pressed",
+      "phones": [
+        "m"
+      ]
+    },
+    {
+      "start": 29.31,
+      "end": 29.345,
+      "state": "M_neutral_consonant",
+      "phones": [
+        "a",
+        "j"
+      ]
+    },
+    {
+      "start": 29.47,
+      "end": 29.494999999999997,
+      "state": "M_rounded_oh",
+      "phones": [
+        "o"
+      ]
+    },
+    {
+      "start": 29.48,
+      "end": 29.505,
+      "state": "M_puckered_oo",
+      "phones": [
+        "w"
+      ]
+    },
+    {
+      "start": 29.57,
+      "end": 29.595,
+      "state": "M_nasal",
+      "phones": [
+        "n"
+      ]
+    },
+    {
+      "start": 29.68,
+      "end": 29.705,
+      "state": "M_r",
+      "phones": [
+        "ɹ"
+      ]
+    },
+    {
+      "start": 29.72,
+      "end": 29.744999999999997,
+      "state": "M_smile_ee",
+      "phones": [
+        "i"
+      ]
+    },
+    {
+      "start": 29.83,
+      "end": 29.854999999999997,
+      "state": "M_l",
+      "phones": [
+        "l"
+      ]
+    },
+    {
+      "start": 29.89,
+      "end": 29.915,
+      "state": "M_fv",
+      "phones": [
+        "v"
+      ]
+    },
+    {
+      "start": 29.95,
+      "end": 29.974999999999998,
+      "state": "M_rounded_oh",
+      "phones": [
+        "o"
+      ]
+    },
+    {
+      "start": 30.05,
+      "end": 30.075,
+      "state": "M_neutral_consonant",
+      "phones": [
+        "j"
+      ]
+    },
+    {
+      "start": 30.15,
+      "end": 30.174999999999997,
+      "state": "M_teeth",
+      "phones": [
+        "s"
+      ]
+    },
+    {
+      "start": 30.32,
+      "end": 30.345,
+      "state": "M_rounded_oh",
+      "phones": [
+        "o"
+      ]
+    },
+    {
+      "start": 30.33,
+      "end": 30.354999999999997,
+      "state": "M_puckered_oo",
+      "phones": [
+        "w"
+      ]
+    },
+    {
+      "start": 30.69,
+      "end": 30.715,
+      "state": "M_smile_ee",
+      "phones": [
+        "ɪ"
+      ]
+    },
+    {
+      "start": 30.76,
+      "end": 30.785,
+      "state": "M_teeth",
+      "phones": [
+        "s"
+      ]
+    },
+    {
+      "start": 30.81,
+      "end": 30.834999999999997,
+      "state": "M_small_open_eh",
+      "phones": [
+        "ɛ"
+      ]
+    },
+    {
+      "start": 30.87,
+      "end": 30.895,
+      "state": "M_nasal",
+      "phones": [
+        "n"
+      ]
+    },
+    {
+      "start": 30.94,
+      "end": 30.965,
+      "state": "M_sh",
+      "phones": [
+        "ʃ"
+      ]
+    },
+    {
+      "start": 31.0,
+      "end": 31.025,
+      "state": "M_small_open_eh",
+      "phones": [
+        "ə"
+      ]
+    },
+    {
+      "start": 31.06,
+      "end": 31.084999999999997,
+      "state": "M_l",
+      "phones": [
+        "l"
+      ]
+    },
+    {
+      "start": 31.1,
+      "end": 31.125,
+      "state": "M_smile_ee",
+      "phones": [
+        "i"
+      ]
+    },
+    {
+      "start": 31.39,
+      "end": 31.415,
+      "state": "M_small_open_eh",
+      "phones": [
+        "ɛ"
+      ]
+    },
+    {
+      "start": 31.46,
+      "end": 31.485,
+      "state": "M_fv",
+      "phones": [
+        "v"
+      ]
+    },
+    {
+      "start": 31.49,
+      "end": 31.514999999999997,
+      "state": "M_r",
+      "phones": [
+        "ɹ"
+      ]
+    },
+    {
+      "start": 31.51,
+      "end": 31.535,
+      "state": "M_smile_ee",
+      "phones": [
+        "i"
+      ]
+    },
+    {
+      "start": 31.58,
+      "end": 31.604999999999997,
+      "state": "M_th_unvoiced",
+      "phones": [
+        "θ"
+      ]
+    },
+    {
+      "start": 31.63,
+      "end": 31.654999999999998,
+      "state": "M_smile_ee",
+      "phones": [
+        "ɪ"
+      ]
+    },
+    {
+      "start": 31.68,
+      "end": 31.705,
+      "state": "M_nasal",
+      "phones": [
+        "ŋ"
+      ]
+    },
+    {
+      "start": 31.74,
+      "end": 31.764999999999997,
+      "state": "M_neutral_consonant",
+      "phones": [
+        "j"
+      ]
+    },
+    {
+      "start": 31.76,
+      "end": 31.785,
+      "state": "M_puckered_oo",
+      "phones": [
+        "u"
+      ]
+    },
+    {
+      "start": 31.83,
+      "end": 31.854999999999997,
+      "state": "M_r",
+      "phones": [
+        "ɹ"
+      ]
+    },
+    {
+      "start": 31.9,
+      "end": 31.924999999999997,
+      "state": "M_teeth",
+      "phones": [
+        "s"
+      ]
+    },
+    {
+      "start": 31.97,
+      "end": 31.994999999999997,
+      "state": "M_smile_ee",
+      "phones": [
+        "i"
+      ]
+    },
+    {
+      "start": 32.12,
+      "end": 32.144999999999996,
+      "state": "M_smile_ee",
+      "phones": [
+        "ɪ"
+      ]
+    },
+    {
+      "start": 32.15,
+      "end": 32.175,
+      "state": "M_nasal",
+      "phones": [
+        "ŋ"
+      ]
+    },
+    {
+      "start": 32.22,
+      "end": 32.245,
+      "state": "M_wide_open_ae",
+      "phones": [
+        "æ"
+      ]
+    },
+    {
+      "start": 32.26,
+      "end": 32.285,
+      "state": "M_nasal",
+      "phones": [
+        "n"
+      ]
+    },
+    {
+      "start": 32.37,
+      "end": 32.394999999999996,
+      "state": "M_breath",
+      "phones": [
+        "h"
+      ]
+    },
+    {
+      "start": 32.41,
+      "end": 32.434999999999995,
+      "state": "M_smile_ee",
+      "phones": [
+        "ɪ"
+      ]
+    },
+    {
+      "start": 32.56,
+      "end": 32.585,
+      "state": "M_r",
+      "phones": [
+        "ɹ"
+      ]
+    },
+    {
+      "start": 32.61,
+      "end": 32.635,
+      "state": "M_smile_ee",
+      "phones": [
+        "ɪ"
+      ]
+    },
+    {
+      "start": 32.69,
+      "end": 32.714999999999996,
+      "state": "M_nasal",
+      "phones": [
+        "ŋ"
+      ]
+    },
+    {
+      "start": 32.76,
+      "end": 32.785,
+      "state": "M_breath",
+      "phones": [
+        "h"
+      ]
+    },
+    {
+      "start": 32.78,
+      "end": 32.805,
+      "state": "M_smile_ee",
+      "phones": [
+        "ɪ"
+      ]
+    },
+    {
+      "start": 32.87,
+      "end": 32.894999999999996,
+      "state": "M_teeth",
+      "phones": [
+        "z"
+      ]
+    },
+    {
+      "start": 32.94,
+      "end": 32.964999999999996,
+      "state": "M_closed_pressed",
+      "phones": [
+        "b"
+      ]
+    },
+    {
+      "start": 32.99,
+      "end": 33.015,
+      "state": "M_smile_ee",
+      "phones": [
+        "e"
+      ]
+    },
+    {
+      "start": 33.0,
+      "end": 33.025,
+      "state": "M_neutral_consonant",
+      "phones": [
+        "j"
+      ]
+    },
+    {
+      "start": 33.16,
+      "end": 33.184999999999995,
+      "state": "M_teeth",
+      "phones": [
+        "s"
+      ]
+    },
+    {
+      "start": 33.25,
+      "end": 33.275,
+      "state": "M_teeth",
+      "phones": [
+        "t"
+      ]
+    },
+    {
+      "start": 33.28,
+      "end": 33.305,
+      "state": "M_wide_open_aa",
+      "phones": [
+        "ɑ"
+      ]
+    },
+    {
+      "start": 33.35,
+      "end": 33.375,
+      "state": "M_nasal",
+      "phones": [
+        "n"
+      ]
+    },
+    {
+      "start": 33.39,
+      "end": 33.415,
+      "state": "M_th_voiced",
+      "phones": [
+        "ð"
+      ]
+    },
+    {
+      "start": 33.42,
+      "end": 33.445,
+      "state": "M_small_open_eh",
+      "phones": [
+        "ə"
+      ]
+    },
+    {
+      "start": 33.48,
+      "end": 33.504999999999995,
+      "state": "M_r",
+      "phones": [
+        "ɹ"
+      ]
+    },
+    {
+      "start": 33.52,
+      "end": 33.545,
+      "state": "M_smile_ee",
+      "phones": [
+        "i"
+      ]
+    },
+    {
+      "start": 33.63,
+      "end": 33.655,
+      "state": "M_l",
+      "phones": [
+        "l"
+      ]
+    },
+    {
+      "start": 33.69,
+      "end": 33.714999999999996,
+      "state": "M_closed_pressed",
+      "phones": [
+        "m"
+      ]
+    },
+    {
+      "start": 33.73,
+      "end": 33.754999999999995,
+      "state": "M_smile_ee",
+      "phones": [
+        "i"
+      ]
+    }
+  ]
+}

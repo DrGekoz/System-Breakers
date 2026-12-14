@@ -1,0 +1,9 @@
+{
+  "name": "drs-story-queue",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Split Node Horror Stories - live queue website",
+  "dependencies": {
+    "@octokit/core": "^6.1.6"
+  }
+}

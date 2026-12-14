@@ -1,0 +1,10 @@
+{
+  "prompt": "clean this up and enhance so it's ready for a production video",
+  "size": [
+    1672,
+    941
+  ],
+  "reference": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\sources\\sauce\\test_lower_resolution.png",
+  "requested_model": "gpt-image-2.5-sunburst",
+  "requested_quality": "max"
+}

@@ -1,0 +1,36 @@
+[
+  {
+    "start": 0.0,
+    "duration": 5.94,
+    "move": "index-card-flip",
+    "vars": {
+      "question": "Linus Torvalds created Linux, which started as a personal project.",
+      "answer": "GEKZ RADIO",
+      "side": "left"
+    },
+    "base": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\radio\\motion_canvas\\md_adac6ba51b38743a.mp4",
+    "canvas": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\radio\\motion_canvas\\canvas_b1bec1a932dd842a.mp4",
+    "inset": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\sources\\radio\\01_person_linus_torvalds.jpg",
+    "inset_type": "person",
+    "inset_note": null,
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/0/01/LinuxCon_Europe_Linus_Torvalds_03_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "source_page": "https://en.wikipedia.org/wiki/Linus_Torvalds"
+  },
+  {
+    "start": 5.94,
+    "duration": 5.94,
+    "move": "typewriter",
+    "vars": {
+      "line": "Here is the part worth paying",
+      "pre": "NEWS DESK",
+      "centre": "yes"
+    },
+    "base": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\radio\\motion_canvas\\md_dd8ee60533c2541e.mp4",
+    "canvas": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\radio\\motion_canvas\\canvas_5371a74dc925bfd4.mp4",
+    "inset": null,
+    "inset_type": null,
+    "inset_note": null,
+    "source_url": "",
+    "source_page": ""
+  }
+]

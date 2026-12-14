@@ -1,0 +1,37 @@
+[
+  {
+    "start": 0.0,
+    "duration": 5.68,
+    "move": "iceberg-reveal",
+    "vars": {
+      "topLabel": "ICEBURG FILES",
+      "topValue": "THE SURFACE",
+      "bottomLabel": "BELOW THE SURFACE",
+      "bottomValue": "An audio codec can turn speech"
+    },
+    "base": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\iceberg\\motion_canvas\\md_519253e8d0da5496.mp4",
+    "canvas": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\iceberg\\motion_canvas\\canvas_e5374646bf98c8d8.mp4",
+    "inset": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\iceberg\\motion_canvas\\editorial_art\\art_503b314781723f7ba56a.png",
+    "inset_type": "illustration",
+    "inset_note": "AI ILLUSTRATION",
+    "source_url": "",
+    "source_page": ""
+  },
+  {
+    "start": 5.68,
+    "duration": 5.68,
+    "move": "typewriter",
+    "vars": {
+      "line": "Here is the part worth paying",
+      "pre": "FIELD NOTES",
+      "centre": "yes"
+    },
+    "base": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\iceberg\\motion_canvas\\md_c15efd24dcd038dc.mp4",
+    "canvas": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\iceberg\\motion_canvas\\canvas_22e3aaea4e4a540c.mp4",
+    "inset": null,
+    "inset_type": null,
+    "inset_note": null,
+    "source_url": "",
+    "source_page": ""
+  }
+]

@@ -1,0 +1,188 @@
+concept,category,priority,occurrences,episodes,query,aliases
+wild animal,animals,core,70,14,wild animal,wild animal; wolf; wolves; bear; coyote; fox; owl; deer; elk; moose; cougar; bobcat; raccoon; possum; opossum; badger
+dog bark,animals,core,67,14,dog barking,dog bark; bark; growl; howl; snarl; whine; dog; dogs; puppy
+cat,animals,core,60,12,cat meowing,cat; meow; purr; hiss; cats; kitten
+insects,animals,common,43,15,crickets insects,insects; buzz; crickets; bugs; mosquito; flies; buzzing; locust
+horse,animals,common,39,5,horse hooves,horse; gallop; neigh; horses; hooves; trotted; canter
+livestock,animals,common,32,14,farm animals,livestock; cow; cattle; sheep; goat; pig; pigs; chickens; rooster; donkey; llama
+bird,animals,common,21,9,birds chirping,bird; chirp; flap; caw; birds; sparrow; robin; wings; crow; magpie; pigeon; seagull
+rat,animals,occasional,13,5,rat scurrying,rat; scurry; rats; mouse; mice; scratching; walls; rodent
+snake,animals,occasional,7,6,snake hiss,snake; rattle; hiss; serpent
+scream,body,core,184,24,screaming,scream; screams; shriek; screech; yelp; wailed
+breathing,body,core,179,22,breathing,breathing; breath; exhal; inhal; hyperventilat; gasp; sigh; panted
+laughter,body,core,161,23,laughter,laughter; laughs; giggl; chuckl; snort; laugh; howled
+crying,body,core,141,19,crying sobbing,crying; sob; whimper; cried; wept; weeping; tears; bawled
+shout,body,core,100,22,shouting,shout; yell; holler; barked; called; out; roared
+whisper,body,core,91,17,whispering,whisper; whispers; murmur; mutter; under; breath
+swallow drink,body,core,70,18,drinking gulp,swallow drink; swallow; gulp; drank; drinking; sipped; chugged
+intimacy,body,common,59,18,intimacy,intimacy; moan; grunt; undress; bedroom; intimate; clothes; came; off
+kiss,body,common,45,12,kiss,kiss; peck; cheek; making; out
+vomit,body,common,38,14,vomiting,vomit; puk; retch; threw; throwing; nauseous
+cough,body,common,26,12,coughing,cough; wheez; cleared; throat; choked; gagged
+heartbeat,body,common,21,14,heartbeat,heartbeat; heart; pound; rac; thump; hammer; pulse
+knuckles crack,body,occasional,8,7,knuckles cracking,knuckles crack; neck; back; knuckles; cracked; stretched
+sneeze,body,occasional,3,2,sneezing,sneeze; sniff
+finger snap,body,occasional,1,1,finger snap,finger snap; snapped; fingers; snap; clapped; hands
+window,house,core,91,16,window opening,window; shutters; windowpane; pane; shutter; sash; slid; opened; shut
+lock click,house,core,82,20,door lock,lock click; locks; latch; lock; deadbolt; bolt; slid; tumblers; turned; key
+door open,house,common,40,14,door opening,door open; opens; door; front; back; screen; gate; opened; swung; open; creaked; slid; eased; pushed; pulled; forced
+clock tick,house,common,28,7,clock ticking,clock tick; clock; ticking; tick; tock; mantel; grandfather; wall
+keys,house,common,27,14,keys jingling,keys; jingled; keychain; keyring; key; ring; jingle; fob
+drawer,house,common,26,10,drawer opening,drawer; drawers; cabinet; cupboard; hutch; kitchen; nightstand
+clock chime,house,common,23,6,clock chime bells,clock chime; one; two; three; four; five; six; seven; eight; nine; ten; eleven; twelve; chimed; chime; struck
+knock,house,common,20,9,knocking on door,knock; knocks; raps; pound; hammer; tapp; door; window; wall; glass; wood; frame; rap
+alarm beep,house,common,19,11,alarm clock,alarm beep; beeps; alarm; clock; beep; woke; buzzed
+fridge,house,occasional,13,8,fridge hum,fridge; refrigerator; freezer; icebox
+door close,house,occasional,12,7,door closing,door close; clos; shut; door; front; back; screen; gate; closed; clicked; banged; pulled; eased
+blinds,house,occasional,10,5,blinds curtains,blinds; curtains; drapes; drew; pulled; venetian
+zipper,house,occasional,10,4,zipper,zipper; zips; zip; unzipped; zipped
+appliance beep,house,occasional,10,4,microwave beep,appliance beep; microwave; kettle; washing; machine; dryer; dishwasher; oven; toaster
+doorbell cctv,house,occasional,9,3,security keypad beep,doorbell cctv; keypad; security; system; cctv; alarm; panel; code; pad
+gate creak,house,occasional,8,4,gate creaking,gate creak; gate; garden; iron; field
+doorbell,house,occasional,6,4,doorbell,doorbell; door; bell; buzzer; intercom; rang
+door slam,house,occasional,5,4,door slamming,door slam; slams; bangs; kick; door; gate; slammed; banged; smashed; slam; bang
+light switch,house,occasional,3,3,light switch,light switch; switch; off; came; went; light; flipped; turned; hit; lights
+medical tools,medical,occasional,7,7,medical instruments,medical tools; scalpel; syringe; needle; surgical; instruments; drip; pump; stethoscope
+heart monitor,medical,occasional,6,5,hospital monitor beep,heart monitor; heart; monitor; beeping; machine; vitals
+gurney,medical,occasional,4,4,gurney wheels,gurney; stretcher; wheelchair; hospital
+flatline,medical,occasional,2,2,flatline defibrillator,flatline; resuscitat; code; blue; defibrillator; paddles
+child,misc,core,399,24,children playing,child; kid; kids; toddler; boy; girl; playground
+shoes,misc,common,38,16,shoes boots,shoes; boots; heels; sneakers; slippers; laces; sandals
+baby cry,misc,common,34,8,baby crying,baby cry; baby; infant; newborn; cried; like
+bed sheets,misc,common,34,13,bed sheets,bed sheets; sheets; pillow; duvet; comforter; blanket
+toy,misc,common,31,12,toys,toy; toys; lego; blocks; dolls; action; figure
+button,misc,common,19,8,button,button; buttons; zip; unbuttoned
+belt buckle,misc,common,15,8,belt buckle,belt buckle; belt; unbuckled; buckle; buckled
+cupboard,misc,occasional,13,8,cupboard,cupboard; pantry; shelf; shelves
+cutlery,misc,occasional,9,3,cutlery,cutlery; fork; knife; spoon
+newspaper,misc,occasional,6,5,newspaper,newspaper; headline; classifieds; paperboy
+laundry,misc,occasional,6,3,laundry machine,laundry; washing; machine; dryer; hamper
+mailbox,misc,rare,0,0,mailbox,mailbox; mail; slot; letterbox; drop
+footsteps,movement,core,436,24,footsteps,footsteps; walked; walking; walks; walk; steps; stepped; stepping; strode; crept; creeping; tiptoed; tiptoes; wandered; marching; marched
+running footsteps,movement,core,218,24,running footsteps,running footsteps; ran; running; sprinted; sprint; rushed; rushing; dashed; bolted; fled; jogged; chased; charging; charged
+cloth rustle,movement,core,160,21,cloth rustling,cloth rustle; rustle; rustl; fabric; clothes; clothing; sheets; blanket; duvet; jacket
+camera shutter,movement,core,156,18,camera shutter,camera shutter; photo; picture; camera; snapped; shutter; filmed; recorded; selfie
+paper rustle,movement,core,134,19,paper rustling,paper rustle; crinkle; shuffle; paper; letter; note; envelope; pages; unfolded; papers
+stairs,movement,core,90,18,stairs footsteps,stairs; staircase; stairwell; upstairs; downstairs; newel
+page turn,movement,core,86,18,page turning,page turn; turned; page; flipped; through; book; journal; diary; notebook; magazine; novel; reading
+writing,movement,core,69,17,writing on paper,writing; scribble; wrote; pen; pencil; signed; scratched; out; notepad
+creak,movement,common,46,18,creaking,creak; creaks; groan; squeak; moan; hinge; floorboard; floorboards; settling
+footsteps on leaves,movement,common,39,16,leaves footsteps,footsteps on leaves; snapped; crunch; brush; leaves; foliage; undergrowth; twigs; bushes; through
+typing,movement,common,22,7,keyboard typing,typing; clatter; typed; keyboard; laptop; texted; keys
+mud squelch,movement,common,20,9,mud walking,mud squelch; squelch; mud; muddy; sloshed; through; sank
+match strike,movement,common,17,7,match striking,match strike; cigarette; joint; candle; match; matches; struck; lighter; lit; flicked
+candle blow,movement,occasional,14,7,blowing out candle,candle blow; owing; flicker; candle; candlelight; out; wax
+snow footsteps,movement,occasional,13,5,snow footsteps,snow footsteps; crunch; snow; snowy; slush
+footsteps on gravel,movement,occasional,7,6,gravel footsteps,footsteps on gravel; crunch; gravel; driveway; pebbles; crunching; underfoot
+chair scrape,movement,occasional,6,1,chair scraping,chair scrape; chair; stool; scraped; scraping; slid; sliding; dragged; pulled; out
+bed creak,movement,occasional,6,3,bed creaking,bed creak; creak; spring; squeak; mattress; bedsprings; lay; down; crawled; sat
+singing,music,common,32,12,singing humming,singing; hum; sang; song; melody; choir
+bell,music,common,24,8,bell,bell; bells; ding; dinged
+whistle,music,occasional,9,4,whistle,whistle; whistl; referee
+violin,music,occasional,6,6,violin,violin; fiddle; strings
+guitar,music,occasional,5,3,guitar,guitar; strum; chords; acoustic
+drums,music,occasional,1,1,drums,drums; drumming; drum; beat; drummer
+piano,music,rare,0,0,piano,piano; keys; pianist
+music box,music,rare,0,0,music box,music box; music; box; wind-up; toy; carousel; played
+forest ambience,nature,core,159,18,forest ambience,forest ambience; forest; woods; woodland; trees; pines; thicket; grove
+fire,nature,core,131,22,fire crackling,fire; burns; flames; burn; fireplace; bonfire; campfire; wildfire; smoke
+ocean waves,nature,core,110,16,ocean waves,ocean waves; ocean; sea; waves; shore; beach; surf; tide; lake; waterfront
+rocks fall,nature,common,36,14,rocks falling,rocks fall; rocks; fell; hit; skittered; stones; boulders; pebbles; gravel; rock
+stream water,nature,common,31,9,stream creek,stream water; river; creek; stream; brook; rapids; waterfall
+flood,nature,common,17,8,flood water,flood; rising; water; rushed; torrent
+tornado,nature,occasional,5,4,tornado wind,tornado; twister; funnel; cloud; cyclone; hurricane
+earthquake,nature,occasional,2,2,earthquake rumble,earthquake; shook; rumbled; vibrated; tremor; ground; aftershock
+tree fall,nature,rare,0,0,tree falling,tree fall; crash; branch; snapped; broke; cracked; tree; fell; toppled; timber; limb
+avalanche,nature,rare,0,0,avalanche rockslide,avalanche; rockslide; mudslide; landslide
+bottle,objects,core,610,23,bottle,bottle; bottles; can; beer; soda; flask; thermos; jar
+coins,objects,core,107,23,coins,coins; jangled; change; quarters; pennies; jangle; cash; register; till; money
+dishes clatter,objects,core,61,14,dishes clattering,dishes clatter; clatter; dishes; plates; bowls; cutlery; silverware; utensils; pots; pans; cupboard; doors
+chain rattle,objects,common,21,11,chain rattling,chain rattle; shackled; chains; chained; padlock; shackle
+ball bounce,objects,common,19,9,ball bouncing,ball bounce; dribbl; ball; basketball; football; soccer; bounced
+cup set down,objects,common,16,9,cup set down,cup set down; cup; mug; glass; down; coffee; set; placed
+toolbox clank,objects,occasional,14,9,tools clanking,toolbox clank; wrench; hammer; tool; clank; toolbox; tools; spanner; dropped
+glass clink,objects,occasional,10,8,glass clinking,glass clink; clink; toast; clanked; glasses; cheers; raised; glass
+handcuffs,objects,occasional,9,5,handcuffs,handcuffs; cuffed; zip; ties; restraints; shackled; arrested; him
+swing,objects,occasional,9,5,swing set,swing; swingset; set; chain
+glass break,objects,occasional,8,7,glass breaking,glass break; glass; window; mirror; vase; jar; windshield; shatter; bottle; broke; smashed; exploded; shards
+rope strain,objects,occasional,7,6,rope,rope strain; creak; rope; strained; against; tied; knot; harness
+balloon pop,objects,occasional,3,1,balloon pop,balloon pop; balloon; balloons
+metal clang,objects,occasional,1,1,metal clang,metal clang; clang; clunk; hit; struck; bang; against; metal; bars; pipe; radiator; banged
+board game,objects,occasional,1,1,board game dice,board game; roll; board; game; dice; shuffled; cards; dealt; deck; poker; checkers; chess
+silence,paranormal,core,141,22,silence,silence; quiet; silent; dead; not; sound; hush; than
+scare sting,paranormal,core,96,22,scare sting,scare sting; suddenly; out; nowhere; without; warning; startled; jumped; flinched; spun; around; heart; skipped
+ghost whisper,paranormal,core,83,18,ghost whisper,ghost whisper; possess; haunt; ghost; spirits; entity; entities; paranormal; apparition; shadow; figure; phantom
+tension riser,paranormal,common,38,16,tension riser,tension riser; tension; dread; ominous; sense; something; wrong; silence; fell; air; changed
+demonic growl,paranormal,common,16,7,demonic growl,demonic growl; exorcism; growl; behind; demon; demonic; devil; exorcise; inhuman; unholy
+static interference,paranormal,occasional,2,2,static interference,static interference; interference; white; noise; static; burst; signal; cut; dead; air
+ringing ears,paranormal,occasional,2,2,ringing ears tinnitus,ringing ears; ears; rang; ringing; tinnitus
+crowd murmur,public,core,407,24,crowd murmur,crowd murmur; voices; crowd; people; murmur; chatter; audience; spectators; busy; street; commuters
+school ambience,public,core,190,20,school ambience,school ambience; school; classroom; students; lockers; hallway; campus; lecture
+bar ambience,public,core,74,15,bar ambience,bar ambience; bar; pub; restaurant; diner; tavern; nightclub; club; lounge
+train station,public,common,57,13,train station,train station; station; platform; announcement; system; intercom; departure
+gym,public,common,55,16,gym,gym; weights; dumbbells; treadmill; boxing; punching; bag
+farm,public,common,51,13,farm,farm; barn; tractor; silo; fields; orchard
+office ambience,public,common,46,9,office ambience,office ambience; office; cubicle; printer; photocopier; conference; room; workplace; meeting
+factory,public,common,46,7,factory,factory; machinery; conveyor; industrial; warehouse
+church ambience,public,common,43,12,church ambience,church ambience; church; chapel; cathedral; pews; hymns; prayer; funeral; mass
+pool swim,public,common,41,15,swimming pool,pool swim; pool; swimming; swam; diving; board; hot; tub; jacuzzi
+camping,public,common,38,7,camping,camping; camp; tent; sleeping; bag; trail
+elevator,public,common,25,8,elevator,elevator; ding; lift
+supermarket,public,common,17,8,supermarket,supermarket; grocery; checkout; aisle; shopping; cart; scanner; beep
+construction,public,occasional,10,4,construction site,construction; jackhammer; drilling; building; site; scaffold; crane
+applause,public,occasional,9,6,applause,applause; clap; cheers; cheer; standing; ovation
+airport,public,occasional,4,3,airport,airport; terminal; boarding; gate; announcement; check-in
+casino,public,occasional,3,1,casino,casino; slot; machine; poker; chips; gambling; roulette
+tv static,tech,core,103,21,tv radio static,tv static; television; radio; static; broadcast; news; report; channel; infomercial; commercial
+computer,tech,common,25,10,computer,computer; hum; laptop; monitor; hard; drive; server; machine; desktop
+vhs tape,tech,common,21,5,vhs tape,vhs tape; video; tape; cassette; rewind; deck; recorder
+phone vibrate,tech,occasional,14,9,phone vibrating,phone vibrate; vibrat; buzz; pocket; notification; text; tone
+electricity buzz,tech,occasional,10,9,electrical buzz,electricity buzz; electric; lights; wires; wiring; fuse; sparks; buzzing; flickering
+phone ring,tech,occasional,6,4,phone ringing,phone ring; rang; ringing; buzzed; ring; phone; telephone; mobile; cell; landline; ringtone
+drone,tech,occasional,5,3,drone,drone; quadcopter
+projector,tech,occasional,2,2,projector,projector; film; reel; slide; overhead
+typewriter,tech,rare,0,0,typewriter,typewriter; clack; keys
+saw,tools,core,269,24,sawing,saw; handsaw; hacksaw; jigsaw
+digging,tools,common,47,14,digging shovel,digging; shovel; dug; spade; buried; grave; dirt; hit
+hammer,tools,common,17,9,hammering,hammer; nailed; nail; gun; mallet
+broom,tools,occasional,12,8,broom sweeping,broom; mop; vacuum; swept; sweeping; hoover
+drill,tools,occasional,3,3,drilling,drill; power; screwed; screwdriver
+axe,tools,occasional,3,3,axe chopping,axe; chopp; hatchet; wood; splitting; logs
+welding,tools,occasional,1,1,welding,welding; weld; angle; grinder; torch; cutting
+lawnmower,tools,rare,0,0,lawnmower,lawnmower; mow; lawn; mower; leaf; blower; hedge; trimmer
+sewing,tools,rare,0,0,sewing machine,sewing; sew; machine; needle; thread
+train,vehicles,core,108,14,train,train; railway; railroad; locomotive; subway; metro; tracks; crossing; platform
+car driving,vehicles,core,67,16,car driving,car driving; accelerat; driveway; parking; drove; driving; pulled; away; out; backed; highway; freeway; road; trip
+car crash,vehicles,common,22,14,car crash,car crash; crash; car; tree; pole; wreck; crashed; collision; hit; impact
+plane,vehicles,common,21,7,airplane,plane; aircraft; flight; airport; jet; helicopter; runway; turbine
+engine start,vehicles,common,18,5,car engine starting,engine start; car; truck; van; engine; ignition; started; revved; turned; key; motor
+siren,vehicles,occasional,12,7,police siren,siren; sirens; police; car; ambulance; fire; truck; flashing; lights; cruiser
+bus,vehicles,occasional,10,4,bus,bus; school; coach; shuttle
+boat,vehicles,occasional,9,2,boat on water,boat; ferry; canoe; kayak; rowing; oars; hull; dock; pier; sail
+bicycle,vehicles,occasional,7,3,bicycle,bicycle; pedall; bike; cycling; chain; rattle; spokes
+car door,vehicles,occasional,6,2,car door,car door; car; truck; van; door; slammed
+car horn,vehicles,occasional,2,2,car horn,car horn; honk; horn; beeped
+tyres screech,vehicles,occasional,1,1,tyres screeching,tyres screech; tyres; tires; screech; squeal; skid; slammed; brakes; skidded
+motorcycle,vehicles,rare,0,0,motorcycle,motorcycle; motorbike; harley; dirt; bike; quad; scooter
+skateboard,vehicles,rare,0,0,skateboard,skateboard; skated; roller; blades; scooter
+struggle,violence,common,54,18,struggle scuffle,struggle; wrestle; shove; him; back; scuffle; tussle; pinned; grabbed; threw; fought
+punch slap,violence,common,39,19,punch slap,punch slap; him; slapped; punched; smacked; backhanded; decked; hit; struck; kneed; headbutt
+pour,water,core,105,19,pouring liquid,pour; pours; whiskey; opened; uncorked; filled; glass; kettle; boiled; beer; coffee; tea; wine; bottle; cracked; open
+toilet flush,water,core,78,16,toilet flush,toilet flush; toilet; flushed; bathroom; urinal
+water drop,water,common,54,19,water dripping,water drop; drips; leaks; trickle; running; dripping; drip; drop; water; leak; faucet; tap; plumbing
+shower,water,common,51,13,shower running,shower; fill; bathtub; tub; took; bath; hot; water
+splash,water,common,15,7,water splash,splash; slosh; pool; lake; water; waded; puddle; kicked; jumped
+pipe knock,water,occasional,8,7,plumbing pipes,pipe knock; walls; pipes; plumbing; radiator; water; heater; boiler; banged
+furnace,water,occasional,4,4,furnace room,furnace; heater; air; conditioner; blower
+knife,weapons,core,110,22,knife,knife; stab; slash; blade; switchblade; machete; kitchen
+gunshot,weapons,common,41,16,gunshot,gunshot; fired; rang; out; gun; shot; pistol; rifle; him; them; bang; revolver; handgun; shotgun
+bat hit,weapons,common,31,7,bat hitting,bat hit; baseball; bat; crowbar; pipe; clubbed; whacked; swung
+explosion,weapons,occasional,12,6,explosion,explosion; explod; blew; blast; grenade; dynamite; fireworks; firecracker
+gun cock,weapons,occasional,5,2,gun cocking,gun cock; gun; hammer; chamber; clicked; flipped; reload; pistol; cocked; racked; slide; round; safety; magazine
+taser,weapons,occasional,2,1,taser zap,taser; zapp; tased; electric; shock; stun; gun; baton
+chainsaw,weapons,rare,0,0,chainsaw,chainsaw; circular; saw; power
+shell casing,weapons,rare,0,0,shell casing,shell casing; hit; clinked; shell; casing; casings; brass; ejected
+wind,weather,core,233,19,wind,wind; gusts; howl; gust; breeze; blew; draft
+rain,weather,core,115,18,rain,rain; rains; downpour; drizzle; shower; monsoon
+thunder,weather,common,43,14,thunder,thunder; lightning; thunderclap; storms; storm
+hail,weather,rare,0,0,hail,hail; hailstones; sleet

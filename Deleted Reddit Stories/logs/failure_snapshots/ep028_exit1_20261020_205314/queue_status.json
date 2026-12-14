@@ -1,0 +1,22 @@
+{
+  "updated": "2026-10-20 20:32:22",
+  "episodes": {
+    "28": {
+      "prep": "done",
+      "gpu": "failed",
+      "upload": "skipped_gpu_not_done",
+      "error": "exit 1"
+    }
+  },
+  "indices": {
+    "prep": 1,
+    "gpu": 0,
+    "upload": 0
+  },
+  "events": [
+    "[19:46:57] ep028 gpu: running"
+  ],
+  "failures": [
+    "ep028/gpu: exit 1"
+  ]
+}

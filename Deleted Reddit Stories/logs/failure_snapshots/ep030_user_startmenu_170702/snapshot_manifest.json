@@ -1,0 +1,12 @@
+{
+  "captured": "2026-10-26 17:14:24",
+  "files": [
+    "python/run_queue.py",
+    "python/background_planner.py",
+    "python/master_episode_pipeline.py",
+    "python/run_episode.py",
+    "DRS Production Pipeline.bat",
+    "logs/start_menu_20261026_170702.log"
+  ],
+  "console_dump_captured": true
+}

@@ -1,0 +1,1305 @@
+{
+  "run_id": "20260827T161332Z-fc922f",
+  "mode": "apply",
+  "registry": {
+    "split-node": {
+      "name": "Split Node",
+      "channel_id": "UCDDfP6EniEaIb3vJRRaUIEg",
+      "url": "https://www.youtube.com/channel/UCDDfP6EniEaIb3vJRRaUIEg",
+      "editable": true
+    },
+    "crayon-diet": {
+      "name": "The Crayon Diet",
+      "channel_id": "UCjGjThM4mIAJpbqDts3PzBg",
+      "url": "https://www.youtube.com/channel/UCjGjThM4mIAJpbqDts3PzBg",
+      "editable": true
+    },
+    "consciousness-protocol": {
+      "name": "Consciousness Protocol",
+      "channel_id": "UCiFuFDmFYl1zVqiMMAQFn_w",
+      "url": "https://www.youtube.com/channel/UCiFuFDmFYl1zVqiMMAQFn_w",
+      "editable": true
+    },
+    "deep-space-social-club": {
+      "name": "Deep Space Social Club",
+      "channel_id": "UCyoCinlmSxBPkMBlN-4udMQ",
+      "url": "https://www.youtube.com/channel/UCyoCinlmSxBPkMBlN-4udMQ",
+      "editable": false
+    }
+  },
+  "channels": {
+    "split-node": {
+      "name": "Split Node",
+      "channel_id": "UCDDfP6EniEaIb3vJRRaUIEg",
+      "editable": true,
+      "videos": [
+        {
+          "video_id": "T0K53AHZSjg",
+          "title": "Quantum Chaos: Can Delays Break Time Itself?",
+          "channel": "split-node",
+          "old_length": 1473,
+          "new_length": 1746,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "T0K53AHZSjg"
+          }
+        },
+        {
+          "video_id": "Z__1lvuq7ik",
+          "title": "TikTok Pays 400m to End Child Privacy Lawsuit",
+          "channel": "split-node",
+          "old_length": 74,
+          "new_length": 347,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "Z__1lvuq7ik"
+          }
+        },
+        {
+          "video_id": "jaPTl5_zXsM",
+          "title": "The Fake Browser Extension That Hacked Governments And Stole Crypto",
+          "channel": "split-node",
+          "old_length": 1074,
+          "new_length": 1347,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "jaPTl5_zXsM"
+          }
+        },
+        {
+          "video_id": "vv2epG3g9Og",
+          "title": "From bartender to MILLIONAIRE overnight (But at what cost?)",
+          "channel": "split-node",
+          "old_length": 1453,
+          "new_length": 1726,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "vv2epG3g9Og"
+          }
+        },
+        {
+          "video_id": "ijDv89EBv8U",
+          "title": "#014 - How Did He Beat The Lottery Odds?!",
+          "channel": "split-node",
+          "old_length": 1363,
+          "new_length": 1636,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "ijDv89EBv8U"
+          }
+        },
+        {
+          "video_id": "Aj_RVPaCL0k",
+          "title": "#013 - 7 Months Hidden: How one transfer changed everything 🤯",
+          "channel": "split-node",
+          "old_length": 1553,
+          "new_length": 1826,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "Aj_RVPaCL0k"
+          }
+        },
+        {
+          "video_id": "h3kg8HCkov8",
+          "title": "#012 - Lottery Loophole! 🤯 Did they cheat the system?",
+          "channel": "split-node",
+          "old_length": 1070,
+          "new_length": 1343,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "h3kg8HCkov8"
+          }
+        },
+        {
+          "video_id": "Y_YRH-bN-bM",
+          "title": "Stop Paying More! 🤯 Challenge Your Car Insurer NOW!",
+          "channel": "split-node",
+          "old_length": 329,
+          "new_length": 602,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "Y_YRH-bN-bM"
+          }
+        },
+        {
+          "video_id": "rCDK9eEODRc",
+          "title": "#011 - AI LIES? Watch it CHEAT for a GOAL!",
+          "channel": "split-node",
+          "old_length": 1580,
+          "new_length": 1853,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "rCDK9eEODRc"
+          }
+        },
+        {
+          "video_id": "DyD5waYh8_0",
+          "title": "#010 - Phone vs. Space! Will Starlink CRUSH the big three?",
+          "channel": "split-node",
+          "old_length": 1186,
+          "new_length": 1459,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "DyD5waYh8_0"
+          }
+        },
+        {
+          "video_id": "yBmvioWqPuI",
+          "title": "#009 - $1M+ on Slots! How did he break the code?",
+          "channel": "split-node",
+          "old_length": 1259,
+          "new_length": 1532,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "yBmvioWqPuI"
+          }
+        },
+        {
+          "video_id": "mIOoimrioX8",
+          "title": "#008 - Police swarm! Why are they Europe's fraud kings?",
+          "channel": "split-node",
+          "old_length": 1518,
+          "new_length": 1791,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "mIOoimrioX8"
+          }
+        },
+        {
+          "video_id": "XVsMVrSl6q8",
+          "title": "#007 - Did the OPENAI bot betray them all? 😬",
+          "channel": "split-node",
+          "old_length": 1537,
+          "new_length": 1810,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "XVsMVrSl6q8"
+          }
+        },
+        {
+          "video_id": "RVjuustxcVY",
+          "title": "#006 - The AI Secret: Why Scammers Choose Bots! 🤖",
+          "channel": "split-node",
+          "old_length": 1540,
+          "new_length": 1813,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "RVjuustxcVY"
+          }
+        },
+        {
+          "video_id": "3pINskYafYM",
+          "title": "#005 - Hacked by AI? Boss Says FIRMS MUST Pay Up! 💸",
+          "channel": "split-node",
+          "old_length": 1370,
+          "new_length": 1643,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "3pINskYafYM"
+          }
+        },
+        {
+          "video_id": "M52pbhclEvo",
+          "title": "#004 - North Korea's Secret Uprising Caught On Camera! 🇰🇵",
+          "channel": "split-node",
+          "old_length": 1363,
+          "new_length": 1636,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "M52pbhclEvo"
+          }
+        },
+        {
+          "video_id": "BoU3xtLNurg",
+          "title": "#003 - China's Secret Bot Takes Over!💥",
+          "channel": "split-node",
+          "old_length": 1024,
+          "new_length": 1297,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "BoU3xtLNurg"
+          }
+        },
+        {
+          "video_id": "WTXUiGW_l58",
+          "title": "#002 - He Faked the Loss! (CS Prof's Gambling Secret)",
+          "channel": "split-node",
+          "old_length": 1165,
+          "new_length": 1438,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "WTXUiGW_l58"
+          }
+        },
+        {
+          "video_id": "7sXaBQlng2Q",
+          "title": "#001 - Their Crypto Keys Are BROKEN?! 🤯",
+          "channel": "split-node",
+          "old_length": 1114,
+          "new_length": 1387,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "7sXaBQlng2Q"
+          }
+        },
+        {
+          "video_id": "-6GoaIKqFDY",
+          "title": "How to Stay Gentle in a World of Fear",
+          "channel": "split-node",
+          "old_length": 119,
+          "new_length": 392,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "-6GoaIKqFDY"
+          }
+        },
+        {
+          "video_id": "SIblGkqSIv0",
+          "title": "the PERFECT CUP #coffee #stoicism #stoicphilosophy #stoicwisdom #stoicquotes",
+          "channel": "split-node",
+          "old_length": 0,
+          "new_length": 271,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "SIblGkqSIv0"
+          }
+        },
+        {
+          "video_id": "u2XWZRc1iQo",
+          "title": "NED FLANGERS",
+          "channel": "split-node",
+          "old_length": 0,
+          "new_length": 271,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "u2XWZRc1iQo"
+          }
+        },
+        {
+          "video_id": "fQsUshzeBA0",
+          "title": "PRISMATIC AFTER MOVIE ~ SEMI-LOCKED CUT",
+          "channel": "split-node",
+          "old_length": 0,
+          "new_length": 271,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "fQsUshzeBA0"
+          }
+        }
+      ],
+      "updated": 23,
+      "unchanged": 0,
+      "failures": [],
+      "owner": {
+        "channel_id": "UCDDfP6EniEaIb3vJRRaUIEg",
+        "channel_name": "Split Node",
+        "uploads_playlist": "UUDDfP6EniEaIb3vJRRaUIEg"
+      },
+      "total_videos": 23,
+      "status": "complete",
+      "token_refreshes": 0
+    },
+    "crayon-diet": {
+      "name": "The Crayon Diet",
+      "channel_id": "UCjGjThM4mIAJpbqDts3PzBg",
+      "editable": true,
+      "videos": [
+        {
+          "video_id": "cjU-OKf4XzA",
+          "title": "[Crayon Lore #002] - Origins of Broccolini Biceps - The Bro Who Flexed His Way to Godhood",
+          "channel": "crayon-diet",
+          "old_length": 1355,
+          "new_length": 1623,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "cjU-OKf4XzA"
+          }
+        },
+        {
+          "video_id": "sD1SMb30amw",
+          "title": "[Crayon Lore #002] - Origins of Broccolini Biceps - The Bro Who Flexed His Way to Godhood",
+          "channel": "crayon-diet",
+          "old_length": 1249,
+          "new_length": 1517,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "sD1SMb30amw"
+          }
+        },
+        {
+          "video_id": "JvKmxzZ5TH4",
+          "title": "[Crayon Lore #001.5] - Origins of the Duck Pope - Part 2 - The Duckling and the Crown",
+          "channel": "crayon-diet",
+          "old_length": 1587,
+          "new_length": 1855,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "JvKmxzZ5TH4"
+          }
+        },
+        {
+          "video_id": "FWQADGJxz5k",
+          "title": "[Crayon Lore #001] - Origins of the Duck Pope - Part 1 - Darrel the Time-Traveling Duck",
+          "channel": "crayon-diet",
+          "old_length": 1477,
+          "new_length": 1745,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "FWQADGJxz5k"
+          }
+        },
+        {
+          "video_id": "_PsesX41kqI",
+          "title": "#007 - Electric plane FLIES! But this $5 secret is WILD 🤯",
+          "channel": "crayon-diet",
+          "old_length": 997,
+          "new_length": 1265,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "_PsesX41kqI"
+          }
+        },
+        {
+          "video_id": "RcNs8nhWR68",
+          "title": "#007 - Electric plane FLIES! But this $5 secret is WILD 🤯 - Short 3",
+          "channel": "crayon-diet",
+          "old_length": 324,
+          "new_length": 592,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "RcNs8nhWR68"
+          }
+        },
+        {
+          "video_id": "yov6huU04tI",
+          "title": "#006 - Sony admits fault! The DISC death spiral begins...and here's why",
+          "channel": "crayon-diet",
+          "old_length": 241,
+          "new_length": 509,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "yov6huU04tI"
+          }
+        },
+        {
+          "video_id": "UyseYiMPkuI",
+          "title": "#005 - CHATGPT Dev is WRONG! 🤯 (Hugging Face drama exposed)",
+          "channel": "crayon-diet",
+          "old_length": 777,
+          "new_length": 1045,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "UyseYiMPkuI"
+          }
+        },
+        {
+          "video_id": "u12RR71iIHM",
+          "title": "#005 - CHATGPT Dev is WRONG! 🤯 (Hugging Face drama exposed)",
+          "channel": "crayon-diet",
+          "old_length": 777,
+          "new_length": 1045,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "u12RR71iIHM"
+          }
+        },
+        {
+          "video_id": "z_10HlIvzAU",
+          "title": "Pineapple on Pizza is a CRIME... fight me! 🔥",
+          "channel": "crayon-diet",
+          "old_length": 545,
+          "new_length": 813,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "z_10HlIvzAU"
+          }
+        },
+        {
+          "video_id": "eLbrrcWIbIU",
+          "title": "#004 - Rich Kid's GROCERY HAUL is an UNPOPULAR OPINION... - Short 3",
+          "channel": "crayon-diet",
+          "old_length": 471,
+          "new_length": 739,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "eLbrrcWIbIU"
+          }
+        },
+        {
+          "video_id": "87RtOpzJrlw",
+          "title": "#004 - Rich Kid's GROCERY HAUL is an UNPOPULAR OPINION...",
+          "channel": "crayon-diet",
+          "old_length": 647,
+          "new_length": 915,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "87RtOpzJrlw"
+          }
+        },
+        {
+          "video_id": "UKNMj2U1GEo",
+          "title": "#003 - They ACTUALLY think this is a 'solution'? The Crayon Diet RAGES! 🤡🔥 - Short 5",
+          "channel": "crayon-diet",
+          "old_length": 489,
+          "new_length": 757,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "UKNMj2U1GEo"
+          }
+        },
+        {
+          "video_id": "vEKnxCAZ5YY",
+          "title": "#003 - They ACTUALLY think this is a 'solution'? The Crayon Diet RAGES! 🤡🔥",
+          "channel": "crayon-diet",
+          "old_length": 760,
+          "new_length": 1028,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "vEKnxCAZ5YY"
+          }
+        },
+        {
+          "video_id": "8yGHv39Cqco",
+          "title": "#002 - WE JUST GOT THE LAST TICKET TO THE EXILE COUNCIL (UN Meeting Meltdown)",
+          "channel": "crayon-diet",
+          "old_length": 388,
+          "new_length": 656,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "8yGHv39Cqco"
+          }
+        },
+        {
+          "video_id": "Zq7XGqP9Yro",
+          "title": "#001 - AI is making your life MORE EXPENSIVE",
+          "channel": "crayon-diet",
+          "old_length": 2321,
+          "new_length": 2589,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "Zq7XGqP9Yro"
+          }
+        },
+        {
+          "video_id": "Mq3MiF18WeI",
+          "title": "Dream Temple ¦ PsySleep ¦ Psychedelic Meditation for Trippy Dreams",
+          "channel": "crayon-diet",
+          "old_length": 359,
+          "new_length": 627,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "Mq3MiF18WeI"
+          }
+        },
+        {
+          "video_id": "KlDt88g-FOQ",
+          "title": "Lunch Break | Money Magnet Meditation | Attract Unlimited Success",
+          "channel": "crayon-diet",
+          "old_length": 0,
+          "new_length": 266,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "KlDt88g-FOQ"
+          }
+        },
+        {
+          "video_id": "0sJloTRNqU0",
+          "title": "Quantum Healing Meditation  REPROGRAM Your DNA for HEALTH and VITALITY!",
+          "channel": "crayon-diet",
+          "old_length": 1022,
+          "new_length": 1290,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "0sJloTRNqU0"
+          }
+        },
+        {
+          "video_id": "RyHCvqNCrCM",
+          "title": "I AM Rich | Powerful MONEY Manifestation & Luck AFFIRMATIONS to Attract Wealth 💸",
+          "channel": "crayon-diet",
+          "old_length": 837,
+          "new_length": 1105,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "RyHCvqNCrCM"
+          }
+        },
+        {
+          "video_id": "q8w1Ay9jOrE",
+          "title": "PsySleep | Hypnotic Sounds for Deep Tranquility",
+          "channel": "crayon-diet",
+          "old_length": 667,
+          "new_length": 935,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "q8w1Ay9jOrE"
+          }
+        },
+        {
+          "video_id": "tBJ8ZCtjltM",
+          "title": "PsySleep | Hypnotic Sounds for Deep Tranquility",
+          "channel": "crayon-diet",
+          "old_length": 667,
+          "new_length": 935,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "tBJ8ZCtjltM"
+          }
+        },
+        {
+          "video_id": "6k5LWoCnq-E",
+          "title": "PsySleep | PROMETHIAN EGYPT | Psychedelic Meditation | Psytrance Sounds w/ NO BEAT",
+          "channel": "crayon-diet",
+          "old_length": 716,
+          "new_length": 984,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "6k5LWoCnq-E"
+          }
+        },
+        {
+          "video_id": "sOBBqadoG-A",
+          "title": "Neon Psychedelic Sleep Meditation | Hypnotic Sounds for Deep Relaxation",
+          "channel": "crayon-diet",
+          "old_length": 667,
+          "new_length": 935,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "sOBBqadoG-A"
+          }
+        },
+        {
+          "video_id": "H3CLi8dgqTA",
+          "title": "10-Minute Lunch Break Meditation: Reset Your Mind for a Peaceful Day",
+          "channel": "crayon-diet",
+          "old_length": 378,
+          "new_length": 646,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "H3CLi8dgqTA"
+          }
+        },
+        {
+          "video_id": "vVpDlVu0Sb8",
+          "title": "PsySleep: Astral Projection Music for Spiritual Awakening",
+          "channel": "crayon-diet",
+          "old_length": 611,
+          "new_length": 879,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "vVpDlVu0Sb8"
+          }
+        },
+        {
+          "video_id": "CI7AYhSK4s0",
+          "title": "PsySleep at the Crystal Palace | Psychedelic Meditation | Psytrance Sounds w/ NO BEAT",
+          "channel": "crayon-diet",
+          "old_length": 1237,
+          "new_length": 1505,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "CI7AYhSK4s0"
+          }
+        },
+        {
+          "video_id": "FPOmRFuTOYQ",
+          "title": "0.4Hz Astral Projection 8-Hour Sleep Talkdown: Journey Beyond with Delta Waves and Binaural Beats",
+          "channel": "crayon-diet",
+          "old_length": 1692,
+          "new_length": 1960,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "FPOmRFuTOYQ"
+          }
+        },
+        {
+          "video_id": "cZI6gHYFQgk",
+          "title": "0.4Hz Astral Projection: Journey Beyond with Delta Waves and Binaural Beats",
+          "channel": "crayon-diet",
+          "old_length": 1455,
+          "new_length": 1723,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "cZI6gHYFQgk"
+          }
+        },
+        {
+          "video_id": "9C49eaqFAuY",
+          "title": "0.1Hz Lucid Dreaming: Unlock Your Dream World with Delta Waves and Binaural Beats",
+          "channel": "crayon-diet",
+          "old_length": 1407,
+          "new_length": 1675,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "9C49eaqFAuY"
+          }
+        },
+        {
+          "video_id": "UP6L-yO4nhE",
+          "title": "0.1Hz Astral Projection: Journey Beyond with Delta Waves and Binaural Beats",
+          "channel": "crayon-diet",
+          "old_length": 1455,
+          "new_length": 1723,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "UP6L-yO4nhE"
+          }
+        },
+        {
+          "video_id": "VOUTpi9aDcI",
+          "title": "Deep Delta Waves: 0.1Hz Meditation with Binaural Beats for Profound Relaxation and Healing",
+          "channel": "crayon-diet",
+          "old_length": 1386,
+          "new_length": 1654,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "VOUTpi9aDcI"
+          }
+        }
+      ],
+      "updated": 32,
+      "unchanged": 0,
+      "failures": [],
+      "owner": {
+        "channel_id": "UCjGjThM4mIAJpbqDts3PzBg",
+        "channel_name": "The Crayon Diet",
+        "uploads_playlist": "UUjGjThM4mIAJpbqDts3PzBg"
+      },
+      "total_videos": 32,
+      "status": "complete",
+      "token_refreshes": 0
+    },
+    "consciousness-protocol": {
+      "name": "Consciousness Protocol",
+      "channel_id": "UCiFuFDmFYl1zVqiMMAQFn_w",
+      "editable": true,
+      "videos": [
+        {
+          "video_id": "tKz3IrnCrzk",
+          "title": "TEST - Consciousness Protocol Terminal",
+          "channel": "consciousness-protocol",
+          "old_length": 175,
+          "new_length": 436,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "tKz3IrnCrzk"
+          }
+        },
+        {
+          "video_id": "742FPLpBYnM",
+          "title": "Unshakeable Focus, Terminal Prompt System Override Meditation, 432 Hz",
+          "channel": "consciousness-protocol",
+          "old_length": 1770,
+          "new_length": 2031,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "742FPLpBYnM"
+          }
+        },
+        {
+          "video_id": "kmOUarExgwU",
+          "title": "Instill Wealth Attraction, Subconscious Reprogramming Protocol, 432 Hz",
+          "channel": "consciousness-protocol",
+          "old_length": 1766,
+          "new_length": 2027,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "kmOUarExgwU"
+          }
+        },
+        {
+          "video_id": "wNJZ7b-x3qc",
+          "title": "Rewrite Your Subconscious Reality with Quantum Code Injection",
+          "channel": "consciousness-protocol",
+          "old_length": 1578,
+          "new_length": 1839,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "wNJZ7b-x3qc"
+          }
+        },
+        {
+          "video_id": "_mBDBrcKSR8",
+          "title": "Run The Infinite Wealth Glitch",
+          "channel": "consciousness-protocol",
+          "old_length": 1730,
+          "new_length": 1991,
+          "changed": true,
+          "validation": {
+            "exactly_one_section": true,
+            "heading_present": true,
+            "current_excluded": true,
+            "other_channels_present": true,
+            "ok": true
+          },
+          "update": {
+            "ok": true,
+            "http": 200,
+            "id": "_mBDBrcKSR8"
+          }
+        }
+      ],
+      "updated": 5,
+      "unchanged": 0,
+      "failures": [],
+      "owner": {
+        "channel_id": "UCiFuFDmFYl1zVqiMMAQFn_w",
+        "channel_name": "Consciousness Protocol",
+        "uploads_playlist": "UUiFuFDmFYl1zVqiMMAQFn_w"
+      },
+      "total_videos": 5,
+      "status": "complete",
+      "token_refreshes": 0
+    },
+    "deep-space-social-club": {
+      "name": "Deep Space Social Club",
+      "channel_id": "UCyoCinlmSxBPkMBlN-4udMQ",
+      "editable": false,
+      "videos": [],
+      "updated": 0,
+      "unchanged": 0,
+      "failures": [],
+      "status": "not_editable_no_oauth",
+      "credentials": "C:\\Users\\josep\\.youtube-upload-credentials.json.dssc"
+    }
+  },
+  "summary": {
+    "editable_channels": 3,
+    "videos_seen": 60,
+    "updated": 60,
+    "pending": 0,
+    "unchanged": 0,
+    "failures": 0
+  }
+}

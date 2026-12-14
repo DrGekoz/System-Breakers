@@ -1,0 +1,49 @@
+{
+  "show": "sauce",
+  "number": 0,
+  "slug": "motion_preview",
+  "root": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\sauce",
+  "title": "",
+  "created": "2026-12-03T22:37:07",
+  "entries": [],
+  "script": [
+    {
+      "kind": "cold_open",
+      "title": "Preview",
+      "paragraphs": [
+        "Audio dot C P P runs speech models in a native C plus plus engine.",
+        "Here is the part worth paying attention to. The design matters more than the demo."
+      ]
+    }
+  ],
+  "stages": {
+    "voice": {
+      "name": "voice",
+      "status": "done",
+      "detail": "reused 1 clips",
+      "seconds": 0.0
+    },
+    "timeline": {
+      "name": "timeline",
+      "status": "done",
+      "detail": "3 motion canvases, 12.64s",
+      "seconds": 62.3
+    },
+    "render": {
+      "name": "render",
+      "status": "done",
+      "detail": "13s, 18MB",
+      "seconds": 6.4
+    },
+    "thumbnail": {
+      "name": "thumbnail",
+      "status": "done",
+      "detail": "motion_preview_thumb.jpg",
+      "seconds": 25.4
+    }
+  },
+  "video": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\sauce\\video_motion_26b759c3c3d239eb.mp4",
+  "thumbnail": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\sauce\\thumbnails\\motion_preview_thumb.jpg",
+  "duration_sec": 12.633008,
+  "warnings": []
+}

@@ -1,0 +1,30 @@
+{
+  "voice_ref": "F:\\aaaaaVIBECODING\\System Breakers\\voice_refs\\split_node_joe_williams.wav",
+  "source": "F:/aaaaaVIBECODING/System Breakers/voice_tests/personal_intro_real_me_text.txt",
+  "chunks": [
+    {
+      "text": "Hi, I'm Joe, also known online by my developer name Doctor Geckos , I'm the creator of Split Node, Crayon Diet, Consciousness Protocol and Deep Space Social Club here on YouTube. I wanted to try a format that seems more personal.",
+      "selected": "F:\\aaaaaVIBECODING\\System Breakers\\voice_tests\\joe_pockettts_results\\joe_chunk_01_take_2.wav",
+      "match": 0.975,
+      "heard": "Hi, I'm Joe, also known online by my developer name, Dr. Geckos. I'm the creator of split node, crayon diet, consciousness, protocol, and deep space social club here on YouTube. I wanted to try a format that seems more personal."
+    },
+    {
+      "text": "What you're looking at now is a 2D animation based on the real me. If you like this style and think that all future Split Node documentaries should use it, please leave a comment on this video and let me know!",
+      "selected": "F:\\aaaaaVIBECODING\\System Breakers\\voice_tests\\joe_pockettts_results\\joe_chunk_02_take_1.wav",
+      "match": 1.0,
+      "heard": "what you're looking at now is a 2D animation based on the real me. If you like this style and think that all future split node documentaries should use it, please leave a comment on this video and let me know."
+    },
+    {
+      "text": "The voice you're hearing is also a voice-clone based on my own real voice, so essentially everything you're seeing and hearing is based on the real me.",
+      "selected": "F:\\aaaaaVIBECODING\\System Breakers\\voice_tests\\joe_pockettts_results\\joe_chunk_03_take_1.wav",
+      "match": 0.9454545454545454,
+      "heard": "The voice you're hearing is also a voice clone based on my own real voice, so essentially everything you're seeing and hearing is based on the real me."
+    }
+  ],
+  "final": {
+    "path": "F:\\aaaaaVIBECODING\\System Breakers\\voice_tests\\joe_pockettts_results\\joe_williams_personal_intro.wav",
+    "duration_s": 34.28,
+    "heard": "Hi I'm Joe, also known online by my developer name, Dr. Geckos. I'm the creator of Split Node, crayon diet, consciousness, protocol, and deep space social club here on YouTube. I wanted to try a format that seems more personal. What you're looking at now is a 2D animation based on the real me. If you like this style and think that all future Split Node documentaries should use it, please leave a comment on this video and let me know. The voice you're hearing is also a voice clone based on my own real voice, so essentially everything you're seeing and hearing is based on the real me.",
+    "match": 0.9769585253456221
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "@grame/faustwasm": "0.19.0"
+  }
+}

@@ -1,0 +1,100 @@
+          "expected_text": "Glad to see you posted on here! Also go crazy with your writing there no formatting on here!",
+          "expected_words": 18,
+          "asr_word_coverage": 1.0,
+          "passed": true
+        },
+        {
+          "comment_id": "oyv1osv",
+          "expected_text": "a smiling emoji",
+          "expected_words": 3,
+          "asr_word_coverage": 1.0,
+          "passed": true
+        }
+      ],
+      "audio_sha256": "66674606d1100282954f178786a6da24e83f99c04bd4361a4a9d6374bebef951",
+      "audio_bytes": 1850958,
+      "duration_seconds": 19.28,
+      "ffprobe_ok": true,
+      "expected_comment_count": 2,
+      "expected_word_count": 21,
+      "asr_model": "small",
+      "asr_device": "cpu",
+      "asr_compute_type": "int8",
+      "asr_duration_seconds": 19.28,
+      "asr_text": "Here is the comment conversation in order.  The red one, one user said, glad to see you posted on here.  Also go crazy with your writing there, no formatting on here.  And the OP replies with a smiling emoji.",
+      "asr_word_count": 39,
+      "ok": true
+    }
+  ],
+  "failures": []
+}
+[STAGE LOG] F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\logs\stage_publish-comments-tts-verification_1792977929.log
+
+===== [publish-sfx-timeline-metadata] C:\Users\josep\AppData\Local\Programs\Python\Python311\python.exe F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\render_sfx_timeline.py --episode F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\episodes\episode_030 --verify-only
+SFX timeline verify-only blocked: sources changed; rerender standalone SFX timeline
+[STAGE LOG] F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\logs\stage_publish-sfx-timeline-metadata_1792977949.log
+
+===== [publish-sfx-timeline-refresh] C:\Users\josep\AppData\Local\Programs\Python\Python311\python.exe F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\render_sfx_timeline.py --episode F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\episodes\episode_030
+[CLAP] Prepared 7 cue prompts; newly embedded 0 on CPU
+[SFX-TL] rendered F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\episodes\episode_030\sfx_timeline.wav (1002.0 MB)
+{
+  "timeline_duration_s": 5218.936,
+  "timeline_expected_s": 5218.936,
+  "duration_match": true,
+  "matches_final_video": true,
+  "audio_stream": {
+    "codec_name": "pcm_s16le",
+    "sample_rate": "48000",
+    "channels": 2
+  },
+  "audio_analysis_skipped": true,
+  "cues_scheduled": 29,
+  "ok": true
+}
+[SFX-TL] verification passed
+[STAGE LOG] F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\logs\stage_publish-sfx-timeline-refresh_1792977949.log
+
+===== [publish-sfx-timeline-metadata-retry] C:\Users\josep\AppData\Local\Programs\Python\Python311\python.exe F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\render_sfx_timeline.py --episode F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\episodes\episode_030 --verify-only
+[CLAP] Prepared 7 cue prompts; newly embedded 0 on CPU
+{
+  "timeline_duration_s": 5218.936,
+  "timeline_expected_s": 5218.936,
+  "duration_match": true,
+  "matches_final_video": true,
+  "audio_stream": {
+    "codec_name": "pcm_s16le",
+    "sample_rate": "48000",
+    "channels": 2
+  },
+  "audio_analysis_skipped": true,
+  "cues_scheduled": 29,
+  "ok": true
+}
+[SFX-TL] verification passed
+[STAGE LOG] F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\logs\stage_publish-sfx-timeline-metadata-retry_1792977985.log
+Traceback (most recent call last):
+  File "F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\run_episode.py", line 945, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\run_episode.py", line 927, in main
+    run_with_recovery(ep, stage, _run_locked_stage,
+  File "F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\drs_self_repair.py", line 320, in run_with_recovery
+    return run_stage()
+           ^^^^^^^^^^^
+  File "F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\run_episode.py", line 905, in _run_locked_stage
+    return handlers[stage_name]()
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\run_episode.py", line 846, in <lambda>
+    "publish": lambda: stage_publish(ep),
+                       ^^^^^^^^^^^^^^^^^
+  File "F:\aaaaaVIBECODING\System Breakers\Deleted Reddit Stories\python\run_episode.py", line 579, in stage_publish
+    raise RuntimeError(f"publish blocked: critical render gates failed: {failed}")
+RuntimeError: publish blocked: critical render gates failed: ['intro_four_keyword_blur_alignment', 'intro_keyword_swoosh_boom_four_pairs', 'intro_keyword_text_padded_clear_of_center']
+[QUEUE] run_episode.py rc=1 elapsed=1.0m
+[12:26:26] ep030 upload: failed - exit 1
+
+===== queue summary =====
+ep030  prep=done               gpu=done               upload=failed  exit 1
+
+FAILURES:
+  ep030/upload: exit 1

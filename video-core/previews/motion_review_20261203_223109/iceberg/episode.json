@@ -1,0 +1,49 @@
+{
+  "show": "iceberg",
+  "number": 0,
+  "slug": "motion_preview",
+  "root": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\iceberg",
+  "title": "",
+  "created": "2026-12-03T22:37:07",
+  "entries": [],
+  "script": [
+    {
+      "kind": "cold_open",
+      "title": "Preview",
+      "paragraphs": [
+        "An audio codec can turn speech into a stream of compact tokens.",
+        "Here is the part worth paying attention to. The design matters more than the demo."
+      ]
+    }
+  ],
+  "stages": {
+    "voice": {
+      "name": "voice",
+      "status": "done",
+      "detail": "reused 1 clips",
+      "seconds": 0.0
+    },
+    "timeline": {
+      "name": "timeline",
+      "status": "done",
+      "detail": "2 motion canvases, 11.36s",
+      "seconds": 41.6
+    },
+    "render": {
+      "name": "render",
+      "status": "done",
+      "detail": "11s, 11MB",
+      "seconds": 3.7
+    },
+    "thumbnail": {
+      "name": "thumbnail",
+      "status": "done",
+      "detail": "motion_preview_thumb.jpg",
+      "seconds": 46.0
+    }
+  },
+  "video": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\iceberg\\video_motion_373b496d6f949a14.mp4",
+  "thumbnail": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\iceberg\\thumbnails\\motion_preview_thumb.jpg",
+  "duration_sec": 11.36,
+  "warnings": []
+}

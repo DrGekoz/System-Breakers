@@ -1,0 +1,29 @@
+{
+  "radio": {
+    "path": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\radio\\thumbnails\\motion_preview_thumb.jpg",
+    "bytes": 200280,
+    "creative": {
+      "ref": "smug__hoodie.png",
+      "text": "JUST A SIDE PROJECT",
+      "background": "A dim dorm-room desk at 2 a.m., a vintage CRT glowing green-on-black terminal text over scattered floppy disks, cold coffee, and a tangle of cables."
+    }
+  },
+  "sauce": {
+    "path": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\sauce\\thumbnails\\motion_preview_thumb.jpg",
+    "bytes": 186393,
+    "creative": {
+      "ref": "smug__hoodie.png",
+      "text": "DESIGN BEATS DEMO",
+      "background": "A dark studio backdrop where a glowing audio waveform dissolves into a blueprint-style schematic of a C++ engine, cool teal and amber light against black"
+    }
+  },
+  "iceberg": {
+    "path": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\iceberg\\thumbnails\\motion_preview_thumb.jpg",
+    "bytes": 198297,
+    "creative": {
+      "ref": "smug__hoodie.png",
+      "text": "SPEECH IS JUST TOKENS",
+      "background": "A dark studio desk at night where a glowing blue audio waveform dissolves on the right into a neat grid of small luminous rectangular tokens, fading into deep shadow."
+    }
+  }
+}

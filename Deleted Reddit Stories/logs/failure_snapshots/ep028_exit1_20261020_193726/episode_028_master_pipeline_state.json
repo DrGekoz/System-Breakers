@@ -1,0 +1,1278 @@
+{
+  "episode": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028",
+  "created": 1792253518.4989626,
+  "segments": {
+    "intro": {
+      "segment_dir": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\synctoon\\intro",
+      "audio": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\intro_authoritative.wav",
+      "final": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\synctoon\\intro\\intro_final_remotion_effects.mp4",
+      "background": "F:\\aaaaaVIBECODING\\System Breakers\\synctoon\\core\\images\\backgrounds\\haunted_room.mp4",
+      "background_plate": "haunted_room",
+      "checklist": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\synctoon\\intro\\segment_checklist.json",
+      "audio_probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "pcm_s16le",
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "channels": 1,
+            "r_frame_rate": "0/0"
+          }
+        ],
+        "format": {
+          "duration": "105.200000",
+          "size": "10099278"
+        }
+      },
+      "final_probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "hevc",
+            "codec_type": "video",
+            "width": 2560,
+            "height": 1440,
+            "r_frame_rate": "30/1",
+            "side_data_list": [
+              {}
+            ]
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "channels": 2,
+            "r_frame_rate": "0/0"
+          }
+        ],
+        "format": {
+          "duration": "105.258667",
+          "size": "140692344"
+        }
+      },
+      "status": "verified"
+    },
+    "outro": {
+      "segment_dir": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\synctoon\\outro",
+      "audio": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\outro_authoritative.wav",
+      "final": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\synctoon\\outro\\outro_final_remotion_effects_subscribe.mp4",
+      "background": "F:\\aaaaaVIBECODING\\System Breakers\\synctoon\\core\\images\\backgrounds\\haunted_room.mp4",
+      "background_plate": "haunted_room",
+      "checklist": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\synctoon\\outro\\segment_checklist.json",
+      "audio_probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "pcm_s16le",
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "channels": 1,
+            "r_frame_rate": "0/0"
+          }
+        ],
+        "format": {
+          "duration": "94.920000",
+          "size": "9112398"
+        }
+      },
+      "final_probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "hevc",
+            "codec_type": "video",
+            "width": 2560,
+            "height": 1440,
+            "r_frame_rate": "30/1",
+            "side_data_list": [
+              {}
+            ]
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "channels": 2,
+            "r_frame_rate": "0/0"
+          }
+        ],
+        "format": {
+          "duration": "94.976000",
+          "size": "113059392"
+        }
+      },
+      "status": "verified"
+    },
+    "transition_01": {
+      "segment_dir": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\synctoon\\transition_01",
+      "audio": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\transitions\\transition_01_authoritative.wav",
+      "final": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\synctoon\\transition_01\\transition_01_final_remotion_effects.mp4",
+      "background": "F:\\aaaaaVIBECODING\\System Breakers\\synctoon\\core\\images\\backgrounds\\haunted_boiler_room.mp4",
+      "background_plate": "haunted_boiler_room",
+      "checklist": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\synctoon\\transition_01\\segment_checklist.json",
+      "audio_probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "pcm_s16le",
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "channels": 1,
+            "r_frame_rate": "0/0"
+          }
+        ],
+        "format": {
+          "duration": "34.640000",
+          "size": "3325518"
+        }
+      },
+      "final_probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "hevc",
+            "codec_type": "video",
+            "width": 2560,
+            "height": 1440,
+            "r_frame_rate": "30/1",
+            "side_data_list": [
+              {}
+            ]
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "channels": 2,
+            "r_frame_rate": "0/0"
+          }
+        ],
+        "format": {
+          "duration": "34.688000",
+          "size": "47130598"
+        }
+      },
+      "status": "verified"
+    },
+    "transition_02": {
+      "segment_dir": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\synctoon\\transition_02",
+      "audio": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\transitions\\transition_02_authoritative.wav",
+      "final": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\synctoon\\transition_02\\transition_02_final_remotion_effects.mp4",
+      "background": "F:\\aaaaaVIBECODING\\System Breakers\\synctoon\\core\\images\\backgrounds\\haunted_chapel.mp4",
+      "background_plate": "haunted_chapel",
+      "checklist": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\synctoon\\transition_02\\segment_checklist.json",
+      "audio_probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "pcm_s16le",
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "channels": 1,
+            "r_frame_rate": "0/0"
+          }
+        ],
+        "format": {
+          "duration": "38.640000",
+          "size": "3709518"
+        }
+      },
+      "final_probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "hevc",
+            "codec_type": "video",
+            "width": 2560,
+            "height": 1440,
+            "r_frame_rate": "30/1",
+            "side_data_list": [
+              {}
+            ]
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "channels": 2,
+            "r_frame_rate": "0/0"
+          }
+        ],
+        "format": {
+          "duration": "38.677333",
+          "size": "52336303"
+        }
+      },
+      "status": "verified"
+    },
+    "transition_03": {
+      "segment_dir": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\synctoon\\transition_03",
+      "audio": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\transitions\\transition_03_authoritative.wav",
+      "final": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\synctoon\\transition_03\\transition_03_final_remotion_effects.mp4",
+      "background": "F:\\aaaaaVIBECODING\\System Breakers\\synctoon\\core\\images\\backgrounds\\haunted_hospital_corridor.mp4",
+      "background_plate": "haunted_hospital_corridor",
+      "checklist": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\synctoon\\transition_03\\segment_checklist.json",
+      "audio_probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "pcm_s16le",
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "channels": 1,
+            "r_frame_rate": "0/0"
+          }
+        ],
+        "format": {
+          "duration": "36.080000",
+          "size": "3463758"
+        }
+      },
+      "final_probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "hevc",
+            "codec_type": "video",
+            "width": 2560,
+            "height": 1440,
+            "r_frame_rate": "30/1",
+            "side_data_list": [
+              {}
+            ]
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "channels": 2,
+            "r_frame_rate": "0/0"
+          }
+        ],
+        "format": {
+          "duration": "36.117333",
+          "size": "48819063"
+        }
+      },
+      "status": "verified"
+    },
+    "transition_04": {
+      "segment_dir": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\synctoon\\transition_04",
+      "audio": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\transitions\\transition_04_authoritative.wav",
+      "final": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\synctoon\\transition_04\\transition_04_final_remotion_effects.mp4",
+      "background": "F:\\aaaaaVIBECODING\\System Breakers\\synctoon\\core\\images\\backgrounds\\alien_crash_site.mp4",
+      "background_plate": "alien_crash_site",
+      "checklist": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\synctoon\\transition_04\\segment_checklist.json",
+      "audio_probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "pcm_s16le",
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "channels": 1,
+            "r_frame_rate": "0/0"
+          }
+        ],
+        "format": {
+          "duration": "42.080000",
+          "size": "4039758"
+        }
+      },
+      "final_probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "hevc",
+            "codec_type": "video",
+            "width": 2560,
+            "height": 1440,
+            "r_frame_rate": "30/1",
+            "side_data_list": [
+              {}
+            ]
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "channels": 2,
+            "r_frame_rate": "0/0"
+          }
+        ],
+        "format": {
+          "duration": "42.112000",
+          "size": "57065365"
+        }
+      },
+      "status": "verified"
+    },
+    "story_01": {
+      "audio": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\story_01_authoritative.wav",
+      "transcript": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\story_01_transcript.txt",
+      "status": "verified",
+      "synctoon": false
+    }
+  },
+  "gates": {
+    "source_story": true,
+    "humanized": false,
+    "tts": true,
+    "segment_lipsync": false,
+    "ffmpeg_audio_pass": false,
+    "remotion_effects": false,
+    "thumbnail_codex": false,
+    "final_verify": false,
+    "scrape_only_verified": true
+  },
+  "reddit_sources": [
+    {
+      "url": "https://www.reddit.com/r/Dreading/comments/1wynoyh/",
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\reddit_raw\\source_01.json",
+      "post_id": "1wynoyh",
+      "scraper": "arctic-shift"
+    },
+    {
+      "url": "https://www.reddit.com/r/Dreading/comments/1x0atyw/",
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\reddit_raw\\source_02.json",
+      "post_id": "1x0atyw",
+      "scraper": "arctic-shift"
+    },
+    {
+      "url": "https://www.reddit.com/r/Dreading/comments/1x322r0/",
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\reddit_raw\\source_03.json",
+      "post_id": "1x322r0",
+      "scraper": "arctic-shift"
+    },
+    {
+      "url": "https://www.reddit.com/r/nosleep/comments/1wzw55w/",
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\reddit_raw\\source_04.json",
+      "post_id": "1wzw55w",
+      "scraper": "arctic-shift"
+    },
+    {
+      "url": "https://www.reddit.com/r/nosleep/comments/1x31pvs/",
+      "path": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\reddit_raw\\source_05.json",
+      "post_id": "1x31pvs",
+      "scraper": "arctic-shift"
+    }
+  ],
+  "deleted_reddit_sources": [],
+  "scraper_source": "arctic-shift",
+  "story_sources": [
+    {
+      "story": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\story_01_transcript.txt",
+      "comments": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\story_01_comments_transcript.txt",
+      "selected_comments": [
+        {
+          "id": "peitx5y",
+          "parent_id": "t3_1wynoyh",
+          "author": "CTRemy9085",
+          "body": "That’s a fantastic story!",
+          "score": 1,
+          "created_utc": 1791411501.0,
+          "depth": 0,
+          "is_op": false,
+          "thread_depth": 0
+        },
+        {
+          "id": "pej0kav",
+          "parent_id": "t1_peitx5y",
+          "author": "AmoebaGold715",
+          "body": "Thanks, I really appreciate that. I honestly wasn’t expecting this whole storage-unit mess to turn into anything worth telling when I first posted it.",
+          "score": 1,
+          "created_utc": 1791413475.0,
+          "depth": 1,
+          "is_op": true,
+          "thread_depth": 1
+        },
+        {
+          "id": "pej1htw",
+          "parent_id": "t1_pej0kav",
+          "author": "CTRemy9085",
+          "body": "I’ve had a couple of stories do the same thing. I expected maybe a few likes and they grew well beyond my expectations. Enjoy it, write what feels right and keep going! You’re doing great!",
+          "score": 1,
+          "created_utc": 1791413757.0,
+          "depth": 2,
+          "is_op": false,
+          "thread_depth": 2
+        },
+        {
+          "id": "pe6lp8m",
+          "parent_id": "t3_1wynoyh",
+          "author": "EnglishRose71",
+          "body": "Very well done. You drew me right in. Will there be more?",
+          "score": 2,
+          "created_utc": 1791276256.0,
+          "depth": 0,
+          "is_op": false,
+          "thread_depth": 0
+        },
+        {
+          "id": "pe6on6a",
+          "parent_id": "t1_pe6lp8m",
+          "author": "AmoebaGold715",
+          "body": "Thank you, I really appreciate that. And yes, there’s definitely more coming. I’ve got a fair bit of this story left to tell, and things are only getting stranger from here.",
+          "score": 3,
+          "created_utc": 1791277774.0,
+          "depth": 1,
+          "is_op": true,
+          "thread_depth": 1
+        }
+      ],
+      "selected_threads": [
+        {
+          "root_id": "peitx5y",
+          "reply_count": 2,
+          "op_reply_count": 1,
+          "score": 66,
+          "comments": [
+            {
+              "id": "peitx5y",
+              "parent_id": "t3_1wynoyh",
+              "author": "CTRemy9085",
+              "body": "That’s a fantastic story!",
+              "score": 1,
+              "created_utc": 1791411501.0,
+              "depth": 0,
+              "is_op": false,
+              "thread_depth": 0
+            },
+            {
+              "id": "pej0kav",
+              "parent_id": "t1_peitx5y",
+              "author": "AmoebaGold715",
+              "body": "Thanks, I really appreciate that. I honestly wasn’t expecting this whole storage-unit mess to turn into anything worth telling when I first posted it.",
+              "score": 1,
+              "created_utc": 1791413475.0,
+              "depth": 1,
+              "is_op": true,
+              "thread_depth": 1
+            },
+            {
+              "id": "pej1htw",
+              "parent_id": "t1_pej0kav",
+              "author": "CTRemy9085",
+              "body": "I’ve had a couple of stories do the same thing. I expected maybe a few likes and they grew well beyond my expectations. Enjoy it, write what feels right and keep going! You’re doing great!",
+              "score": 1,
+              "created_utc": 1791413757.0,
+              "depth": 2,
+              "is_op": false,
+              "thread_depth": 2
+            }
+          ]
+        },
+        {
+          "root_id": "pe6lp8m",
+          "reply_count": 1,
+          "op_reply_count": 1,
+          "score": 47,
+          "comments": [
+            {
+              "id": "pe6lp8m",
+              "parent_id": "t3_1wynoyh",
+              "author": "EnglishRose71",
+              "body": "Very well done. You drew me right in. Will there be more?",
+              "score": 2,
+              "created_utc": 1791276256.0,
+              "depth": 0,
+              "is_op": false,
+              "thread_depth": 0
+            },
+            {
+              "id": "pe6on6a",
+              "parent_id": "t1_pe6lp8m",
+              "author": "AmoebaGold715",
+              "body": "Thank you, I really appreciate that. And yes, there’s definitely more coming. I’ve got a fair bit of this story left to tell, and things are only getting stranger from here.",
+              "score": 3,
+              "created_utc": 1791277774.0,
+              "depth": 1,
+              "is_op": true,
+              "thread_depth": 1
+            }
+          ]
+        }
+      ],
+      "title": "I’m a furniture mover. My buddy convinced me to flip a storage unit, but the items inside shouldn’t exist.",
+      "author": "AmoebaGold715",
+      "subreddit": "Dreading",
+      "created_utc": 1791243256,
+      "subreddit_icon_path": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\cache\\reddit_subreddit_icons\\dreading.png"
+    },
+    {
+      "story": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\story_02_transcript.txt",
+      "comments": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\story_02_comments_transcript.txt",
+      "selected_comments": [
+        {
+          "id": "pek6hgm",
+          "parent_id": "t3_1x0atyw",
+          "author": "ItIsWhatItIsNow",
+          "body": "Oooh this is getting good! I'm dying for more of the story!",
+          "score": 2,
+          "created_utc": 1791426763.0,
+          "depth": 0,
+          "is_op": false,
+          "thread_depth": 0
+        },
+        {
+          "id": "pekkdyg",
+          "parent_id": "t1_pek6hgm",
+          "author": "AmoebaGold715",
+          "body": "Glad you’re enjoying it! Things are definitely getting weirder from here.",
+          "score": 1,
+          "created_utc": 1791431722.0,
+          "depth": 1,
+          "is_op": true,
+          "thread_depth": 1
+        },
+        {
+          "id": "peks87a",
+          "parent_id": "t1_pekkdyg",
+          "author": "ItIsWhatItIsNow",
+          "body": "I read the other parts, I'm seriously invested now!",
+          "score": 1,
+          "created_utc": 1791434843.0,
+          "depth": 2,
+          "is_op": false,
+          "thread_depth": 2
+        },
+        {
+          "id": "pejf8as",
+          "parent_id": "t3_1x0atyw",
+          "author": "purple_pounder",
+          "body": "Good story",
+          "score": 1,
+          "created_utc": 1791418035.0,
+          "depth": 0,
+          "is_op": false,
+          "thread_depth": 0
+        },
+        {
+          "id": "pejms2w",
+          "parent_id": "t1_pejf8as",
+          "author": "AmoebaGold715",
+          "body": "Thanks, glad you enjoyed it!",
+          "score": 1,
+          "created_utc": 1791420412.0,
+          "depth": 1,
+          "is_op": true,
+          "thread_depth": 1
+        }
+      ],
+      "selected_threads": [
+        {
+          "root_id": "pek6hgm",
+          "reply_count": 2,
+          "op_reply_count": 1,
+          "score": 65,
+          "comments": [
+            {
+              "id": "pek6hgm",
+              "parent_id": "t3_1x0atyw",
+              "author": "ItIsWhatItIsNow",
+              "body": "Oooh this is getting good! I'm dying for more of the story!",
+              "score": 2,
+              "created_utc": 1791426763.0,
+              "depth": 0,
+              "is_op": false,
+              "thread_depth": 0
+            },
+            {
+              "id": "pekkdyg",
+              "parent_id": "t1_pek6hgm",
+              "author": "AmoebaGold715",
+              "body": "Glad you’re enjoying it! Things are definitely getting weirder from here.",
+              "score": 1,
+              "created_utc": 1791431722.0,
+              "depth": 1,
+              "is_op": true,
+              "thread_depth": 1
+            },
+            {
+              "id": "peks87a",
+              "parent_id": "t1_pekkdyg",
+              "author": "ItIsWhatItIsNow",
+              "body": "I read the other parts, I'm seriously invested now!",
+              "score": 1,
+              "created_utc": 1791434843.0,
+              "depth": 2,
+              "is_op": false,
+              "thread_depth": 2
+            }
+          ]
+        },
+        {
+          "root_id": "pejf8as",
+          "reply_count": 1,
+          "op_reply_count": 1,
+          "score": 42,
+          "comments": [
+            {
+              "id": "pejf8as",
+              "parent_id": "t3_1x0atyw",
+              "author": "purple_pounder",
+              "body": "Good story",
+              "score": 1,
+              "created_utc": 1791418035.0,
+              "depth": 0,
+              "is_op": false,
+              "thread_depth": 0
+            },
+            {
+              "id": "pejms2w",
+              "parent_id": "t1_pejf8as",
+              "author": "AmoebaGold715",
+              "body": "Thanks, glad you enjoyed it!",
+              "score": 1,
+              "created_utc": 1791420412.0,
+              "depth": 1,
+              "is_op": true,
+              "thread_depth": 1
+            }
+          ]
+        }
+      ],
+      "title": "I’m a furniture mover. My buddy convinced me to flip a storage unit, but the items inside shouldn’t exist. [Part 2]",
+      "author": "AmoebaGold715",
+      "subreddit": "Dreading",
+      "created_utc": 1791413359,
+      "subreddit_icon_path": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\cache\\reddit_subreddit_icons\\dreading.png"
+    },
+    {
+      "story": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\story_03_transcript.txt",
+      "comments": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\story_03_comments_transcript.txt",
+      "selected_comments": [
+        {
+          "id": "pf8n4yz",
+          "parent_id": "t3_1x322r0",
+          "author": "quitemind2",
+          "body": "I have never liked stories that scare me. And when I first read this one, I almost didn’t read the second. But by the end of the second part, I couldn’t put it down.  \nAbsolutely terrifying absolutely entertaining absolutely the best thing I have read in a very long time!  \nPlease, please continue the story and somehow someway make it turn out OK.",
+          "score": 2,
+          "created_utc": 1791725685.0,
+          "depth": 0,
+          "is_op": false,
+          "thread_depth": 0
+        },
+        {
+          "id": "pfcfnjj",
+          "parent_id": "t1_pf8n4yz",
+          "author": "AmoebaGold715",
+          "body": "Thank you so much. Hearing that from someone who normally avoids scary stories means a lot. I’m definitely continuing the story, and I’m hoping the whole situation turns out OK as well.",
+          "score": 2,
+          "created_utc": 1791761280.0,
+          "depth": 1,
+          "is_op": true,
+          "thread_depth": 1
+        },
+        {
+          "id": "pf7cz0y",
+          "parent_id": "t3_1x322r0",
+          "author": "Ads_Doctor_Melbourne",
+          "body": "AWESOME - This is really unique!\n\nCan I please narrate your story on my YouTube channel?",
+          "score": 2,
+          "created_utc": 1791706409.0,
+          "depth": 0,
+          "is_op": false,
+          "thread_depth": 0
+        },
+        {
+          "id": "pfcfbv6",
+          "parent_id": "t1_pf7cz0y",
+          "author": "AmoebaGold715",
+          "body": "Absolutely! I’d be happy for you to narrate it. Just please credit my Reddit username and link back to the original post/series in the description.",
+          "score": 2,
+          "created_utc": 1791761172.0,
+          "depth": 1,
+          "is_op": true,
+          "thread_depth": 1
+        }
+      ],
+      "selected_threads": [
+        {
+          "root_id": "pf8n4yz",
+          "reply_count": 1,
+          "op_reply_count": 1,
+          "score": 49,
+          "comments": [
+            {
+              "id": "pf8n4yz",
+              "parent_id": "t3_1x322r0",
+              "author": "quitemind2",
+              "body": "I have never liked stories that scare me. And when I first read this one, I almost didn’t read the second. But by the end of the second part, I couldn’t put it down.  \nAbsolutely terrifying absolutely entertaining absolutely the best thing I have read in a very long time!  \nPlease, please continue the story and somehow someway make it turn out OK.",
+              "score": 2,
+              "created_utc": 1791725685.0,
+              "depth": 0,
+              "is_op": false,
+              "thread_depth": 0
+            },
+            {
+              "id": "pfcfnjj",
+              "parent_id": "t1_pf8n4yz",
+              "author": "AmoebaGold715",
+              "body": "Thank you so much. Hearing that from someone who normally avoids scary stories means a lot. I’m definitely continuing the story, and I’m hoping the whole situation turns out OK as well.",
+              "score": 2,
+              "created_utc": 1791761280.0,
+              "depth": 1,
+              "is_op": true,
+              "thread_depth": 1
+            }
+          ]
+        },
+        {
+          "root_id": "pf7cz0y",
+          "reply_count": 1,
+          "op_reply_count": 1,
+          "score": 46,
+          "comments": [
+            {
+              "id": "pf7cz0y",
+              "parent_id": "t3_1x322r0",
+              "author": "Ads_Doctor_Melbourne",
+              "body": "AWESOME - This is really unique!\n\nCan I please narrate your story on my YouTube channel?",
+              "score": 2,
+              "created_utc": 1791706409.0,
+              "depth": 0,
+              "is_op": false,
+              "thread_depth": 0
+            },
+            {
+              "id": "pfcfbv6",
+              "parent_id": "t1_pf7cz0y",
+              "author": "AmoebaGold715",
+              "body": "Absolutely! I’d be happy for you to narrate it. Just please credit my Reddit username and link back to the original post/series in the description.",
+              "score": 2,
+              "created_utc": 1791761172.0,
+              "depth": 1,
+              "is_op": true,
+              "thread_depth": 1
+            }
+          ]
+        }
+      ],
+      "title": "I’m a furniture mover. My buddy convinced me to flip a storage unit, but the items inside shouldn’t exist. [Part 3]",
+      "author": "AmoebaGold715",
+      "subreddit": "Dreading",
+      "created_utc": 1791704372,
+      "subreddit_icon_path": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\cache\\reddit_subreddit_icons\\dreading.png"
+    },
+    {
+      "story": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\story_04_transcript.txt",
+      "comments": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\story_04_comments_transcript.txt",
+      "selected_comments": [
+        {
+          "id": "pf6enoi",
+          "parent_id": "t3_1wzw55w",
+          "author": "Busterx8",
+          "body": "I'm so invested. These updates are criminally underrated.",
+          "score": 12,
+          "created_utc": 1791690644.0,
+          "depth": 0,
+          "is_op": false,
+          "thread_depth": 0
+        },
+        {
+          "id": "pf7583u",
+          "parent_id": "t1_pf6enoi",
+          "author": "AmoebaGold715",
+          "body": "Thank you. I’ve been putting a lot into these updates, so it’s nice to know people are still this invested.",
+          "score": 14,
+          "created_utc": 1791702620.0,
+          "depth": 1,
+          "is_op": true,
+          "thread_depth": 1
+        },
+        {
+          "id": "pfcfl80",
+          "parent_id": "t1_pf7583u",
+          "author": "brodorfgaggins",
+          "body": "Oh hell yeah",
+          "score": 2,
+          "created_utc": 1791761258.0,
+          "depth": 2,
+          "is_op": false,
+          "thread_depth": 2
+        },
+        {
+          "id": "pfei4xf",
+          "parent_id": "t1_pf7583u",
+          "author": "ButtFucksRUs",
+          "body": "Considering how badly things have been going with all of these anomalies, I've been guiltily enjoying these updates so, so much.  \n\n\nI feel bad taking enjoyment in your misery but it's just so interesting and wonderfully written. If you make it out of this alive, you should become an author.",
+          "score": 1,
+          "created_utc": 1791789672.0,
+          "depth": 2,
+          "is_op": false,
+          "thread_depth": 2
+        },
+        {
+          "id": "pfhsigw",
+          "parent_id": "t1_pf6enoi",
+          "author": "mysticaltater",
+          "body": "It's not fair this didn't go viral these updates are so good",
+          "score": 5,
+          "created_utc": 1791828280.0,
+          "depth": 1,
+          "is_op": false,
+          "thread_depth": 1
+        },
+        {
+          "id": "peg995k",
+          "parent_id": "t3_1wzw55w",
+          "author": "No_Temperature_689",
+          "body": "Thats absolutely terrifying, man. I can't imagine the suffering you feel having to hear your own child nearby when they're not there. I do have to ask though, what is that about a grey car and counting to 30? Did I miss something?",
+          "score": 8,
+          "created_utc": 1791387835.0,
+          "depth": 0,
+          "is_op": false,
+          "thread_depth": 0
+        },
+        {
+          "id": "peioej7",
+          "parent_id": "t1_peg995k",
+          "author": "AmoebaGold715",
+          "body": "The grey car was just me imagining how I expected whoever’s behind CATALOGUE to show up. Sorry I didn't make that clear. The counting was meant to be one of the voices I’ve been hearing from the wardrobe ever since that thing came through, the same counting I was doing when I was playing hide-and-seek with Toby. I figured whatever was in there was mocking me, or at least repeating something it knew would get a reaction out of me. I can see how it can be confusing if the callback isn't obvious, so I’m probably going to cut that part from the update.",
+          "score": 8,
+          "created_utc": 1791409921.0,
+          "depth": 1,
+          "is_op": true,
+          "thread_depth": 1
+        }
+      ],
+      "selected_threads": [
+        {
+          "root_id": "pf6enoi",
+          "reply_count": 4,
+          "op_reply_count": 1,
+          "score": 169,
+          "comments": [
+            {
+              "id": "pf6enoi",
+              "parent_id": "t3_1wzw55w",
+              "author": "Busterx8",
+              "body": "I'm so invested. These updates are criminally underrated.",
+              "score": 12,
+              "created_utc": 1791690644.0,
+              "depth": 0,
+              "is_op": false,
+              "thread_depth": 0
+            },
+            {
+              "id": "pf7583u",
+              "parent_id": "t1_pf6enoi",
+              "author": "AmoebaGold715",
+              "body": "Thank you. I’ve been putting a lot into these updates, so it’s nice to know people are still this invested.",
+              "score": 14,
+              "created_utc": 1791702620.0,
+              "depth": 1,
+              "is_op": true,
+              "thread_depth": 1
+            },
+            {
+              "id": "pfcfl80",
+              "parent_id": "t1_pf7583u",
+              "author": "brodorfgaggins",
+              "body": "Oh hell yeah",
+              "score": 2,
+              "created_utc": 1791761258.0,
+              "depth": 2,
+              "is_op": false,
+              "thread_depth": 2
+            },
+            {
+              "id": "pfei4xf",
+              "parent_id": "t1_pf7583u",
+              "author": "ButtFucksRUs",
+              "body": "Considering how badly things have been going with all of these anomalies, I've been guiltily enjoying these updates so, so much.  \n\n\nI feel bad taking enjoyment in your misery but it's just so interesting and wonderfully written. If you make it out of this alive, you should become an author.",
+              "score": 1,
+              "created_utc": 1791789672.0,
+              "depth": 2,
+              "is_op": false,
+              "thread_depth": 2
+            },
+            {
+              "id": "pfhsigw",
+              "parent_id": "t1_pf6enoi",
+              "author": "mysticaltater",
+              "body": "It's not fair this didn't go viral these updates are so good",
+              "score": 5,
+              "created_utc": 1791828280.0,
+              "depth": 1,
+              "is_op": false,
+              "thread_depth": 1
+            }
+          ]
+        },
+        {
+          "root_id": "peg995k",
+          "reply_count": 1,
+          "op_reply_count": 1,
+          "score": 63,
+          "comments": [
+            {
+              "id": "peg995k",
+              "parent_id": "t3_1wzw55w",
+              "author": "No_Temperature_689",
+              "body": "Thats absolutely terrifying, man. I can't imagine the suffering you feel having to hear your own child nearby when they're not there. I do have to ask though, what is that about a grey car and counting to 30? Did I miss something?",
+              "score": 8,
+              "created_utc": 1791387835.0,
+              "depth": 0,
+              "is_op": false,
+              "thread_depth": 0
+            },
+            {
+              "id": "peioej7",
+              "parent_id": "t1_peg995k",
+              "author": "AmoebaGold715",
+              "body": "The grey car was just me imagining how I expected whoever’s behind CATALOGUE to show up. Sorry I didn't make that clear. The counting was meant to be one of the voices I’ve been hearing from the wardrobe ever since that thing came through, the same counting I was doing when I was playing hide-and-seek with Toby. I figured whatever was in there was mocking me, or at least repeating something it knew would get a reaction out of me. I can see how it can be confusing if the callback isn't obvious, so I’m probably going to cut that part from the update.",
+              "score": 8,
+              "created_utc": 1791409921.0,
+              "depth": 1,
+              "is_op": true,
+              "thread_depth": 1
+            }
+          ]
+        }
+      ],
+      "title": "I’m a furniture mover. My buddy convinced me to flip a storage unit, but the items inside shouldn’t exist. [Part 4]",
+      "author": "AmoebaGold715",
+      "subreddit": "nosleep",
+      "created_utc": 1791378663,
+      "subreddit_icon_path": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\cache\\reddit_subreddit_icons\\nosleep.png"
+    },
+    {
+      "story": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\story_05_transcript.txt",
+      "comments": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\story_05_comments_transcript.txt",
+      "selected_comments": [
+        {
+          "id": "pf875mj",
+          "parent_id": "t3_1x31pvs",
+          "author": "Additional_Cow_9045",
+          "body": "If the manifestations target neglected things & people do you think Toby was chosen because of how you treated him in the past? Also why didn't you mention the injury details regarding Toby",
+          "score": 10,
+          "created_utc": 1791720407.0,
+          "depth": 0,
+          "is_op": false,
+          "thread_depth": 0
+        },
+        {
+          "id": "pf8coel",
+          "parent_id": "t1_pf875mj",
+          "author": "AmoebaGold715",
+          "body": "If neglect really is part of the pattern, then yeah, I can’t ignore the possibility that Toby was vulnerable because of me. I don’t know if that means I directly caused it, but after hearing that the pattern involves people who are overlooked, it’s hard not to wonder. As for the injury, I left that out because I was ashamed of it. I was supposed to be watching him when it happened, and I still wasn’t ready to explain why I hadn't been.",
+          "score": 8,
+          "created_utc": 1791722382.0,
+          "depth": 1,
+          "is_op": true,
+          "thread_depth": 1
+        },
+        {
+          "id": "pgd0f7l",
+          "parent_id": "t1_pf8coel",
+          "author": "Putrid-Anteater7495",
+          "body": "You weren't neglecting him. \n\nYou weren't looking at him because of hide and seek. He came back once the game continued",
+          "score": 1,
+          "created_utc": 1791841641.0,
+          "depth": 2,
+          "is_op": false,
+          "thread_depth": 2
+        },
+        {
+          "id": "pge6yjb",
+          "parent_id": "t1_pgd0f7l",
+          "author": "AmoebaGold715",
+          "body": "Toby didn’t disappear for days or weeks like in the other cases. I looked away because we were playing hide-and-seek, and he was gone for maybe a minute or two before the game carried on. I have a theory that whatever happened to him could be tied to something else entirely.",
+          "score": 3,
+          "created_utc": 1791854788.0,
+          "depth": 3,
+          "is_op": true,
+          "thread_depth": 3
+        },
+        {
+          "id": "pfbsn0i",
+          "parent_id": "t3_1x31pvs",
+          "author": "RagingToast876",
+          "body": "I'm thoroughly enjoying these!! Can't wait for the next one",
+          "score": 8,
+          "created_utc": 1791754345.0,
+          "depth": 0,
+          "is_op": false,
+          "thread_depth": 0
+        },
+        {
+          "id": "pfceqcn",
+          "parent_id": "t1_pfbsn0i",
+          "author": "AmoebaGold715",
+          "body": "Thank you! I’ve still got a fair amount of story left to tell, so hopefully the next update keeps that going.",
+          "score": 9,
+          "created_utc": 1791760977.0,
+          "depth": 1,
+          "is_op": true,
+          "thread_depth": 1
+        },
+        {
+          "id": "pfcpdvx",
+          "parent_id": "t1_pfceqcn",
+          "author": "OrganizationKey8139",
+          "body": "My problem is that I read your posts at night, and then I have to sleep with the light on at my age—45. You're really good at this",
+          "score": 7,
+          "created_utc": 1791764448.0,
+          "depth": 2,
+          "is_op": false,
+          "thread_depth": 2
+        }
+      ],
+      "selected_threads": [
+        {
+          "root_id": "pf875mj",
+          "reply_count": 3,
+          "op_reply_count": 2,
+          "score": 122,
+          "comments": [
+            {
+              "id": "pf875mj",
+              "parent_id": "t3_1x31pvs",
+              "author": "Additional_Cow_9045",
+              "body": "If the manifestations target neglected things & people do you think Toby was chosen because of how you treated him in the past? Also why didn't you mention the injury details regarding Toby",
+              "score": 10,
+              "created_utc": 1791720407.0,
+              "depth": 0,
+              "is_op": false,
+              "thread_depth": 0
+            },
+            {
+              "id": "pf8coel",
+              "parent_id": "t1_pf875mj",
+              "author": "AmoebaGold715",
+              "body": "If neglect really is part of the pattern, then yeah, I can’t ignore the possibility that Toby was vulnerable because of me. I don’t know if that means I directly caused it, but after hearing that the pattern involves people who are overlooked, it’s hard not to wonder. As for the injury, I left that out because I was ashamed of it. I was supposed to be watching him when it happened, and I still wasn’t ready to explain why I hadn't been.",
+              "score": 8,
+              "created_utc": 1791722382.0,
+              "depth": 1,
+              "is_op": true,
+              "thread_depth": 1
+            },
+            {
+              "id": "pgd0f7l",
+              "parent_id": "t1_pf8coel",
+              "author": "Putrid-Anteater7495",
+              "body": "You weren't neglecting him. \n\nYou weren't looking at him because of hide and seek. He came back once the game continued",
+              "score": 1,
+              "created_utc": 1791841641.0,
+              "depth": 2,
+              "is_op": false,
+              "thread_depth": 2
+            },
+            {
+              "id": "pge6yjb",
+              "parent_id": "t1_pgd0f7l",
+              "author": "AmoebaGold715",
+              "body": "Toby didn’t disappear for days or weeks like in the other cases. I looked away because we were playing hide-and-seek, and he was gone for maybe a minute or two before the game carried on. I have a theory that whatever happened to him could be tied to something else entirely.",
+              "score": 3,
+              "created_utc": 1791854788.0,
+              "depth": 3,
+              "is_op": true,
+              "thread_depth": 3
+            }
+          ]
+        },
+        {
+          "root_id": "pfbsn0i",
+          "reply_count": 2,
+          "op_reply_count": 1,
+          "score": 97,
+          "comments": [
+            {
+              "id": "pfbsn0i",
+              "parent_id": "t3_1x31pvs",
+              "author": "RagingToast876",
+              "body": "I'm thoroughly enjoying these!! Can't wait for the next one",
+              "score": 8,
+              "created_utc": 1791754345.0,
+              "depth": 0,
+              "is_op": false,
+              "thread_depth": 0
+            },
+            {
+              "id": "pfceqcn",
+              "parent_id": "t1_pfbsn0i",
+              "author": "AmoebaGold715",
+              "body": "Thank you! I’ve still got a fair amount of story left to tell, so hopefully the next update keeps that going.",
+              "score": 9,
+              "created_utc": 1791760977.0,
+              "depth": 1,
+              "is_op": true,
+              "thread_depth": 1
+            },
+            {
+              "id": "pfcpdvx",
+              "parent_id": "t1_pfceqcn",
+              "author": "OrganizationKey8139",
+              "body": "My problem is that I read your posts at night, and then I have to sleep with the light on at my age—45. You're really good at this",
+              "score": 7,
+              "created_utc": 1791764448.0,
+              "depth": 2,
+              "is_op": false,
+              "thread_depth": 2
+            }
+          ]
+        }
+      ],
+      "title": "I’m a furniture mover. My buddy convinced me to flip a storage unit, but the items inside shouldn’t exist. [Part 5]",
+      "author": "AmoebaGold715",
+      "subreddit": "nosleep",
+      "created_utc": 1791703044,
+      "subreddit_icon_path": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\cache\\reddit_subreddit_icons\\nosleep.png"
+    }
+  ],
+  "background_mode": "plan",
+  "background_plan": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\background_plan.json",
+  "background_plan_selector": "adaptive",
+  "background_intro_plate": "haunted_room",
+  "background_story_plates": {
+    "1": "haunted_boiler_room",
+    "2": "haunted_chapel",
+    "3": "haunted_hospital_corridor",
+    "4": "alien_crash_site",
+    "5": "haunted_campsite"
+  },
+  "thumbnail_analysis": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\thumbnail_prompt_analysis.json",
+  "tts_engine": {
+    "reachable": true,
+    "service": "breeze-shim",
+    "engine": "breeze-tts-2-q8_0",
+    "backend": "http://127.0.0.1:8768",
+    "backend_ok": true,
+    "cfg_scale": 2.0,
+    "emotion_tags": false,
+    "emotion_mode": "all",
+    "emotion_model": "",
+    "emotion_min_chars": 90,
+    "endpoint": "http://127.0.0.1:8769/tts",
+    "delivery": {
+      "enabled": true,
+      "map": {
+        "default": {
+          "register": "default",
+          "cue": null,
+          "cfg_scale": 3.5
+        },
+        "story": {
+          "register": "story",
+          "cue": null,
+          "cfg_scale": 3.5
+        },
+        "dramatic": {
+          "register": "story",
+          "cue": null,
+          "cfg_scale": 3.5
+        },
+        "excited": {
+          "register": "default",
+          "cue": null,
+          "cfg_scale": 3.5
+        },
+        "warm_friendly": {
+          "register": "default",
+          "cue": null,
+          "cfg_scale": 3.5
+        },
+        "narrative": {
+          "register": "default",
+          "cue": null,
+          "cfg_scale": 3.5
+        },
+        "comments": {
+          "register": "default",
+          "cue": null,
+          "cfg_scale": 3.5
+        },
+        "documentary": {
+          "register": "default",
+          "cue": null,
+          "cfg_scale": 3.5
+        }
+      },
+      "segment_map": {
+        "^title": null,
+        "^warning": null,
+        "^story_\\d+_comments(?:_|$)": "default",
+        "^(?:synctoon(?:_|$)|comments?(?:_|$)|thought(?:_|$)|reflection(?:_|$)|personal(?:_|$)|intro(?:_|$)|transition(?:_|$)|outro(?:_|$))": "default",
+        "^story_": "dramatic"
+      },
+      "speed": {
+        "enabled": false,
+        "gap_max_s": 0.3,
+        "gap_keep_s": 0.1,
+        "gap_threshold": "-45dB",
+        "tempo": 1.1,
+        "raw_kept": true
+      }
+    },
+    "delivery_profiles": {
+      "story": {
+        "register": "story",
+        "cue": null,
+        "cfg_scale": 3.5,
+        "actions": "validated story-only sidecar tags with matching instruction"
+      },
+      "synctoon": {
+        "register": "default",
+        "cue": null,
+        "emotion": 0,
+        "cfg_scale": 3.5
+      }
+    },
+    "warm": {
+      "voice": "F:\\aaaaaVIBECODING\\System Breakers\\voice_refs\\joe_williams_voice_clone_02.wav",
+      "warm_clip": "C:\\Users\\josep\\AppData\\Local\\Temp\\drs_tts_warm_175814.wav",
+      "duration": 0.96
+    }
+  },
+  "titles_dir": "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\episodes\\episode_028\\titles",
+  "tts_batch": {
+    "schema_version": 1,
+    "status": "verified",
+    "policy": "Prepared intro/outro/transitions/personal-thought TTS is reused only after receipt/hash validation; main TTS never regenerates those unless --force-lipsync. Missing narrative prep fails closed. Stories and unfinished comments remain eligible.",
+    "prepared_narrative_reused": [
+      "intro",
+      "outro",
+      "transition_01",
+      "transition_02",
+      "transition_03",
+      "transition_04"
+    ],
+    "main_tts_worklist": [
+      "story_01",
+      "story_01_comments",
+      "story_02",
+      "story_02_comments",
+      "story_03",
+      "story_03_comments",
+      "story_04",
+      "story_04_comments",
+      "story_05",
+      "story_05_comments"
+    ],
+    "comments_tts_worklist": [
+      "story_01_comments",
+      "story_02_comments",
+      "story_03_comments",
+      "story_04_comments",
+      "story_05_comments"
+    ],
+    "force_lipsync": false,
+    "planned_at": 1792479515.7305605,
+    "verified_at": 1792479517.3044212
+  }
+}

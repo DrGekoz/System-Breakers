@@ -1,0 +1,10 @@
+{
+  "prompt": "Generate a text-free editorial illustration, not a real photograph. A stylised glass cutaway of an audio waveform entering a compact grid of discrete signal tokens, deep indigo palette, clean technical visual, no text.",
+  "size": [
+    1752,
+    897
+  ],
+  "reference": null,
+  "requested_model": "gpt-image-2.5-sunburst",
+  "requested_quality": "max"
+}

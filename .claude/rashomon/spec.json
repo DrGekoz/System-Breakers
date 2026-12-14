@@ -1,0 +1,51 @@
+{
+  "rashomon_spec": 1,
+  "gates": [
+    {
+      "id": "thumbnail-rules",
+      "kind": "test",
+      "required": false,
+      "argv": [
+        "py",
+        "-3.11",
+        "-m",
+        "pytest",
+        "test_yt_thumbnail_rules.py",
+        "-q"
+      ]
+    },
+    {
+      "id": "video-core-thumbnails",
+      "kind": "test",
+      "required": false,
+      "dir": "video-core",
+      "argv": [
+        "py",
+        "-3.11",
+        "-m",
+        "pytest",
+        "tests/test_thumbnails.py",
+        "tests/test_publish.py",
+        "-q"
+      ]
+    },
+    {
+      "id": "drs-thumbnails-runtime",
+      "kind": "test",
+      "required": false,
+      "dir": "Deleted Reddit Stories/python",
+      "argv": [
+        "py",
+        "-3.11",
+        "-m",
+        "pytest",
+        "test_thumbnail_phrase_rules.py",
+        "test_thumbnail_codex_fallback.py",
+        "test_drs_runtime.py",
+        "test_drs_llm_config.py",
+        "test_gpu_lock_stages.py",
+        "-q"
+      ]
+    }
+  ]
+}

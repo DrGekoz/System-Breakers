@@ -1,0 +1,19 @@
+{
+  "choice": {
+    "ref": "smug__hoodie.png",
+    "text": "SPEECH IS JUST TOKENS",
+    "background": "A dark studio desk at night where a glowing blue audio waveform dissolves on the right into a neat grid of small luminous rectangular tokens, fading into deep shadow."
+  },
+  "ref": {
+    "file": "smug__hoodie.png",
+    "path": "F:\\aaaaaVIBECODING\\System Breakers\\DrGekoz Joe Thumbnail Refs\\refs_whitebg\\smug__hoodie.png",
+    "expression": "smug",
+    "outfit": "hoodie",
+    "pose": "straight",
+    "width": 1086,
+    "height": 1448,
+    "use_when": "Half-smile, knowing look - for 'everyone is wrong about this', insider knowledge. Pose: faces the camera, so the graphic can sit beside the head. Outfit: dark charcoal hoodie, hood down (hacker / late-night build)."
+  },
+  "side": "right",
+  "background": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\iceberg\\thumbnails\\codex_backgrounds\\art_c1e71d8b17ec04ecf977.png"
+}

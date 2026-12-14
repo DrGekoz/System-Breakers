@@ -1,0 +1,170 @@
+{
+  "radio": {
+    "mp4": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\radio\\video_motion_ead47120e42985e0.mp4",
+    "probe": {
+      "duration_sec": 11.866667,
+      "size_bytes": 17105617,
+      "video_codec": "hevc",
+      "width": 1920,
+      "height": 1080,
+      "fps": "30/1",
+      "pix_fmt": "yuv420p",
+      "audio_codec": "aac",
+      "has_audio": true
+    },
+    "ledger": [
+      {
+        "start": 0.0,
+        "duration": 5.94,
+        "move": "index-card-flip",
+        "vars": {
+          "question": "Linus Torvalds created Linux, which started as a personal project.",
+          "answer": "GEKZ RADIO",
+          "side": "left"
+        },
+        "base": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\radio\\motion_canvas\\md_adac6ba51b38743a.mp4",
+        "canvas": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\radio\\motion_canvas\\canvas_b1bec1a932dd842a.mp4",
+        "inset": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\sources\\radio\\01_person_linus_torvalds.jpg",
+        "inset_type": "person",
+        "inset_note": null,
+        "source_url": "https://upload.wikimedia.org/wikipedia/commons/0/01/LinuxCon_Europe_Linus_Torvalds_03_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+        "source_page": "https://en.wikipedia.org/wiki/Linus_Torvalds"
+      },
+      {
+        "start": 5.94,
+        "duration": 5.94,
+        "move": "typewriter",
+        "vars": {
+          "line": "Here is the part worth paying",
+          "pre": "NEWS DESK",
+          "centre": "yes"
+        },
+        "base": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\radio\\motion_canvas\\md_dd8ee60533c2541e.mp4",
+        "canvas": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\radio\\motion_canvas\\canvas_5371a74dc925bfd4.mp4",
+        "inset": null,
+        "inset_type": null,
+        "inset_note": null,
+        "source_url": "",
+        "source_page": ""
+      }
+    ]
+  },
+  "sauce": {
+    "mp4": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\sauce\\video_motion_26b759c3c3d239eb.mp4",
+    "probe": {
+      "duration_sec": 12.633008,
+      "size_bytes": 18968568,
+      "video_codec": "hevc",
+      "width": 1920,
+      "height": 1080,
+      "fps": "30/1",
+      "pix_fmt": "yuv420p",
+      "audio_codec": "aac",
+      "has_audio": true
+    },
+    "ledger": [
+      {
+        "start": 0.0,
+        "duration": 4.213,
+        "move": "index-card-flip",
+        "vars": {
+          "question": "Audio dot C P P runs speech models in a native C plus plus engine.",
+          "answer": "THE SAUCE",
+          "side": "left"
+        },
+        "base": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\sauce\\motion_canvas\\md_5879b7f64d2a3b52.mp4",
+        "canvas": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\sauce\\motion_canvas\\canvas_9b4cf664666462b4.mp4",
+        "inset": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\sauce\\motion_canvas\\editorial_art\\art_cbb014587a168e83cfb6.png",
+        "inset_type": "readme",
+        "inset_note": "AI ENHANCED IMAGE",
+        "source_url": "https://raw.githubusercontent.com/0xShug0/audio.cpp/HEAD/assets/figure/parity_test_flow.png",
+        "source_page": "https://github.com/0xShug0/audio.cpp#readme"
+      },
+      {
+        "start": 4.213,
+        "duration": 4.213,
+        "move": "typewriter",
+        "vars": {
+          "line": "Here is the part worth paying",
+          "pre": "TOOL NOTES",
+          "centre": "yes"
+        },
+        "base": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\sauce\\motion_canvas\\md_c27e951ef5072201.mp4",
+        "canvas": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\sauce\\motion_canvas\\canvas_a33c22875c34ed09.mp4",
+        "inset": null,
+        "inset_type": null,
+        "inset_note": null,
+        "source_url": "",
+        "source_page": ""
+      },
+      {
+        "start": 8.426,
+        "duration": 4.214,
+        "move": "index-card-flip",
+        "vars": {
+          "question": "The design matters more than the demo.",
+          "answer": "THE SAUCE",
+          "side": "left"
+        },
+        "base": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\sauce\\motion_canvas\\md_6144014b32ac78fe.mp4",
+        "canvas": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\sauce\\motion_canvas\\canvas_ca42812193a826b1.mp4",
+        "inset": null,
+        "inset_type": null,
+        "inset_note": null,
+        "source_url": "",
+        "source_page": ""
+      }
+    ]
+  },
+  "iceberg": {
+    "mp4": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\iceberg\\video_motion_373b496d6f949a14.mp4",
+    "probe": {
+      "duration_sec": 11.36,
+      "size_bytes": 11285123,
+      "video_codec": "hevc",
+      "width": 1920,
+      "height": 1080,
+      "fps": "30/1",
+      "pix_fmt": "yuv420p",
+      "audio_codec": "aac",
+      "has_audio": true
+    },
+    "ledger": [
+      {
+        "start": 0.0,
+        "duration": 5.68,
+        "move": "iceberg-reveal",
+        "vars": {
+          "topLabel": "ICEBURG FILES",
+          "topValue": "THE SURFACE",
+          "bottomLabel": "BELOW THE SURFACE",
+          "bottomValue": "An audio codec can turn speech"
+        },
+        "base": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\iceberg\\motion_canvas\\md_519253e8d0da5496.mp4",
+        "canvas": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\iceberg\\motion_canvas\\canvas_e5374646bf98c8d8.mp4",
+        "inset": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\iceberg\\motion_canvas\\editorial_art\\art_503b314781723f7ba56a.png",
+        "inset_type": "illustration",
+        "inset_note": "AI ILLUSTRATION",
+        "source_url": "",
+        "source_page": ""
+      },
+      {
+        "start": 5.68,
+        "duration": 5.68,
+        "move": "typewriter",
+        "vars": {
+          "line": "Here is the part worth paying",
+          "pre": "FIELD NOTES",
+          "centre": "yes"
+        },
+        "base": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\iceberg\\motion_canvas\\md_c15efd24dcd038dc.mp4",
+        "canvas": "F:\\aaaaaVIBECODING\\System Breakers\\video-core\\previews\\motion_review_20261203_223109\\iceberg\\motion_canvas\\canvas_22e3aaea4e4a540c.mp4",
+        "inset": null,
+        "inset_type": null,
+        "inset_note": null,
+        "source_url": "",
+        "source_page": ""
+      }
+    ]
+  }
+}

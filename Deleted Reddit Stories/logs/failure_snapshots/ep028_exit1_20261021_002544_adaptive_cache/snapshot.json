@@ -1,0 +1,11 @@
+{
+  "captured_at": "20261021_002544",
+  "reason": "DRS BAT exit 1 while beginning EP028 after adaptive cache update",
+  "copied_files": [
+    "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\logs\\failure_snapshots\\ep028_exit1_20261021_002544_adaptive_cache\\logs__start_menu_20261021_002453.log",
+    "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\logs\\failure_snapshots\\ep028_exit1_20261021_002544_adaptive_cache\\logs__ep028_queue.log",
+    "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\logs\\failure_snapshots\\ep028_exit1_20261021_002544_adaptive_cache\\episodes__episode_028__master_pipeline_state.json",
+    "F:\\aaaaaVIBECODING\\System Breakers\\Deleted Reddit Stories\\logs\\failure_snapshots\\ep028_exit1_20261021_002544_adaptive_cache\\episodes__episode_028__master_pipeline_progress.json"
+  ],
+  "active_drs_processes": []
+}

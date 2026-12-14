@@ -38,7 +38,18 @@ PROJECT_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(PROJECT_DIR))
 import consciousness_protocol as cp  # noqa: E402
 
-LM_STUDIO_URL = "http://localhost:1234/v1/chat/completions"
+LM_STUDIO_URL = "http://127.0.0.1:8081/v1/chat/completions"
+
+# All :8081 traffic goes through the shared Bonsai queue (bonsai_queue.py) so
+# concurrent pipelines and agents queue for the single slot instead of racing it.
+# Non-Bonsai URLs and short liveness probes pass straight through untouched.
+try:  # pragma: no cover - optional integration
+    from bonsai_queue import queued_urlopen as _queued_urlopen
+except Exception:  # queue unavailable: never block generation
+    def _queued_urlopen(request, timeout=420.0, **kwargs):
+        import urllib.request as _urllib
+        return _urllib.urlopen(request, timeout=timeout)
+
 
 
 # ---------------------------------------------------------------------------
@@ -67,7 +78,11 @@ def _whisper_words(wav_path: str, language: str = "en"):
 
     from faster_whisper import WhisperModel
 
-    model = WhisperModel("small", device="cuda", compute_type="float16")
+    # CUDA12 wheels are preferred, but CPU int8 is a reliable fallback on
+    # Windows when another CUDA runtime prevents ctranslate2 loading.
+    whisper_device = os.environ.get("CP_WHISPER_DEVICE", "cuda").strip().lower()
+    compute_type = "float16" if whisper_device == "cuda" else "int8"
+    model = WhisperModel("small", device=whisper_device, compute_type=compute_type)
     segments, info = model.transcribe(
         wav_path, language=language, vad_filter=False, beam_size=5,
         word_timestamps=True,
@@ -139,16 +154,7 @@ CHART_LAYOUT_SYSTEM_PROMPT = (
 
 
 def _llm_json(messages: list[dict], max_tokens: int = 2000) -> dict:
-    data = json.dumps({
-        "model": cp.LM_MODEL,
-        "messages": messages,
-        "max_tokens": max_tokens,
-        "temperature": 0.7,
-    }).encode()
-    req = urllib.request.Request(LM_STUDIO_URL, data=data,
-                                 headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=180) as r:
-        raw = json.loads(r.read())["choices"][0]["message"]["content"]
+    raw = cp._llm_chat(messages, max_tokens=max_tokens, temp=0.7)
     raw = raw.strip()
     if raw.startswith("```"):
         raw = re.sub(r"^```[a-zA-Z]*\s*", "", raw)

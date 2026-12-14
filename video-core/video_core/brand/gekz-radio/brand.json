@@ -1,0 +1,26 @@
+{
+  "name": "GEKZ Radio",
+  "domain": "gekz.tv/radio",
+  "handle": "@DrGekoz",
+  "tagline": "The tech news that actually matters, every single day.",
+  "headline": "Today's tech, without the spin.",
+  "colors": {
+    "ground": "#07070A",
+    "ink": "#F5F3EE",
+    "surface": "#12131A",
+    "muted": "#8A8A96",
+    "paper": "#EDE8DC",
+    "accent": "#FF4A1C",
+    "accent2": "#FFC93C"
+  },
+  "fonts": {
+    "display": "Bahnschrift",
+    "body": "Segoe UI",
+    "mono": "Consolas"
+  },
+  "logo": "logo.svg",
+  "mark": "mark.png",
+  "stats": [],
+  "screens": [],
+  "people": []
+}
