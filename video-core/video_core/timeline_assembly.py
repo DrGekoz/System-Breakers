@@ -16,7 +16,32 @@ import time
 from pathlib import Path
 from typing import Any
 
-ID_ATTR = re.compile(r'\bid="([^"]+)"')
+# (?<![\w-]) so data-composition-id=... is NOT matched: namespacing it renamed the
+# very composition id the renderer registers and seeks timelines by, silently breaking every shot.
+ID_ATTR = re.compile(r'(?<![\w-])id="([^"]+)"')
+SCRIPT_BLOCK = re.compile(r"(<script\b[^>]*>)(.*?)(</script>)", re.IGNORECASE | re.DOTALL)
+
+
+def _rewrite_script_id_literals(text: str, mapping: list[tuple[str, str]]) -> str:
+    """Rewrite quoted id literals inside inline <script> blocks.
+
+    Namespacing only the id= attributes is not enough. A shot that looks its elements up through a
+    variable - ``document.getElementById(p.id)`` with a PLAN carrying ``{"id": "e0"}`` - keeps the old
+    name in a string literal, so after namespacing every lookup returns null, the timeline registers
+    EMPTY and the shot renders as a still. Measured on ep004: exactly 0.00 pixel delta at every cue
+    while the same file, un-namespaced, rendered standalone and moved normally.
+    """
+
+    def one(match: re.Match[str]) -> str:
+        head, body, tail = match.group(1), match.group(2), match.group(3)
+        if "src=" in head.lower():
+            return match.group(0)
+        for old, replacement in mapping:
+            pattern = r'(["\'])' + re.escape(old) + r'\1'
+            body = re.sub(pattern, lambda m: f"{m.group(1)}{replacement}{m.group(1)}", body)
+        return head + body + tail
+
+    return SCRIPT_BLOCK.sub(one, text)
 
 
 def namespace_ids(text: str, prefix: str) -> tuple[str, int]:
@@ -28,10 +53,11 @@ def namespace_ids(text: str, prefix: str) -> tuple[str, int]:
     for old in ordered:
         new = f"{prefix}{old}"
         text = text.replace(f'id="{old}"', f'id="{new}"')
-        text = re.sub(r'([\'"])#' + re.escape(old) + r'\1', lambda m: f'{m.group(1)}#{new}{m.group(1)}', text)
-        text = re.sub(r'getElementById\((\s*)[\'"]' + re.escape(old) + r'[\'"](\s*)\)',
+        text = re.sub(r'([\'\"])#' + re.escape(old) + r'\1', lambda m: f'{m.group(1)}#{new}{m.group(1)}', text)
+        text = re.sub(r'getElementById\((\s*)[\'\"]' + re.escape(old) + r'[\'\"](\s*)\)',
                       lambda m: f'getElementById({m.group(1)}"{new}"{m.group(2)})', text)
         text = text.replace(f"#{old}", f"#{new}")
+    text = _rewrite_script_id_literals(text, [(old, f"{prefix}{old}") for old in ordered])
     return text, len(ids)
 
 
