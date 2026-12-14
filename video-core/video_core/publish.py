@@ -385,7 +385,17 @@ def release(root, *, public=False, replace=False):
     yt, uploads = connect()
     print('[publish] YouTube channel verified', flush=True)
     meta = json.loads((ep.root / 'metadata.json').read_text(encoding='utf-8'))
-    marker = _release_marker(ep)
+    # The marker belongs to the release, not to today's code: an episode published under an
+    # older marker format keeps it, so re-reading its own receipt never looks like a different
+    # release. Only a genuine second release generates a fresh marker.
+    prior: dict = {}
+    receipt_path = ep.root / 'publish-receipt.json'
+    if receipt_path.exists():
+        try:
+            prior = json.loads(receipt_path.read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            prior = {}
+    marker = (prior.get('marker') if isinstance(prior, dict) else None) or _release_marker(ep)
     body = scrub_credits(meta['description'])
     if not body:
         raise RuntimeError('description is empty after the credit scrub; rewrite metadata before releasing')

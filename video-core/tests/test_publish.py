@@ -92,7 +92,7 @@ def test_media_refuses_legacy_motion_master(tmp_path, monkeypatch):
     ep = SimpleNamespace(number=1, show='radio', root=tmp_path,
                          video=str(tmp_path/'video_motion_deadbeef.mp4'),
                          thumbnail=str(tmp_path/'thumb.jpg'), duration_sec=900)
-    with pytest.raises(RuntimeError, match='legacy motion master'):
+    with pytest.raises(RuntimeError, match='unverified non-shotlib master'):
         publish._media(ep)
 
 
@@ -102,7 +102,7 @@ def test_release_refuses_changed_master_without_replace(tmp_path, monkeypatch):
     (tmp_path/'metadata.json').write_text(json.dumps({'description':'d','title':'t','tags':[]}))
     (tmp_path/'publish-receipt.json').write_text(json.dumps({
         'marker':'GEKZ release: radio/2026-12-06', 'media_sha256':'a'*64, 'video_id':'old'}))
-    ep = NS(root=tmp_path, show='radio', created='2026-12-06T00:00:00', video='v', thumbnail='t')
+    ep = NS(root=tmp_path, show='radio', number=3, created='2026-12-06T00:00:00', video='v', thumbnail='t')
     monkeypatch.setattr(publish, 'Episode', NS(load=lambda _r: ep))
     monkeypatch.setattr(publish, '_media', lambda _e: (tmp_path/'v.mp4', tmp_path/'t.jpg', tmp_path/'c.srt'))
     monkeypatch.setattr(publish, '_digest_cached', lambda _v, _r: 'b'*64)
@@ -119,7 +119,7 @@ def test_release_replace_marks_superseded_before_upload(tmp_path, monkeypatch):
         'marker':'GEKZ release: radio/2026-12-06', 'media_sha256':'a'*64,
         'video_id':'old', 'thumbnail_verified':True, 'playlist_id':'PL1'}))
     (tmp_path/'v.mp4').write_bytes(b'x')
-    ep = NS(root=tmp_path, show='radio', created='2026-12-06T00:00:00', video='v', thumbnail='t')
+    ep = NS(root=tmp_path, show='radio', number=3, created='2026-12-06T00:00:00', video='v', thumbnail='t')
     monkeypatch.setattr(publish, 'Episode', NS(load=lambda _r: ep))
     monkeypatch.setattr(publish, '_media', lambda _e: (tmp_path/'v.mp4', tmp_path/'t.jpg', tmp_path/'c.srt'))
     monkeypatch.setattr(publish, '_digest_cached', lambda _v, _r: 'b'*64)

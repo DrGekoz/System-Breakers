@@ -552,6 +552,49 @@ def _worker_count() -> int:
     return max(1, workers)
 
 
+class DirectedShotRejected(RuntimeError):
+    """An authored shot that may not reach the renderer."""
+
+
+def directed_paths(directory: Path, index: int) -> tuple[Path, Path]:
+    """Where an authored shot for one beat lives.
+
+    Per shot, never per episode: the seam is read once per beat, so a shared page would make
+    every beat in the episode render the same picture.
+    """
+    base = directory / "directed"
+    return base / f"shot_{index:03d}.html", base / f"shot_{index:03d}.json"
+
+
+def _directed_shot(directory: Path, index: int, total: int) -> tuple[str, dict] | None:
+    page, meta_path = directed_paths(directory, index)
+    if not (page.is_file() and meta_path.is_file()):
+        # Single-beat builds may keep the pair at the directory root; with more than one beat
+        # that would be ambiguous, so it is ignored rather than applied to every shot.
+        if total != 1:
+            return None
+        page, meta_path = directory / "index.html", directory / "directed.json"
+        if not (page.is_file() and meta_path.is_file()):
+            return None
+    try:
+        record = json.loads(meta_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise DirectedShotRejected(f"shot {index}: directed record unreadable ({exc})") from exc
+    relevance = float(record.get("relevance") or 0)
+    if relevance < 90:
+        raise DirectedShotRejected(
+            f"shot {index}: directed score {relevance:g} is below the 90 floor")
+    if not (record.get("verified") or {}).get("passed"):
+        raise DirectedShotRejected(
+            f"shot {index}: directed record was not verified by the second pass")
+    meta = {"layout": "directed",
+            "blocks": [{"name": b.get("name"), "relevance": b.get("relevance")}
+                       for b in record.get("blocks", []) if isinstance(b, dict)],
+            "copy": None,
+            "relevance": relevance}
+    return page.read_text(encoding="utf-8"), meta
+
+
 def _prepare_shot(show: str, index: int, text: str, duration: float, directory: Path,
                   total: int = 1, avoid_plate: str | None = None,
                   avoid_layout: str | None = None,
@@ -562,25 +605,12 @@ def _prepare_shot(show: str, index: int, text: str, duration: float, directory: 
     exact = frames / fps
     lock = style_plan.family_for(style, index)
 
-    # Directed shots are authored by the driver (see shot_director). When one exists it IS the
-    # composition - the deterministic plate/layout picker is skipped entirely, which is the whole
-    # point: a hand-written shot per narration line instead of a rotated registry block.
-    directed_page = directory / "index.html"
-    directed_meta = directory / "directed.json"
-    if directed_page.is_file() and directed_meta.is_file():
-        html = directed_page.read_text(encoding="utf-8")
-        try:
-            record = json.loads(directed_meta.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError):
-            record = {}
-        meta = {"layout": "directed",
-                "blocks": [{"name": b.get("name"), "relevance": b.get("relevance")}
-                           for b in record.get("blocks", []) if isinstance(b, dict)],
-                "copy": None,
-                "relevance": record.get("relevance")}
-        if float(record.get("relevance") or 0) < 90:
-            raise SystemExit(
-                f"shot {index}: directed score {record.get('relevance')} is below the 90 floor")
+    # A directed shot IS the composition - the deterministic plate/layout picker is skipped
+    # entirely, which is the whole point: one authored shot per narration line instead of a
+    # rotated registry block.
+    directed = _directed_shot(directory, index, total)
+    if directed:
+        html, meta = directed
     else:
         html, meta = _shot_html(show, index, text, exact, total, avoid_plate, avoid_layout,
                                 family_lock=lock)
@@ -594,6 +624,7 @@ def _prepare_shot(show: str, index: int, text: str, duration: float, directory: 
         for block in meta["blocks"]:
             _ensure_block(directory, block["name"])
     comp = directory / "compositions" / f"shot_{index:03d}.html"
+    comp.parent.mkdir(parents=True, exist_ok=True)
     comp.write_text(html, encoding="utf-8", newline="")
     return {"index": index, "comp": comp, "out": out, "frames": frames, "fps": fps,
             "exact": exact, "meta": meta, "style": lock,
